@@ -4,7 +4,7 @@
 	
 	<meta charset="utf-8">
 	
-	<title>Game</title>
+	<title>Letter Plinko</title>
 	
 	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 	<meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 	<link rel="shortcut icon" type="image/png" href="./favicon.png">
 	
 	
-	<script type="text/javascript" src="./game.js"></script>
+	<script type="text/javascript" src="./letter-plinko.js"></script>
 	
 	<script>
 		window.addEventListener ("touchmove", function (event) { event.preventDefault (); }, { capture: false, passive: false });
@@ -144,10 +144,9 @@
 	}
 
 	 #openfl-content canvas{
-		width: 100vw !important;
-		height: 56.25vw !important;
-		max-height: calc(100vh - 62px);
-		max-width: calc(177.78vh - 110px);
+		/* portrait 9:16, fitted to the space under the title bar */
+		width: min(100vw, calc((100vh - 62px) * 0.5625)) !important;
+		height: min(calc(100vw * 1.7778), calc(100vh - 62px)) !important;
 	 }</style>
 	
 </head>
@@ -155,7 +154,7 @@
 
 	<div class="title">
 	  <div>
-		<span class="MuiTypography-h1">Game</span>
+		<span class="MuiTypography-h1">Letter Plinko</span>
 		<a class="cstyLink" href="https://charcoalstyles.com">
 			<span class="MuiTypography-h2">by Charcoal Styles</span>
 		</a>
@@ -189,7 +188,7 @@
 	</div>
 	
 	<script type="text/javascript">
-		lime.embed ("game", "openfl-content", 1920, 1080, { parameters: {} });
+		lime.embed ("letter-plinko", "openfl-content", 540, 960, { parameters: {} });
 	</script>
 	
 </body>
