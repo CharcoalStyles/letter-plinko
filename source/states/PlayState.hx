@@ -49,7 +49,8 @@ class PlayState extends FlxState
 	static inline var TAPE_PER_ROW = 12;
 
 	/** Radians per tap of a nudge button (about a third of a degree). */
-	static inline var NUDGE = 0.006;
+	static inline var NUDGE = 0.0005;
+
 	static inline var NUDGE_DELAY = 0.35;
 	static inline var NUDGE_REPEAT = 0.05;
 
@@ -80,11 +81,13 @@ class PlayState extends FlxState
 
 	/** Dims the locked board in the word phase and lists the round's words on it. */
 	var wordsDim:FlxSprite;
+
 	var wordsText:FlxText;
 	var wordsTotal:FlxText;
 
 	/** Full-screen round score shown after FINISH. */
 	var summaryBg:FlxSprite;
+
 	var summaryTitle:FlxText;
 	var summaryList:FlxText;
 	var summaryScore:FlxText;
@@ -288,7 +291,8 @@ class PlayState extends FlxState
 		}
 		#end
 
-		var wx = (FlxG.mouse.x - BOARD_X) / S, wy = (FlxG.mouse.y - BOARD_Y) / S;
+		var wx = (FlxG.mouse.x - BOARD_X) / S,
+			wy = (FlxG.mouse.y - BOARD_Y) / S;
 		var onBoard = wx >= 0 && wx <= game.W && wy >= 0 && wy <= game.H;
 		var pressed = FlxG.mouse.justPressed;
 
