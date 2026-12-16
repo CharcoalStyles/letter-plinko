@@ -1,0 +1,5 @@
+# Engine unit tests on JS (same code path as the HTML5 build): haxe test-js.hxml && node export/tests/tests.js
+-cp source
+-cp tests
+-main TestMain
+--js export/tests/tests.js
