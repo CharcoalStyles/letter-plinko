@@ -40,6 +40,11 @@ class MainMenuState extends FlxState
 			FlxG.switchState(() -> new PlayState());
 		});
 
+		mainPage.addItem("Drop-rack Mode", () ->
+		{
+			FlxG.switchState(() -> new DropRackState());
+		});
+
 		mainPage.addItem("Settings", () ->
 		{
 			menu.openPage("Settings");
