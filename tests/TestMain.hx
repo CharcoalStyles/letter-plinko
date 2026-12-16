@@ -20,6 +20,14 @@ class TestMain
 	static var failed = 0;
 	static var current = "";
 
+	/**
+	 * Allowed |diff| for golden comparisons against the JS prototype. JS and interp are
+	 * bit-identical. Native C++ can differ in the last bits on some machines (libm sin/cos,
+	 * compiler float codegen), so it gets a small tolerance there. Ghost-vs-real-shot tests
+	 * always stay exact, since both sides run the same native code.
+	 */
+	static var tol = 0.0;
+
 	static final DICT = new Dict(["cat", "dog", "eat", "tea", "ate", "rate", "tear", "stare", "tears", "quiz", "zoo", "note", "tone", "stone", "notes"]);
 
 	static function main()
@@ -29,8 +37,12 @@ class TestMain
 		run("rng matches mulberry32 from the JS prototype", () -> testRng(g));
 		run("imul matches JS Math.imul", testImul);
 		run("word scores and embedding match the prototype", () -> testScores(g));
+		#if cpp
+		tol = 1e-6;
+		#end
 		run("drop-rack board, rack and ghost paths match the prototype", () -> testDropGolden(g));
 		run("ricochet board and ghost paths match the prototype", () -> testRicochetGolden(g));
+		tol = 0.0;
 		run("fixed step carries remainder and caps steps per frame", testFixedStep);
 		run("drop-rack: ghost path == real shot, step by step", testDropTraceMatchesRealStepwise);
 		run("drop-rack: ghost path == real shot at any frame rate", testDropTraceMatchesRealFrameRates);
@@ -89,7 +101,7 @@ class TestMain
 		if (expected == null || actual == null)
 			return eq(expected, actual, what, pos);
 		var e:Float = expected, a:Float = actual;
-		if (e != a)
+		if (e != a && !(Math.abs(a - e) <= tol))
 		{
 			fail('$what: expected $e, got $a (diff ${a - e})', pos);
 			return false;
