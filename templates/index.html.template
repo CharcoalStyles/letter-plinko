@@ -143,10 +143,9 @@
 	}
 
 	 #openfl-content canvas{
-		width: 100vw !important;
-		height: 56.25vw !important;
-		max-height: calc(100vh - 62px);
-		max-width: calc(177.78vh - 110px);
+		/* portrait 9:16, fitted to the space under the title bar */
+		width: min(100vw, calc((100vh - 62px) * 0.5625)) !important;
+		height: min(calc(100vw * 1.7778), calc(100vh - 62px)) !important;
 	 }</style>
 	
 </head>

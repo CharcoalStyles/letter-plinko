@@ -10,7 +10,7 @@ import utils.GlobalState;
 
 class MainMenuState extends FlxState
 {
-	var gameName:String = "Game";
+	var gameName:String = "Letter Plinko";
 	var globalState:GlobalState;
 
 	override public function create()
@@ -38,6 +38,11 @@ class MainMenuState extends FlxState
 		mainPage.addItem("Start Game", () ->
 		{
 			FlxG.switchState(() -> new PlayState());
+		});
+
+		mainPage.addItem("Drop-rack Mode", () ->
+		{
+			FlxG.switchState(() -> new DropRackState());
 		});
 
 		mainPage.addItem("Settings", () ->
@@ -94,7 +99,7 @@ class MainMenuState extends FlxState
 
 	function generateTitle()
 	{
-		var text = new SplitText(0, 0, gameName, SplitText.naiieveScaleDefaultOptions(2.5));
+		var text = new SplitText(0, 0, gameName, SplitText.naiieveScaleDefaultOptions(1.1));
 		text.color = 0xff000000;
 		text.borderColor = 0xffffffff;
 		text.borderQuality = 4;
