@@ -24,7 +24,7 @@ class TestMain
 
 	static function main()
 	{
-		var g:Dynamic = Json.parse(GoldenData.JSON);
+		var g:Dynamic = decodeFloats(Json.parse(GoldenData.JSON));
 
 		run("rng matches mulberry32 from the JS prototype", () -> testRng(g));
 		run("imul matches JS Math.imul", testImul);
@@ -116,6 +116,34 @@ class TestMain
 	}
 
 	// ---------- golden comparisons ----------
+
+	/** Turn "f:HIGH:LOW" strings from tools/golden.js back into exact Floats. */
+	static function decodeFloats(v:Dynamic):Dynamic
+	{
+		if (Std.isOfType(v, String))
+		{
+			var s:String = v;
+			if (StringTools.startsWith(s, "f:"))
+			{
+				var p = s.split(":");
+				return haxe.io.FPHelper.i64ToDouble(Std.parseInt(p[2]), Std.parseInt(p[1]));
+			}
+			return v;
+		}
+		if (Std.isOfType(v, Array))
+		{
+			var a:Array<Dynamic> = v;
+			for (i in 0...a.length)
+				a[i] = decodeFloats(a[i]);
+			return a;
+		}
+		if (v != null && Reflect.isObject(v) && !Std.isOfType(v, String))
+		{
+			for (f in Reflect.fields(v))
+				Reflect.setField(v, f, decodeFloats(Reflect.field(v, f)));
+		}
+		return v;
+	}
 
 	static function testRng(g:Dynamic)
 	{
