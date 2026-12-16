@@ -3,6 +3,7 @@ package states;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxState;
+import flixel.math.FlxPoint;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.util.FlxSpriteUtil;
@@ -17,12 +18,15 @@ import utils.GlobalState;
 import words.WordList;
 
 /**
- * Playable Ricochet screen (mode A): aim the cannon, bounce a ball through lettered pegs,
- * and the first touch of each peg adds its letter to the tape. Touched pegs are cleared
- * from the board when the ball finishes. Tap tape letters (in order)
- * to spell a word, then FIRE. Functional test bed, not final art or UX.
+ * Playable Ricochet screen (mode A). Each round has two phases:
  *
- * Drag on the board to aim (the ghost path follows), release to fire the ball.
+ * Collect: drag on the board to aim (the ghost path follows; letting go does not fire),
+ * fine-tune with the < and > buttons, then press FIRE. The first touch of each peg adds
+ * its letter to the tape, and touched pegs are cleared when the ball finishes.
+ *
+ * Words: after the last shot (or DONE) the board locks. Tap tape letters (they read left
+ * to right) and SUBMIT (SHUFFLE reorders the bar, 3 times a round); the word joins the round's list, its letters leave the tape and the
+ * rest close up. FINISH totals the round. Functional test bed, not final art or UX.
  */
 class PlayState extends FlxState
 {
@@ -44,6 +48,12 @@ class PlayState extends FlxState
 
 	static inline var TAPE_PER_ROW = 12;
 
+	/** Radians per tap of a nudge button (about a third of a degree). */
+	static inline var NUDGE = 0.0005;
+
+	static inline var NUDGE_DELAY = 0.35;
+	static inline var NUDGE_REPEAT = 0.05;
+
 	static var dict:Dict;
 
 	var globalState:GlobalState;
@@ -58,16 +68,38 @@ class PlayState extends FlxState
 	var hud:FlxText;
 	var status:FlxText;
 	var wordText:FlxText;
+	// collect phase
+	var leftBtn:Button;
 	var fireBtn:Button;
+	var rightBtn:Button;
 	var doneBtn:Button;
-	var passBtn:Button;
-	var ghostBtn:Button;
+	// word phase
+	var clearBtn:Button;
+	var shuffleBtn:Button;
+	var submitBtn:Button;
+	var finishBtn:Button;
+
+	/** Dims the locked board in the word phase and lists the round's words on it. */
+	var wordsDim:FlxSprite;
+
+	var wordsText:FlxText;
+	var wordsTotal:FlxText;
+
+	/** Full-screen round score shown after FINISH. */
+	var summaryBg:FlxSprite;
+
+	var summaryTitle:FlxText;
+	var summaryList:FlxText;
+	var summaryScore:FlxText;
+	var summaryHint:FlxText;
+	var showingSummary = false;
 
 	var angle = 0.0;
 	var aiming = false;
 	var lastGhostAngle = 99.0;
-	var fullGhost = false;
 	var shownPage = -1;
+	var nudgeDir = 0;
+	var nudgeHeld = 0.0;
 
 	override public function create()
 	{
@@ -107,6 +139,17 @@ class PlayState extends FlxState
 		ball.visible = false;
 		add(ball);
 
+		wordsDim = new FlxSprite(BOARD_X, BOARD_Y);
+		wordsDim.makeGraphic(bw, bh, 0xd0101218, true);
+		add(wordsDim);
+		wordsText = new FlxText(BOARD_X, BOARD_Y + 24, bw, "", 24);
+		wordsText.alignment = CENTER;
+		add(wordsText);
+		wordsTotal = new FlxText(BOARD_X, BOARD_Y + bh - 60, bw, "", 30);
+		wordsTotal.alignment = CENTER;
+		wordsTotal.color = C_OK;
+		add(wordsTotal);
+
 		var tapeY = BOARD_Y + bh + 14;
 		for (i in 0...TAPE_PER_ROW * 2)
 		{
@@ -127,18 +170,62 @@ class PlayState extends FlxState
 		wordText.alignment = CENTER;
 		add(wordText);
 
-		var btnY = tapeY + 128;
-		fireBtn = new Button(BOARD_X, btnY, 150, 52, "FIRE");
-		doneBtn = new Button(BOARD_X + 160, btnY, 110, 52, "DONE");
-		passBtn = new Button(BOARD_X + 280, btnY, 100, 52, "PASS");
-		ghostBtn = new Button(BOARD_X + 390, btnY, 114, 52, "GHOST " + game.previewBounces);
-		add(fireBtn);
-		add(doneBtn);
-		add(passBtn);
-		add(ghostBtn);
+		var btnY = tapeY + 128, btnH = 64.0, gap = 12.0;
+		// collect phase: < FIRE > are the same size, DONE beside them
+		var w4 = (bw - gap * 3) / 4;
+		leftBtn = new Button(BOARD_X, btnY, w4, btnH, "");
+		fireBtn = new Button(BOARD_X + (w4 + gap), btnY, w4, btnH, "FIRE");
+		rightBtn = new Button(BOARD_X + (w4 + gap) * 2, btnY, w4, btnH, "");
+		doneBtn = new Button(BOARD_X + (w4 + gap) * 3, btnY, w4, btnH, "DONE");
+		leftBtn.add(arrow(w4, btnH, -1));
+		rightBtn.add(arrow(w4, btnH, 1));
+		// word phase
+		clearBtn = new Button(BOARD_X, btnY, w4, btnH, "CLEAR");
+		shuffleBtn = new Button(BOARD_X + (w4 + gap), btnY, w4, btnH, "");
+		shuffleBtn.label.size = 18;
+		submitBtn = new Button(BOARD_X + (w4 + gap) * 2, btnY, w4, btnH, "SUBMIT");
+		finishBtn = new Button(BOARD_X + (w4 + gap) * 3, btnY, w4, btnH, "FINISH");
+		for (b in [leftBtn, fireBtn, rightBtn, doneBtn, clearBtn, shuffleBtn, submitBtn, finishBtn])
+			add(b);
+
+		summaryBg = new FlxSprite(0, 0);
+		summaryBg.makeGraphic(FlxG.width, FlxG.height, 0xf0101218, true);
+		add(summaryBg);
+		summaryTitle = new FlxText(0, 120, FlxG.width, "", 28);
+		summaryTitle.alignment = CENTER;
+		add(summaryTitle);
+		summaryList = new FlxText(0, 180, FlxG.width, "", 24);
+		summaryList.alignment = CENTER;
+		add(summaryList);
+		summaryScore = new FlxText(0, 600, FlxG.width, "", 72);
+		summaryScore.alignment = CENTER;
+		summaryScore.color = C_OK;
+		add(summaryScore);
+		summaryHint = new FlxText(0, 720, FlxG.width, "", 20);
+		summaryHint.alignment = CENTER;
+		summaryHint.color = C_BAD;
+		add(summaryHint);
+		hideSummary();
 
 		syncPegs();
 		refresh();
+	}
+
+	/** A triangle pointing left (dir -1) or right (dir 1), centred in a w x h button. */
+	function arrow(w:Float, h:Float, dir:Int):FlxSprite
+	{
+		var a = new FlxSprite();
+		a.makeGraphic(Std.int(w), Std.int(h), FlxColor.TRANSPARENT, true);
+		var cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.28;
+		var pts = [
+			FlxPoint.get(cx + dir * r, cy),
+			FlxPoint.get(cx - dir * r * 0.7, cy - r),
+			FlxPoint.get(cx - dir * r * 0.7, cy + r)
+		];
+		FlxSpriteUtil.drawPolygon(a, pts, FlxColor.WHITE);
+		for (p in pts)
+			p.put();
+		return a;
 	}
 
 	inline function sx(x:Float):Float
@@ -204,39 +291,53 @@ class PlayState extends FlxState
 		}
 		#end
 
-		var wx = (FlxG.mouse.x - BOARD_X) / S, wy = (FlxG.mouse.y - BOARD_Y) / S;
+		var wx = (FlxG.mouse.x - BOARD_X) / S,
+			wy = (FlxG.mouse.y - BOARD_Y) / S;
 		var onBoard = wx >= 0 && wx <= game.W && wy >= 0 && wy <= game.H;
 		var pressed = FlxG.mouse.justPressed;
+
+		if (showingSummary)
+		{
+			if (pressed)
+			{
+				if (game.phase == Won || game.phase == Lost)
+					FlxG.resetState();
+				else
+				{
+					hideSummary();
+					refresh();
+				}
+			}
+			return;
+		}
 
 		switch (game.phase)
 		{
 			case Aim:
+				// dragging only aims; letting go never fires
 				if (pressed && onBoard)
 					aiming = true;
-				if (aiming)
+				if (aiming && FlxG.mouse.pressed)
 					angle = aimAt(wx, wy);
+				if (!FlxG.mouse.pressed)
+					aiming = false;
+				updateNudge(elapsed, pressed);
 				#if FLX_KEYBOARD
 				if (FlxG.keys.pressed.LEFT)
-					angle = clampAngle(angle + 0.8 * elapsed);
+					angle = clampAngle(angle - 0.4 * elapsed);
 				if (FlxG.keys.pressed.RIGHT)
-					angle = clampAngle(angle - 0.8 * elapsed);
+					angle = clampAngle(angle + 0.4 * elapsed);
 				if (FlxG.keys.justPressed.SPACE)
 					launch();
 				#end
-				if (aiming && FlxG.mouse.justReleased)
-				{
-					aiming = false;
-					if (onBoard)
-						launch();
-				}
+				if (pressed && !onBoard)
+					handleButtons();
 				if (game.phase == Aim && angle != lastGhostAngle)
 				{
 					lastGhostAngle = angle;
-					drawGhost(game.preview(angle, fullGhost ? -1 : null));
+					drawGhost(game.preview(angle));
 				}
 				cannon.angle = -angle * 180 / Math.PI;
-				if (pressed && !onBoard)
-					handleButtons();
 
 			case Fly:
 				for (ev in game.update(elapsed))
@@ -269,6 +370,36 @@ class PlayState extends FlxState
 		}
 	}
 
+	/** Tap < or > to nudge the aim; hold to keep nudging. Left on screen is a smaller angle. */
+	function updateNudge(elapsed:Float, pressed:Bool)
+	{
+		if (pressed)
+		{
+			nudgeDir = leftBtn.hit() ? -1 : rightBtn.hit() ? 1 : 0;
+			nudgeHeld = 0;
+			if (nudgeDir != 0)
+				angle = clampAngle(angle + nudgeDir * NUDGE);
+			return;
+		}
+		if (nudgeDir == 0)
+			return;
+		var btn = nudgeDir < 0 ? leftBtn : rightBtn;
+		if (!FlxG.mouse.pressed || !btn.hit())
+		{
+			nudgeDir = 0;
+			return;
+		}
+		var before = nudgeHeld;
+		nudgeHeld += elapsed;
+		if (nudgeHeld < NUDGE_DELAY)
+			return;
+		var ticks = Std.int((nudgeHeld - NUDGE_DELAY) / NUDGE_REPEAT) - Std.int(Math.max(0, before - NUDGE_DELAY) / NUDGE_REPEAT);
+		if (before < NUDGE_DELAY)
+			ticks++;
+		if (ticks > 0)
+			angle = clampAngle(angle + nudgeDir * NUDGE * ticks);
+	}
+
 	function aimAt(wx:Float, wy:Float):Float
 	{
 		var dy = Math.max(10, wy - game.cannonY);
@@ -289,44 +420,86 @@ class PlayState extends FlxState
 
 	function handleButtons()
 	{
-		for (i in 0...tapeTiles.length)
-			if (tapeTiles[i].visible && tapeTiles[i].hit())
-			{
-				game.toggle(i);
-				refresh();
-				return;
-			}
-		if (fireBtn.hit())
+		switch (game.phase)
 		{
-			var c = game.current();
-			var w = game.fire();
-			status.text = w == null ? (c.word.length == 0 ? "Tap letters below to spell a word." : '${c.word.toUpperCase()} is not a word.') : '${w.word.toUpperCase()} for ${w.dmg}!';
-			syncPegs();
-			refresh(false);
+			case Aim:
+				if (fireBtn.hit())
+					launch();
+				else if (doneBtn.visible && doneBtn.hit())
+				{
+					game.stopEarly();
+					refresh();
+				}
+
+			case Pick:
+				for (i in 0...tapeTiles.length)
+					if (tapeTiles[i].visible && tapeTiles[i].hit())
+					{
+						game.toggle(i);
+						refresh();
+						return;
+					}
+				if (submitBtn.hit())
+				{
+					var c = game.current();
+					var w = game.submit();
+					status.text = w == null ? (c.word.length == 0 ? "Tap letters below to spell a word." : '${c.word.toUpperCase()} is not a word.') : '${w.word.toUpperCase()} for ${w.dmg}!';
+					refresh(false);
+				}
+				else if (shuffleBtn.hit())
+				{
+					if (game.shuffle())
+						status.text = game.shufflesLeft == 1 ? "Shuffled. 1 shuffle left." : 'Shuffled. ${game.shufflesLeft} shuffles left.';
+					else
+						status.text = "No shuffles left this round.";
+					refresh(false);
+				}
+				else if (clearBtn.hit())
+				{
+					game.sel = [];
+					refresh();
+				}
+				else if (finishBtn.hit())
+				{
+					var round = game.page + 1;
+					var r = game.finish();
+					showSummary(round, r.words, r.total);
+					syncPegs();
+					refresh();
+				}
+
+			default:
 		}
-		else if (doneBtn.hit())
+	}
+
+	function showSummary(round:Int, words:Array<RicochetWord>, total:Int)
+	{
+		showingSummary = true;
+		summaryTitle.text = 'ROUND $round';
+		summaryList.text = words.length == 0 ? "No words this round." : [for (w in words) '${w.word.toUpperCase()}   +${w.dmg}'].join("\n");
+		summaryScore.text = '+$total';
+		summaryHint.text = switch (game.phase)
 		{
-			game.stopEarly();
-			refresh();
+			case Won: 'You win with ${game.score}! Tap to play again.';
+			case Lost: 'Out of rounds at ${game.score}/${game.target}. Tap to try again.';
+			default: 'Score ${game.score}/${game.target}. Tap to start round ${game.page + 1}.';
 		}
-		else if (passBtn.hit())
-		{
-			game.pass();
-			status.text = "Passed.";
-			syncPegs();
-			refresh(false);
-		}
-		else if (ghostBtn.hit())
-		{
-			fullGhost = !fullGhost;
-			ghostBtn.label.text = fullGhost ? "GHOST ALL" : "GHOST " + game.previewBounces;
-			lastGhostAngle = 99;
-		}
+		for (o in [summaryBg, summaryTitle, summaryList, summaryScore, summaryHint])
+			o.visible = true;
+	}
+
+	function hideSummary()
+	{
+		showingSummary = false;
+		for (o in [summaryBg, summaryTitle, summaryList, summaryScore, summaryHint])
+			o.visible = false;
 	}
 
 	function refresh(clearStatus = true)
 	{
-		hud.text = 'Score ${game.score}/${game.target}  Page ${Std.int(Math.min(game.page + 1, game.pages))}/${game.pages}  Balls ${game.ballsLeft}';
+		var collect = game.phase == Aim || game.phase == Fly;
+		var words = game.phase == Pick;
+		hud.text = 'Score ${game.score}/${game.target}  Round ${Std.int(Math.min(game.page + 1, game.pages))}/${game.pages}  Shots ${game.ballsLeft}';
 		// touched pegs dim while the ball is in flight, then vanish (the engine removes them)
 		for (i in 0...pegTiles.length)
 		{
@@ -347,22 +520,45 @@ class PlayState extends FlxState
 		var c = game.current();
 		wordText.text = c.word.length == 0 ? "" : c.word.toUpperCase() + (c.valid ? '  +${c.dmg}' : "");
 		wordText.color = c.valid ? C_OK : C_BAD;
-		doneBtn.visible = game.phase == Aim && game.tape.length >= game.minLen;
+
+		for (b in [leftBtn, fireBtn, rightBtn])
+		{
+			b.visible = collect;
+			b.alpha = game.phase == Aim ? 1 : 0.4;
+		}
+		doneBtn.visible = collect;
+		doneBtn.alpha = game.phase == Aim && game.tape.length >= game.minLen ? 1 : 0.4;
+		for (b in [clearBtn, shuffleBtn, submitBtn, finishBtn])
+			b.visible = words;
+		submitBtn.alpha = c.valid ? 1 : 0.4;
+		shuffleBtn.alpha = game.shufflesLeft > 0 && game.tape.length > 1 ? 1 : 0.4;
+		var shufText = 'SHUFFLE\n${game.shufflesLeft} LEFT';
+		if (shuffleBtn.label.text != shufText)
+		{
+			shuffleBtn.label.text = shufText;
+			shuffleBtn.label.y = shuffleBtn.y + (64 - shuffleBtn.label.height) / 2;
+		}
+
+		wordsDim.visible = wordsText.visible = wordsTotal.visible = words;
+		if (words)
+		{
+			wordsText.text = "WORDS THIS ROUND\n\n"
+				+ (game.roundWords.length == 0 ? "(none yet)" : [for (w in game.roundWords) '${w.word.toUpperCase()}   +${w.dmg}'].join("\n"));
+			wordsTotal.text = 'Round total ${game.roundScore}';
+			drawGhost(null);
+		}
+
 		switch (game.phase)
 		{
-			case Won:
-				status.text = 'You win with ${game.score}! Tap to play again.';
-				drawGhost(null);
-			case Lost:
-				status.text = 'Out of pages at ${game.score}. Tap to try again.';
+			case Won | Lost:
 				drawGhost(null);
 			case Aim if (clearStatus):
-				status.text = "Drag on the board to aim, release to fire.";
+				status.text = "Drag to aim, nudge with < >, then FIRE.";
 			case Fly if (clearStatus):
 				status.text = "";
 			case Pick if (clearStatus):
 				var b = game.best();
-				status.text = "Tap letters in order, then FIRE." + (b != null ? ' (best: ${b.dmg})' : " No word possible: PASS.");
+				status.text = b != null ? 'Tap letters (left to right), then SUBMIT. Best: ${b.dmg}' : "No more words. Press FINISH.";
 			default:
 		}
 	}

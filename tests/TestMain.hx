@@ -50,6 +50,7 @@ class TestMain
 		run("drop-rack: short ghost path is a prefix of the real path", testShortGhostIsPrefix);
 		run("ricochet: ghost path == real shot and tape order", testRicochetTraceMatchesReal);
 		run("drop-rack: fire finds best word and clears slots", testDropFire);
+		run("ricochet: collect phase, then several words per round with the tape closing up", testRicochetWordPhase);
 		run("ricochet: touched pegs are removed after the ball, and the next ghost matches", testRicochetRemovesSpent);
 
 		var summary = '$passed passed, $failed failed';
@@ -465,5 +466,69 @@ class TestMain
 			eq(Std.string([null, null, null, null, null, null, null, "c", "a"]), Std.string(game.row), "slots cleared");
 			eq(1, game.page, "page advanced");
 		}
+	}
+
+	static function testRicochetWordPhase()
+	{
+		var game = new Ricochet(DICT, {seed: 1, ballsPerPage: 2});
+		game.tape = [for (c in "xcatzdogq".split("")) {ch: c, peg: -1}];
+		// collect phase: no spelling, no submitting
+		game.toggle(1);
+		eq(0, game.sel.length, "can't pick letters while aiming");
+		eq(true, game.submit() == null, "can't submit while aiming");
+		game.stopEarly();
+		eq(Pick, game.phase, "done moves to the word phase");
+		eq(false, game.launch(0.1), "board locked in the word phase");
+
+		for (i in [1, 2, 3])
+			game.toggle(i);
+		var w = game.submit();
+		if (eq(true, w != null, "cat is a word"))
+		{
+			eq("cat", w.word, "first word");
+			eq(Letters.ricochetScore("cat", 2), w.dmg, "first word score");
+		}
+		eq("xzdogq", [for (l in game.tape) l.ch].join(""), "used letters leave and the rest close up");
+		eq(0, game.sel.length, "selection cleared");
+		eq(Pick, game.phase, "still in the word phase");
+		eq(0, game.page, "same round");
+
+		game.toggle(3);
+		game.toggle(2);
+		game.toggle(1);
+		eq("zdo", game.current().word, "letters always read in tape order");
+		game.toggle(1);
+		game.toggle(4);
+		eq("dog", game.current().word, "skipping letters is allowed");
+		eq(true, game.submit() != null, "dog is a word");
+		eq("xzq", [for (l in game.tape) l.ch].join(""), "tape after two words");
+		game.toggle(0);
+		eq(true, game.submit() == null, "invalid word is refused");
+		eq("xzq", [for (l in game.tape) l.ch].join(""), "refused word leaves the tape alone");
+
+		// shuffles: 3 per round, word phase only, keep the same letters
+		eq(3, game.shufflesLeft, "3 shuffles per round");
+		game.toggle(0);
+		eq(true, game.shuffle(), "shuffle works in the word phase");
+		eq(0, game.sel.length, "shuffle clears the selection");
+		var sorted = [for (l in game.tape) l.ch];
+		sorted.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+		eq("qxz", sorted.join(""), "shuffle keeps the same letters");
+		eq(true, game.shuffle(), "second shuffle");
+		eq(true, game.shuffle(), "third shuffle");
+		eq(false, game.shuffle(), "no fourth shuffle");
+		eq(0, game.shufflesLeft, "shuffles used up");
+
+		var total = game.roundScore;
+		eq(game.score, total, "running score includes both words");
+		var r = game.finish();
+		eq(2, r.words.length, "round summary lists both words");
+		eq(total, r.total, "round total");
+		eq(1, game.page, "finish starts the next round");
+		eq(Aim, game.phase, "next round starts in the collect phase");
+		eq(0, game.tape.length, "leftover letters don't carry over");
+		eq(0, game.roundWords.length, "word list resets");
+		eq(3, game.shufflesLeft, "shuffles reset each round");
+		eq(false, game.shuffle(), "can't shuffle in the collect phase");
 	}
 }

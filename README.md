@@ -21,7 +21,8 @@ Drop lettered tiles through a peg board, then spell words from where they land.
   - `Letters.hx`: letter values, frequency weights, length multipliers and word scoring.
   - `DropRack.hx` / `Ricochet.hx`: the two prototype game modes.
   - `Dict.hx`: word lookup.
-- `source/states/PlayState.hx`: a minimal playable Drop-rack screen (drag to aim with a live ghost path, release to drop, tap a side to nudge, Fire/Pass).
+- `source/states/PlayState.hx`: the playable Ricochet screen. Each round is a collect phase (drag to aim with a live 2-bounce ghost path, fine-tune with the < > buttons, press Fire) and then a word phase (board locked; spell words from the letter bar in left-to-right order, Shuffle the bar up to 3 times, Submit each one, its letters leave and the rest close up; Finish shows the round score).
+- `source/states/DropRackState.hx`: the Drop-rack screen (drag to aim, release to drop, tap a side to nudge, Fire/Pass).
 - `docs/seed.md`: the design brief.
 - `tools/plinko/engine.js`, `tools/golden.js`: the original JS engine and the script that turns its output into `tests/GoldenData.hx`.
 
