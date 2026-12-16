@@ -88916,7 +88916,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 686696;
+	this.version = 452029;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -141140,6 +141140,9 @@ plinko_RicochetEvent.__constructs__ = [plinko_RicochetEvent.Collect,plinko_Ricoc
 var plinko_Ricochet = function(dict,o) {
 	this.clock = new plinko_FixedStep();
 	this.ballsLeft = 0;
+	this.roundWords = [];
+	this.shufflesLeft = 0;
+	this.shufflesPerRound = 3;
 	this.sel = [];
 	this.tape = [];
 	this.pegs = [];
@@ -141191,6 +141194,9 @@ var plinko_Ricochet = function(dict,o) {
 		if(o.removeSpent != null) {
 			this.removeSpent = o.removeSpent;
 		}
+		if(o.shufflesPerRound != null) {
+			this.shufflesPerRound = o.shufflesPerRound;
+		}
 	}
 	this.cannonX = this.W / 2;
 	this.newPage();
@@ -141222,6 +141228,10 @@ plinko_Ricochet.prototype = {
 	,pegs: null
 	,tape: null
 	,sel: null
+	,shufflesPerRound: null
+	,shufflesLeft: null
+	,shuffleRng: null
+	,roundWords: null
 	,ballsLeft: null
 	,world: null
 	,clock: null
@@ -141251,6 +141261,9 @@ plinko_Ricochet.prototype = {
 		}
 		this.tape = [];
 		this.sel = [];
+		this.roundWords = [];
+		this.shufflesLeft = this.shufflesPerRound;
+		this.shuffleRng = new plinko_Rng(this.seed * 1000 + this.page * 77 + 9);
 		this.ballsLeft = this.ballsPerPage;
 		this.phase = plinko_RicochetPhase.Aim;
 		var _g = [];
@@ -141343,7 +141356,7 @@ plinko_Ricochet.prototype = {
 		}
 	}
 	,toggle: function(i) {
-		if(this.phase != plinko_RicochetPhase.Pick && this.phase != plinko_RicochetPhase.Aim) {
+		if(this.phase != plinko_RicochetPhase.Pick || i < 0 || i >= this.tape.length) {
 			return;
 		}
 		var k = this.sel.indexOf(i);
@@ -141428,19 +141441,107 @@ plinko_Ricochet.prototype = {
 		}
 		return best;
 	}
-	,fire: function() {
+	,shuffle: function() {
+		if(this.phase != plinko_RicochetPhase.Pick || this.shufflesLeft <= 0 || this.tape.length < 2) {
+			return false;
+		}
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.tape;
+		while(_g1 < _g2.length) {
+			var l = _g2[_g1];
+			++_g1;
+			_g.push(l.ch);
+		}
+		var before = _g.join("");
+		var distinct = false;
+		var _g = 0;
+		var _g1 = this.tape;
+		while(_g < _g1.length) {
+			var l = _g1[_g];
+			++_g;
+			if(l.ch != this.tape[0].ch) {
+				distinct = true;
+			}
+		}
+		var tries = 0;
+		while(true) {
+			var i = this.tape.length;
+			while(i > 1) {
+				var j = Math.floor(this.shuffleRng.next() * i);
+				--i;
+				var t = this.tape[i];
+				this.tape[i] = this.tape[j];
+				this.tape[j] = t;
+			}
+			var tmp;
+			if(distinct) {
+				var _g = [];
+				var _g1 = 0;
+				var _g2 = this.tape;
+				while(_g1 < _g2.length) {
+					var l = _g2[_g1];
+					++_g1;
+					_g.push(l.ch);
+				}
+				tmp = _g.join("") == before;
+			} else {
+				tmp = false;
+			}
+			if(!(tmp && ++tries < 10)) {
+				break;
+			}
+		}
+		this.sel = [];
+		this.shufflesLeft--;
+		return true;
+	}
+	,get_roundScore: function() {
+		var t = 0;
+		var _g = 0;
+		var _g1 = this.roundWords;
+		while(_g < _g1.length) {
+			var w = _g1[_g];
+			++_g;
+			t += w.dmg;
+		}
+		return t;
+	}
+	,submit: function() {
+		if(this.phase != plinko_RicochetPhase.Pick) {
+			return null;
+		}
 		var c = this.current();
 		if(!c.valid) {
 			return null;
 		}
+		c.idx = this.sel.slice();
 		this.score += c.dmg;
+		this.roundWords.push(c);
 		this.log.push({ page : this.page, word : c.word, dmg : c.dmg, adj : c.adj});
-		this.endPage();
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.tape.length;
+		while(_g1 < _g2) {
+			var i = _g1++;
+			if(this.sel.indexOf(i) < 0) {
+				_g.push(this.tape[i]);
+			}
+		}
+		this.tape = _g;
+		this.sel = [];
 		return c;
 	}
-	,pass: function() {
-		this.log.push({ page : this.page, word : null, dmg : 0, adj : 0});
+	,finish: function() {
+		var out = { words : this.roundWords, total : this.get_roundScore()};
+		if(this.phase != plinko_RicochetPhase.Pick) {
+			return out;
+		}
+		if(this.roundWords.length == 0) {
+			this.log.push({ page : this.page, word : null, dmg : 0, adj : 0});
+		}
 		this.endPage();
+		return out;
 	}
 	,endPage: function() {
 		this.page++;
@@ -141453,6 +141554,7 @@ plinko_Ricochet.prototype = {
 		}
 	}
 	,__class__: plinko_Ricochet
+	,__properties__: {get_roundScore:"get_roundScore"}
 };
 var plinko_Rng = function(seed) {
 	this.a = seed | 0;
@@ -142293,11 +142395,13 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 	,__class__: states_MainMenuState
 });
 var states_PlayState = function() {
+	this.nudgeHeld = 0.0;
+	this.nudgeDir = 0;
 	this.shownPage = -1;
-	this.fullGhost = false;
 	this.lastGhostAngle = 99.0;
 	this.aiming = false;
 	this.angle = 0.0;
+	this.showingSummary = false;
 	this.tapeTiles = [];
 	this.pegTiles = [];
 	flixel_FlxState.call(this);
@@ -142318,15 +142422,29 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,hud: null
 	,status: null
 	,wordText: null
+	,leftBtn: null
 	,fireBtn: null
+	,rightBtn: null
 	,doneBtn: null
-	,passBtn: null
-	,ghostBtn: null
+	,clearBtn: null
+	,shuffleBtn: null
+	,submitBtn: null
+	,finishBtn: null
+	,wordsDim: null
+	,wordsText: null
+	,wordsTotal: null
+	,summaryBg: null
+	,summaryTitle: null
+	,summaryList: null
+	,summaryScore: null
+	,summaryHint: null
+	,showingSummary: null
 	,angle: null
 	,aiming: null
 	,lastGhostAngle: null
-	,fullGhost: null
 	,shownPage: null
+	,nudgeDir: null
+	,nudgeHeld: null
 	,create: function() {
 		flixel_FlxState.prototype.create.call(this);
 		this.set_bgColor(-15460836);
@@ -142357,6 +142475,16 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		flixel_util_FlxSpriteUtil.drawCircle(this.ball,br,br,br,-1);
 		this.ball.set_visible(false);
 		this.add(this.ball);
+		this.wordsDim = new flixel_FlxSprite(18.0,96.0);
+		this.wordsDim.makeGraphic(bw,bh,-804253160,true);
+		this.add(this.wordsDim);
+		this.wordsText = new flixel_text_FlxText(18.0,120.,bw,"",24);
+		this.wordsText.set_alignment("center");
+		this.add(this.wordsText);
+		this.wordsTotal = new flixel_text_FlxText(18.0,96.0 + bh - 60,bw,"",30);
+		this.wordsTotal.set_alignment("center");
+		this.wordsTotal.set_color(-7610246);
+		this.add(this.wordsTotal);
 		var tapeY = 96.0 + bh + 14;
 		var _g = 0;
 		var _g1 = 24;
@@ -142377,16 +142505,126 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.wordText.set_alignment("center");
 		this.add(this.wordText);
 		var btnY = tapeY + 128;
-		this.fireBtn = new ui_Button(18.0,btnY,150,52,"FIRE");
-		this.doneBtn = new ui_Button(178.,btnY,110,52,"DONE");
-		this.passBtn = new ui_Button(298.,btnY,100,52,"PASS");
-		this.ghostBtn = new ui_Button(408.,btnY,114,52,"GHOST " + this.game.previewBounces);
-		this.add(this.fireBtn);
-		this.add(this.doneBtn);
-		this.add(this.passBtn);
-		this.add(this.ghostBtn);
+		var btnH = 64.0;
+		var gap = 12.0;
+		var w4 = (bw - gap * 3) / 4;
+		this.leftBtn = new ui_Button(18.0,btnY,w4,btnH,"");
+		this.fireBtn = new ui_Button(18.0 + (w4 + gap),btnY,w4,btnH,"FIRE");
+		this.rightBtn = new ui_Button(18.0 + (w4 + gap) * 2,btnY,w4,btnH,"");
+		this.doneBtn = new ui_Button(18.0 + (w4 + gap) * 3,btnY,w4,btnH,"DONE");
+		this.leftBtn.add(this.arrow(w4,btnH,-1));
+		this.rightBtn.add(this.arrow(w4,btnH,1));
+		this.clearBtn = new ui_Button(18.0,btnY,w4,btnH,"CLEAR");
+		this.shuffleBtn = new ui_Button(18.0 + (w4 + gap),btnY,w4,btnH,"");
+		this.shuffleBtn.label.set_size(18);
+		this.submitBtn = new ui_Button(18.0 + (w4 + gap) * 2,btnY,w4,btnH,"SUBMIT");
+		this.finishBtn = new ui_Button(18.0 + (w4 + gap) * 3,btnY,w4,btnH,"FINISH");
+		var b = this.leftBtn;
+		this.add(b);
+		var b = this.fireBtn;
+		this.add(b);
+		var b = this.rightBtn;
+		this.add(b);
+		var b = this.doneBtn;
+		this.add(b);
+		var b = this.clearBtn;
+		this.add(b);
+		var b = this.shuffleBtn;
+		this.add(b);
+		var b = this.submitBtn;
+		this.add(b);
+		var b = this.finishBtn;
+		this.add(b);
+		this.summaryBg = new flixel_FlxSprite(0,0);
+		this.summaryBg.makeGraphic(flixel_FlxG.width,flixel_FlxG.height,-267382248,true);
+		this.add(this.summaryBg);
+		this.summaryTitle = new flixel_text_FlxText(0,120,flixel_FlxG.width,"",28);
+		this.summaryTitle.set_alignment("center");
+		this.add(this.summaryTitle);
+		this.summaryList = new flixel_text_FlxText(0,180,flixel_FlxG.width,"",24);
+		this.summaryList.set_alignment("center");
+		this.add(this.summaryList);
+		this.summaryScore = new flixel_text_FlxText(0,600,flixel_FlxG.width,"",72);
+		this.summaryScore.set_alignment("center");
+		this.summaryScore.set_color(-7610246);
+		this.add(this.summaryScore);
+		this.summaryHint = new flixel_text_FlxText(0,720,flixel_FlxG.width,"",20);
+		this.summaryHint.set_alignment("center");
+		this.summaryHint.set_color(-4669232);
+		this.add(this.summaryHint);
+		this.hideSummary();
 		this.syncPegs();
 		this.refresh();
+	}
+	,arrow: function(w,h,dir) {
+		var a = new flixel_FlxSprite();
+		a.makeGraphic(w | 0,h | 0,0,true);
+		var cx = w / 2;
+		var cy = h / 2;
+		var r = Math.min(w,h) * 0.28;
+		var x = cx + dir * r;
+		var y = cy;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var x1 = x;
+		var y1 = y;
+		if(y1 == null) {
+			y1 = 0;
+		}
+		if(x1 == null) {
+			x1 = 0;
+		}
+		var point = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
+		point._inPool = false;
+		var x = cx - dir * r * 0.7;
+		var y = cy - r;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var x1 = x;
+		var y1 = y;
+		if(y1 == null) {
+			y1 = 0;
+		}
+		if(x1 == null) {
+			x1 = 0;
+		}
+		var point1 = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
+		point1._inPool = false;
+		var x = cx - dir * r * 0.7;
+		var y = cy + r;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var x1 = x;
+		var y1 = y;
+		if(y1 == null) {
+			y1 = 0;
+		}
+		if(x1 == null) {
+			x1 = 0;
+		}
+		var point2 = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
+		point2._inPool = false;
+		var pts = [point,point1,point2];
+		flixel_util_FlxSpriteUtil.drawPolygon(a,pts,-1);
+		var _g = 0;
+		while(_g < pts.length) {
+			var p = pts[_g];
+			++_g;
+			p.put();
+		}
+		return a;
 	}
 	,sx: function(x) {
 		return 18.0 + x * 0.9;
@@ -142457,40 +142695,66 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		var wy = (flixel_FlxG.mouse.y - 96.0) / 0.9;
 		var onBoard = wx >= 0 && wx <= this.game.W && wy >= 0 && wy <= this.game.H;
 		var pressed = flixel_FlxG.mouse._leftButton.current == 2;
+		if(this.showingSummary) {
+			if(pressed) {
+				if(this.game.phase == plinko_RicochetPhase.Won || this.game.phase == plinko_RicochetPhase.Lost) {
+					var nextState = flixel_util_typeLimit_NextState.fromMaker(flixel_FlxG.game._state._constructor);
+					var stateOnCall = flixel_FlxG.game._state;
+					flixel_FlxG.game._state.startOutro(function() {
+						if(flixel_FlxG.game._state == stateOnCall) {
+							flixel_FlxG.game._nextState = nextState;
+						} else {
+							var _this = flixel_FlxG.log;
+							_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+						}
+					});
+				} else {
+					this.hideSummary();
+					this.refresh();
+				}
+			}
+			return;
+		}
 		switch(this.game.phase._hx_index) {
 		case 0:
 			if(pressed && onBoard) {
 				this.aiming = true;
 			}
+			var tmp;
 			if(this.aiming) {
+				var _this = flixel_FlxG.mouse._leftButton;
+				tmp = _this.current == 1 || _this.current == 2;
+			} else {
+				tmp = false;
+			}
+			if(tmp) {
 				this.angle = this.aimAt(wx,wy);
 			}
+			var _this = flixel_FlxG.mouse._leftButton;
+			if(!(_this.current == 1 || _this.current == 2)) {
+				this.aiming = false;
+			}
+			this.updateNudge(elapsed,pressed);
 			var _this = flixel_FlxG.keys.pressed;
 			if(_this.keyManager.checkStatusUnsafe(37,_this.status)) {
-				this.angle = Math.max(-1.4,Math.min(1.4,this.angle + 0.8 * elapsed));
+				this.angle = Math.max(-1.4,Math.min(1.4,this.angle - 0.4 * elapsed));
 			}
 			var _this = flixel_FlxG.keys.pressed;
 			if(_this.keyManager.checkStatusUnsafe(39,_this.status)) {
-				this.angle = Math.max(-1.4,Math.min(1.4,this.angle - 0.8 * elapsed));
+				this.angle = Math.max(-1.4,Math.min(1.4,this.angle + 0.4 * elapsed));
 			}
 			var _this = flixel_FlxG.keys.justPressed;
 			if(_this.keyManager.checkStatusUnsafe(32,_this.status)) {
 				this.launch();
 			}
-			if(this.aiming && flixel_FlxG.mouse._leftButton.current == -1) {
-				this.aiming = false;
-				if(onBoard) {
-					this.launch();
-				}
-			}
-			if(this.game.phase == plinko_RicochetPhase.Aim && this.angle != this.lastGhostAngle) {
-				this.lastGhostAngle = this.angle;
-				this.drawGhost(this.game.preview(this.angle,this.fullGhost ? -1 : null));
-			}
-			this.cannon.set_angle(-this.angle * 180 / Math.PI);
 			if(pressed && !onBoard) {
 				this.handleButtons();
 			}
+			if(this.game.phase == plinko_RicochetPhase.Aim && this.angle != this.lastGhostAngle) {
+				this.lastGhostAngle = this.angle;
+				this.drawGhost(this.game.preview(this.angle));
+			}
+			this.cannon.set_angle(-this.angle * 180 / Math.PI);
 			break;
 		case 1:
 			var _g = 0;
@@ -142522,11 +142786,11 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			break;
 		case 3:case 4:
 			if(pressed) {
-				var nextState = flixel_util_typeLimit_NextState.fromMaker(flixel_FlxG.game._state._constructor);
-				var stateOnCall = flixel_FlxG.game._state;
+				var nextState1 = flixel_util_typeLimit_NextState.fromMaker(flixel_FlxG.game._state._constructor);
+				var stateOnCall1 = flixel_FlxG.game._state;
 				flixel_FlxG.game._state.startOutro(function() {
-					if(flixel_FlxG.game._state == stateOnCall) {
-						flixel_FlxG.game._nextState = nextState;
+					if(flixel_FlxG.game._state == stateOnCall1) {
+						flixel_FlxG.game._nextState = nextState1;
 					} else {
 						var _this = flixel_FlxG.log;
 						_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
@@ -142534,6 +142798,37 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 				});
 			}
 			break;
+		}
+	}
+	,updateNudge: function(elapsed,pressed) {
+		if(pressed) {
+			this.nudgeDir = this.leftBtn.hit() ? -1 : this.rightBtn.hit() ? 1 : 0;
+			this.nudgeHeld = 0;
+			if(this.nudgeDir != 0) {
+				this.angle = Math.max(-1.4,Math.min(1.4,this.angle + this.nudgeDir * 0.0005));
+			}
+			return;
+		}
+		if(this.nudgeDir == 0) {
+			return;
+		}
+		var btn = this.nudgeDir < 0 ? this.leftBtn : this.rightBtn;
+		var _this = flixel_FlxG.mouse._leftButton;
+		if(!(_this.current == 1 || _this.current == 2) || !btn.hit()) {
+			this.nudgeDir = 0;
+			return;
+		}
+		var before = this.nudgeHeld;
+		this.nudgeHeld += elapsed;
+		if(this.nudgeHeld < 0.35) {
+			return;
+		}
+		var ticks = ((this.nudgeHeld - 0.35) / 0.05 | 0) - (Math.max(0,before - 0.35) / 0.05 | 0);
+		if(before < 0.35) {
+			++ticks;
+		}
+		if(ticks > 0) {
+			this.angle = Math.max(-1.4,Math.min(1.4,this.angle + this.nudgeDir * 0.0005 * ticks));
 		}
 	}
 	,aimAt: function(wx,wy) {
@@ -142550,41 +142845,114 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 	}
 	,handleButtons: function() {
-		var _g = 0;
-		var _g1 = this.tapeTiles.length;
-		while(_g < _g1) {
-			var i = _g++;
-			if(this.tapeTiles[i].visible && this.tapeTiles[i].hit()) {
-				this.game.toggle(i);
+		switch(this.game.phase._hx_index) {
+		case 0:
+			if(this.fireBtn.hit()) {
+				this.launch();
+			} else if(this.doneBtn.visible && this.doneBtn.hit()) {
+				this.game.stopEarly();
 				this.refresh();
-				return;
 			}
+			break;
+		case 2:
+			var _g = 0;
+			var _g1 = this.tapeTiles.length;
+			while(_g < _g1) {
+				var i = _g++;
+				if(this.tapeTiles[i].visible && this.tapeTiles[i].hit()) {
+					this.game.toggle(i);
+					this.refresh();
+					return;
+				}
+			}
+			if(this.submitBtn.hit()) {
+				var c = this.game.current();
+				var w = this.game.submit();
+				this.status.set_text(w == null ? c.word.length == 0 ? "Tap letters below to spell a word." : "" + c.word.toUpperCase() + " is not a word." : "" + w.word.toUpperCase() + " for " + w.dmg + "!");
+				this.refresh(false);
+			} else if(this.shuffleBtn.hit()) {
+				if(this.game.shuffle()) {
+					this.status.set_text(this.game.shufflesLeft == 1 ? "Shuffled. 1 shuffle left." : "Shuffled. " + this.game.shufflesLeft + " shuffles left.");
+				} else {
+					this.status.set_text("No shuffles left this round.");
+				}
+				this.refresh(false);
+			} else if(this.clearBtn.hit()) {
+				this.game.sel = [];
+				this.refresh();
+			} else if(this.finishBtn.hit()) {
+				var round = this.game.page + 1;
+				var r = this.game.finish();
+				this.showSummary(round,r.words,r.total);
+				this.syncPegs();
+				this.refresh();
+			}
+			break;
+		default:
 		}
-		if(this.fireBtn.hit()) {
-			var c = this.game.current();
-			var w = this.game.fire();
-			this.status.set_text(w == null ? c.word.length == 0 ? "Tap letters below to spell a word." : "" + c.word.toUpperCase() + " is not a word." : "" + w.word.toUpperCase() + " for " + w.dmg + "!");
-			this.syncPegs();
-			this.refresh(false);
-		} else if(this.doneBtn.hit()) {
-			this.game.stopEarly();
-			this.refresh();
-		} else if(this.passBtn.hit()) {
-			this.game.pass();
-			this.status.set_text("Passed.");
-			this.syncPegs();
-			this.refresh(false);
-		} else if(this.ghostBtn.hit()) {
-			this.fullGhost = !this.fullGhost;
-			this.ghostBtn.label.set_text(this.fullGhost ? "GHOST ALL" : "GHOST " + this.game.previewBounces);
-			this.lastGhostAngle = 99;
+	}
+	,showSummary: function(round,words,total) {
+		this.showingSummary = true;
+		this.summaryTitle.set_text("ROUND " + round);
+		var tmp = this.summaryList;
+		var tmp1;
+		if(words.length == 0) {
+			tmp1 = "No words this round.";
+		} else {
+			var _g = [];
+			var _g1 = 0;
+			while(_g1 < words.length) {
+				var w = words[_g1];
+				++_g1;
+				_g.push("" + w.word.toUpperCase() + "   +" + w.dmg);
+			}
+			tmp1 = _g.join("\n");
 		}
+		tmp.set_text(tmp1);
+		this.summaryScore.set_text("+" + total);
+		var tmp;
+		switch(this.game.phase._hx_index) {
+		case 3:
+			tmp = "You win with " + this.game.score + "! Tap to play again.";
+			break;
+		case 4:
+			tmp = "Out of rounds at " + this.game.score + "/" + this.game.target + ". Tap to try again.";
+			break;
+		default:
+			tmp = "Score " + this.game.score + "/" + this.game.target + ". Tap to start round " + (this.game.page + 1) + ".";
+		}
+		this.summaryHint.set_text(tmp);
+		var o = this.summaryBg;
+		o.set_visible(true);
+		var o = this.summaryTitle;
+		o.set_visible(true);
+		var o = this.summaryList;
+		o.set_visible(true);
+		var o = this.summaryScore;
+		o.set_visible(true);
+		var o = this.summaryHint;
+		o.set_visible(true);
+	}
+	,hideSummary: function() {
+		this.showingSummary = false;
+		var o = this.summaryBg;
+		o.set_visible(false);
+		var o = this.summaryTitle;
+		o.set_visible(false);
+		var o = this.summaryList;
+		o.set_visible(false);
+		var o = this.summaryScore;
+		o.set_visible(false);
+		var o = this.summaryHint;
+		o.set_visible(false);
 	}
 	,refresh: function(clearStatus) {
 		if(clearStatus == null) {
 			clearStatus = true;
 		}
-		this.hud.set_text("Score " + this.game.score + "/" + this.game.target + "  Page " + (Math.min(this.game.page + 1,this.game.pages) | 0) + "/" + this.game.pages + "  Balls " + this.game.ballsLeft);
+		var collect = this.game.phase == plinko_RicochetPhase.Aim || this.game.phase == plinko_RicochetPhase.Fly;
+		var words = this.game.phase == plinko_RicochetPhase.Pick;
+		this.hud.set_text("Score " + this.game.score + "/" + this.game.target + "  Round " + (Math.min(this.game.page + 1,this.game.pages) | 0) + "/" + this.game.pages + "  Shots " + this.game.ballsLeft);
 		var _g = 0;
 		var _g1 = this.pegTiles.length;
 		while(_g < _g1) {
@@ -142607,11 +142975,57 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		var c = this.game.current();
 		this.wordText.set_text(c.word.length == 0 ? "" : c.word.toUpperCase() + (c.valid ? "  +" + c.dmg : ""));
 		this.wordText.set_color(c.valid ? -7610246 : -4669232);
-		this.doneBtn.set_visible(this.game.phase == plinko_RicochetPhase.Aim && this.game.tape.length >= this.game.minLen);
+		var b = this.leftBtn;
+		b.set_visible(collect);
+		b.set_alpha(this.game.phase == plinko_RicochetPhase.Aim ? 1 : 0.4);
+		var b = this.fireBtn;
+		b.set_visible(collect);
+		b.set_alpha(this.game.phase == plinko_RicochetPhase.Aim ? 1 : 0.4);
+		var b = this.rightBtn;
+		b.set_visible(collect);
+		b.set_alpha(this.game.phase == plinko_RicochetPhase.Aim ? 1 : 0.4);
+		this.doneBtn.set_visible(collect);
+		this.doneBtn.set_alpha(this.game.phase == plinko_RicochetPhase.Aim && this.game.tape.length >= this.game.minLen ? 1 : 0.4);
+		var b = this.clearBtn;
+		b.set_visible(words);
+		var b = this.shuffleBtn;
+		b.set_visible(words);
+		var b = this.submitBtn;
+		b.set_visible(words);
+		var b = this.finishBtn;
+		b.set_visible(words);
+		this.submitBtn.set_alpha(c.valid ? 1 : 0.4);
+		this.shuffleBtn.set_alpha(this.game.shufflesLeft > 0 && this.game.tape.length > 1 ? 1 : 0.4);
+		var shufText = "SHUFFLE\n" + this.game.shufflesLeft + " LEFT";
+		if(this.shuffleBtn.label.text != shufText) {
+			this.shuffleBtn.label.set_text(shufText);
+			this.shuffleBtn.label.set_y(this.shuffleBtn.y + (64 - this.shuffleBtn.label.get_height()) / 2);
+		}
+		this.wordsDim.set_visible(this.wordsText.set_visible(this.wordsTotal.set_visible(words)));
+		if(words) {
+			var tmp = this.wordsText;
+			var tmp1;
+			if(this.game.roundWords.length == 0) {
+				tmp1 = "(none yet)";
+			} else {
+				var _g = [];
+				var _g1 = 0;
+				var _g2 = this.game.roundWords;
+				while(_g1 < _g2.length) {
+					var w = _g2[_g1];
+					++_g1;
+					_g.push("" + w.word.toUpperCase() + "   +" + w.dmg);
+				}
+				tmp1 = _g.join("\n");
+			}
+			tmp.set_text("WORDS THIS ROUND\n\n" + tmp1);
+			this.wordsTotal.set_text("Round total " + this.game.get_roundScore());
+			this.drawGhost(null);
+		}
 		switch(this.game.phase._hx_index) {
 		case 0:
 			if(clearStatus) {
-				this.status.set_text("Drag on the board to aim, release to fire.");
+				this.status.set_text("Drag to aim, nudge with < >, then FIRE.");
 			}
 			break;
 		case 1:
@@ -142622,15 +143036,10 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		case 2:
 			if(clearStatus) {
 				var b = this.game.best();
-				this.status.set_text("Tap letters in order, then FIRE." + (b != null ? " (best: " + b.dmg + ")" : " No word possible: PASS."));
+				this.status.set_text(b != null ? "Tap letters (left to right), then SUBMIT. Best: " + b.dmg : "No more words. Press FINISH.");
 			}
 			break;
-		case 3:
-			this.status.set_text("You win with " + this.game.score + "! Tap to play again.");
-			this.drawGhost(null);
-			break;
-		case 4:
-			this.status.set_text("Out of pages at " + this.game.score + ". Tap to try again.");
+		case 3:case 4:
 			this.drawGhost(null);
 			break;
 		default:
@@ -146708,6 +147117,9 @@ states_PlayState.C_GHOST = -1435511809;
 states_PlayState.C_OK = -7610246;
 states_PlayState.C_BAD = -4669232;
 states_PlayState.TAPE_PER_ROW = 12;
+states_PlayState.NUDGE = 0.0005;
+states_PlayState.NUDGE_DELAY = 0.35;
+states_PlayState.NUDGE_REPEAT = 0.05;
 words_WordList.ASSET_PATH = "assets/data/words.txt";
 words_WordList.HEADER = "#letter-plinko-words 1 ";
 ApplicationMain.main();
