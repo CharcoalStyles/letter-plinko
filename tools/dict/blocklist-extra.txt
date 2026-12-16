@@ -1,0 +1,139 @@
+# Extra words removed from the game dictionary, on top of SCOWL's own
+# misc/offensive.1, misc/offensive.2 and misc/profane.1 lists (which the build
+# script applies automatically).
+#
+# One word per line, lowercase. Lines starting with # are comments.
+# A trailing * blocks every word that starts with that stem (e.g. "slut*"
+# blocks slut, sluts, slutty). Without *, only that exact word is blocked,
+# so list plurals and other forms explicitly.
+#
+# Rule of thumb: if a player could spell it and a parent, teacher or store
+# reviewer would wince at the score pop-up, it goes here. Some of these also
+# have an innocent meaning (chink = a gap, dyke = an embankment, faggot = a
+# bundle of sticks); we drop them anyway because the game shows the word big
+# and proud, with no context.
+
+# Ethnic, racial and religious slurs not in SCOWL's offensive lists
+chink
+chinks
+gook*
+kike*
+spic
+spics
+spick
+spicks
+dago*
+wetback*
+raghead*
+towelhead*
+gyppo*
+gippo*
+pikey*
+paki
+pakis
+jap
+japs
+negro*
+negress*
+darkie*
+darky
+sambo*
+golliwog*
+redskin*
+squaw
+squaws
+honky
+honkies
+gringo*
+coolie*
+yid
+yids
+heeb*
+hymie*
+
+# Homophobic and transphobic slurs
+fag
+fags
+faggot*
+faggy
+fagot*
+dyke*
+homo
+homos
+poof
+poofs
+poofter*
+tranny
+trannies
+shemale*
+lesbo*
+
+# Ableist slurs
+retard
+retards
+retarded
+spaz*
+spastic*
+mong
+mongs
+mongol*
+
+# Sexual and crude words (all-ages store rating)
+slut*
+whore*
+twat*
+wank*
+bitch*
+bastard*
+cock
+cocks
+tit
+tits
+titty
+titties
+boob
+boobs
+jizz*
+cum
+cums
+dildo*
+porn*
+pussy
+pussies
+rimjob*
+blowjob*
+handjob*
+clit*
+bollock*
+skank*
+douche*
+turd
+turds
+arse
+arses
+arsed
+ass
+asses
+dick
+dicks
+dickhead*
+shag
+shags
+shagged
+shagging
+bugger*
+damn
+damns
+damned
+goddam*
+crap
+craps
+crapped
+crapper*
+crapping
+crappy
+piss*
+fart
+farts
+farted
+farting
