@@ -13,7 +13,7 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Project layout
 
-- `source/plinko/`: the deterministic engine, ported from the JS prototype (`reference/engine.js`). No Flixel imports, so it runs headless and in tests.
+- `source/plinko/`: the deterministic engine, ported from the JS prototype (`tools/plinko/engine.js`). No Flixel imports, so it runs headless and in tests.
   - `Rng.hx`: mulberry32 seeded RNG (bit-identical to the JS one).
   - `World.hx`: fixed-step ball vs capsule physics (pegs are zero-length capsules, slot walls are long ones).
   - `Engine.hx`: 240 Hz step constant and `FixedStep`, which carries leftover frame time and caps steps per frame (16) to avoid spiral-of-death stalls.
@@ -22,9 +22,9 @@ Drop lettered tiles through a peg board, then spell words from where they land.
   - `DropRack.hx` / `Ricochet.hx`: the two prototype game modes.
   - `Dict.hx`: word lookup.
 - `source/states/PlayState.hx`: a minimal playable Drop-rack screen (drag to aim with a live ghost path, release to drop, tap a side to nudge, Fire/Pass).
-- `assets/data/words.txt`: ENABLE word list (public domain), filtered to 3 to 9 letters. Still needs a pass to remove obscure words and slurs before shipping.
+- `assets/data/enable-words.txt`: temporary ENABLE list (public domain) so the test bed is playable. To be replaced by the SCOWL-derived `WordList` from the dictionary PR.
 - `docs/seed.md`: the design brief.
-- `reference/engine.js`, `tools/golden.js`: the original JS engine and the script that turns its output into `tests/GoldenData.hx`.
+- `tools/plinko/engine.js`, `tools/golden.js`: the original JS engine and the script that turns its output into `tests/GoldenData.hx`.
 
 ## Tests
 

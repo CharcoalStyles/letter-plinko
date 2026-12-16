@@ -65,7 +65,7 @@ class PlayState extends FlxState
 		globalState = FlxG.plugins.get(GlobalState);
 
 		if (dict == null)
-			dict = Dict.parse(Assets.getText("assets/data/words.txt"));
+			dict = Dict.parse(Assets.getText("assets/data/enable-words.txt"));
 
 		game = new DropRack(dict, {seed: Std.int(Date.now().getTime() / 1000) % 100000});
 		aimX = game.W / 2;

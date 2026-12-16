@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Golden data is up to date with reference/engine.js
+      - name: Golden data is up to date with tools/plinko/engine.js
         run: |
           node tools/golden.js
           git diff --exit-code tests/GoldenData.hx

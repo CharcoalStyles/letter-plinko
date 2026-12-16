@@ -2,7 +2,7 @@ package plinko;
 
 /**
  * mulberry32 seeded RNG, bit-for-bit identical to the JS prototype
- * (`reference/engine.js`). Pure 32-bit integer maths, so it gives the same
+ * (`tools/plinko/engine.js`). Pure 32-bit integer maths, so it gives the same
  * sequence on every target (JS, C++/Android, interp).
  */
 class Rng
