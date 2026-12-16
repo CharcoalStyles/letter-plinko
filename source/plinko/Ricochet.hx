@@ -17,6 +17,10 @@ typedef RicochetOptions =
 	@:optional var removeSpent:Bool;
 }
 
+/**
+ * A round is a collect phase (Aim and Fly: shots only, no spelling) followed by a word
+ * phase (Pick: the board is locked, spell as many words as you like, then finish).
+ */
 enum RicochetPhase
 {
 	Aim;
@@ -58,7 +62,9 @@ typedef RicochetWord =
 
 /**
  * Mode A, Ricochet: fire a ball from a cannon; the first touch of each lettered peg
- * adds its letter to a tape, and you pick a word from the tape. Ported from the JS prototype.
+ * adds its letter to a tape. Once the shots are used (or you stop early) the board locks and
+ * you spell words from the tape, in tape order; each word's letters leave the tape and the rest
+ * close up, so one round can score several words. Ported from the JS prototype.
  */
 class Ricochet
 {
@@ -91,6 +97,9 @@ class Ricochet
 	public var pegs:Array<Peg> = [];
 	public var tape:Array<TapeLetter> = [];
 	public var sel:Array<Int> = [];
+
+	/** Words submitted this round, in order. */
+	public var roundWords:Array<RicochetWord> = [];
 	public var ballsLeft = 0;
 	public var world:World;
 
@@ -138,6 +147,7 @@ class Ricochet
 		}
 		tape = [];
 		sel = [];
+		roundWords = [];
 		ballsLeft = ballsPerPage;
 		phase = Aim;
 		var segs:Array<Capsule> = [for (i in 0...pegs.length) {x1: pegs[i].x, y1: pegs[i].y, x2: pegs[i].x, y2: pegs[i].y, r: pegR, id: i}];
@@ -220,7 +230,7 @@ class Ricochet
 
 	public function toggle(i:Int):Void
 	{
-		if (phase != Pick && phase != Aim)
+		if (phase != Pick || i < 0 || i >= tape.length)
 			return;
 		var k = sel.indexOf(i);
 		if (k >= 0)
@@ -273,21 +283,48 @@ class Ricochet
 		return best;
 	}
 
-	public function fire():Null<RicochetWord>
+	/** Total of the words submitted this round. */
+	public var roundScore(get, never):Int;
+
+	function get_roundScore():Int
 	{
+		var t = 0;
+		for (w in roundWords)
+			t += w.dmg;
+		return t;
+	}
+
+	/**
+	 * Word phase: score the selected letters as a word and add it to this round's list.
+	 * The used letters leave the tape and the rest close up, so more words can be made.
+	 * Returns null (and changes nothing) if the selection is not a valid word.
+	 */
+	public function submit():Null<RicochetWord>
+	{
+		if (phase != Pick)
+			return null;
 		var c = current();
 		if (!c.valid)
 			return null;
+		c.idx = sel.copy();
 		score += c.dmg;
+		roundWords.push(c);
 		log.push({page: page, word: c.word, dmg: c.dmg, adj: c.adj});
-		endPage();
+		tape = [for (i in 0...tape.length) if (sel.indexOf(i) < 0) tape[i]];
+		sel = [];
 		return c;
 	}
 
-	public function pass():Void
+	/** End the word phase. Leftover letters are discarded and the next round starts. */
+	public function finish():{words:Array<RicochetWord>, total:Int}
 	{
-		log.push({page: page, word: null, dmg: 0, adj: 0});
+		var out = {words: roundWords, total: roundScore};
+		if (phase != Pick)
+			return out;
+		if (roundWords.length == 0)
+			log.push({page: page, word: null, dmg: 0, adj: 0});
 		endPage();
+		return out;
 	}
 
 	function endPage():Void
