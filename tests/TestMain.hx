@@ -50,6 +50,7 @@ class TestMain
 		run("drop-rack: short ghost path is a prefix of the real path", testShortGhostIsPrefix);
 		run("ricochet: ghost path == real shot and tape order", testRicochetTraceMatchesReal);
 		run("drop-rack: fire finds best word and clears slots", testDropFire);
+		run("ricochet: touched pegs are removed after the ball, and the next ghost matches", testRicochetRemovesSpent);
 
 		var summary = '$passed passed, $failed failed';
 		println(summary);
@@ -424,6 +425,31 @@ class TestMain
 				feq(ghost.pts[ghost.pts.length - 1].y, game.world.ball.y, '$what final y');
 				eq(Std.string(ghost.hitIds), Std.string([for (l in game.tape) l.peg]), '$what tape = pegs the ghost touches');
 			}
+		}
+	}
+
+	static function testRicochetRemovesSpent()
+	{
+		for (seed in [1, 2, 3])
+		{
+			var game = new Ricochet(DICT, {seed: seed, ballsPerPage: 3});
+			var before = game.world.segs.length;
+			game.launch(-0.4);
+			while (game.phase == Fly)
+				game.update(1 / 60);
+			var spent = [for (i in 0...game.pegs.length) if (game.pegs[i].spent) i];
+			eq(true, spent.length > 0, 'seed $seed first ball touched pegs');
+			eq(before - spent.length, game.world.segs.length, 'seed $seed spent pegs removed');
+			for (sg in game.world.segs)
+				eq(false, game.pegs[sg.id].spent, 'seed $seed peg ${sg.id} still on board');
+			// second ball: the ghost on the cleared board still equals the real shot
+			var ghost = game.preview(0.3, -1);
+			var tapeBefore = game.tape.length;
+			game.launch(0.3);
+			while (game.phase == Fly)
+				game.update(1 / 45);
+			feq(ghost.pts[ghost.pts.length - 1].x, game.world.ball.x, 'seed $seed second ball final x');
+			eq(Std.string(ghost.hitIds), Std.string([for (i in tapeBefore...game.tape.length) game.tape[i].peg]), 'seed $seed second ball tape');
 		}
 	}
 

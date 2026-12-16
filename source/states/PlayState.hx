@@ -18,7 +18,8 @@ import words.WordList;
 
 /**
  * Playable Ricochet screen (mode A): aim the cannon, bounce a ball through lettered pegs,
- * and the first touch of each peg adds its letter to the tape. Tap tape letters (in order)
+ * and the first touch of each peg adds its letter to the tape. Touched pegs are cleared
+ * from the board when the ball finishes. Tap tape letters (in order)
  * to spell a word, then FIRE. Functional test bed, not final art or UX.
  *
  * Drag on the board to aim (the ghost path follows), release to fire the ball.
@@ -326,8 +327,13 @@ class PlayState extends FlxState
 	function refresh(clearStatus = true)
 	{
 		hud.text = 'Score ${game.score}/${game.target}  Page ${Std.int(Math.min(game.page + 1, game.pages))}/${game.pages}  Balls ${game.ballsLeft}';
+		// touched pegs dim while the ball is in flight, then vanish (the engine removes them)
 		for (i in 0...pegTiles.length)
-			pegTiles[i].tint(game.pegs[i].spent ? C_PEG_SPENT : C_PEG);
+		{
+			var spent = game.pegs[i].spent;
+			pegTiles[i].visible = !(spent && game.phase != Fly);
+			pegTiles[i].tint(spent ? C_PEG_SPENT : C_PEG);
+		}
 		for (i in 0...tapeTiles.length)
 		{
 			var t = tapeTiles[i];

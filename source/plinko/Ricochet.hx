@@ -14,6 +14,7 @@ typedef RicochetOptions =
 	@:optional var minLen:Int;
 	@:optional var seed:Int;
 	@:optional var vowelBoost:Float;
+	@:optional var removeSpent:Bool;
 }
 
 enum RicochetPhase
@@ -72,6 +73,9 @@ class Ricochet
 	public var seed = 1;
 	public var vowelBoost = 1.5;
 
+	/** Peggle-style: pegs the ball touched are removed from the board when that ball finishes. */
+	public var removeSpent = true;
+
 	public var W = 560.0;
 	public var H = 660.0;
 	public var cannonX:Float;
@@ -105,6 +109,7 @@ class Ricochet
 			if (o.minLen != null) minLen = o.minLen;
 			if (o.seed != null) seed = o.seed;
 			if (o.vowelBoost != null) vowelBoost = o.vowelBoost;
+			if (o.removeSpent != null) removeSpent = o.removeSpent;
 		}
 		cannonX = W / 2;
 		newPage();
@@ -199,6 +204,8 @@ class Ricochet
 		}
 		if (!world.ball.alive)
 		{
+			if (removeSpent)
+				world.segs = world.segs.filter(sg -> !pegs[sg.id].spent);
 			ballsLeft--;
 			phase = ballsLeft > 0 ? Aim : Pick;
 		}
