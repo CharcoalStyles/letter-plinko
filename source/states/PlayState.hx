@@ -121,6 +121,9 @@ class PlayState extends FlxState
 		globalState = FlxG.plugins.get(GlobalState);
 		letters = globalState.letters;
 
+		// FlxNapeSpace.init() adds a new stepping plugin every time it's called, and each one
+		// steps the same space. Drop the last game's so there is only ever one.
+		FlxG.plugins.removeAllByType(FlxNapeSpace);
 		FlxNapeSpace.init();
 		FlxNapeSpace.space.gravity.setxy(0, Rules.GRAVITY);
 		FlxNapeSpace.space.listeners.add(new InteractionListener(CbEvent.BEGIN, InteractionType.COLLISION, Ball.CB_TYPE, Peg.CB_TYPE, onPegHit));
@@ -247,6 +250,9 @@ class PlayState extends FlxState
 			case Aim:
 				updateAim(elapsed);
 			case Flying:
+				// extra whole steps of the same size speed the shot up without changing its path
+				for (_ in 1...Rules.PHYSICS_STEPS_PER_FRAME)
+					FlxNapeSpace.space.step(elapsed, FlxNapeSpace.velocityIterations, FlxNapeSpace.positionIterations);
 				updateFlight(elapsed);
 			case Words:
 		}

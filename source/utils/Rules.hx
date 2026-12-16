@@ -22,6 +22,12 @@ class Rules
 	public static inline var GRAVITY = 810.0;
 	public static inline var BOUNCINESS = 0.66;
 
+	/**
+	 * Physics steps per frame while the ball flies: 2 plays shots at double speed. Whole
+	 * steps of the frame's size keep every bounce, and the aim guide, exactly the same.
+	 */
+	public static inline var PHYSICS_STEPS_PER_FRAME = 2;
+
 	/** Peg hits the aim guide shows before it stops. */
 	public static inline var PREVIEW_BOUNCES = 2;
 
