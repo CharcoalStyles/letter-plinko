@@ -1,0 +1,5 @@
+# Plain-Haxe unit tests (no Flixel needed). Run from the repo root: haxe tests/test.hxml
+-cp source
+-cp tests
+-main WordListTest
+--interp
