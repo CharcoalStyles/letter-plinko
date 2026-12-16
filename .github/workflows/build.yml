@@ -28,6 +28,8 @@ jobs:
           git diff --exit-code tests/GoldenData.hx
       - name: Interp
         run: haxe test.hxml
+      - name: Word list
+        run: haxe tests/test.hxml
       - name: JS (node)
         run: haxe test-js.hxml && node export/tests/tests.js
       - name: C++ (native, same code path as Android)
