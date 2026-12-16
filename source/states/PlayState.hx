@@ -28,9 +28,7 @@ import nape.phys.BodyType;
 import nape.phys.Material;
 import nape.shape.Polygon;
 import states.subStates.PauseState;
-import states.subStates.RoundSummarySubState;
 import states.subStates.WordSubState;
-import states.subStates.WordSubState.PlayedWord;
 import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
@@ -348,29 +346,31 @@ class PlayState extends FlxState
 			return;
 		setState(Words);
 		var words = new WordSubState(this, round);
-		words.closeCallback = () -> finishRound(words.roundWords, words.roundTotal);
+		words.closeCallback = nextRound;
 		openSubState(words);
 	}
 
-	function finishRound(words:Array<PlayedWord>, total:Int)
+	/** Adds a finished round's total to the score. Returns the line the round summary shows. */
+	public function scoreRound(total:Int):String
 	{
 		score += total;
-		var finished = score >= Rules.TARGET || round >= Rules.ROUNDS;
-		var hint = if (score >= Rules.TARGET) 'You win with $score! Tap to play again.' else if (finished)
-			'Out of rounds at $score/${Rules.TARGET}. Tap to try again.' else 'Score $score/${Rules.TARGET}. Tap to start round ${round + 1}.';
-		var summary = new RoundSummarySubState(round, words, total, hint);
-		summary.closeCallback = () ->
-		{
-			if (finished)
-				FlxG.resetState();
-			else
-			{
-				round++;
-				startRound();
-			}
-		};
-		openSubState(summary);
 		updateHud();
+		if (score >= Rules.TARGET)
+			return 'You win with $score! Tap to play again.';
+		if (round >= Rules.ROUNDS)
+			return 'Out of rounds at $score/${Rules.TARGET}. Tap to try again.';
+		return 'Score $score/${Rules.TARGET}. Tap to start round ${round + 1}.';
+	}
+
+	function nextRound()
+	{
+		if (score >= Rules.TARGET || round >= Rules.ROUNDS)
+			FlxG.resetState();
+		else
+		{
+			round++;
+			startRound();
+		}
 	}
 
 	function openPause()

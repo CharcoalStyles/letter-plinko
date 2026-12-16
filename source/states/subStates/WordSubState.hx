@@ -22,7 +22,7 @@ typedef PlayedWord =
  * The word phase, opened over the locked board. Tap tape letters (a word reads left to
  * right, skipping is allowed), SUBMIT to score it; its letters leave and the rest close up,
  * so a round can make several words. SHUFFLE reorders the tape a few times a round.
- * FINISH closes this; `roundWords` and `roundTotal` are the result.
+ * FINISH adds the round to the score, shows `RoundSummarySubState`, then closes this.
  */
 class WordSubState extends FlxSubState
 {
@@ -89,7 +89,7 @@ class WordSubState extends FlxSubState
 		}));
 		add(shuffleButton = new BigButton(x + (bw + 12), by, bw, bh, "", shuffle, 18));
 		add(submitButton = new BigButton(x + (bw + 12) * 2, by, bw, bh, "SUBMIT", submit));
-		add(finishButton = new BigButton(x + (bw + 12) * 3, by, bw, bh, "FINISH", close));
+		add(finishButton = new BigButton(x + (bw + 12) * 3, by, bw, bh, "FINISH", finish));
 
 		findBest();
 		refresh();
@@ -136,6 +136,14 @@ class WordSubState extends FlxSubState
 		findBest();
 		refresh();
 		setStatus('${c.word.toUpperCase()} for ${c.score}!');
+	}
+
+	/** Score the round, show the summary, and close once it is dismissed. */
+	function finish()
+	{
+		var summary = new RoundSummarySubState(round, roundWords, roundTotal, play.scoreRound(roundTotal));
+		summary.closeCallback = close;
+		openSubState(summary);
 	}
 
 	function shuffle()
