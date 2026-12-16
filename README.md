@@ -4,8 +4,8 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Features
 
-- Physics plinko with lettered tiles and an exact ghost path (the physics is deterministic).
-- Spell words from runs of filled slots.
+- Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go.
+- Spell words from the letters you hit. Several words a round, 3 shuffles a round.
 
 ## How to play
 
@@ -13,38 +13,35 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Project layout
 
-- `source/plinko/`: the deterministic engine, ported from the JS prototype (`tools/plinko/engine.js`). No Flixel imports, so it runs headless and in tests.
-  - `Rng.hx`: mulberry32 seeded RNG (bit-identical to the JS one).
-  - `World.hx`: fixed-step ball vs capsule physics (pegs are zero-length capsules, slot walls are long ones).
-  - `Engine.hx`: 240 Hz step constant and `FixedStep`, which carries leftover frame time and caps steps per frame (16) to avoid spiral-of-death stalls.
-  - `Trace.hx`: `Trace.shot()`, the ghost path. It clones the world and runs the same steps the real shot will, optionally stopping after N bounces and replaying nudges.
-  - `Letters.hx`: letter values, frequency weights, length multipliers and word scoring.
-  - `DropRack.hx` / `Ricochet.hx`: the two prototype game modes.
-  - `Dict.hx`: word lookup.
-- `source/states/PlayState.hx`: the playable Ricochet screen. Each round is a collect phase (drag to aim with a live 2-bounce ghost path, fine-tune with the < > buttons, press Fire) and then a word phase (board locked; spell words from the letter bar in left-to-right order, Shuffle the bar up to 3 times, Submit each one, its letters leave and the rest close up; Finish shows the round score).
-- `source/states/DropRackState.hx`: the Drop-rack screen (drag to aim, release to drop, tap a side to nudge, Fire/Pass).
-- `docs/seed.md`: the design brief.
-- `tools/plinko/engine.js`, `tools/golden.js`: the original JS engine and the script that turns its output into `tests/GoldenData.hx`.
+A normal HaxeFlixel project: states, substates and entities, with Nape (through flixel-addons) for the physics.
+
+- `source/states/PlayState.hx`: the game. A round starts in the collect phase: drag on the board to aim, fine-tune with the < > buttons, press FIRE. The first touch of each peg adds its letter to the tape; touched pegs fade out after the shot. After the last shot (or DONE) it opens the word phase.
+- `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters (a word reads left to right, skipping is fine), SUBMIT, SHUFFLE (3 a round), FINISH.
+- `source/states/subStates/RoundSummarySubState.hx`: the round's words and score.
+- `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `Tape` (the letter bar, a `FlxTypedGroup` of `LetterTile`s) and `BigButton` (a finger-sized `FlxButton`).
+- `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).
+- `source/utils/Letters.hx` and `assets/data/letters.json`: letter points, pick weights and word scoring.
+- `source/utils/GlobalState.hx`: a Flixel plugin that loads the dictionary and letters once.
+- `source/words/WordList.hx`: the dictionary loader.
+- `docs/seed.md`: the design brief. `tools/plinko/`: the original JS prototype and its balancing bots, kept for reference.
+
+### The ghost path
+
+`AimGuide` copies the board's static Nape bodies into a scratch space and flies a fresh ball body through it with the same step size and iterations as `FlxNapeSpace`. `Ball.fire()` uses a fresh body built the same way, so the guide matches the real shot step for step. Keep both going through `Ball.makeBody()` if you change the ball.
 
 ## Tests
 
-The engine tests need only Haxe (no Flixel):
-
 ```sh
-haxe test.hxml                                          # interpreter
-haxe test-js.hxml && node export/tests/tests.js         # JS, same as HTML5
-haxe test-cpp.hxml && ./export/tests/cpp/TestMain       # C++, same as Android (needs hxcpp)
+haxe tests/test.hxml   # dictionary and scoring, plain Haxe
 ```
-
-They check that the port is bit-identical to the JS prototype (RNG, boards, ghost paths) and that the ghost path matches the real shot exactly, at any frame rate, with per-frame step caps, and with nudges.
 
 ## Building
 
 ```sh
-haxelib install lime 8.2.2 && haxelib install openfl 9.4.1 && haxelib install flixel 6.1.2 && haxelib install flixel-addons 3.3.2
+haxelib install lime 8.2.2 && haxelib install openfl 9.4.1 && haxelib install flixel 6.1.2 && haxelib install flixel-addons 3.3.2 && haxelib install nape-haxe4 2.0.22
 haxelib git csHxUtils https://github.com/CharcoalStyles/csHxUtils.git
 haxelib run lime test html5
 haxelib run lime build android -debug   # needs the Android SDK, NDK r21e and JDK 17 set up with `lime setup android`
 ```
 
-CI (`.github/workflows/build.yml`) runs the engine tests and builds HTML5 and an Android debug APK on every push and pull request.
+CI (`.github/workflows/build.yml`) runs the unit tests and builds HTML5 and an Android debug APK on every push and pull request.

@@ -1,9 +1,8 @@
 import words.WordList;
 
-/** Run from the repo root: haxe tests/test.hxml **/
 class WordListTest
 {
-	static function main()
+	public static function run():Int
 	{
 		var t0 = haxe.Timer.stamp();
 		var dict = WordList.fromText(sys.io.File.getContent("assets/data/words.txt"));
@@ -40,6 +39,6 @@ class WordListTest
 		check(bad, "count mismatch should throw");
 
 		Sys.println('${dict.count} words, decoded in ${ms}ms, ${fails} failures');
-		Sys.exit(fails == 0 ? 0 : 1);
+		return fails;
 	}
 }

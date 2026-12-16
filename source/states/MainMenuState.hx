@@ -16,8 +16,9 @@ class MainMenuState extends FlxState
 	override public function create()
 	{
 		super.create();
-		globalState = new GlobalState();
-		FlxG.plugins.addPlugin(globalState);
+		globalState = FlxG.plugins.get(GlobalState);
+		if (globalState == null)
+			globalState = FlxG.plugins.addPlugin(new GlobalState());
 
 		FlxG.mouse.visible = true;
 
@@ -38,11 +39,6 @@ class MainMenuState extends FlxState
 		mainPage.addItem("Start Game", () ->
 		{
 			FlxG.switchState(() -> new PlayState());
-		});
-
-		mainPage.addItem("Drop-rack Mode", () ->
-		{
-			FlxG.switchState(() -> new DropRackState());
 		});
 
 		mainPage.addItem("Settings", () ->
