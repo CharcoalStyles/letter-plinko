@@ -7,10 +7,10 @@ import flixel.tweens.FlxTween;
 import utils.Letters;
 
 /**
- * The bar of collected letters under the board, in the order they were hit.
- * In the word phase, tapped tiles are selected; a word reads left to right.
+ * The letters collected this round, under the board. In the word phase, tap tiles in any
+ * order to spell a word: the word is the selected tiles in the order they were tapped.
  */
-class Tape extends FlxTypedGroup<LetterTile>
+class Rack extends FlxTypedGroup<LetterTile>
 {
 	static inline var PER_ROW = 12;
 	static inline var RADIUS = 19.0;
@@ -21,9 +21,10 @@ class Tape extends FlxTypedGroup<LetterTile>
 	var y:Float;
 	var letters:Letters;
 
-	/** Tiles in tape order. (`members` is in the order they were added.) */
+	/** Tiles in rack order. (`members` is in the order they were added.) */
 	public var tiles(default, null):Array<LetterTile> = [];
 
+	/** Selected tiles, in the order they were tapped. */
 	public var selected(default, null):Array<LetterTile> = [];
 
 	public function new(x:Float, y:Float, letters:Letters)
@@ -34,21 +35,13 @@ class Tape extends FlxTypedGroup<LetterTile>
 		this.letters = letters;
 	}
 
-	/** The letters, left to right. */
-	public function text():Array<String>
-		return [for (t in tiles) t.letter];
+	/** The rack's letters, in order. */
+	function text():String
+		return [for (t in tiles) t.letter].join("");
 
-	/** Tape positions of the selected tiles, sorted. */
-	public function selectedIndexes():Array<Int>
-	{
-		var idx = [for (t in selected) tiles.indexOf(t)];
-		idx.sort((a, b) -> a - b);
-		return idx;
-	}
-
-	/** The selected letters as a word, read left to right. */
+	/** The selected letters as a word, in tap order. */
 	public function selectedWord():String
-		return [for (i in selectedIndexes()) tiles[i].letter].join("");
+		return [for (t in selected) t.letter].join("");
 
 	public function push(letter:String)
 	{
@@ -70,6 +63,7 @@ class Tape extends FlxTypedGroup<LetterTile>
 		return null;
 	}
 
+	/** Tapping an unselected tile adds it to the end of the word; tapping a selected one takes it out. */
 	public function toggle(t:LetterTile)
 	{
 		if (selected.remove(t))
@@ -79,6 +73,9 @@ class Tape extends FlxTypedGroup<LetterTile>
 			selected.push(t);
 			t.color = LetterTile.SELECTED;
 		}
+		FlxTween.cancelTweensOf(t.scale);
+		t.scale.set(1.2, 1.2);
+		FlxTween.tween(t.scale, {x: 1, y: 1}, 0.15, {ease: FlxEase.quadOut});
 	}
 
 	public function clearSelection()
@@ -88,26 +85,27 @@ class Tape extends FlxTypedGroup<LetterTile>
 		selected = [];
 	}
 
-	/** Take the selected tiles off the tape; the rest slide together. */
+	/** Take the selected tiles off the rack; the rest slide together. */
 	public function removeSelected()
 	{
 		for (t in selected)
 		{
 			tiles.remove(t);
+			FlxTween.cancelTweensOf(t.scale);
 			FlxTween.tween(t, {alpha: 0, "scale.x": 0.2, "scale.y": 0.2}, 0.2, {onComplete: _ -> remove(t, true).destroy()});
 		}
 		selected = [];
 		layout();
 	}
 
+	/** Mix the rack up to help spot words. The word being built is kept. */
 	public function shuffle()
 	{
-		clearSelection();
-		var before = text().join("");
+		var before = text();
 		var tries = 0;
 		do
 			FlxG.random.shuffle(tiles)
-		while (text().join("") == before && ++tries < 10);
+		while (text() == before && ++tries < 10);
 		layout();
 	}
 
@@ -117,6 +115,7 @@ class Tape extends FlxTypedGroup<LetterTile>
 		for (t in members)
 		{
 			FlxTween.cancelTweensOf(t);
+			FlxTween.cancelTweensOf(t.scale);
 			t.destroy();
 		}
 		super.clear();

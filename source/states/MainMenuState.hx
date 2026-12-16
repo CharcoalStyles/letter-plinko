@@ -6,6 +6,8 @@ import flixel.FlxG;
 import flixel.FlxState;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
+import states.subStates.HowToPlaySubState;
+import utils.Bests;
 import utils.GlobalState;
 
 class MainMenuState extends FlxState
@@ -41,6 +43,8 @@ class MainMenuState extends FlxState
 			FlxG.switchState(() -> new PlayState());
 		});
 
+		mainPage.addItem("How to Play", () -> openSubState(new HowToPlaySubState()));
+
 		mainPage.addItem("Settings", () ->
 		{
 			menu.openPage("Settings");
@@ -63,6 +67,11 @@ class MainMenuState extends FlxState
 		settingsPage.hide(true);
 
 		add(menu);
+
+		var bests = new FlxText(0, FlxG.height - 120, FlxG.width, Bests.summary(), 18);
+		bests.alignment = CENTER;
+		bests.color = 0xffb8c0d0;
+		add(bests);
 
 		globalState.createEmitter();
 		add(globalState.emitter.activeMembers);

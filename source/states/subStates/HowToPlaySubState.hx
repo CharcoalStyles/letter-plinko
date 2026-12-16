@@ -1,0 +1,67 @@
+package states.subStates;
+
+import entities.LengthLadder;
+import flixel.FlxG;
+import flixel.FlxSubState;
+import flixel.text.FlxText;
+import flixel.util.FlxColor;
+import utils.Bests;
+import utils.Rules;
+
+/** One screen of rules and scoring. Shown on the first game, and from the menus. Tap to close. */
+class HowToPlaySubState extends FlxSubState
+{
+	static inline var MARGIN = 30.0;
+
+	/** Ignore taps for a moment so the tap that opened this doesn't close it. */
+	var wait = 0.3;
+
+	public function new()
+	{
+		super(0xf2101218);
+	}
+
+	override public function create()
+	{
+		super.create();
+		Bests.markHowToPlaySeen();
+		var w = FlxG.width - MARGIN * 2;
+		var y = 40.0;
+
+		y = text(y, "HOW TO PLAY", 30, FlxColor.WHITE, CENTER) + 16;
+		y = text(y, "1. Drag on the board to aim. Fine-tune with < and >, then press FIRE.", 18) + 10;
+		y = text(y, 'Every peg the ball touches gives you its letter. You get ${Rules.SHOTS_PER_ROUND} shots a round.', 18) + 10;
+		y = text(y, "2. Spell words with your letters, in any order. Tap letters, then SUBMIT. Make as many words as you like.", 18) + 10;
+		y = text(y, "SHUFFLE mixes your letters up to help you spot words. FINISH ends the round.", 18) + 26;
+
+		y = text(y, "SCORING", 26, FlxColor.WHITE, CENTER) + 12;
+		y = text(y, "Add up the letter points (the small number on each tile), then multiply by the length bonus:", 18) + 12;
+		var ladder = new LengthLadder(MARGIN, y, w);
+		ladder.highlight(4);
+		add(ladder);
+		y += 58 + 14;
+		y = text(y, "QUIZ = (10 + 1 + 1 + 10) x 1.5 = 33", 20, 0xff8be07a, CENTER) + 10;
+		y = text(y, "Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.", 18) + 26;
+
+		y = text(y, 'Reach ${Rules.TARGET} points in ${Rules.ROUNDS} rounds to win.', 20, FlxColor.WHITE, CENTER) + 30;
+		text(FlxG.height - 70, "Tap to continue", 18, 0xffb8c0d0, CENTER);
+	}
+
+	/** Adds a wrapped line of text and returns the y below it. */
+	function text(y:Float, s:String, size:Int, color:FlxColor = 0xffd8dde8, align:FlxTextAlign = LEFT):Float
+	{
+		var t = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, s, size);
+		t.color = color;
+		t.alignment = align;
+		add(t);
+		return y + t.height;
+	}
+
+	override public function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		wait -= elapsed;
+		if (wait <= 0 && (FlxG.mouse.justPressed || FlxG.keys.justPressed.ANY))
+			close();
+	}
+}

@@ -8,7 +8,6 @@ class Rules
 
 	public static inline var ROUNDS = 5;
 	public static inline var SHOTS_PER_ROUND = 2;
-	public static inline var SHUFFLES_PER_ROUND = 3;
 	public static inline var MIN_WORD_LENGTH = 3;
 
 	public static inline var PEG_COUNT = 34;

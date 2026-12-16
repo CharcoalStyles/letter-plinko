@@ -6,14 +6,18 @@ import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import states.subStates.WordSubState.PlayedWord;
+import utils.Sfx;
 
-/** Full-screen round score after FINISH. Tap to close. */
+/** Full-screen round score after FINISH: the words, then the total counting up. Tap to close. */
 class RoundSummarySubState extends FlxSubState
 {
 	var round:Int;
 	var words:Array<PlayedWord>;
 	var total:Int;
 	var hint:String;
+
+	/** Ignore taps for a moment so the FINISH tap doesn't close this straight away. */
+	var wait = 0.4;
 
 	public function new(round:Int, words:Array<PlayedWord>, total:Int, hint:String)
 	{
@@ -28,11 +32,23 @@ class RoundSummarySubState extends FlxSubState
 	{
 		super.create();
 		add(centred(120, 'ROUND $round', 28));
-		add(centred(180, words.length == 0 ? "No words this round." : [for (w in words) '${w.word.toUpperCase()}   +${w.score}'].join("\n"), 24));
-		var score = centred(600, '+$total', 72, 0xff8be07a);
-		score.scale.set(0.3, 0.3);
-		FlxTween.tween(score.scale, {x: 1, y: 1}, 0.4, {ease: FlxEase.backOut});
+		var lines = [for (w in words) '${w.word.toUpperCase()}   +${w.score}'];
+		if (lines.length > 14)
+			lines = lines.slice(0, 13).concat(['...and ${lines.length - 13} more']);
+		add(centred(180, words.length == 0 ? "No words this round." : lines.join("\n"), 24));
+
+		var score = centred(600, "+0", 72, 0xff8be07a);
 		add(score);
+		FlxTween.num(0, total, total == 0 ? 0.01 : 0.9, {
+			ease: FlxEase.quadOut,
+			onComplete: _ ->
+			{
+				score.scale.set(1.3, 1.3);
+				FlxTween.tween(score.scale, {x: 1, y: 1}, 0.3, {ease: FlxEase.backOut});
+				if (total > 0)
+					Sfx.play("round", 0.7);
+			}
+		}, v -> score.text = '+${Math.round(v)}');
 		add(centred(720, hint, 20, 0xffb8c0d0));
 	}
 
@@ -47,7 +63,8 @@ class RoundSummarySubState extends FlxSubState
 	override public function update(elapsed:Float)
 	{
 		super.update(elapsed);
-		if (FlxG.mouse.justPressed)
+		wait -= elapsed;
+		if (wait <= 0 && FlxG.mouse.justPressed)
 			close();
 	}
 }
