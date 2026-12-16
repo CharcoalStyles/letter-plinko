@@ -15,6 +15,7 @@ typedef RicochetOptions =
 	@:optional var seed:Int;
 	@:optional var vowelBoost:Float;
 	@:optional var removeSpent:Bool;
+	@:optional var shufflesPerRound:Int;
 }
 
 /**
@@ -98,6 +99,13 @@ class Ricochet
 	public var tape:Array<TapeLetter> = [];
 	public var sel:Array<Int> = [];
 
+	/** Shuffles of the tape allowed in each word phase. */
+	public var shufflesPerRound = 3;
+
+	public var shufflesLeft = 0;
+
+	var shuffleRng:Rng;
+
 	/** Words submitted this round, in order. */
 	public var roundWords:Array<RicochetWord> = [];
 	public var ballsLeft = 0;
@@ -119,6 +127,7 @@ class Ricochet
 			if (o.seed != null) seed = o.seed;
 			if (o.vowelBoost != null) vowelBoost = o.vowelBoost;
 			if (o.removeSpent != null) removeSpent = o.removeSpent;
+			if (o.shufflesPerRound != null) shufflesPerRound = o.shufflesPerRound;
 		}
 		cannonX = W / 2;
 		newPage();
@@ -148,6 +157,8 @@ class Ricochet
 		tape = [];
 		sel = [];
 		roundWords = [];
+		shufflesLeft = shufflesPerRound;
+		shuffleRng = new Rng(seed * 1000 + page * 77 + 9);
 		ballsLeft = ballsPerPage;
 		phase = Aim;
 		var segs:Array<Capsule> = [for (i in 0...pegs.length) {x1: pegs[i].x, y1: pegs[i].y, x2: pegs[i].x, y2: pegs[i].y, r: pegR, id: i}];
@@ -281,6 +292,38 @@ class Ricochet
 				best = {word: w, valid: true, idx: e.idx, adj: e.adj, dmg: s};
 		}
 		return best;
+	}
+
+	/**
+	 * Word phase: put the tape letters in a random new order (uses one of the round's shuffles).
+	 * Clears the selection. Returns false if no shuffle was done.
+	 */
+	public function shuffle():Bool
+	{
+		if (phase != Pick || shufflesLeft <= 0 || tape.length < 2)
+			return false;
+		var before = [for (l in tape) l.ch].join("");
+		var distinct = false;
+		for (l in tape)
+			if (l.ch != tape[0].ch)
+				distinct = true;
+		var tries = 0;
+		do
+		{
+			var i = tape.length;
+			while (i > 1)
+			{
+				var j = shuffleRng.int(i);
+				i--;
+				var t = tape[i];
+				tape[i] = tape[j];
+				tape[j] = t;
+			}
+		}
+		while (distinct && [for (l in tape) l.ch].join("") == before && ++tries < 10);
+		sel = [];
+		shufflesLeft--;
+		return true;
 	}
 
 	/** Total of the words submitted this round. */

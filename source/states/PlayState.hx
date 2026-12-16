@@ -25,7 +25,7 @@ import words.WordList;
  * its letter to the tape, and touched pegs are cleared when the ball finishes.
  *
  * Words: after the last shot (or DONE) the board locks. Tap tape letters (they read left
- * to right) and SUBMIT; the word joins the round's list, its letters leave the tape and the
+ * to right) and SUBMIT (SHUFFLE reorders the bar, 3 times a round); the word joins the round's list, its letters leave the tape and the
  * rest close up. FINISH totals the round. Functional test bed, not final art or UX.
  */
 class PlayState extends FlxState
@@ -74,6 +74,7 @@ class PlayState extends FlxState
 	var doneBtn:Button;
 	// word phase
 	var clearBtn:Button;
+	var shuffleBtn:Button;
 	var submitBtn:Button;
 	var finishBtn:Button;
 
@@ -176,11 +177,12 @@ class PlayState extends FlxState
 		leftBtn.add(arrow(w4, btnH, -1));
 		rightBtn.add(arrow(w4, btnH, 1));
 		// word phase
-		var w3 = (bw - gap * 2) / 3;
-		clearBtn = new Button(BOARD_X, btnY, w3, btnH, "CLEAR");
-		submitBtn = new Button(BOARD_X + (w3 + gap), btnY, w3, btnH, "SUBMIT");
-		finishBtn = new Button(BOARD_X + (w3 + gap) * 2, btnY, w3, btnH, "FINISH");
-		for (b in [leftBtn, fireBtn, rightBtn, doneBtn, clearBtn, submitBtn, finishBtn])
+		clearBtn = new Button(BOARD_X, btnY, w4, btnH, "CLEAR");
+		shuffleBtn = new Button(BOARD_X + (w4 + gap), btnY, w4, btnH, "");
+		shuffleBtn.label.size = 18;
+		submitBtn = new Button(BOARD_X + (w4 + gap) * 2, btnY, w4, btnH, "SUBMIT");
+		finishBtn = new Button(BOARD_X + (w4 + gap) * 3, btnY, w4, btnH, "FINISH");
+		for (b in [leftBtn, fireBtn, rightBtn, doneBtn, clearBtn, shuffleBtn, submitBtn, finishBtn])
 			add(b);
 
 		summaryBg = new FlxSprite(0, 0);
@@ -440,6 +442,14 @@ class PlayState extends FlxState
 					status.text = w == null ? (c.word.length == 0 ? "Tap letters below to spell a word." : '${c.word.toUpperCase()} is not a word.') : '${w.word.toUpperCase()} for ${w.dmg}!';
 					refresh(false);
 				}
+				else if (shuffleBtn.hit())
+				{
+					if (game.shuffle())
+						status.text = game.shufflesLeft == 1 ? "Shuffled. 1 shuffle left." : 'Shuffled. ${game.shufflesLeft} shuffles left.';
+					else
+						status.text = "No shuffles left this round.";
+					refresh(false);
+				}
 				else if (clearBtn.hit())
 				{
 					game.sel = [];
@@ -514,9 +524,16 @@ class PlayState extends FlxState
 		}
 		doneBtn.visible = collect;
 		doneBtn.alpha = game.phase == Aim && game.tape.length >= game.minLen ? 1 : 0.4;
-		for (b in [clearBtn, submitBtn, finishBtn])
+		for (b in [clearBtn, shuffleBtn, submitBtn, finishBtn])
 			b.visible = words;
 		submitBtn.alpha = c.valid ? 1 : 0.4;
+		shuffleBtn.alpha = game.shufflesLeft > 0 && game.tape.length > 1 ? 1 : 0.4;
+		var shufText = 'SHUFFLE\n${game.shufflesLeft} LEFT';
+		if (shuffleBtn.label.text != shufText)
+		{
+			shuffleBtn.label.text = shufText;
+			shuffleBtn.label.y = shuffleBtn.y + (64 - shuffleBtn.label.height) / 2;
+		}
 
 		wordsDim.visible = wordsText.visible = wordsTotal.visible = words;
 		if (words)

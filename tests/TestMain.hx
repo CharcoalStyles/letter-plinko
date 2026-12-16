@@ -506,6 +506,19 @@ class TestMain
 		eq(true, game.submit() == null, "invalid word is refused");
 		eq("xzq", [for (l in game.tape) l.ch].join(""), "refused word leaves the tape alone");
 
+		// shuffles: 3 per round, word phase only, keep the same letters
+		eq(3, game.shufflesLeft, "3 shuffles per round");
+		game.toggle(0);
+		eq(true, game.shuffle(), "shuffle works in the word phase");
+		eq(0, game.sel.length, "shuffle clears the selection");
+		var sorted = [for (l in game.tape) l.ch];
+		sorted.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+		eq("qxz", sorted.join(""), "shuffle keeps the same letters");
+		eq(true, game.shuffle(), "second shuffle");
+		eq(true, game.shuffle(), "third shuffle");
+		eq(false, game.shuffle(), "no fourth shuffle");
+		eq(0, game.shufflesLeft, "shuffles used up");
+
 		var total = game.roundScore;
 		eq(game.score, total, "running score includes both words");
 		var r = game.finish();
@@ -515,5 +528,7 @@ class TestMain
 		eq(Aim, game.phase, "next round starts in the collect phase");
 		eq(0, game.tape.length, "leftover letters don't carry over");
 		eq(0, game.roundWords.length, "word list resets");
+		eq(3, game.shufflesLeft, "shuffles reset each round");
+		eq(false, game.shuffle(), "can't shuffle in the collect phase");
 	}
 }
