@@ -1,5 +1,0 @@
-# Engine unit tests compiled to C++ (same code path as Android): haxe test-cpp.hxml && ./export/tests/cpp/TestMain
--cp source
--cp tests
--main TestMain
---cpp export/tests/cpp

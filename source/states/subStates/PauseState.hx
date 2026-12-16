@@ -34,7 +34,7 @@ class PauseState extends FlxSubState
 			FlxG.switchState(() -> new MainMenuState());
 		});
 		mainPage.addLabel(" ");
-		mainPage.addItem("Back", () -> this.closeCallback());
+		mainPage.addItem("Back", close);
 
 		mainPage.show(true);
 
