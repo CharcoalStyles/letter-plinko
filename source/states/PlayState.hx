@@ -7,7 +7,6 @@ import flixel.group.FlxSpriteGroup;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.util.FlxSpriteUtil;
-import openfl.Assets;
 import openfl.geom.Rectangle;
 import plinko.Dict;
 import plinko.DropRack;
@@ -15,6 +14,7 @@ import plinko.Letters;
 import plinko.Trace;
 import states.subStates.PauseState;
 import utils.GlobalState;
+import words.WordList;
 
 /**
  * Minimal playable Drop-rack screen on top of the ported engine.
@@ -65,7 +65,7 @@ class PlayState extends FlxState
 		globalState = FlxG.plugins.get(GlobalState);
 
 		if (dict == null)
-			dict = Dict.parse(Assets.getText("assets/data/enable-words.txt"));
+			dict = new Dict(WordList.load().words);
 
 		game = new DropRack(dict, {seed: Std.int(Date.now().getTime() / 1000) % 100000});
 		aimX = game.W / 2;
@@ -132,9 +132,10 @@ class PlayState extends FlxState
 
 	function drawGhost(t:Null<TraceResult>)
 	{
-		ghost.pixels.fillRect(new Rectangle(0, 0, ghost.pixels.width, ghost.pixels.height), FlxColor.TRANSPARENT);
-		if (t != null && t.pts.length > 1)
+		ghost.visible = t != null && t.pts.length > 1;
+		if (ghost.visible)
 		{
+			ghost.pixels.fillRect(new Rectangle(0, 0, ghost.pixels.width, ghost.pixels.height), FlxColor.TRANSPARENT);
 			var g = FlxSpriteUtil.flashGfx;
 			g.clear();
 			g.lineStyle(3, C_GHOST & 0xffffff, ((C_GHOST >>> 24) & 0xff) / 255);

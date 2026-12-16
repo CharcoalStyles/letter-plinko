@@ -22,7 +22,6 @@ Drop lettered tiles through a peg board, then spell words from where they land.
   - `DropRack.hx` / `Ricochet.hx`: the two prototype game modes.
   - `Dict.hx`: word lookup.
 - `source/states/PlayState.hx`: a minimal playable Drop-rack screen (drag to aim with a live ghost path, release to drop, tap a side to nudge, Fire/Pass).
-- `assets/data/enable-words.txt`: temporary ENABLE list (public domain) so the test bed is playable. To be replaced by the SCOWL-derived `WordList` from the dictionary PR.
 - `docs/seed.md`: the design brief.
 - `tools/plinko/engine.js`, `tools/golden.js`: the original JS engine and the script that turns its output into `tests/GoldenData.hx`.
 
