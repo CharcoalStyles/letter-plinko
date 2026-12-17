@@ -5,7 +5,9 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 ## Features
 
 - Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go.
-- Spell words from the letters you hit. Several words a round, 3 shuffles a round.
+- Spell words from the letters you hit, in any order. Several words a round; shuffle as often as you like.
+- The word you're building shows its score worked out live: letter points added up, times the length bonus.
+- Sound effects (made by `tools/sfx/make_sfx.py`), a How to Play screen on the first game, and saved best score and best word.
 
 ## How to play
 
@@ -15,12 +17,14 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 A normal HaxeFlixel project: states, substates and entities, with Nape (through flixel-addons) for the physics.
 
-- `source/states/PlayState.hx`: the game. A round starts in the collect phase: drag on the board to aim, fine-tune with the < > buttons, press FIRE. The first touch of each peg adds its letter to the tape; touched pegs fade out after the shot. After the last shot (or DONE) it opens the word phase.
-- `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters (a word reads left to right, skipping is fine), SUBMIT, SHUFFLE (3 a round), FINISH.
+- `source/states/PlayState.hx`: the game. A round starts in the collect phase: drag on the board to aim, fine-tune with the < > buttons, press FIRE. The first touch of each peg adds its letter to the rack; touched pegs fade out and are destroyed after the shot. After the last shot (or DONE) it opens the word phase.
+- `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters in any order (the word is in tap order), SUBMIT, SHUFFLE, FINISH. Shows the score breakdown and the length bonus ladder.
 - `source/states/subStates/RoundSummarySubState.hx`: the round's words and score.
-- `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `Tape` (the letter bar, a `FlxTypedGroup` of `LetterTile`s) and `BigButton` (a finger-sized `FlxButton`).
+- `source/states/subStates/HowToPlaySubState.hx`: rules and scoring, shown on the first game and from the menus.
+- `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `Rack` (the collected letters, a `FlxTypedGroup` of `LetterTile`s), `LengthLadder` (the length bonus table) and `BigButton` (a finger-sized `FlxButton`).
 - `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).
 - `source/utils/Letters.hx` and `assets/data/letters.json`: letter points, pick weights and word scoring.
+- `source/utils/Sfx.hx`: sound effects. `source/utils/Bests.hx`: best score, best word and the first-launch flag, in an `FlxSave`.
 - `source/utils/GlobalState.hx`: a Flixel plugin that loads the dictionary and letters once.
 - `source/words/WordList.hx`: the dictionary loader.
 - `docs/seed.md`: the design brief. `tools/plinko/`: the original JS prototype and its balancing bots, kept for reference.
@@ -43,5 +47,19 @@ haxelib git csHxUtils https://github.com/CharcoalStyles/csHxUtils.git
 haxelib run lime test html5
 haxelib run lime build android -debug   # needs the Android SDK, NDK r21e and JDK 17 set up with `lime setup android`
 ```
+
+### Before pushing: play it in a browser
+
+Build a debug HTML5 version and play a normal game (both shots, a word, FINISH, through to the end of round 5) to make sure nothing crashes. `tools/playtest/` drives the game with Playwright:
+
+```sh
+haxelib run lime build html5 -debug
+python3 -m http.server 8099 -d export/html5/bin &
+node tools/playtest/server.js &        # opens the game in headless Chromium, listens on :9300
+tools/playtest/c.sh tap x=270 y=505    # taps in game pixels (540x960); also drag, wait, key, shot n=name, errs
+tools/playtest/c.sh errs               # any page errors so far (should be empty)
+```
+
+Screenshots go to `$SHOTS` (default `/tmp`).
 
 CI (`.github/workflows/build.yml`) runs the unit tests and builds HTML5 and an Android debug APK on every push and pull request.
