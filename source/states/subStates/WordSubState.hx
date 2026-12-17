@@ -16,6 +16,7 @@ import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
 import utils.Run;
+import utils.Relics;
 import utils.Specials;
 import utils.Sfx;
 
@@ -170,12 +171,8 @@ class WordSubState extends FlxSubState
 			return;
 		}
 		var mods = rack.selectedMods();
-		var score = letters.scoreWith(word, mods);
-		if (play.echo)
-		{
-			score *= 2;
-			play.echo = false;
-		}
+		var score = scoreSelected(word).score;
+		play.echo = false;
 		var gold = Specials.goldCoins([for (m in mods) if (m.gold) m].length, score);
 		goldCoins += gold;
 		roundWords.push({word: word, score: score});
@@ -284,7 +281,6 @@ class WordSubState extends FlxSubState
 				letters.points(word.charAt(i)) + (mods[i].letterMult > 1 ? 'x${mods[i].letterMult}' : "")
 		];
 		var sum = letters.pointsWith(word, mods);
-		var wordMult = Letters.wordMultOf(mods);
 		wordText.text = word.toUpperCase();
 		pointsText.text = (pts.length > 1 ? pts.join(" + ") + " = " : "") + '$sum ${sum == 1 ? "point" : "points"}';
 		pointsText.color = FlxColor.WHITE;
@@ -305,11 +301,48 @@ class WordSubState extends FlxSubState
 		{
 			wordText.color = C_OK;
 			var base = letters.baseFor(word.length);
-			multText.text = (base > 0 ? '($sum + $base) x' : '$sum x') + '${letters.multFor(word.length)} length bonus'
-				+ (wordMult != 1 ? ' x${Math.round(wordMult * 100) / 100} word' : "")
-				+ (play.echo ? " x2 echo" : "")
-				+ ' = ${letters.scoreWith(word, mods) * (play.echo ? 2 : 1)}';
+			var scored = scoreSelected(word);
+			multText.text = (base > 0 ? '($sum + $base) x' : '$sum x') + '${scored.lengthMult} length'
+				+ [for (p in scored.parts) ' x${p.mult} ${p.name}'].join("") + ' = ${scored.score}';
 			multText.color = C_OK;
 		}
+	}
+
+	/**
+	 * Scores the selected tiles as `word`: letter points (with letter multipliers and level-ups)
+	 * plus any length base, times the length multiplier, times each other multiplier in `parts`
+	 * (word tiles, echo, relics).
+	 */
+	function scoreSelected(word:String):{score:Int, lengthMult:Float, parts:Array<{name:String, mult:Float}>}
+	{
+		var run = globalState.run;
+		var mods = rack.selectedMods();
+		var n = word.length;
+		var lengthMult = letters.multFor(n);
+		if (run.has(LongHaul) && n >= Relics.LONG_HAUL_FROM)
+			lengthMult += Relics.LONG_HAUL_MULT;
+		var parts = [];
+		var wordMult = Letters.wordMultOf(mods);
+		if (wordMult != 1)
+			parts.push({name: "word", mult: wordMult});
+		if (play.echo)
+			parts.push({name: "echo", mult: 2.0});
+		if (run.has(Opener) && roundWords.length == 0)
+			parts.push({name: "opener", mult: Relics.OPENER_MULT});
+		if (run.has(LastWord) && rack.selected.length == rack.tiles.length)
+			parts.push({name: "last word", mult: Relics.LAST_WORD_MULT});
+		if (run.has(Combo))
+		{
+			var c = Relics.comboMult([for (t in rack.selected) play.shotHits[t.shot]]);
+			if (c > 1)
+				parts.push({name: "combo", mult: c});
+		}
+		var total = (letters.pointsWith(word, mods) + letters.baseFor(n)) * lengthMult;
+		for (p in parts)
+		{
+			p.mult = Math.round(p.mult * 100) / 100;
+			total *= p.mult;
+		}
+		return {score: Math.floor(total + 0.5), lengthMult: Math.round(lengthMult * 100) / 100, parts: parts};
 	}
 }

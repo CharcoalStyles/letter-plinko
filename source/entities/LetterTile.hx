@@ -21,6 +21,9 @@ class LetterTile extends FlxSprite
 	/** What it does to a word's score. */
 	public var mods(default, null):TileMods;
 
+	/** Which shot of the round collected it (for the Combo relic). */
+	public var shot = 0;
+
 	/** Its colour when not selected. */
 	public var baseColor(default, null):FlxColor;
 

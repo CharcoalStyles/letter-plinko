@@ -10,6 +10,7 @@ import utils.Run;
 import utils.Sfx;
 import utils.Items;
 import utils.Letters;
+import utils.Relics;
 import utils.Rules;
 import utils.Specials;
 
@@ -40,6 +41,7 @@ class ShopState extends FlxState
 	static inline var PLAIN:FlxColor = 0xff3a4252;
 	static inline var LEVEL_COLOR:FlxColor = 0xff9fd0c8;
 	static inline var ITEM_COLOR:FlxColor = 0xffb89ce0;
+	static inline var RELIC_COLOR:FlxColor = 0xffe0b060;
 	static inline var GAP = 12.0;
 
 	var run:Run;
@@ -50,6 +52,7 @@ class ShopState extends FlxState
 	var coinsText:FlxText;
 	var poolText:FlxText;
 	var itemsText:FlxText;
+	var relicsText:FlxText;
 	var cards:Array<Card> = [];
 
 	/** `cleared` is the stage just finished, with `stageScore` against `target`. */
@@ -69,7 +72,8 @@ class ShopState extends FlxState
 		run = FlxG.plugins.get(GlobalState).run;
 
 		var over = Run.overCoins(stageScore, target);
-		run.coins += Run.COINS_STAGE + over;
+		var interest = run.has(Interest) ? Relics.interest(run.coins) : 0;
+		run.coins += Run.COINS_STAGE + over + interest;
 
 		var y = 16.0;
 		y = text(y, 'STAGE $cleared CLEARED   $stageScore / $target', 24, FlxColor.WHITE) + 2;
@@ -78,6 +82,8 @@ class ShopState extends FlxState
 		var pay = ['+${Run.COINS_STAGE} for clearing'];
 		if (over > 0)
 			pay.push('+$over for going over');
+		if (interest > 0)
+			pay.push('+$interest interest');
 		y = text(y, pay.join("   "), 16, C_GOLD) + 2;
 		coinsText = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, "", 26);
 		coinsText.alignment = CENTER;
@@ -121,6 +127,15 @@ class ShopState extends FlxState
 		}
 		y += SHELF;
 
+		y = text(y, "", 18, FlxColor.WHITE) + 4;
+		relicsText = lastText;
+		var relic = Relics.offer(run.relics, random);
+		if (relic != null)
+			addCard(0, y, relic.name, "", () -> relic.price, () -> run.buyRelic(relic), true, RELIC_COLOR, () -> relic.about, true);
+		else
+			text(y + 20, "You have every relic!", 16, C_DIM);
+		y += SHELF - 24;
+
 		y = text(y, "UPGRADES", 18, FlxColor.WHITE) + 4;
 		addCard(0, y, '+${Run.PEGS_PER_UPGRADE} PEGS', "", () -> run.price(MorePegs), () -> run.buy(MorePegs), false, PLAIN,
 			() -> 'Now ${run.pegs}, max ${Run.MAX_PEGS}');
@@ -139,7 +154,7 @@ class ShopState extends FlxState
 	 * after one buy. `about` is fixed text; `describe`, if given, is redrawn after every buy.
 	 */
 	function addCard(col:Int, y:Float, name:String, about:String, price:Void->Int, buy:Void->Bool, once:Bool, color:FlxColor,
-			?describe:Void->String)
+			?describe:Void->String, beside = false)
 	{
 		var w = (FlxG.width - MARGIN * 2 - GAP * 2) / 3;
 		var x = MARGIN + col * (w + GAP);
@@ -159,9 +174,10 @@ class ShopState extends FlxState
 			button.makeGraphic(Std.int(w), Std.int(CARD_H), color);
 		button.label.color = color == PLAIN ? FlxColor.WHITE : 0xff1a1a1a;
 		add(button);
-		var t = new FlxText(x, y + CARD_H + 3, w, about, 12);
+		// `beside` puts the text in the two columns to the right, for a wordier item
+		var t = beside ? new FlxText(x + w + GAP, y + 6, w * 2 + GAP, about, 15) : new FlxText(x, y + CARD_H + 3, w, about, 12);
 		t.color = C_DIM;
-		t.alignment = CENTER;
+		t.alignment = beside ? LEFT : CENTER;
 		add(t);
 		card = {name: name, price: price, button: button, about: t, describe: describe, sold: false};
 		cards.push(card);
@@ -171,6 +187,7 @@ class ShopState extends FlxState
 	{
 		coinsText.text = '${run.coins} coins';
 		poolText.text = 'SPECIAL PEGS (${run.pool.length} in your pool)';
+		relicsText.text = 'RELIC (you have ${run.relics.length})';
 		itemsText.text = 'ITEMS (holding ${run.consumables.length}/${run.slots}, use them while aiming)';
 		for (c in cards)
 		{

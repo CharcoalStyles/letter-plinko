@@ -53,6 +53,16 @@ class RunTest
 		check(letters.score("plane") == Math.floor((9 + 5) * 1.8 + 0.5), "length level-up adds base and mult");
 		check(letters.multFor(9) == letters.multFor(8), "long words share the last row");
 
+		var r3 = new Run();
+		r3.coins = 1000;
+		var slots = r3.slots;
+		check(r3.buyRelic(utils.Relics.info(DeepPockets)) && r3.slots == slots + 1, "Deep Pockets adds a slot");
+		check(!r3.buyRelic(utils.Relics.info(DeepPockets)), "a relic can only be bought once");
+		check(r3.buyRelic(utils.Relics.info(VowelMovement)) && r3.letterBonus.get("a") == 1, "Vowel Movement");
+		check(utils.Relics.offer(r3.relics, () -> 0.0).kind != DeepPockets, "offers skip owned relics");
+		check(utils.Relics.interest(37) == 3 && utils.Relics.interest(500) == utils.Relics.INTEREST_MAX, "interest");
+		check(Math.abs(utils.Relics.comboMult([3, 12, 5]) - 2.2) < 1e-9, "combo uses the best shot");
+
 		Sys.println('Run: $fails failures');
 		return fails;
 	}

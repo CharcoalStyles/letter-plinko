@@ -37,6 +37,7 @@ import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
 import utils.Items;
+import utils.Relics;
 import utils.Run;
 import utils.Specials;
 import utils.Sfx;
@@ -88,8 +89,11 @@ class PlayState extends FlxState
 	/** Expanding rings that pop out of pegs when they're hit. */
 	var rings:FlxTypedGroup<FlxSprite>;
 
-	/** Pegs hit so far this shot, for the rising peg notes. */
+	/** Pegs hit so far this shot, for the rising peg notes and Chain Reaction. */
 	var hitsThisShot = 0;
+
+	/** Pegs hit by each shot this round, for the Combo relic. */
+	public var shotHits(default, null):Array<Int> = [];
 
 	var hud:FlxText;
 
@@ -142,7 +146,8 @@ class PlayState extends FlxState
 		// steps the same space. Drop the last game's so there is only ever one.
 		FlxG.plugins.removeAllByType(FlxNapeSpace);
 		FlxNapeSpace.init();
-		FlxNapeSpace.space.gravity.setxy(0, Rules.gravity());
+		FlxNapeSpace.space.gravity.setxy(0, Rules.gravity() * (run.has(HeavyBall) ? Relics.HEAVY_GRAVITY : 1));
+		Ball.radius = run.has(HeavyBall) ? Relics.HEAVY_RADIUS : Rules.BALL_RADIUS;
 		FlxNapeSpace.space.listeners.add(new InteractionListener(CbEvent.BEGIN, InteractionType.COLLISION, Ball.CB_TYPE, Peg.CB_TYPE, onPegHit));
 		createWalls();
 
@@ -153,6 +158,8 @@ class PlayState extends FlxState
 		add(pegs = new FlxTypedGroup<Peg>());
 		add(rings = new FlxTypedGroup<FlxSprite>());
 		add(aimGuide = new AimGuide(BOARD_Y + BOARD_H));
+		if (run.has(SteadyHand))
+			aimGuide.bounces++;
 
 		cannon = new FlxSprite();
 		cannon.makeGraphic(34, 34, FlxColor.TRANSPARENT, true);
@@ -235,6 +242,7 @@ class PlayState extends FlxState
 
 		shotsLeft = run.shots;
 		echo = false;
+		shotHits = [];
 		setState(Aim);
 	}
 
@@ -281,6 +289,15 @@ class PlayState extends FlxState
 		{
 			score = Std.int(Math.max(score, run.target()));
 			updateHud();
+		}
+		// R gives every relic (Heavy Ball and Steady Hand take effect next stage)
+		if (FlxG.keys.justPressed.R)
+		{
+			run.coins += 1000;
+			for (r in Relics.ALL)
+				run.buyRelic(r);
+			updateHud();
+			refreshItems();
 		}
 		// P puts one of every special peg in the pool and re-deals the board
 		if (FlxG.keys.justPressed.P && currentState == Aim)
@@ -433,6 +450,7 @@ class PlayState extends FlxState
 		trail.resetTrail();
 		trail.visible = true;
 		hitsThisShot = 0;
+		shotHits.push(0);
 		Sfx.play("fire", 0.6);
 		cannon.scale.set(1.25, 1.25);
 		FlxTween.tween(cannon.scale, {x: 1, y: 1}, 0.2, {ease: FlxEase.quadOut});
@@ -459,8 +477,14 @@ class PlayState extends FlxState
 	{
 		peg.spent = true;
 		peg.color = LetterTile.SPENT;
-		rack.push(peg.letter, peg.kind);
-		Sfx.peg(hitsThisShot++);
+		hitsThisShot++;
+		shotHits[shotHits.length - 1] = hitsThisShot;
+		// Chain Reaction: every 5th peg of a shot becomes a double letter
+		var kind = peg.kind;
+		if (run.has(ChainReaction) && kind == Normal && hitsThisShot % Relics.CHAIN_EVERY == 0)
+			kind = LetterMult(2);
+		rack.push(peg.letter, kind, shotHits.length - 1);
+		Sfx.peg(hitsThisShot - 1);
 		FlxG.camera.shake(0.002, 0.05);
 		popPeg(peg);
 		switch (peg.kind)

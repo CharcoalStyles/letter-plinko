@@ -48,9 +48,10 @@ class Rack extends FlxTypedGroup<LetterTile>
 	public function selectedWord():String
 		return [for (t in selected) t.letter].join("");
 
-	public function push(letter:String, kind:PegKind)
+	public function push(letter:String, kind:PegKind, shot:Int)
 	{
 		var t = new LetterTile(letter, letters.points(letter), RADIUS, kind);
+		t.shot = shot;
 		var p = slot(tiles.length);
 		t.setPosition(p.x, p.y);
 		t.scale.set(0.2, 0.2);

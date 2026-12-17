@@ -1,6 +1,7 @@
 package utils;
 
 import utils.Items;
+import utils.Relics;
 import utils.Specials;
 
 /** What a board upgrade in the shop does. */
@@ -65,6 +66,8 @@ class Run
 	public var consumables(default, null):Array<Consumable> = [];
 
 	public var slots = Items.CONSUMABLE_SLOTS;
+
+	public var relics(default, null):Array<Relic> = [];
 
 	/** Score from every stage so far, for the best-run record. */
 	public var total = 0;
@@ -166,6 +169,27 @@ class Run
 			return false;
 		coins -= p;
 		lengthLevels.set(key, lengthLevel(key) + 1);
+		return true;
+	}
+
+	public function has(r:Relic):Bool
+		return relics.indexOf(r) >= 0;
+
+	/** Buys a relic. Some take effect right away. True if bought. */
+	public function buyRelic(r:RelicInfo):Bool
+	{
+		if (coins < r.price || has(r.kind))
+			return false;
+		coins -= r.price;
+		relics.push(r.kind);
+		switch (r.kind)
+		{
+			case DeepPockets:
+				slots++;
+			case VowelMovement:
+				buyLetters({letters: "aeiou", price: 0});
+			default:
+		}
 		return true;
 	}
 

@@ -17,10 +17,13 @@ class Ball extends FlxNapeSprite
 {
 	public static final CB_TYPE = new CbType();
 
+	/** Set before making a `Ball` (the Heavy Ball relic makes it bigger). */
+	public static var radius = Rules.BALL_RADIUS;
+
 	public function new()
 	{
 		super(0, 0, null, false, false);
-		var r = Rules.BALL_RADIUS;
+		var r = radius;
 		makeGraphic(Math.ceil(r * 2), Math.ceil(r * 2), FlxColor.TRANSPARENT, true);
 		FlxSpriteUtil.drawCircle(this, r, r, r, FlxColor.WHITE);
 		kill();
@@ -33,7 +36,7 @@ class Ball extends FlxNapeSprite
 	public static function makeBody(x:Float, y:Float, angle:Float):Body
 	{
 		var b = new Body(BodyType.DYNAMIC, Vec2.weak(x, y));
-		b.shapes.add(new Circle(Rules.BALL_RADIUS, null, new Material(Rules.BOUNCINESS, 0, 0, 1, 0)));
+		b.shapes.add(new Circle(radius, null, new Material(Rules.BOUNCINESS, 0, 0, 1, 0)));
 		b.cbTypes.add(CB_TYPE);
 		b.isBullet = true;
 		b.velocity.setxy(Math.sin(angle) * Rules.shotSpeed(), Math.cos(angle) * Rules.shotSpeed());
