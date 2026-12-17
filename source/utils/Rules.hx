@@ -10,17 +10,19 @@ class Rules
 	public static inline var SHOTS_PER_ROUND = 2;
 	public static inline var MIN_WORD_LENGTH = 3;
 
-	public static inline var PEG_COUNT = 34;
+	public static inline var PEG_COUNT = 48;
 	public static inline var PEG_RADIUS = 10.0;
-	public static inline var PEG_SPACING = 58.0;
+	public static inline var PEG_SPACING = 48.0;
 
 	/** Vowels are this many times more likely on pegs than their letter weight says. */
-	public static inline var VOWEL_BOOST = 1.5;
+	public static inline var VOWEL_BOOST = 1.1;
 
-	public static inline var BALL_RADIUS = 8.0;
-	public static inline var SHOT_SPEED = 504.0;
-	public static inline var GRAVITY = 810.0;
-	public static inline var BOUNCINESS = 0.66;
+	public static inline var BALL_RADIUS = 7.0;
+	public static inline var SHOT_SPEED = 600.0;
+	public static inline var GRAVITY = 800.0;
+	public static inline var BOUNCINESS = 0.7;
+
+	public static var SCORE_RAMP = [0, 0, 0, 1, 1.2, 1.6, 2.5, 3.5, 5];
 
 	/**
 	 * Physics steps per frame while the ball flies: 2 plays shots at double speed. Whole

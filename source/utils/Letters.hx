@@ -35,13 +35,18 @@ class Letters
 	/** Pick weights in `alphabet` order, with vowels multiplied by `vowelBoost`. */
 	public function weights(vowelBoost:Float):Array<Float>
 	{
-		return [for (ch in alphabet) data.get(ch).weight * ("aeiou".indexOf(ch) >= 0 ? vowelBoost : 1)];
+		return [
+			for (ch in alphabet)
+				data.get(ch).weight * ("aeiou".indexOf(ch) >= 0 ? vowelBoost : 1)
+		];
 	}
 
 	/** Length multiplier: 2 -> 0.5, 3 -> 1, 4 -> 1.5, 5 -> 2, 6 -> 3, 7+ -> 4. */
 	public static function lengthMultiplier(n:Int):Float
 	{
-		return n <= 2 ? 0.5 : n == 3 ? 1 : n == 4 ? 1.5 : n == 5 ? 2 : n == 6 ? 3 : 4;
+		if (n >= Rules.SCORE_RAMP.length)
+			return Rules.SCORE_RAMP[Rules.SCORE_RAMP.length - 1];
+		return Rules.SCORE_RAMP[n];
 	}
 
 	/** The length multipliers as (length, multiplier) pairs, for showing the table. The last is "or longer". */
