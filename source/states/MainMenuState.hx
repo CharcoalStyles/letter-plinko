@@ -37,36 +37,24 @@ class MainMenuState extends FlxState
 			gamepadId: 0
 		});
 		var mainPage = menu.createPage("Main");
-		var settingsPage = menu.createPage("Settings");
-
 		mainPage.addItem("Start Game", () ->
 		{
+			// phones are always fullscreen: native builds by Project.xml, browsers from this tap
+			// (browsers only allow it from a user gesture; iPhone Safari ignores it)
+			#if html5
+			if (FlxG.onMobile)
+				FlxG.fullscreen = true;
+			#end
 			globalState.startRun();
 			FlxG.switchState(() -> new PlayState());
 		});
-
 		mainPage.addItem("How to Play", () -> openSubState(new HowToPlaySubState()));
-
-		mainPage.addItem("Settings", () ->
-		{
-			menu.openPage("Settings");
-		});
-
-		#if !html5
-		mainPage.addItem("Quit", () ->
-		{
-			Sys.exit(0);
-		});
+		if (!FlxG.onMobile)
+			mainPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
+		#if desktop
+		mainPage.addItem("Quit", () -> Sys.exit(0));
 		#end
-
-		settingsPage.addItem("Back", () ->
-		{
-			menu.openPage("Main");
-		});
-		settingsPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
-
 		mainPage.show(true);
-		settingsPage.hide(true);
 
 		add(menu);
 
