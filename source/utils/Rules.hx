@@ -25,10 +25,18 @@ class Rules
 	public static var SCORE_RAMP = [0, 0, 0, 1, 1.2, 1.6, 2.5, 3.5, 5];
 
 	/**
-	 * Physics steps per frame while the ball flies: 2 plays shots at double speed. Whole
-	 * steps of the frame's size keep every bounce, and the aim guide, exactly the same.
+	 * How fast shots play: 2.0 is double speed. Any float works. The shot is launched at
+	 * `SHOT_SPEED * TIME_SCALE` under `GRAVITY * TIME_SCALE²`, which flies the same curve
+	 * `TIME_SCALE` times faster, so the aim guide still matches. Tune GRAVITY, SHOT_SPEED and
+	 * BOUNCINESS for the shape of a shot and this for its speed.
 	 */
-	public static inline var PHYSICS_STEPS_PER_FRAME = 2;
+	public static inline var TIME_SCALE = 2.0;
+
+	public static inline function shotSpeed():Float
+		return SHOT_SPEED * TIME_SCALE;
+
+	public static inline function gravity():Float
+		return GRAVITY * TIME_SCALE * TIME_SCALE;
 
 	/** Peg hits the aim guide shows before it stops. */
 	public static inline var PREVIEW_BOUNCES = 2;

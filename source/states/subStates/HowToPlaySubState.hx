@@ -6,6 +6,8 @@ import flixel.FlxSubState;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import utils.Bests;
+import utils.GlobalState;
+import utils.Letters;
 import utils.Rules;
 
 /** One screen of rules and scoring. Shown on the first game, and from the menus. Tap to close. */
@@ -35,12 +37,13 @@ class HowToPlaySubState extends FlxSubState
 		y = text(y, "SHUFFLE mixes your letters up to help you spot words. FINISH ends the round.", 18) + 26;
 
 		y = text(y, "SCORING", 26, FlxColor.WHITE, CENTER) + 12;
-		y = text(y, "Add up the letter points (the small number on each tile), then multiply by the length bonus:", 18) + 12;
+		y = text(y, "Add up the letter points (the small number on each tile), then multiply by the length bonus for the number of letters:", 18) + 12;
 		var ladder = new LengthLadder(MARGIN, y, w);
 		ladder.highlight(4);
 		add(ladder);
 		y += 58 + 14;
-		y = text(y, "QUIZ = (10 + 1 + 1 + 10) x 1.5 = 33", 20, 0xff8be07a, CENTER) + 10;
+		var quiz = FlxG.plugins.get(GlobalState).letters.score("quiz");
+		y = text(y, 'QUIZ = (10 + 1 + 1 + 10) x${Letters.lengthMultiplier(4)} = $quiz', 20, 0xff8be07a, CENTER) + 10;
 		y = text(y, "Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.", 18) + 26;
 
 		y = text(y, 'Reach ${Rules.TARGET} points in ${Rules.ROUNDS} rounds to win.', 20, FlxColor.WHITE, CENTER) + 30;

@@ -95,7 +95,7 @@ class WordSubState extends FlxSubState
 		multText = new FlxText(x + 10, y + 344, w - 20, "", 18);
 		multText.alignment = CENTER;
 		add(multText);
-		var lengthLabel = new FlxText(x, y + 392, w, "LENGTH BONUS", 14);
+		var lengthLabel = new FlxText(x, y + 392, w, "LENGTH BONUS (LETTERS IN THE WORD)", 14);
 		lengthLabel.alignment = CENTER;
 		lengthLabel.color = PlayState.C_DIM;
 		add(lengthLabel);

@@ -1,4 +1,5 @@
 import utils.Letters;
+import utils.Rules;
 
 class LettersTest
 {
@@ -21,11 +22,12 @@ class LettersTest
 		// cat = 3 + 1 + 1 = 5 points, x1 for 3 letters
 		check(letters.pointsOf("cat") == 5, "cat is 5 points");
 		check(letters.score("cat") == 5, "cat scores 5");
-		// quiz = 10 + 1 + 1 + 10 = 22 points, x1.5 for 4 letters
-		check(letters.score("quiz") == 33, "quiz scores 33");
-		// jumped = 8+1+3+3+1+2 = 18, x3 for 6 letters
-		check(letters.score("jumped") == 54, "jumped scores 54");
-		check(Letters.LENGTH_TABLE.length == 5 && Letters.LENGTH_TABLE[1].mult == 1.5, "length table");
+		// the length multipliers come from Rules.SCORE_RAMP
+		check(letters.score("quiz") == Math.floor(22 * Rules.SCORE_RAMP[4] + 0.5), "quiz is 22 points times the 4-letter multiplier");
+		check(letters.score("jumped") == Math.floor(18 * Rules.SCORE_RAMP[6] + 0.5), "jumped is 18 points times the 6-letter multiplier");
+		check(Letters.lengthMultiplier(40) == Rules.SCORE_RAMP[Rules.SCORE_RAMP.length - 1], "long words use the last multiplier");
+		var table = Letters.lengthTable();
+		check(table[0].length == Rules.MIN_WORD_LENGTH && table[table.length - 1].length == Rules.SCORE_RAMP.length - 1, "length table runs from the shortest word to the last multiplier");
 
 
 		Sys.println('Letters: $fails failures');

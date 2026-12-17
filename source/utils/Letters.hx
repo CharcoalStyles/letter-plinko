@@ -41,7 +41,7 @@ class Letters
 		];
 	}
 
-	/** Length multiplier: 2 -> 0.5, 3 -> 1, 4 -> 1.5, 5 -> 2, 6 -> 3, 7+ -> 4. */
+	/** Length multiplier from `Rules.SCORE_RAMP` (indexed by word length; longer words use the last entry). */
 	public static function lengthMultiplier(n:Int):Float
 	{
 		if (n >= Rules.SCORE_RAMP.length)
@@ -49,8 +49,14 @@ class Letters
 		return Rules.SCORE_RAMP[n];
 	}
 
-	/** The length multipliers as (length, multiplier) pairs, for showing the table. The last is "or longer". */
-	public static final LENGTH_TABLE:Array<{length:Int, mult:Float}> = [for (n in 3...8) {length: n, mult: lengthMultiplier(n)}];
+	/**
+	 * The length multipliers from the minimum word length up, as (length, multiplier) pairs, for
+	 * showing the table. The last is "or longer". A function so it always follows `Rules.SCORE_RAMP`.
+	 */
+	public static function lengthTable():Array<{length:Int, mult:Float}>
+	{
+		return [for (n in Rules.MIN_WORD_LENGTH...Rules.SCORE_RAMP.length) {length: n, mult: lengthMultiplier(n)}];
+	}
 
 	/** Total of the letter points in `word`. */
 	public function pointsOf(word:String):Int

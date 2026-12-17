@@ -36,7 +36,7 @@ class Ball extends FlxNapeSprite
 		b.shapes.add(new Circle(Rules.BALL_RADIUS, null, new Material(Rules.BOUNCINESS, 0, 0, 1, 0)));
 		b.cbTypes.add(CB_TYPE);
 		b.isBullet = true;
-		b.velocity.setxy(Math.sin(angle) * Rules.SHOT_SPEED, Math.cos(angle) * Rules.SHOT_SPEED);
+		b.velocity.setxy(Math.sin(angle) * Rules.shotSpeed(), Math.cos(angle) * Rules.shotSpeed());
 		return b;
 	}
 

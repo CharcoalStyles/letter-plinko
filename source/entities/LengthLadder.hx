@@ -7,7 +7,7 @@ import flixel.util.FlxColor;
 import utils.Letters;
 
 /**
- * The length bonus table as a row of boxes ("3 letters x1", "4 letters x1.5", ...).
+ * The length bonus table as a row of boxes ("3 letters x1", "4 letters x1.2", ..., from Rules.SCORE_RAMP).
  * `highlight(n)` lights up the box a word of `n` letters scores in.
  */
 class LengthLadder extends FlxSpriteGroup
@@ -27,7 +27,7 @@ class LengthLadder extends FlxSpriteGroup
 	public function new(x:Float, y:Float, width:Float)
 	{
 		super(x, y);
-		var table = Letters.LENGTH_TABLE;
+		var table = Letters.lengthTable();
 		var w = (width - GAP * (table.length - 1)) / table.length;
 		for (i in 0...table.length)
 		{
@@ -38,7 +38,8 @@ class LengthLadder extends FlxSpriteGroup
 			add(box);
 			boxes.push(box);
 			var last = i == table.length - 1;
-			var label = new FlxText(bx, 6, w, '${row.length}${last ? "+" : ""} letters', 12);
+			// "letters" only fits when the boxes are wide enough
+			var label = new FlxText(bx, 6, w, '${row.length}${last ? "+" : ""}${w >= 76 ? " letters" : ""}', 12);
 			label.alignment = CENTER;
 			label.color = C_TEXT_DIM;
 			add(label);
@@ -54,7 +55,7 @@ class LengthLadder extends FlxSpriteGroup
 	/** Light up the box for a word of `length` letters (none if it's too short). */
 	public function highlight(length:Int)
 	{
-		var table = Letters.LENGTH_TABLE;
+		var table = Letters.lengthTable();
 		for (i in 0...table.length)
 		{
 			var lit = length == table[i].length || (i == table.length - 1 && length > table[i].length);
