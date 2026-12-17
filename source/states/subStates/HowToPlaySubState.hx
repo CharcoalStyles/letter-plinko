@@ -38,11 +38,11 @@ class HowToPlaySubState extends FlxSubState
 
 		y = text(y, "SCORING", 26, FlxColor.WHITE, CENTER) + 12;
 		y = text(y, "Add up the letter points (the small number on each tile), then multiply by the length bonus for the number of letters:", 18) + 12;
-		var ladder = new LengthLadder(MARGIN, y, w);
+		var ladder = new LengthLadder(MARGIN, y, w, FlxG.plugins.get(GlobalState).letters);
 		ladder.highlight(4);
 		add(ladder);
 		y += 58 + 14;
-		var quiz = FlxG.plugins.get(GlobalState).letters.score("quiz");
+		var quiz = Math.floor(22 * Letters.lengthMultiplier(4) + 0.5);
 		y = text(y, 'QUIZ = (10 + 1 + 1 + 10) x${Letters.lengthMultiplier(4)} = $quiz', 20, 0xff8be07a, CENTER) + 10;
 		y = text(y, "Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.", 18) + 26;
 

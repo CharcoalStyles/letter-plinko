@@ -23,6 +23,10 @@ class MainMenuState extends FlxState
 			globalState = FlxG.plugins.addPlugin(new GlobalState());
 
 		FlxG.mouse.visible = true;
+		// no run between runs: plain letter points and length multipliers
+		globalState.run = null;
+		globalState.letters.bonus = [];
+		globalState.letters.lengthLevels = [];
 
 		var text = generateTitle();
 		add(text);

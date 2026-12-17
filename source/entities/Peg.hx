@@ -17,15 +17,16 @@ class Peg extends FlxNapeSprite
 
 	public var kind(default, null):PegKind;
 
+	var radius:Float;
+
 	/** Touched by the ball this shot. */
 	public var spent:Bool = false;
 
 	public function new(x:Float, y:Float, letter:String, points:Int, radius:Float, bounciness:Float, kind:PegKind)
 	{
 		super(x, y, null, false);
-		this.letter = letter;
-		this.kind = kind;
-		LetterTile.drawTile(this, letter, points, radius, kind);
+		this.radius = radius;
+		redraw(letter, points, kind);
 		// Build the body fully before it enters the Space: static bodies can't gain shapes afterwards.
 		var b = new Body(BodyType.STATIC);
 		b.shapes.add(new Circle(radius));
@@ -34,5 +35,13 @@ class Peg extends FlxNapeSprite
 		body.cbTypes.add(CB_TYPE);
 		body.userData.peg = this;
 		updatePhysObjects();
+	}
+
+	/** Gives the peg a new letter or kind (consumables do this). Its body is unchanged. */
+	public function redraw(letter:String, points:Int, kind:PegKind)
+	{
+		this.letter = letter;
+		this.kind = kind;
+		LetterTile.drawTile(this, letter, points, radius, kind);
 	}
 }

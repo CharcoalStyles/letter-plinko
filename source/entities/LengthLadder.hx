@@ -24,7 +24,8 @@ class LengthLadder extends FlxSpriteGroup
 	var labels:Array<FlxText> = [];
 	var mults:Array<FlxText> = [];
 
-	public function new(x:Float, y:Float, width:Float)
+	/** Shows `letters`' multipliers, with this run's length level-ups. */
+	public function new(x:Float, y:Float, width:Float, letters:Letters)
 	{
 		super(x, y);
 		var table = Letters.lengthTable();
@@ -44,7 +45,7 @@ class LengthLadder extends FlxSpriteGroup
 			label.color = C_TEXT_DIM;
 			add(label);
 			labels.push(label);
-			var mult = new FlxText(bx, 24, w, 'x${row.mult}', 22);
+			var mult = new FlxText(bx, 24, w, 'x${letters.multFor(row.length)}', 22);
 			mult.alignment = CENTER;
 			mult.color = C_TEXT_DIM;
 			add(mult);

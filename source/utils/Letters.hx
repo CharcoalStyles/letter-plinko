@@ -19,6 +19,17 @@ class Letters
 
 	var data:Map<String, LetterData> = [];
 
+	/** Extra points per letter from level-ups bought this run. */
+	public var bonus:Map<String, Int> = [];
+
+	/** Level-ups bought this run for each word length (keyed by `lengthKey`). */
+	public var lengthLevels:Map<Int, Int> = [];
+
+	/** What one length level-up adds: flat points before the multiplier, and multiplier. */
+	public static inline var LEVEL_BASE = 5;
+
+	public static inline var LEVEL_MULT = 0.2;
+
 	public function new(json:String)
 	{
 		var obj:haxe.DynamicAccess<LetterData> = haxe.Json.parse(json);
@@ -31,7 +42,10 @@ class Letters
 	public function points(ch:String):Int
 	{
 		var d = data.get(ch);
-		return d == null ? 0 : d.points;
+		if (d == null)
+			return 0;
+		var b = bonus.get(ch);
+		return d.points + (b == null ? 0 : b);
 	}
 
 	/** Pick weights in `alphabet` order, with vowels multiplied by `vowelBoost`. */
@@ -50,6 +64,24 @@ class Letters
 			return Rules.SCORE_RAMP[Rules.SCORE_RAMP.length - 1];
 		return Rules.SCORE_RAMP[n];
 	}
+
+	/** The length row a word of `n` letters scores in (the last row is "or longer"). */
+	public static function lengthKey(n:Int):Int
+		return n >= Rules.SCORE_RAMP.length - 1 ? Rules.SCORE_RAMP.length - 1 : n;
+
+	public function lengthLevel(n:Int):Int
+	{
+		var l = lengthLevels.get(lengthKey(n));
+		return l == null ? 0 : l;
+	}
+
+	/** The length multiplier with this run's level-ups. */
+	public function multFor(n:Int):Float
+		return Math.round((lengthMultiplier(n) + lengthLevel(n) * LEVEL_MULT) * 100) / 100;
+
+	/** Flat points a word of `n` letters gets before the multiplier, from level-ups. */
+	public function baseFor(n:Int):Int
+		return n < Rules.MIN_WORD_LENGTH ? 0 : lengthLevel(n) * LEVEL_BASE;
 
 	/**
 	 * The length multipliers from the minimum word length up, as (length, multiplier) pairs, for
@@ -92,17 +124,19 @@ class Letters
 	}
 
 	/**
-	 * A word played with special tiles: letter points (with letter multipliers) times the
-	 * length multiplier times every word multiplier, rounded to the nearest point.
+	 * A word played with special tiles: letter points (with letter multipliers) plus any length
+	 * level-up base, times the length multiplier (with level-ups), times every word multiplier,
+	 * rounded to the nearest point.
 	 */
 	public function scoreWith(word:String, mods:Array<TileMods>):Int
 	{
-		return Math.floor(pointsWith(word, mods) * lengthMultiplier(word.length) * wordMultOf(mods) + 0.5);
+		var n = word.length;
+		return Math.floor((pointsWith(word, mods) + baseFor(n)) * multFor(n) * wordMultOf(mods) + 0.5);
 	}
 
 	/** A word scores its letter points times its length multiplier, rounded to the nearest point. */
 	public function score(word:String):Int
 	{
-		return Math.floor(pointsOf(word) * lengthMultiplier(word.length) + 0.5);
+		return scoreWith(word, null);
 	}
 }

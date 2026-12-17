@@ -37,6 +37,22 @@ class RunTest
 			r.nextStage(10);
 		check(r.stage == 6 && r.endless && r.total == 50, "endless after five stages");
 
+		var r2 = new Run();
+		r2.coins = 100;
+		check(r2.buyLetters({letters: "aeiou", price: 12}) && r2.letterBonus.get("e") == 1 && r2.coins == 88, "vowel level-up");
+		check(r2.buyLength(5) && r2.lengthLevel(5) == 1, "length level-up");
+		var item = utils.Items.CONSUMABLES[0];
+		check(r2.buyConsumable(item) && r2.buyConsumable(item) && !r2.buyConsumable(item), "consumables stop at the slot limit");
+
+		var letters = new utils.Letters(sys.io.File.getContent("assets/data/letters.json"));
+		letters.bonus = r2.letterBonus;
+		letters.lengthLevels = r2.lengthLevels;
+		// cat: c3 a2 t1 = 6, no level for 3 letters
+		check(letters.score("cat") == 6, "letter level-ups add points");
+		// plane: p3 l1 a2 n1 e2 = 9, +5 base, x(1.6+0.2)
+		check(letters.score("plane") == Math.floor((9 + 5) * 1.8 + 0.5), "length level-up adds base and mult");
+		check(letters.multFor(9) == letters.multFor(8), "long words share the last row");
+
 		Sys.println('Run: $fails failures');
 		return fails;
 	}

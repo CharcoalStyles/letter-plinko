@@ -20,12 +20,13 @@ A normal HaxeFlixel project: states, substates and entities, with Nape (through 
 
 - `source/states/PlayState.hx`: the game. A round starts in the collect phase: drag on the board to aim, fine-tune with the < > buttons, press FIRE. The first touch of each peg adds its letter to the rack; touched pegs fade out and are destroyed after the shot. After the last shot (or DONE) it opens the word phase.
 - `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters in any order (the word is in tap order), SUBMIT, SHUFFLE, FINISH. Shows the score breakdown and the length bonus ladder.
-- `source/states/ShopState.hx`: between stages. Pays out the stage-clear coins, then sells three special pegs (different each visit) and board upgrades (+4 pegs, +1 shot, +1 round).
+- `source/states/ShopState.hx`: between stages. Pays out the stage-clear coins, then sells three special pegs, letter and length level-ups, consumables (all different each visit) and board upgrades (+4 pegs, +1 shot, +1 round).
 - `source/states/subStates/RoundSummarySubState.hx`: the round's words and score.
 - `source/states/subStates/HowToPlaySubState.hx`: rules and scoring, shown on the first game and from the menus.
 - `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `Rack` (the collected letters, a `FlxTypedGroup` of `LetterTile`s), `LengthLadder` (the length bonus table) and `BigButton` (a finger-sized `FlxButton`).
 - `source/utils/Run.hx`: the run: stage targets (and the endless ramp), coins and their payouts, upgrades and prices. Plain Haxe, unit tested.
 - `source/utils/Specials.hx`: the special pegs (letter and word multipliers, gold, extra ball, bomb, bumper): names, prices, shop weights, colours and how their tiles score.
+- `source/utils/Items.hx`: consumables (used from buttons by the pause button while aiming) and the letter and length level-up offers. Level-ups are applied through `Letters.bonus` and `Letters.lengthLevels`.
 - `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).
 - `source/utils/Letters.hx` and `assets/data/letters.json`: letter points, pick weights and word scoring.
 - `source/utils/Sfx.hx`: sound effects. `source/utils/Bests.hx`: best score, best word and the first-launch flag, in an `FlxSave`.

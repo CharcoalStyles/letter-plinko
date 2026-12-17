@@ -104,7 +104,7 @@ class WordSubState extends FlxSubState
 		lengthLabel.alignment = CENTER;
 		lengthLabel.color = PlayState.C_DIM;
 		add(lengthLabel);
-		add(ladder = new LengthLadder(x + 16, y + 414, w - 32));
+		add(ladder = new LengthLadder(x + 16, y + 414, w - 32, letters));
 
 		totalText = new FlxText(x, y + h - 60, w, "", 30);
 		totalText.alignment = CENTER;
@@ -171,6 +171,11 @@ class WordSubState extends FlxSubState
 		}
 		var mods = rack.selectedMods();
 		var score = letters.scoreWith(word, mods);
+		if (play.echo)
+		{
+			score *= 2;
+			play.echo = false;
+		}
 		var gold = Specials.goldCoins([for (m in mods) if (m.gold) m].length, score);
 		goldCoins += gold;
 		roundWords.push({word: word, score: score});
@@ -299,9 +304,11 @@ class WordSubState extends FlxSubState
 		else
 		{
 			wordText.color = C_OK;
-			multText.text = '$sum x${Letters.lengthMultiplier(word.length)} length bonus'
+			var base = letters.baseFor(word.length);
+			multText.text = (base > 0 ? '($sum + $base) x' : '$sum x') + '${letters.multFor(word.length)} length bonus'
 				+ (wordMult != 1 ? ' x${Math.round(wordMult * 100) / 100} word' : "")
-				+ ' = ${letters.scoreWith(word, mods)}';
+				+ (play.echo ? " x2 echo" : "")
+				+ ' = ${letters.scoreWith(word, mods) * (play.echo ? 2 : 1)}';
 			multText.color = C_OK;
 		}
 	}

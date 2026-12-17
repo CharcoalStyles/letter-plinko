@@ -1,5 +1,6 @@
 package utils;
 
+import utils.Items;
 import utils.Specials;
 
 /** What a board upgrade in the shop does. */
@@ -53,6 +54,17 @@ class Run
 
 	/** Special pegs bought. Each round they replace that many ordinary pegs on the board. */
 	public var pool(default, null):Array<PegKind> = [];
+
+	/** Extra points per letter, from letter level-ups. */
+	public var letterBonus(default, null):Map<String, Int> = [];
+
+	/** Level-ups per word length row (see `Letters.lengthKey`). */
+	public var lengthLevels(default, null):Map<Int, Int> = [];
+
+	/** Consumables held, up to `slots`. */
+	public var consumables(default, null):Array<Consumable> = [];
+
+	public var slots = Items.CONSUMABLE_SLOTS;
 
 	/** Score from every stage so far, for the best-run record. */
 	public var total = 0;
@@ -126,6 +138,44 @@ class Run
 			return false;
 		coins -= s.price;
 		pool.push(s.kind);
+		return true;
+	}
+
+	/** Buys a letter level-up: each of its letters scores 1 more point. True if bought. */
+	public function buyLetters(o:LetterOffer):Bool
+	{
+		if (coins < o.price)
+			return false;
+		coins -= o.price;
+		for (i in 0...o.letters.length)
+		{
+			var ch = o.letters.charAt(i);
+			letterBonus.set(ch, (letterBonus.exists(ch) ? letterBonus.get(ch) : 0) + 1);
+		}
+		return true;
+	}
+
+	public function lengthLevel(key:Int):Int
+		return lengthLevels.exists(key) ? lengthLevels.get(key) : 0;
+
+	/** Buys a level for the word length row `key`. True if bought. */
+	public function buyLength(key:Int):Bool
+	{
+		var p = Items.lengthPrice(lengthLevel(key));
+		if (coins < p)
+			return false;
+		coins -= p;
+		lengthLevels.set(key, lengthLevel(key) + 1);
+		return true;
+	}
+
+	/** Buys a consumable if there's a free slot. True if bought. */
+	public function buyConsumable(c:ConsumableInfo):Bool
+	{
+		if (coins < c.price || consumables.length >= slots)
+			return false;
+		coins -= c.price;
+		consumables.push(c.kind);
 		return true;
 	}
 

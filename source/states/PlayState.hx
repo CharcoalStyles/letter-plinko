@@ -36,6 +36,7 @@ import utils.Bests;
 import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
+import utils.Items;
 import utils.Run;
 import utils.Specials;
 import utils.Sfx;
@@ -101,6 +102,14 @@ class PlayState extends FlxState
 
 	public var pauseButton(default, null):BigButton;
 
+	/** Consumable buttons, left of the pause button. */
+	var itemButtons:FlxTypedGroup<BigButton>;
+
+	static inline var ITEM_STEP = 52.0;
+
+	/** An Echo was used: the next word this round scores double. */
+	public var echo = false;
+
 	var score = 0;
 	var round = 1;
 	var shotsLeft = 0;
@@ -126,6 +135,8 @@ class PlayState extends FlxState
 		if (globalState.run == null)
 			globalState.run = new Run();
 		run = globalState.run;
+		letters.bonus = run.letterBonus;
+		letters.lengthLevels = run.lengthLevels;
 
 		// FlxNapeSpace.init() adds a new stepping plugin every time it's called, and each one
 		// steps the same space. Drop the last game's so there is only ever one.
@@ -158,9 +169,10 @@ class PlayState extends FlxState
 		var rackY = BOARD_Y + BOARD_H + 14;
 		add(rack = new Rack(BOARD_X + 2, rackY + 1, letters));
 
-		hud = new FlxText(BOARD_X, 6, BOARD_W - 60, "", 18);
+		hud = new FlxText(BOARD_X, 6, BOARD_W - 60 - Items.CONSUMABLE_SLOTS * ITEM_STEP, "", 18);
 		add(hud);
 		add(pauseButton = new BigButton(BOARD_X + BOARD_W - 48, 8, 48, 40, "II", openPause, 20));
+		add(itemButtons = new FlxTypedGroup<BigButton>());
 		status = new FlxText(BOARD_X, 52, BOARD_W, "", 16);
 		status.color = C_DIM;
 		add(status);
@@ -222,6 +234,7 @@ class PlayState extends FlxState
 		}
 
 		shotsLeft = run.shots;
+		echo = false;
 		setState(Aim);
 	}
 
@@ -234,6 +247,7 @@ class PlayState extends FlxState
 		for (b in [leftButton, fireButton, rightButton])
 			b.enabled = s == Aim;
 		doneButton.enabled = s == Aim && rack.tiles.length >= Rules.MIN_WORD_LENGTH;
+		refreshItems();
 		if (s != Aim)
 			aimGuide.hide();
 		status.text = switch (s)
@@ -329,6 +343,69 @@ class PlayState extends FlxState
 			aimGuide.show(CANNON_X, CANNON_Y, aim);
 		}
 		cannon.angle = -aim * 180 / Math.PI;
+	}
+
+	/** One button per consumable held, usable while aiming. */
+	function refreshItems()
+	{
+		for (b in itemButtons)
+			b.destroy();
+		itemButtons.clear();
+		for (i in 0...run.consumables.length)
+		{
+			var c = run.consumables[i];
+			var info = Items.consumable(c);
+			var b = new BigButton(pauseButton.x - (run.consumables.length - i) * ITEM_STEP, 8, ITEM_STEP - 6, 40, info.tag, () -> useItem(i), 16);
+			b.makeGraphic(Std.int(ITEM_STEP - 6), 40, 0xff6a4fa0);
+			b.enabled = currentState == Aim;
+			itemButtons.add(b);
+		}
+	}
+
+	/** Use the `i`th consumable held. */
+	function useItem(i:Int)
+	{
+		if (currentState != Aim || i >= run.consumables.length)
+			return;
+		var c = run.consumables.splice(i, 1)[0];
+		var info = Items.consumable(c);
+		switch (c)
+		{
+			case Charm:
+				convertPegs(LetterMult(2));
+			case Midas:
+				convertPegs(Gold);
+			case Spare:
+				shotsLeft++;
+			case Reroll:
+				var weights = letters.weights(Rules.VOWEL_BOOST);
+				for (p in pegs)
+					if (p != null && !p.spent && p.kind != Bumper)
+					{
+						var ch = letters.alphabet[FlxG.random.weightedPick(weights)];
+						p.redraw(ch, letters.points(ch), p.kind);
+						popPeg(p);
+					}
+			case Echo:
+				echo = true;
+		}
+		Sfx.play("word", 0.6);
+		status.text = '${info.name}: ${info.about}';
+		guideAim = Math.NaN;
+		updateHud();
+		refreshItems();
+	}
+
+	/** Turn up to 3 random plain pegs into `kind`. */
+	function convertPegs(kind:PegKind)
+	{
+		var plain = [for (p in pegs) if (p != null && !p.spent && p.kind == Normal) p];
+		FlxG.random.shuffle(plain);
+		for (p in plain.slice(0, 3))
+		{
+			p.redraw(p.letter, letters.points(p.letter), kind);
+			popPeg(p);
+		}
 	}
 
 	/** Nudges a held button has made after `t` seconds (not counting the first tap). */
