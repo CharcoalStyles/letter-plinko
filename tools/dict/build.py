@@ -2,17 +2,16 @@
 """Build the game dictionary (assets/data/words.txt) from SCOWL.
 
 Usage:
-    python3 tools/dict/build.py [--scowl PATH_TO_TARBALL] [--level 55]
+    python3 tools/dict/build.py [--scowl PATH_TO_TARBALL] [--level 80]
 
 With no --scowl, downloads the pinned SCOWL release and checks its SHA-256.
 Only uses the Python standard library.
 
 What it keeps:
   * SCOWL "words" lists for english + american + british + australian
-    spellings, at size levels <= LEVEL (default 55; 50 and below is the
-    "medium" spell-checker size, 60 is "large"). Level 55 adds mostly modern
-    and variant-spelling words (hotline, courgette, blokes) without the
-    technical vocabulary that starts at 60.
+    spellings, at size levels <= LEVEL (default 80). That's a big list
+    (about 250k words) with plenty of obscure and technical words, on purpose:
+    if a player can spell it from their rack, they've earned it.
   * Lowercase a-z only, 3+ letters. That drops proper nouns (SCOWL
     capitalises them), possessives, abbreviations and accented words.
   * Plus the everyday capitalised words in tools/dict/allowlist-capitalised.txt
@@ -20,7 +19,10 @@ What it keeps:
 What it removes:
   * SCOWL's own taboo lists: misc/offensive.1, misc/offensive.2,
     misc/profane.1 (slurs and strong swearing).
-  * tools/dict/blocklist-extra.txt (more slurs and crude words, see there).
+  * tools/dict/blocklist-extra.txt (more slurs, ableist and adult words; exact
+    words, prefix stems and substrings, see there).
+  * tools/dict/blocklist-ldnoobw.txt (the LDNOOBW bad-words list, CC BY 4.0).
+  * Except tools/dict/blocklist-exceptions.txt (everyday words those catch).
 
 Output format (front-coded, sorted, UTF-8/ASCII, "\n" line ends):
   line 1:  "#letter-plinko-words 1 <count>"
@@ -68,16 +70,29 @@ def read_member(tar, m):
 
 
 def load_blocklist(path):
-    exact, stems = set(), []
+    """exact words, prefix stems ("slut*") and substrings ("*fuck*")."""
+    exact, stems, subs = set(), [], []
     for line in open(path, encoding="utf-8"):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        if line.endswith("*"):
+        if line.startswith("*") and line.endswith("*"):
+            subs.append(line[1:-1])
+        elif line.endswith("*"):
             stems.append(line[:-1])
         else:
             exact.add(line)
-    return exact, stems
+    return exact, stems, subs
+
+
+def load_ldnoobw(path):
+    """Single-word entries of the vendored LDNOOBW list, plus their -s plurals."""
+    out = set()
+    for line in open(path, encoding="utf-8"):
+        w = line.strip().lower()
+        if w and not w.startswith("#") and WORD_RE.match(w):
+            out.update((w, w + "s"))
+    return out
 
 
 def load_allowlist(path):
@@ -100,7 +115,7 @@ def front_code(words):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scowl", help="path to scowl-%s.tar.gz (skips download)" % SCOWL_VERSION)
-    ap.add_argument("--level", type=int, default=55)
+    ap.add_argument("--level", type=int, default=80)
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
 
@@ -124,8 +139,11 @@ def main():
     allow = load_allowlist(os.path.join(HERE, "allowlist-capitalised.txt"))
     caps = {w.lower() for w in words | upper if w[:1].isupper() and w.lower() in allow}
     kept |= caps
-    exact, stems = load_blocklist(os.path.join(HERE, "blocklist-extra.txt"))
-    blocked = {w for w in kept if w in taboo or w in exact or any(w.startswith(s) for s in stems)}
+    exact, stems, subs = load_blocklist(os.path.join(HERE, "blocklist-extra.txt"))
+    exact |= load_ldnoobw(os.path.join(HERE, "blocklist-ldnoobw.txt"))
+    allowed = set(load_allowlist(os.path.join(HERE, "blocklist-exceptions.txt")))
+    blocked = {w for w in kept if w not in allowed and (w in taboo or w in exact or any(w.startswith(s) for s in stems)
+                                                         or any(x in w for x in subs))}
     final = sorted(kept - blocked)
 
     lines = [f"#letter-plinko-words 1 {len(final)}"] + front_code(final)

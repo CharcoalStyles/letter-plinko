@@ -26,33 +26,41 @@ at a size level instead of hand-pruning.
 
 ## What is in it
 
-69,742 words. Built by `tools/dict/build.py`:
+250,736 words. Built by `tools/dict/build.py`:
 
-1. SCOWL `final/{english,american,british,australian}-words.N` for N <= **55**. Levels up to 50 are
-   SCOWL's "medium" spell-checker size. 55 adds mostly modern words and variant spellings
-   (courgette, blokes, asymptomatic, gatekeeper). 60 is where technical vocabulary starts
-   (fontanelle, depolarizes, megagrammes), so we stop before it. Both US and UK/AU spellings are
-   accepted (color and colour).
+1. SCOWL `final/{english,american,british,australian}-words.N` for N <= **80**. This used to be
+   55 (a normal spell-checker plus modern words), but players kept hitting real words that only
+   appear higher up (dirts is at 80), and obscure or technical words are fine here: if a player
+   can spell it from their rack, they've earned it. 80 is about 250k words. Both US and UK/AU
+   spellings are accepted (color and colour).
 2. Keep only lowercase `a-z`, 3+ letters. That drops proper nouns (SCOWL capitalises them),
    possessives, contractions, abbreviations and accented words.
-   Then add back the everyday capitalised words in `tools/dict/allowlist-capitalised.txt` (days,
-   months, holidays like Halloween and Christmas, nationalities and languages, planets, zodiac signs), taken from SCOWL's `-upper` lists at the same
-   level and lowercased. 445 words today, in four groups: days and months, holidays, nationalities and languages, planets and zodiac signs.
-3. Remove SCOWL's own taboo lists (`misc/offensive.1`, `misc/offensive.2`, `misc/profane.1`) and
-   our `tools/dict/blocklist-extra.txt` (more slurs plus crude words, aimed at an all-ages store
-   rating). 209 words are removed. The extra list deliberately also drops a few words with an
-   innocent meaning (chink, dyke, faggot, shag) because the game shows the word big with no
-   context. Edit that file and rebuild to change the policy.
+   Then add back the everyday capitalised words in `tools/dict/allowlist-capitalised.txt`, taken
+   from SCOWL's `-upper` lists at the same level and lowercased: days and months, holidays
+   (Halloween, Christmas), nationalities, peoples and languages, planets and zodiac signs.
+3. Remove offensive and adult words, aimed at an all-ages store rating:
+   - SCOWL's own taboo lists (`misc/offensive.1`, `misc/offensive.2`, `misc/profane.1`).
+   - `tools/dict/blocklist-extra.txt`: racial, ethnic, religious, homophobic and ableist slurs and
+     adult words. Entries can be exact words, prefix stems (`slut*`) or substrings (`*fuck*`), so
+     the compound and variant forms at level 80 are caught too.
+   - `tools/dict/blocklist-ldnoobw.txt`: the single words from the
+     [LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words)
+     English list (CC BY 4.0, attribution in the file), plus their -s plurals.
+   - Except `tools/dict/blocklist-exceptions.txt`: everyday words those rules catch by accident
+     (wristwatch has "twat" in it, pussycat, retardant, escort, scat, suck).
+   About 800 words are removed. A few words with an innocent meaning are dropped anyway (chink,
+   dyke, shag, niggard) because the game shows the word big with no context. Edit those files
+   and rebuild to change the policy.
 
 Counts by level, for reference (lowercase a-z, 3+ letters, before blocklist): 35: 40k, 40: 45k,
-50: 64k, **55: 70k**, 60: 80k, 70: 116k. Rebuild with `--level` to try another size.
+50: 64k, 55: 70k, 60: 80k, 70: 116k, **80: 251k**. Rebuild with `--level` to try another size.
 
 ## Format and load cost
 
 Front-coded sorted list, ASCII:
 
 ```
-#letter-plinko-words 1 69742
+#letter-plinko-words 1 250736
 0aah
 2rdvark
 8s
@@ -62,9 +70,10 @@ Front-coded sorted list, ASCII:
 Each line after the header is one digit (letters shared with the previous word, 0 to 9) then the
 rest of the word, so `0aah`, `2rdvark`, `8s` decode to aah, aardvark, aardvarks.
 
-- 311 KB on disk (a plain list would be 654 KB), 102 KB gzipped.
-- Decoding plus building the lookup set takes about 50 ms in node. The Haxe `--interp` test takes
-  ~130 ms, and compiled targets will be faster. Load it once at boot.
+- 1.2 MB on disk (a plain list would be 2.6 MB), about 390 KB gzipped.
+- The Haxe `--interp` test decodes it in about 450 ms; compiled targets are faster. Load it once
+  at boot. The decoder walks the text line by line, because `split` on the whole file overflows
+  the stack on Haxe's eval.
 
 Code:
 - Game: `source/words/WordList.hx`. `WordList.load()` reads the asset through OpenFL,

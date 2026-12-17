@@ -4,8 +4,10 @@
 #
 # One word per line, lowercase. Lines starting with # are comments.
 # A trailing * blocks every word that starts with that stem (e.g. "slut*"
-# blocks slut, sluts, slutty). Without *, only that exact word is blocked,
-# so list plurals and other forms explicitly.
+# blocks slut, sluts, slutty). A * at both ends blocks every word containing it
+# (e.g. "*fuck*" also blocks clusterfuck). Without *, only that exact word is
+# blocked, so list plurals and other forms explicitly. Innocent words caught by
+# these go in blocklist-exceptions.txt.
 #
 # Rule of thumb: if a player could spell it and a parent, teacher or store
 # reviewer would wince at the score pop-up, it goes here. Some of these also
@@ -137,3 +139,113 @@ fart
 farts
 farted
 farting
+
+# Added when the dictionary moved to SCOWL level 80, which has many compound and
+# variant forms that exact entries miss.
+
+# Anywhere in a word
+*fuck*
+*cunt*
+nigger*
+nigga*
+niggard*
+*shit*
+*faggot*
+*whore*
+*jizz*
+*dildo*
+*pussy*
+*bitch*
+*retard*
+*spastic*
+*dyke*
+*slut*
+*porn*
+
+# More racial and ethnic slurs
+coon
+coons
+coonass*
+jigaboo*
+jiggaboo*
+wog
+wogs
+golliwog*
+abo
+abos
+boong*
+lubra*
+polack*
+bohunk*
+kaffir*
+kafir*
+injun
+injuns
+chinaman
+chinamen
+zipperhead*
+jewed
+jewing
+gyp
+gyps
+gypped
+gypping
+slanteye*
+
+# More ableist slurs
+midget*
+cretin*
+imbecil*
+moron*
+crip
+crips
+gimp*
+
+# More adult words
+orgasm*
+orgy
+orgies
+erotic*
+nympho*
+fellat*
+cunnil*
+anilingus*
+masturbat*
+sodom*
+gangbang*
+poontang*
+quim
+quims
+tushy
+butthole*
+butthead*
+apeshit
+bulldyke*
+coproph*
+zoophil*
+tribadism*
+chinkie*
+chinky
+shylock*
+halfbreed*
+pickaninn*
+piccaninn*
+greaseball*
+ginzo*
+sheeny
+sheenies
+whitey
+whiteys
+mulatto*
+quadroon*
+octoroon*
+schizo
+schizos
+minge
+minges
+nookie*
+nooky
+sexpot*
+tittie
+foreplay*
+heinie*
