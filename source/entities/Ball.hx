@@ -43,6 +43,26 @@ class Ball extends FlxNapeSprite
 		return b;
 	}
 
+	/** Seconds since the stuck check last looked, and where the ball was then. */
+	public var stuckTimer = 0.0;
+
+	public var stuckX = 0.0;
+	public var stuckY = 0.0;
+
+	/** Launch from (x, y) with velocity (vx, vy). Used for split balls. */
+	public function launch(x:Float, y:Float, vx:Float, vy:Float)
+	{
+		revive();
+		centerOffsets(false);
+		body = makeBody(x, y, 0);
+		body.velocity.setxy(vx, vy);
+		body.space = FlxNapeSpace.space;
+		stuckTimer = 0;
+		stuckX = x;
+		stuckY = y;
+		updatePhysObjects();
+	}
+
 	/** Launch from (x, y); `angle` is in radians, 0 is straight down, positive is to the right. */
 	public function fire(x:Float, y:Float, angle:Float)
 	{
@@ -50,6 +70,9 @@ class Ball extends FlxNapeSprite
 		centerOffsets(false);
 		body = makeBody(x, y, angle);
 		body.space = FlxNapeSpace.space;
+		stuckTimer = 0;
+		stuckX = x;
+		stuckY = y;
 		updatePhysObjects();
 	}
 

@@ -25,7 +25,7 @@ A normal HaxeFlixel project: states, substates and entities, with Nape (through 
 - `source/states/subStates/HowToPlaySubState.hx`: rules and scoring, shown on the first game and from the menus.
 - `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `Rack` (the collected letters, a `FlxTypedGroup` of `LetterTile`s), `LengthLadder` (the length bonus table) and `BigButton` (a finger-sized `FlxButton`).
 - `source/utils/Run.hx`: the run: stage targets (and the endless ramp), coins and their payouts, upgrades and prices. Plain Haxe, unit tested.
-- `source/utils/Specials.hx`: the special pegs (letter and word multipliers, gold, extra ball, bomb, bumper): names, prices, shop weights, colours and how their tiles score.
+- `source/utils/Specials.hx`: the special pegs (letter and word multipliers, gold, extra ball, bomb, bumper, multiball): names, prices, shop weights, colours and how their tiles score.
 - `source/utils/Items.hx`: consumables (used from buttons by the pause button while aiming) and the letter and length level-up offers. Level-ups are applied through `Letters.bonus` and `Letters.lengthLevels`.
 - `source/utils/Relics.hx`: the ten relics (passive, run-long). The shop offers one a visit. Scoring relics are applied in `WordSubState.scoreSelected`, the rest where they act (`PlayState`, `ShopState`, `Run.buyRelic`).
 - `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).

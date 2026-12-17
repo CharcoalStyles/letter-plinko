@@ -22,6 +22,9 @@ enum PegKind
 
 	/** No letter: a big, extra-bouncy peg for steering shots. */
 	Bumper;
+
+	/** Hitting it splits off a second ball. */
+	Split;
 }
 
 /** What a collected tile carries from its peg into the word phase. */
@@ -71,6 +74,7 @@ class Specials
 		{kind: ExtraBall, name: "EXTRA BALL", about: "Hit it for one more shot this round.", price: 20, weight: 1.5},
 		{kind: Bomb, name: "BOMB", about: "Also collects the pegs around it.", price: 12, weight: 5},
 		{kind: Bumper, name: "BUMPER", about: "No letter. A big, extra-bouncy peg to steer with.", price: 5, weight: 5},
+		{kind: Split, name: "MULTIBALL", about: "Hit it to split off a second ball.", price: 14, weight: 4},
 	];
 
 	public static function info(kind:PegKind):SpecialInfo
@@ -93,6 +97,7 @@ class Specials
 			case ExtraBall: 0xff8be07a;
 			case Bomb: 0xffff8040;
 			case Bumper: 0xff9aa4b8;
+			case Split: 0xffe070e0;
 		}
 	}
 
@@ -106,6 +111,7 @@ class Specials
 			case Gold: "$";
 			case ExtraBall: "+1";
 			case Bomb: "*";
+			case Split: "2B";
 			default: "";
 		}
 	}

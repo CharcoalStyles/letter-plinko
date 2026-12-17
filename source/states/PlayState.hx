@@ -78,7 +78,13 @@ class PlayState extends FlxState
 	var currentState:Play_State;
 
 	var pegs:FlxTypedGroup<Peg>;
+	/** The main ball. Split pegs add more to `balls`; a shot ends when every ball is gone. */
 	var ball:Ball;
+
+	var balls:FlxTypedGroup<Ball>;
+
+	/** Split pegs hit during the physics step; their balls are launched in `update`. */
+	var splits:Array<{x:Float, y:Float, vx:Float, vy:Float}> = [];
 	var cannon:FlxSprite;
 	var aimGuide:AimGuide;
 
@@ -126,8 +132,6 @@ class PlayState extends FlxState
 	var nudgeHeld = 0.0;
 
 	var flightTime = 0.0;
-	var stuckTimer = 0.0;
-	var stuckFrom = FlxPoint.get();
 
 	override public function create()
 	{
@@ -171,7 +175,8 @@ class PlayState extends FlxState
 		ball = new Ball();
 		add(trail = new FlxTrail(ball, null, 10, 2, 0.35, 0.035));
 		trail.visible = false;
-		add(ball);
+		add(balls = new FlxTypedGroup<Ball>());
+		balls.add(ball);
 
 		var rackY = BOARD_Y + BOARD_H + 14;
 		add(rack = new Rack(BOARD_X + 2, rackY + 1, letters));
@@ -454,8 +459,8 @@ class PlayState extends FlxState
 		Sfx.play("fire", 0.6);
 		cannon.scale.set(1.25, 1.25);
 		FlxTween.tween(cannon.scale, {x: 1, y: 1}, 0.2, {ease: FlxEase.quadOut});
-		flightTime = stuckTimer = 0;
-		stuckFrom.set(CANNON_X, CANNON_Y);
+		flightTime = 0;
+		splits = [];
 		setState(Flying);
 	}
 
@@ -493,6 +498,15 @@ class PlayState extends FlxState
 				shotsLeft++;
 				status.text = "Extra ball!";
 				updateHud();
+			case Split:
+				// can't add bodies mid-step, so launch it in update
+				splits.push({
+					x: peg.body.position.x,
+					y: peg.body.position.y - Rules.PEG_RADIUS - Ball.radius - 2,
+					vx: FlxG.random.sign() * FlxG.random.float(150, 300) * Rules.TIME_SCALE,
+					vy: -FlxG.random.float(150, 300) * Rules.TIME_SCALE
+				});
+				status.text = "Multiball!";
 			case Bomb:
 				// collect everything in range (bombs in range go off too)
 				FlxG.camera.shake(0.008, 0.15);
@@ -525,25 +539,49 @@ class PlayState extends FlxState
 
 	function updateFlight(elapsed:Float)
 	{
-		var at = ball.body.position;
 		flightTime += elapsed;
-		stuckTimer += elapsed;
-		// kick the ball if it has balanced on a peg
-		if (stuckTimer > 1)
+		for (sp in splits)
 		{
-			if (FlxMath.distanceToPoint(ball, stuckFrom) < 6)
-				ball.body.velocity.setxy(ball.body.velocity.x + FlxG.random.sign() * 90, ball.body.velocity.y - 60);
-			stuckFrom.set(at.x, at.y);
-			stuckTimer = 0;
+			var b = balls.recycle(Ball, () -> new Ball());
+			b.launch(sp.x, sp.y, sp.vx, sp.vy);
 		}
-		if (at.y > BOARD_Y + BOARD_H + Rules.BALL_RADIUS || at.y < BOARD_Y - 200 || flightTime > 25)
+		splits = [];
+
+		var flying = 0;
+		for (b in balls)
+		{
+			if (b == null || !b.alive || b.body == null)
+				continue;
+			var at = b.body.position;
+			// kick a ball if it has balanced on a peg
+			b.stuckTimer += elapsed;
+			if (b.stuckTimer > 1)
+			{
+				if (Math.abs(at.x - b.stuckX) + Math.abs(at.y - b.stuckY) < 6)
+					b.body.velocity.setxy(b.body.velocity.x + FlxG.random.sign() * 90, b.body.velocity.y - 60);
+				b.stuckX = at.x;
+				b.stuckY = at.y;
+				b.stuckTimer = 0;
+			}
+			if (at.y > BOARD_Y + BOARD_H + Ball.radius || at.y < BOARD_Y - 200 || flightTime > 25)
+			{
+				if (b == ball)
+					trail.visible = false;
+				b.kill();
+			}
+			else
+				flying++;
+		}
+		if (flying == 0)
 			endShot();
 	}
 
 	/** The ball has left the board: clear the touched pegs and go on to the next shot or the word phase. */
 	function endShot()
 	{
-		ball.kill();
+		for (b in balls)
+			if (b.alive)
+				b.kill();
 		trail.visible = false;
 		removeSpentPegs(false);
 		shotsLeft--;
@@ -631,7 +669,6 @@ class PlayState extends FlxState
 
 	override public function destroy()
 	{
-		stuckFrom.put();
 		super.destroy();
 	}
 }
