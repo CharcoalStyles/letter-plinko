@@ -1,4 +1,4 @@
-#letter-plinko-words 1 69366
+#letter-plinko-words 1 69742
 0aah
 2rdvark
 8s
@@ -1087,6 +1087,8 @@
 3ul
 2raid
 3esh
+3ican
+7s
 2t
 3er
 5birth
@@ -1376,8 +1378,12 @@
 8s
 5s
 3s
+4kan
+7s
 2b
 3acore
+8s
+4nian
 8s
 4tross
 9es
@@ -1424,6 +1430,8 @@
 7ic
 9ally
 7s
+4rian
+8s
 3orithm
 9ic
 9s
@@ -1746,8 +1754,11 @@
 5s
 4ities
 6y
+3rican
+8s
 3thyst
 8s
+2haric
 2iability
 5le
 6y
@@ -2031,11 +2042,14 @@
 9s
 8ing
 5ng
-4ophile
+4o
+5phile
 9es
 7one
 9es
-3ora
+3olan
+7s
+4ra
 6s
 4stura
 3rier
@@ -2363,6 +2377,7 @@
 1orta
 5s
 1pace
+4he
 3rt
 5heid
 5ment
@@ -2654,6 +2669,7 @@
 8ing
 4rium
 8s
+7s
 4s
 4tic
 7ally
@@ -2667,12 +2683,18 @@
 3ifer
 7s
 4line
-1rabesque
+1rab
+4esque
 9s
+4ian
+7s
+5c
 4le
+4s
 3chnid
 8s
 6ophobia
+3maic
 2biter
 7s
 5rage
@@ -2780,7 +2802,10 @@
 3na
 5s
 3s
-2gon
+2gentine
+8ian
+9ans
+3on
 4sies
 5y
 4t
@@ -2801,6 +2826,7 @@
 4s
 3d
 4ity
+3es
 3ght
 3se
 5n
@@ -2831,6 +2857,8 @@
 3chair
 8s
 3ed
+4nian
+8s
 3ful
 6s
 3hole
@@ -3044,7 +3072,9 @@
 3tray
 7s
 3y
-2ide
+2ian
+5s
+3de
 5s
 3nine
 6ities
@@ -3521,12 +3551,18 @@
 6ious
 9sly
 9sness
+3sie
+6s
 3tere
 7ly
 7r
 7st
 6ities
 8y
+4ralian
+9ns
+5ian
+8s
 2thentic
 9ally
 9ate
@@ -3760,8 +3796,11 @@
 3s
 1zalea
 6s
+2erbaijani
 2imuth
 7s
+2tec
+5s
 2ure
 5s
 0baa
@@ -3991,6 +4030,8 @@
 3uette
 8s
 2h
+3amian
+8s
 2il
 4ed
 5y
@@ -4047,6 +4088,8 @@
 4s
 3ing
 3k
+4an
+6s
 4ed
 4ier
 6st
@@ -4118,6 +4161,7 @@
 5m
 6s
 5s
+3tic
 3uster
 8s
 6rade
@@ -4173,7 +4217,9 @@
 4ed
 5r
 4ing
-4le
+4ladeshi
+9his
+5e
 6s
 4s
 3i
@@ -4257,6 +4303,8 @@
 2r
 3b
 4acoa
+5dian
+9s
 5rian
 9s
 7c
@@ -4979,6 +5027,8 @@
 9s
 3fries
 5y
+3gian
+7s
 3ie
 5d
 5f
@@ -5096,6 +5146,7 @@
 9ces
 9t
 9tly
+3gali
 3ighted
 5n
 6ly
@@ -6273,6 +6324,8 @@
 4ro
 6s
 4s
+3ivian
+8s
 3l
 4ard
 7s
@@ -6830,6 +6883,8 @@
 6s
 4ier
 7s
+5lian
+9s
 2each
 6ed
 7s
@@ -6948,6 +7003,7 @@
 7s
 5y
 3thren
+4on
 3viaries
 7y
 5ty
@@ -7081,7 +7137,12 @@
 8st
 7ng
 6y
-3tches
+3t
+4ches
+4ish
+4on
+6s
+4s
 4tle
 7ness
 7r
@@ -7396,7 +7457,9 @@
 2lb
 4ous
 4s
-3ge
+3garian
+9s
+4e
 5d
 5s
 4ier
@@ -7623,6 +7686,7 @@
 6st
 5ness
 4y
+3mese
 3n
 4ed
 5r
@@ -8020,6 +8084,8 @@
 7s
 4co
 6es
+4fornian
+9ans
 4per
 7ed
 7ing
@@ -8096,6 +8162,8 @@
 6s
 4ium
 7s
+4odian
+9s
 4ric
 3corder
 9s
@@ -8153,7 +8221,9 @@
 4haft
 8s
 2n
-3al
+3adian
+8s
+4l
 5isation
 7e
 8d
@@ -8314,6 +8384,7 @@
 5ng
 4o
 5n
+6ese
 6ment
 9ts
 6s
@@ -8401,6 +8472,7 @@
 6ious
 9sly
 9sness
+6orn
 3s
 4icum
 8s
@@ -8571,7 +8643,9 @@
 5es
 3hop
 6s
-3ibou
+3ibbean
+9s
+5ou
 7s
 4cature
 9ed
@@ -8837,7 +8911,8 @@
 8s
 4falque
 9es
-4lepsy
+4lan
+5epsy
 7tic
 9cs
 5og
@@ -9133,6 +9208,10 @@
 6ite
 6oid
 7se
+3t
+4ic
+6s
+4s
 2ment
 6ed
 6ing
@@ -9705,7 +9784,9 @@
 7ed
 8s
 7ing
-4oot
+4okee
+8s
+5ot
 7s
 4ries
 5y
@@ -9803,6 +9884,8 @@
 9fing
 9fs
 5ren
+4ean
+7s
 4i
 5es
 4l
@@ -9837,6 +9920,7 @@
 4a
 4chilla
 9as
+4ese
 4ked
 5ing
 4less
@@ -11202,6 +11286,8 @@
 7ve
 3ogne
 7s
+4mbian
+9s
 4n
 5el
 7s
@@ -12157,6 +12243,7 @@
 9ating
 9ation
 9ations
+4olese
 4ratulate
 9ated
 9ates
@@ -13005,6 +13092,7 @@
 5er
 6st
 5ng
+5sh
 4meal
 4row
 7ed
@@ -13952,6 +14040,8 @@
 5ed
 5ing
 5s
+4tian
+8s
 3c
 4het
 7ed
@@ -14216,6 +14306,8 @@
 9graphy
 7s
 1ub
+3an
+5s
 3byhole
 9s
 3e
@@ -14575,6 +14667,8 @@
 8s
 2press
 7es
+4iot
+7s
 2st
 4ic
 5tis
@@ -14588,6 +14682,7 @@
 6t
 7s
 4s
+2ech
 0dab
 3bed
 4ing
@@ -14722,6 +14817,7 @@
 5ing
 4ruff
 4y
+3e
 3g
 4er
 6ous
@@ -14731,6 +14827,7 @@
 6d
 6s
 5ing
+3ish
 3k
 4er
 5st
@@ -18201,7 +18298,9 @@
 8ing
 8s
 5g
-5ion
+5ican
+9s
+6on
 8s
 5o
 6es
@@ -19030,7 +19129,10 @@
 5heet
 9s
 4y
-2teous
+2tch
+5man
+6en
+3eous
 3iable
 4es
 4ful
@@ -19286,6 +19388,8 @@
 5tic
 8ally
 2u
+3adorian
+9ns
 3menical
 9lly
 7sm
@@ -19467,6 +19571,8 @@
 6es
 4t
 5s
+2yptian
+8s
 1ider
 5down
 9s
@@ -20241,6 +20347,11 @@
 8ing
 8s
 6s
+3lish
+7man
+8en
+7woman
+9men
 3orge
 7d
 7ment
@@ -20779,6 +20890,7 @@
 3s
 2satz
 6es
+3e
 3twhile
 2udite
 7ly
@@ -20844,6 +20956,7 @@
 9es
 3ecial
 8ly
+4ranto
 3ied
 5s
 4onage
@@ -20894,6 +21007,8 @@
 9ns
 7or
 9s
+3onian
+8s
 3range
 8d
 8ment
@@ -20923,6 +21038,8 @@
 5al
 7ly
 5s
+4opian
+9s
 3nic
 6ally
 6ity
@@ -20981,6 +21098,8 @@
 8ally
 2reka
 3o
+4pean
+8s
 4s
 2tectic
 3hanasia
@@ -22187,7 +22306,8 @@
 6ed
 6ing
 6s
-3sighted
+3si
+5ghted
 9dness
 3ther
 6st
@@ -22746,6 +22866,8 @@
 5ine
 8s
 7g
+2jian
+6s
 2lament
 8ous
 8s
@@ -22770,6 +22892,8 @@
 8s
 4ng
 6s
+4pino
+8s
 3l
 4ed
 5r
@@ -22903,7 +23027,10 @@
 4ed
 4ing
 4s
-3ny
+3n
+4ish
+4s
+4y
 3s
 2r
 3e
@@ -23315,6 +23442,7 @@
 8ly
 5ness
 5s
+3mish
 3sh
 5ed
 6s
@@ -24418,6 +24546,10 @@
 7ing
 7s
 3nch
+6man
+7en
+6woman
+9en
 4etic
 8ally
 4zied
@@ -24940,6 +25072,8 @@
 6ry
 6s
 3s
+2el
+4ic
 2ff
 4e
 5d
@@ -25367,6 +25501,7 @@
 4ing
 3s
 2m
+3ini
 3s
 4tone
 8s
@@ -25527,6 +25662,8 @@
 9s
 4olitical
 9cs
+3rgian
+8s
 3stationary
 3thermal
 2ranium
@@ -25538,7 +25675,8 @@
 9ians
 9s
 3m
-4ane
+4an
+6e
 6ium
 4icidal
 8e
@@ -25588,7 +25726,8 @@
 6s
 2yser
 6s
-1hastlier
+1hanaian
+3stlier
 8st
 7ness
 6y
@@ -26553,6 +26692,8 @@
 6ly
 6ness
 5y
+4k
+5s
 4n
 5back
 9s
@@ -26907,6 +27048,8 @@
 5s
 6man
 7en
+3temalan
+9ns
 3va
 5s
 2bernatorial
@@ -26972,6 +27115,8 @@
 5less
 5y
 3nea
+6n
+7s
 6s
 3se
 5s
@@ -26979,6 +27124,7 @@
 6ist
 9s
 6s
+2jarati
 2lag
 5s
 3ch
@@ -27111,6 +27257,7 @@
 6s
 3s
 2y
+3anese
 3ed
 3ing
 3s
@@ -27287,6 +27434,8 @@
 8ist
 9sts
 4y
+3tian
+7s
 2j
 3j
 4es
@@ -27797,6 +27946,8 @@
 3ing
 3oc
 2w
+3aiian
+8s
 3ed
 3ing
 3k
@@ -28048,6 +28199,7 @@
 5set
 5weight
 9hts
+2brew
 2ck
 4le
 6d
@@ -28481,6 +28633,7 @@
 6ed
 6ing
 6s
+4i
 4most
 4quarter
 9ers
@@ -28488,6 +28641,7 @@
 9s
 4s
 5ight
+4ustani
 3ge
 5d
 5s
@@ -28524,6 +28678,8 @@
 3ing
 3sute
 2s
+3panic
+8s
 3s
 4ed
 5s
@@ -28816,6 +28972,8 @@
 9ls
 2ncho
 6s
+3duran
+8s
 3e
 4d
 4s
@@ -29374,7 +29532,8 @@
 4s
 3s
 3us
-2nch
+2n
+3ch
 5back
 9ed
 9s
@@ -29389,6 +29548,8 @@
 7weight
 9ights
 3g
+4arian
+9s
 4er
 6ed
 6ing
@@ -29407,6 +29568,7 @@
 6st
 4s
 4y
+3s
 3t
 4ed
 5r
@@ -29676,6 +29838,9 @@
 3cap
 6s
 3d
+3lander
+9s
+7ic
 3s
 2icle
 6s
@@ -30432,7 +30597,8 @@
 7ing
 7s
 3uilt
-2calculable
+2ca
+4lculable
 9bly
 4ndescence
 9ent
@@ -30457,6 +30623,7 @@
 8ing
 9on
 9ons
+4s
 4utious
 9sly
 3endiaries
@@ -30734,7 +30901,9 @@
 5ed
 6s
 5ing
-3icate
+3ian
+6s
+4cate
 8d
 8s
 7ing
@@ -30827,6 +30996,8 @@
 8ly
 4mitable
 9ly
+4nesian
+9ns
 4or
 6s
 3ubitable
@@ -32098,7 +32269,9 @@
 7ve
 9ly
 6s
-2undate
+2uit
+5s
+3ndate
 8d
 8s
 7ing
@@ -32274,7 +32447,11 @@
 4s
 1pecac
 6s
-1rascibility
+1ranian
+7s
+3qi
+5s
+3scibility
 7le
 8y
 3te
@@ -32286,6 +32463,10 @@
 4ium
 3s
 4es
+4h
+5man
+6en
+5woman
 2k
 3ed
 3ing
@@ -32416,6 +32597,8 @@
 7s
 6ic
 4ropic
+2raeli
+7s
 2suance
 4e
 5d
@@ -32423,7 +32606,9 @@
 4ing
 2thmus
 7es
-1talic
+1talian
+7s
+5c
 6ise
 9d
 9s
@@ -32545,6 +32730,8 @@
 4usie
 8s
 2m
+3aican
+8s
 3b
 4oree
 8s
@@ -32565,6 +32752,7 @@
 3uaries
 6y
 2pan
+5ese
 5ned
 6ing
 5s
@@ -32876,6 +33064,8 @@
 4s
 2nquil
 7s
+2rdanian
+9s
 2sh
 4ed
 5s
@@ -33063,6 +33253,7 @@
 8s
 3ta
 5s
+2piter
 2ridical
 4es
 4sdiction
@@ -33139,7 +33330,8 @@
 5ed
 5ing
 5s
-2zoo
+2zakh
+3oo
 5s
 1ebab
 5s
@@ -33184,6 +33376,8 @@
 6s
 4ing
 3s
+3yan
+6s
 2pt
 2ratin
 3b
@@ -33562,7 +33756,9 @@
 4y
 2peck
 6s
-2rma
+2rean
+6s
+3ma
 2sher
 6ed
 6ing
@@ -33580,6 +33776,8 @@
 3zu
 5s
 2mquat
+7s
+2waiti
 7s
 1vetch
 6ed
@@ -33861,6 +34059,8 @@
 7s
 3yard
 7s
+2otian
+7s
 2p
 3dog
 6s
@@ -33981,7 +34181,12 @@
 5s
 4ing
 4s
-3itude
+3in
+5a
+5o
+6s
+5s
+4tude
 8s
 7inal
 3rine
@@ -33996,6 +34201,8 @@
 7s
 7work
 9rks
+3vian
+7s
 2ud
 4able
 7y
@@ -34223,6 +34430,7 @@
 5s
 4ing
 7s
+2banese
 2ch
 4ed
 5r
@@ -34414,7 +34622,8 @@
 3t
 4il
 6s
-2onine
+2o
+3nine
 3pard
 7s
 3tard
@@ -34569,6 +34778,8 @@
 8on
 7or
 9s
+5ian
+8s
 5tarian
 9ans
 6ies
@@ -34578,7 +34789,8 @@
 3idinous
 5o
 6s
-3rarian
+3ra
+5rian
 9s
 9ship
 7es
@@ -34587,6 +34799,8 @@
 9ts
 7o
 8s
+3yan
+6s
 2ce
 4nce
 7s
@@ -34976,6 +35190,8 @@
 9hy
 5sphere
 9res
+4uanian
+9ns
 3igant
 8s
 6te
@@ -35644,7 +35860,9 @@
 4y
 2te
 4s
-2xuriance
+2xembourger
+9gers
+3uriance
 8t
 9ly
 7te
@@ -35698,6 +35916,8 @@
 5s
 3e
 4d
+5onian
+9ns
 4rate
 8d
 8s
@@ -35958,14 +36178,19 @@
 9ly
 9ness
 5y
+4gasy
 4ise
 4propism
 9sms
 4ria
 7l
 5key
+4ysian
+9s
 3content
 9ts
+3divian
+9s
 3e
 4diction
 9ons
@@ -35984,7 +36209,9 @@
 9oned
 9oning
 9ons
-3ice
+3ian
+6s
+4ce
 5ious
 9ly
 4gn
@@ -36020,6 +36247,7 @@
 3t
 4ed
 6s
+5se
 4ing
 4reat
 8ed
@@ -36247,7 +36475,10 @@
 5ing
 4script
 9ts
+3x
 3y
+2ori
+5s
 2p
 3le
 5s
@@ -36262,7 +36493,8 @@
 4ca
 6s
 4schino
-4thon
+4thi
+6on
 8er
 9rs
 8s
@@ -36692,6 +36924,8 @@
 7s
 4ng
 2y
+3an
+5s
 3be
 5s
 3day
@@ -37278,6 +37512,8 @@
 4ing
 4s
 3s
+2xican
+7s
 2zzanine
 9s
 4o
@@ -38246,6 +38482,7 @@
 3ul
 5s
 2hair
+4wk
 2i
 3eties
 5y
@@ -38479,6 +38716,7 @@
 9ly
 3tage
 7s
+4enegrin
 4h
 5lies
 6y
@@ -38594,7 +38832,9 @@
 4ing
 7s
 4s
-3occo
+3occan
+8s
+6o
 4n
 5ic
 5s
@@ -38866,7 +39106,9 @@
 3ing
 3s
 2xie
-2zzarella
+2zambican
+9ns
+3zarella
 4ie
 6s
 1uch
@@ -39316,7 +39558,9 @@
 4s
 5ake
 8s
-3ing
+3ibian
+8s
+4ng
 2na
 4s
 3nies
@@ -39479,7 +39723,8 @@
 8ly
 5lus
 8es
-2val
+2vajo
+4l
 3e
 4l
 5s
@@ -39670,12 +39915,15 @@
 3phyte
 8s
 4rene
-2phew
+2palese
+5i
+3hew
 6s
 4ritis
 3otism
 7tic
-3tunium
+3tune
+6ium
 2rd
 4ier
 6st
@@ -39842,7 +40090,9 @@
 6s
 5ing
 3s
-2ce
+2caraguan
+9ns
+3e
 4ly
 4ness
 4r
@@ -39871,7 +40121,9 @@
 3tier
 6st
 4y
-2ggard
+2gerian
+8s
+3gard
 7liness
 8y
 7s
@@ -40217,6 +40469,8 @@
 5s
 2pe
 2r
+3dic
+6s
 3m
 4al
 6cy
@@ -40234,6 +40488,7 @@
 6ly
 5tive
 4s
+3se
 3th
 5bound
 5east
@@ -40256,6 +40511,8 @@
 9ern
 9ward
 9wards
+3wegian
+9s
 2se
 4bag
 7s
@@ -42419,6 +42676,8 @@
 7s
 2jama
 6s
+2kistani
+9s
 2l
 3ace
 6s
@@ -42450,6 +42709,8 @@
 4r
 4s
 5t
+6inian
+9ans
 4tte
 7s
 3imony
@@ -42534,6 +42795,8 @@
 7s
 5he
 4ma
+6nian
+9ns
 6s
 4tella
 9s
@@ -42703,6 +42966,8 @@
 9ed
 9ing
 9s
+5uayan
+9ns
 4keet
 8s
 4legal
@@ -43901,7 +44166,9 @@
 9d
 9s
 8ing
-4iflage
+4ian
+7s
+5flage
 5mmon
 9s
 5st
@@ -43988,6 +44255,8 @@
 6d
 6s
 5ing
+4vian
+8s
 3v
 4ade
 7d
@@ -44691,6 +44960,7 @@
 8ing
 2s
 3catorial
+4es
 3tachio
 9s
 4e
@@ -45185,7 +45455,8 @@
 5ier
 7st
 5y
-3tocracies
+3to
+5cracies
 9y
 8t
 9ic
@@ -45703,6 +45974,7 @@
 7ing
 7s
 4s
+4uguese
 2se
 4d
 4r
@@ -47689,6 +47961,7 @@
 9ts
 4tive
 8ly
+3jabi
 3k
 4er
 5st
@@ -51833,6 +52106,9 @@
 7d
 7s
 6ing
+5ian
+8s
+5s
 5tic
 8ally
 8ise
@@ -52302,6 +52578,8 @@
 4s
 3set
 6s
+4ian
+7s
 3t
 4ed
 4ic
@@ -52334,6 +52612,8 @@
 3s
 3ted
 4ing
+1wandan
+7s
 1ye
 0sabbatical
 9ls
@@ -52453,6 +52733,7 @@
 3ged
 4ing
 4y
+3ittarius
 3o
 3s
 3uaro
@@ -52581,7 +52862,9 @@
 6d
 6s
 5ing
-3vage
+3vadoran
+9ns
+5ge
 7able
 7d
 7s
@@ -52603,7 +52886,8 @@
 4ness
 4s
 4y
-3osa
+3oan
+4sa
 6s
 4var
 7s
@@ -52720,6 +53004,7 @@
 3k
 3s
 4erif
+4krit
 2p
 3ience
 6t
@@ -52841,7 +53126,8 @@
 8on
 5day
 8s
-5nine
+5n
+6ine
 3yr
 5s
 2uce
@@ -52857,6 +53143,8 @@
 5ness
 6g
 4y
+3di
+5s
 3erkraut
 3na
 5ed
@@ -52930,7 +53218,9 @@
 6s
 2x
 3es
-3ophone
+3on
+5s
+4phone
 9s
 8ist
 9sts
@@ -53013,6 +53303,8 @@
 7ous
 9sly
 7s
+5inavian
+9ians
 4ned
 6r
 7s
@@ -53318,13 +53610,20 @@
 8ly
 5ing
 5s
-4pion
+4pio
+7n
 8s
-3tch
+3t
+4ch
 6ed
 7s
 6ing
 6s
+4s
+5man
+6en
+5woman
+4tish
 3undrel
 9s
 4r
@@ -54030,7 +54329,8 @@
 6s
 4ing
 4s
-3escence
+3egalese
+4scence
 8t
 3ile
 5ity
@@ -54190,6 +54490,8 @@
 5h
 6ic
 6s
+3bian
+7s
 3e
 4nade
 8d
@@ -55463,6 +55765,7 @@
 5es
 5itis
 5oidal
+2oux
 2p
 3hon
 6ed
@@ -55838,7 +56141,8 @@
 9houses
 9ing
 9s
-3ve
+3v
+4e
 5d
 5r
 6ed
@@ -55846,7 +56150,8 @@
 6s
 6y
 5s
-4ing
+4ic
+5ng
 5sh
 7ly
 3w
@@ -56097,7 +56402,11 @@
 6ed
 6ing
 6s
-3ven
+3vak
+6ian
+4en
+6ian
+9s
 6lier
 9st
 8ness
@@ -56871,7 +57180,9 @@
 6s
 5s
 4ing
-2mber
+2mali
+6s
+3ber
 6ly
 6ness
 4re
@@ -57183,8 +57494,11 @@
 7s
 6ing
 6y
-4iel
+4iard
+8s
+5el
 7s
+5sh
 4k
 5ed
 5ing
@@ -57236,6 +57550,7 @@
 6st
 5ity
 4tan
+7s
 3s
 4m
 5odic
@@ -59689,7 +60004,8 @@
 7ed
 7ing
 7s
-2dden
+2danese
+3den
 6ly
 6ness
 3s
@@ -60341,6 +60657,8 @@
 4man
 5en
 4s
+3hili
+7s
 3in
 5s
 3llow
@@ -60417,6 +60735,7 @@
 4ed
 4ing
 4s
+3zi
 2ear
 5er
 7s
@@ -60444,6 +60763,7 @@
 5y
 3de
 5s
+4ish
 3ep
 5er
 7s
@@ -60548,6 +60868,7 @@
 6s
 7t
 5ing
+4s
 3tch
 6able
 6back
@@ -60747,7 +61068,9 @@
 2philis
 7tic
 9cs
-2ringe
+2rian
+6s
+4nge
 7d
 7s
 6ing
@@ -60858,6 +61181,7 @@
 4ies
 4y
 2g
+3alog
 3ged
 4ing
 3liatelle
@@ -60897,6 +61221,7 @@
 5ed
 5ing
 5s
+3wanese
 2ke
 4away
 8s
@@ -60963,7 +61288,8 @@
 5s
 4s
 5t
-3ing
+3il
+4ng
 3oxifen
 3p
 4ed
@@ -61039,6 +61365,8 @@
 5mount
 4rum
 7s
+3zanian
+9s
 2p
 3as
 3e
@@ -61163,6 +61491,8 @@
 7s
 4y
 2t
+3ar
+5s
 3er
 5s
 3s
@@ -61197,6 +61527,7 @@
 5ing
 5s
 3pe
+3rus
 3t
 4en
 6ed
@@ -61475,6 +61806,7 @@
 4tale
 8s
 4y
+3ugu
 2mblor
 7s
 3erity
@@ -61772,7 +62104,9 @@
 6s
 3rahedron
 9ons
-2xt
+2xan
+5s
+3t
 4book
 8s
 4ed
@@ -61787,7 +62121,9 @@
 7d
 7s
 6ing
-1halami
+1hai
+4s
+3lami
 6us
 4idomide
 4lium
@@ -62230,7 +62566,9 @@
 3self
 1iara
 5s
-2bia
+2betan
+7s
+3ia
 5e
 2c
 3k
@@ -62681,6 +63019,8 @@
 5s
 4s
 3g
+4an
+6s
 4s
 4ue
 6d
@@ -63721,6 +64061,8 @@
 9es
 3ika
 6s
+3jan
+6s
 3ll
 5ed
 6y
@@ -64012,6 +64354,8 @@
 3ic
 5s
 4ng
+4sian
+8s
 3nel
 6ed
 6ing
@@ -64062,8 +64406,10 @@
 3gid
 6ity
 6ly
-3key
+3k
+4ey
 6s
+4ish
 3meric
 8s
 4oil
@@ -64335,12 +64681,16 @@
 7y
 1dder
 5s
-1gh
+1gandan
+7s
+2h
 2lier
 5st
 4ness
 3y
-1kulele
+1krainian
+9s
+2ulele
 7s
 1lcer
 5ate
@@ -65965,6 +66315,7 @@
 6s
 3ind
 1ranium
+4us
 2ban
 5e
 6ly
@@ -65983,6 +66334,7 @@
 7ing
 2chin
 6s
+2du
 2ea
 3thra
 7e
@@ -66011,6 +66363,8 @@
 7st
 9s
 6y
+2uguayan
+9s
 1sability
 4le
 3ge
@@ -66087,6 +66441,7 @@
 5r
 6s
 5s
+1zbek
 0vac
 3ancies
 6y
@@ -66423,6 +66778,8 @@
 7ing
 8on
 5eal
+4zuelan
+9ns
 3geance
 5ful
 8ly
@@ -66458,6 +66815,7 @@
 6ous
 3ue
 5s
+4s
 2racious
 6ty
 4nda
@@ -66688,6 +67046,7 @@
 2e
 3d
 3s
+3tnamese
 3w
 4ed
 5r
@@ -66715,6 +67074,8 @@
 5ous
 8ly
 4ur
+2king
+6s
 2le
 4ly
 4ness
@@ -66804,6 +67165,7 @@
 8s
 6ity
 6s
+4o
 4ule
 7s
 3ile
@@ -67825,6 +68187,8 @@
 5ed
 6s
 5ing
+5man
+6en
 3t
 4ed
 5r
@@ -69023,6 +69387,7 @@
 5ed
 6s
 5ing
+1hosa
 1mas
 1ylem
 3ophone
@@ -69062,6 +69427,8 @@
 2ng
 3k
 4ed
+5e
+6s
 4ing
 4s
 2p
@@ -69133,6 +69500,8 @@
 4ed
 4ing
 4s
+2meni
+6s
 2n
 3s
 2oman
@@ -69155,7 +69524,8 @@
 4s
 2w
 3s
-1ield
+1iddish
+2eld
 5ed
 5ing
 8s
@@ -69201,6 +69571,7 @@
 3der
 3ks
 2re
+3kshire
 2u
 3ng
 5er
@@ -69254,6 +69625,8 @@
 3k
 4s
 3s
+2mbian
+7s
 2nier
 5s
 6t
@@ -69302,6 +69675,8 @@
 2lch
 3lion
 7s
+2mbabwean
+9ns
 2nc
 4ked
 5ing
@@ -69361,6 +69736,7 @@
 3s
 1ucchini
 8s
+2lu
 1wieback
 1ydeco
 2gote

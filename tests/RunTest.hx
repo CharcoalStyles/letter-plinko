@@ -12,10 +12,10 @@ class RunTest
 				Sys.println("FAIL " + msg);
 			}
 
-		check([for (s in 1...6) Run.targetFor(s)].join(",") == "100,160,250,400,600", "the run's five targets");
-		check(Run.targetFor(6) == 1200, "first endless stage is x2");
-		check(Run.targetFor(7) == 2640, "second endless stage is x2.2");
-		check(Run.targetFor(8) == 6340, "third endless stage is x2.4, rounded to 10");
+		check([for (s in 1...6) Run.targetFor(s)].join(",") == "50,80,125,200,300", "the run's five targets");
+		check(Run.targetFor(6) == 600, "first endless stage is x2");
+		check(Run.targetFor(7) == 1320, "second endless stage is x2.2");
+		check(Run.targetFor(8) == 3170, "third endless stage is x2.4, rounded to 10");
 
 		check(Run.wordCoins("cat") == 0 && Run.wordCoins("planet") == 1 && Run.wordCoins("planets") == 2, "long word coins");
 		check(Run.overCoins(90, 100) == 0 && Run.overCoins(125, 100) == 2 && Run.overCoins(1000, 100) == Run.COINS_OVER_MAX, "over-target coins");

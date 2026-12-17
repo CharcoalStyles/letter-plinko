@@ -26,7 +26,7 @@ at a size level instead of hand-pruning.
 
 ## What is in it
 
-69,366 words. Built by `tools/dict/build.py`:
+69,742 words. Built by `tools/dict/build.py`:
 
 1. SCOWL `final/{english,american,british,australian}-words.N` for N <= **55**. Levels up to 50 are
    SCOWL's "medium" spell-checker size. 55 adds mostly modern words and variant spellings
@@ -36,8 +36,8 @@ at a size level instead of hand-pruning.
 2. Keep only lowercase `a-z`, 3+ letters. That drops proper nouns (SCOWL capitalises them),
    possessives, contractions, abbreviations and accented words.
    Then add back the everyday capitalised words in `tools/dict/allowlist-capitalised.txt` (days,
-   months, holidays like Halloween and Christmas), taken from SCOWL's `-upper` lists at the same
-   level and lowercased. 49 words today.
+   months, holidays like Halloween and Christmas, nationalities and languages, planets, zodiac signs), taken from SCOWL's `-upper` lists at the same
+   level and lowercased. 445 words today, in four groups: days and months, holidays, nationalities and languages, planets and zodiac signs.
 3. Remove SCOWL's own taboo lists (`misc/offensive.1`, `misc/offensive.2`, `misc/profane.1`) and
    our `tools/dict/blocklist-extra.txt` (more slurs plus crude words, aimed at an all-ages store
    rating). 209 words are removed. The extra list deliberately also drops a few words with an
@@ -52,7 +52,7 @@ Counts by level, for reference (lowercase a-z, 3+ letters, before blocklist): 35
 Front-coded sorted list, ASCII:
 
 ```
-#letter-plinko-words 1 69366
+#letter-plinko-words 1 69742
 0aah
 2rdvark
 8s

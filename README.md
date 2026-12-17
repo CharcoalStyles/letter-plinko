@@ -4,7 +4,7 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Features
 
-- Runs of stages: reach each stage's target score in 5 rounds (100, 160, 250, 400, 600), earn coins, and spend them in the shop between stages. After stage 5 it's endless.
+- Runs of stages: reach each stage's target score in 5 rounds (50, 80, 125, 200, 300), earn coins, and spend them in the shop between stages. After stage 5 it's endless.
 - Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go.
 - Spell words from the letters you hit, in any order. Several words a round; shuffle as often as you like.
 - The word you're building shows its score worked out live: letter points added up, times the length bonus.

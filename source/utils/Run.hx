@@ -20,7 +20,7 @@ enum Upgrade
 class Run
 {
 	/** Stage targets for the run proper. Clearing the last one finishes the run; after that is endless. */
-	public static var TARGETS = [100, 160, 250, 400, 600];
+	public static var TARGETS = [50, 80, 125, 200, 300];
 
 	/** Endless: each target is the last one times this, plus `ENDLESS_STEP` for each endless stage before it. */
 	public static inline var ENDLESS_MULT = 2.0;
