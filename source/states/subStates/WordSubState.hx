@@ -200,7 +200,7 @@ class WordSubState extends FlxSubState
 	{
 		// Leftover tiles are worth half their points; using every tile earns the clean-rack coins.
 		var extras = [];
-		var leftover = Run.leftoverBonus(letters.pointsOf(rack.text()));
+		var leftover = Run.leftoverBonus(letters.pointsWith(rack.text()));
 		if (leftover > 0)
 			extras.push('Leftover letters   +$leftover');
 		var total = roundTotal + leftover;
@@ -321,41 +321,24 @@ class WordSubState extends FlxSubState
 		}
 	}
 
-	/**
-	 * Scores the selected tiles as `word`: letter points (with letter multipliers and level-ups)
-	 * plus any length base, times the length multiplier, times each other multiplier in `parts`
-	 * (word tiles, echo, relics).
-	 */
-	function scoreSelected(word:String):{score:Int, lengthMult:Float, parts:Array<{name:String, mult:Float}>}
+	/** Scores the selected tiles as `word`, with echo and this run's relics. */
+	function scoreSelected(word:String):WordScore
 	{
 		var run = globalState.run;
-		var mods = rack.selectedMods();
-		var n = word.length;
-		var lengthMult = letters.multFor(n);
-		if (run.has(LongHaul) && n >= Relics.LONG_HAUL_FROM)
-			lengthMult += Relics.LONG_HAUL_MULT;
-		var parts = [];
-		var wordMult = Letters.wordMultOf(mods);
-		if (wordMult != 1)
-			parts.push({name: "word", mult: wordMult});
+		var extras:Array<ScorePart> = [];
 		if (play.echo)
-			parts.push({name: "echo", mult: 2.0});
+			extras.push({name: "echo", mult: 2.0});
 		if (run.has(Opener) && roundWords.length == 0)
-			parts.push({name: "opener", mult: Relics.OPENER_MULT});
+			extras.push({name: "opener", mult: Relics.OPENER_MULT});
 		if (run.has(LastWord) && rack.selected.length == rack.tiles.length)
-			parts.push({name: "last word", mult: Relics.LAST_WORD_MULT});
+			extras.push({name: "last word", mult: Relics.LAST_WORD_MULT});
 		if (run.has(Combo))
 		{
 			var c = Relics.comboMult([for (t in rack.selected) play.shotHits[t.shot]]);
 			if (c > 1)
-				parts.push({name: "combo", mult: c});
+				extras.push({name: "combo", mult: c});
 		}
-		var total = (letters.pointsWith(word, mods) + letters.baseFor(n)) * lengthMult;
-		for (p in parts)
-		{
-			p.mult = Math.round(p.mult * 100) / 100;
-			total *= p.mult;
-		}
-		return {score: Math.floor(total + 0.5), lengthMult: Math.round(lengthMult * 100) / 100, parts: parts};
+		var longHaul = run.has(LongHaul) && word.length >= Relics.LONG_HAUL_FROM ? Relics.LONG_HAUL_MULT : 0;
+		return letters.scoreWith(word, rack.selectedMods(), longHaul, extras);
 	}
 }

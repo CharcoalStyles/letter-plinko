@@ -48,9 +48,9 @@ class RunTest
 		letters.bonus = r2.letterBonus;
 		letters.lengthLevels = r2.lengthLevels;
 		// cat: c3 a2 t1 = 6, no level for 3 letters
-		check(letters.score("cat") == 6, "letter level-ups add points");
+		check(letters.scoreWith("cat").score == 6, "letter level-ups add points");
 		// plane: p3 l1 a2 n1 e2 = 9, +5 base, x(1.6+0.2)
-		check(letters.score("plane") == Math.floor((9 + 5) * 1.8 + 0.5), "length level-up adds base and mult");
+		check(letters.scoreWith("plane").score == Math.floor((9 + 5) * 1.8 + 0.5), "length level-up adds base and mult");
 		check(letters.multFor(9) == letters.multFor(8), "long words share the last row");
 
 		var r3 = new Run();
