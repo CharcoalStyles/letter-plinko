@@ -5,22 +5,27 @@ import nape.callbacks.CbType;
 import nape.phys.Body;
 import nape.phys.BodyType;
 import nape.shape.Circle;
+import utils.Specials;
 
 /** A lettered peg: a static Nape circle. The first time the ball touches it, its letter is collected. */
 class Peg extends FlxNapeSprite
 {
 	public static final CB_TYPE = new CbType();
 
+	/** "" for a bumper. */
 	public var letter(default, null):String;
+
+	public var kind(default, null):PegKind;
 
 	/** Touched by the ball this shot. */
 	public var spent:Bool = false;
 
-	public function new(x:Float, y:Float, letter:String, points:Int, radius:Float, bounciness:Float)
+	public function new(x:Float, y:Float, letter:String, points:Int, radius:Float, bounciness:Float, kind:PegKind)
 	{
 		super(x, y, null, false);
 		this.letter = letter;
-		LetterTile.drawTile(this, letter, points, radius);
+		this.kind = kind;
+		LetterTile.drawTile(this, letter, points, radius, kind);
 		// Build the body fully before it enters the Space: static bodies can't gain shapes afterwards.
 		var b = new Body(BodyType.STATIC);
 		b.shapes.add(new Circle(radius));

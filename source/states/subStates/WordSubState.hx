@@ -16,6 +16,7 @@ import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
 import utils.Run;
+import utils.Specials;
 import utils.Sfx;
 
 typedef PlayedWord =
@@ -41,6 +42,9 @@ class WordSubState extends FlxSubState
 
 	public var roundWords(default, null):Array<PlayedWord> = [];
 	public var roundTotal(default, null) = 0;
+
+	/** Coins earned by gold tiles this round. */
+	var goldCoins = 0;
 
 	var play:PlayState;
 	var rack:Rack;
@@ -165,7 +169,10 @@ class WordSubState extends FlxSubState
 			setStatus(word.length == 0 ? "Tap letters below to spell a word." : '${word.toUpperCase()} is not a word.');
 			return;
 		}
-		var score = letters.score(word);
+		var mods = rack.selectedMods();
+		var score = letters.scoreWith(word, mods);
+		var gold = Specials.goldCoins([for (m in mods) if (m.gold) m].length, score);
+		goldCoins += gold;
 		roundWords.push({word: word, score: score});
 		roundTotal += score;
 		Sfx.play("word", 0.7);
@@ -173,7 +180,7 @@ class WordSubState extends FlxSubState
 		rack.removeSelected();
 		refresh();
 		var best = Bests.recordWord(word, score);
-		setStatus('${word.toUpperCase()} for $score!' + (best ? " New best word!" : ""));
+		setStatus('${word.toUpperCase()} for $score!' + (gold > 0 ? ' +$gold coins!' : "") + (best ? " New best word!" : ""));
 	}
 
 	/** A "+N" that floats up from the word and fades. */
@@ -201,6 +208,11 @@ class WordSubState extends FlxSubState
 			coins += Run.wordCoins(w.word);
 		if (coins > 0)
 			extras.push('Long words   +$coins coins');
+		if (goldCoins > 0)
+		{
+			coins += goldCoins;
+			extras.push('Gold letters   +$goldCoins coins');
+		}
 		if (rack.tiles.length == 0 && roundWords.length > 0)
 		{
 			coins += Run.COINS_CLEAN_RACK;
@@ -261,8 +273,13 @@ class WordSubState extends FlxSubState
 			multText.text = "";
 			return;
 		}
-		var pts = [for (i in 0...word.length) letters.points(word.charAt(i))];
-		var sum = letters.pointsOf(word);
+		var mods = rack.selectedMods();
+		var pts = [
+			for (i in 0...word.length)
+				letters.points(word.charAt(i)) + (mods[i].letterMult > 1 ? 'x${mods[i].letterMult}' : "")
+		];
+		var sum = letters.pointsWith(word, mods);
+		var wordMult = Letters.wordMultOf(mods);
 		wordText.text = word.toUpperCase();
 		pointsText.text = (pts.length > 1 ? pts.join(" + ") + " = " : "") + '$sum ${sum == 1 ? "point" : "points"}';
 		pointsText.color = FlxColor.WHITE;
@@ -282,7 +299,9 @@ class WordSubState extends FlxSubState
 		else
 		{
 			wordText.color = C_OK;
-			multText.text = '$sum x${Letters.lengthMultiplier(word.length)} length bonus = ${letters.score(word)}';
+			multText.text = '$sum x${Letters.lengthMultiplier(word.length)} length bonus'
+				+ (wordMult != 1 ? ' x${Math.round(wordMult * 100) / 100} word' : "")
+				+ ' = ${letters.scoreWith(word, mods)}';
 			multText.color = C_OK;
 		}
 	}

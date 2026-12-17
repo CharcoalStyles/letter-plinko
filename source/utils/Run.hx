@@ -1,5 +1,7 @@
 package utils;
 
+import utils.Specials;
+
 /** What a board upgrade in the shop does. */
 enum Upgrade
 {
@@ -48,6 +50,9 @@ class Run
 	public var pegs(default, null) = START_PEGS;
 	public var shots(default, null) = Rules.SHOTS_PER_ROUND;
 	public var rounds(default, null) = Rules.ROUNDS;
+
+	/** Special pegs bought. Each round they replace that many ordinary pegs on the board. */
+	public var pool(default, null):Array<PegKind> = [];
 
 	/** Score from every stage so far, for the best-run record. */
 	public var total = 0;
@@ -112,6 +117,16 @@ class Run
 			case ExtraShot: 15 * (n + 1);
 			case ExtraRound: 20 * (n + 1);
 		}
+	}
+
+	/** Buys a special peg into the pool if there are enough coins. True if it was bought. */
+	public function buySpecial(s:SpecialInfo):Bool
+	{
+		if (coins < s.price)
+			return false;
+		coins -= s.price;
+		pool.push(s.kind);
+		return true;
 	}
 
 	/** Buys `u` if there are enough coins. True if it was bought. */

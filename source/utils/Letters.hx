@@ -1,5 +1,7 @@
 package utils;
 
+import utils.Specials.TileMods;
+
 typedef LetterData =
 {
 	var points:Int;
@@ -65,6 +67,37 @@ class Letters
 		for (i in 0...word.length)
 			sum += points(word.charAt(i));
 		return sum;
+	}
+
+	/**
+	 * Letter points of `word` with each letter's multiplier from `mods` (one per letter, or
+	 * null for none).
+	 */
+	public function pointsWith(word:String, mods:Array<TileMods>):Int
+	{
+		var sum = 0;
+		for (i in 0...word.length)
+			sum += points(word.charAt(i)) * (mods == null ? 1 : mods[i].letterMult);
+		return sum;
+	}
+
+	/** The word multipliers of `mods` multiplied together. */
+	public static function wordMultOf(mods:Array<TileMods>):Float
+	{
+		var m = 1.0;
+		if (mods != null)
+			for (t in mods)
+				m *= t.wordMult;
+		return m;
+	}
+
+	/**
+	 * A word played with special tiles: letter points (with letter multipliers) times the
+	 * length multiplier times every word multiplier, rounded to the nearest point.
+	 */
+	public function scoreWith(word:String, mods:Array<TileMods>):Int
+	{
+		return Math.floor(pointsWith(word, mods) * lengthMultiplier(word.length) * wordMultOf(mods) + 0.5);
 	}
 
 	/** A word scores its letter points times its length multiplier, rounded to the nearest point. */

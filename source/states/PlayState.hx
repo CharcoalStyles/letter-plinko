@@ -37,6 +37,7 @@ import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
 import utils.Run;
+import utils.Specials;
 import utils.Sfx;
 
 enum Play_State
@@ -196,6 +197,9 @@ class PlayState extends FlxState
 		rack.clear();
 
 		var weights = letters.weights(Rules.VOWEL_BOOST);
+		// the special pegs bought in the shop come first, so they always make it on
+		var kinds = run.pool.copy();
+		FlxG.random.shuffle(kinds);
 		var tries = 0;
 		while (pegs.length < run.pegs && tries++ < 4000)
 		{
@@ -207,8 +211,14 @@ class PlayState extends FlxState
 					crowded = true;
 			if (crowded)
 				continue;
-			var ch = letters.alphabet[FlxG.random.weightedPick(weights)];
-			pegs.add(new Peg(x, y, ch, letters.points(ch), Rules.PEG_RADIUS, Rules.BOUNCINESS));
+			var kind = pegs.length < kinds.length ? kinds[pegs.length] : Normal;
+			if (kind == Bumper)
+				pegs.add(new Peg(x, y, "", 0, Specials.BUMPER_RADIUS, Specials.BUMPER_BOUNCE, kind));
+			else
+			{
+				var ch = letters.alphabet[FlxG.random.weightedPick(weights)];
+				pegs.add(new Peg(x, y, ch, letters.points(ch), Rules.PEG_RADIUS, Rules.BOUNCINESS, kind));
+			}
 		}
 
 		shotsLeft = run.shots;
@@ -257,6 +267,13 @@ class PlayState extends FlxState
 		{
 			score = Std.int(Math.max(score, run.target()));
 			updateHud();
+		}
+		// P puts one of every special peg in the pool and re-deals the board
+		if (FlxG.keys.justPressed.P && currentState == Aim)
+		{
+			for (sp in Specials.ALL)
+				run.pool.push(sp.kind);
+			startRound();
 		}
 		if (FlxG.keys.justPressed.C)
 		{
@@ -350,14 +367,40 @@ class PlayState extends FlxState
 	function onPegHit(cb:InteractionCallback)
 	{
 		var peg:Peg = cb.int2.castBody.userData.peg;
-		if (peg.spent)
+		if (peg.kind == Bumper)
+		{
+			Sfx.play("tap", 0.5);
+			popPeg(peg);
 			return;
+		}
+		if (!peg.spent)
+			collect(peg);
+	}
+
+	/** Mark a peg as hit, put its letter on the rack, and do what its kind does. */
+	function collect(peg:Peg)
+	{
 		peg.spent = true;
 		peg.color = LetterTile.SPENT;
-		rack.push(peg.letter);
+		rack.push(peg.letter, peg.kind);
 		Sfx.peg(hitsThisShot++);
 		FlxG.camera.shake(0.002, 0.05);
 		popPeg(peg);
+		switch (peg.kind)
+		{
+			case ExtraBall:
+				shotsLeft++;
+				status.text = "Extra ball!";
+				updateHud();
+			case Bomb:
+				// collect everything in range (bombs in range go off too)
+				FlxG.camera.shake(0.008, 0.15);
+				for (p in pegs.members.copy())
+					if (p != null && !p.spent && p.kind != Bumper
+						&& Vec2.distance(p.body.position, peg.body.position) <= Specials.BOMB_RADIUS)
+						collect(p);
+			default:
+		}
 	}
 
 	/** A hit peg bumps up in size and throws out a ring. */

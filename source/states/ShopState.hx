@@ -8,16 +8,29 @@ import flixel.util.FlxColor;
 import utils.GlobalState;
 import utils.Run;
 import utils.Sfx;
+import utils.Specials;
+
+typedef Card =
+{
+	var name:String;
+	var price:Void->Int;
+	var button:BigButton;
+	var about:FlxText;
+	var describe:Null<Void->String>;
+	var sold:Bool;
+}
 
 /**
  * Between stages: pays out the stage-clear coins, then lets you spend coins on upgrades
- * before the next stage. Only board upgrades for now; more shelves come later.
+ * before the next stage: three special pegs (different each visit) and board upgrades.
  */
 class ShopState extends FlxState
 {
 	static inline var MARGIN = 30.0;
 	static inline var C_DIM:FlxColor = 0xffb8c0d0;
 	static inline var C_GOLD:FlxColor = 0xfff2d492;
+	static inline var CARD_H = 84.0;
+	static inline var GAP = 12.0;
 
 	var run:Run;
 	var cleared:Int;
@@ -25,7 +38,8 @@ class ShopState extends FlxState
 	var target:Int;
 
 	var coinsText:FlxText;
-	var items:Array<{upgrade:Upgrade, button:BigButton, name:String, about:FlxText, describe:Void->String}> = [];
+	var poolText:FlxText;
+	var cards:Array<Card> = [];
 
 	/** `cleared` is the stage just finished, with `stageScore` against `target`. */
 	public function new(cleared:Int, stageScore:Int, target:Int)
@@ -46,65 +60,91 @@ class ShopState extends FlxState
 		var over = Run.overCoins(stageScore, target);
 		run.coins += Run.COINS_STAGE + over;
 
-		var y = 50.0;
-		y = text(y, 'STAGE $cleared CLEARED', 32, FlxColor.WHITE) + 8;
-		y = text(y, 'Score $stageScore / $target', 22, C_DIM) + 16;
+		var y = 30.0;
+		y = text(y, 'STAGE $cleared CLEARED', 30, FlxColor.WHITE) + 4;
+		y = text(y, 'Score $stageScore / $target', 20, C_DIM) + 8;
 		if (cleared == Run.TARGETS.length)
-			y = text(y, "Run complete! It's endless from here. How far can you go?", 20, 0xff8be07a) + 16;
+			y = text(y, "Run complete! It's endless from here.", 18, 0xff8be07a) + 8;
 		var pay = ['Stage cleared   +${Run.COINS_STAGE} coins'];
 		if (over > 0)
 			pay.push('Over the target   +$over coins');
-		y = text(y, pay.join("\n"), 20, C_GOLD) + 24;
-		coinsText = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, "", 30);
+		y = text(y, pay.join("\n"), 18, C_GOLD) + 10;
+		coinsText = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, "", 28);
 		coinsText.alignment = CENTER;
 		coinsText.color = C_GOLD;
 		add(coinsText);
-		y += 60;
+		y += 48;
 
-		y = text(y, "SHOP", 28, FlxColor.WHITE) + 16;
-		addItem(y, MorePegs, '+${Run.PEGS_PER_UPGRADE} PEGS', () -> 'More letters on the board.\nNow ${run.pegs}, max ${Run.MAX_PEGS}.');
-		y += 110;
-		addItem(y, ExtraShot, "+1 SHOT", () -> 'One more shot every round.\nNow ${run.shots}.');
-		y += 110;
-		addItem(y, ExtraRound, "+1 ROUND", () -> 'One more round every stage.\nNow ${run.rounds}.');
-		y += 130;
+		y = text(y, "SPECIAL PEGS", 22, FlxColor.WHITE) + 8;
+		var offers = Specials.offers(3, () -> FlxG.random.float());
+		for (i in 0...offers.length)
+		{
+			var o = offers[i];
+			addCard(i, y, o.name, o.about, () -> o.price, () -> run.buySpecial(o), true, Specials.color(o.kind));
+		}
+		y += CARD_H + 80;
+		y = text(y, 'In your pool: ${run.pool.length}', 16, C_DIM) + 14;
+		poolText = lastText;
+
+		y = text(y, "UPGRADES", 22, FlxColor.WHITE) + 8;
+		addCard(0, y, '+${Run.PEGS_PER_UPGRADE} PEGS', "", () -> run.price(MorePegs), () -> run.buy(MorePegs), false, 0xff3a4252,
+			() -> 'Now ${run.pegs}, max ${Run.MAX_PEGS}');
+		addCard(1, y, "+1 SHOT", "", () -> run.price(ExtraShot), () -> run.buy(ExtraShot), false, 0xff3a4252, () -> 'Shots a round: ${run.shots}');
+		addCard(2, y, "+1 ROUND", "", () -> run.price(ExtraRound), () -> run.buy(ExtraRound), false, 0xff3a4252,
+			() -> 'Rounds a stage: ${run.rounds}');
+		y += CARD_H + 50;
 
 		text(y, 'Next: stage ${run.stage}, target ${run.target()}', 20, C_DIM);
-		add(new BigButton(MARGIN, FlxG.height - 120, FlxG.width - MARGIN * 2, 72, "NEXT STAGE", () -> FlxG.switchState(() -> new PlayState()), 28));
+		add(new BigButton(MARGIN, FlxG.height - 110, FlxG.width - MARGIN * 2, 72, "NEXT STAGE", () -> FlxG.switchState(() -> new PlayState()), 28));
 		refresh();
 	}
 
-	function addItem(y:Float, u:Upgrade, name:String, describe:Void->String)
+	/**
+	 * A shop item: a button with its name and price, and a line under it. `once` items sell out
+	 * after one buy. `about` is fixed text; `describe`, if given, is redrawn after every buy.
+	 */
+	function addCard(col:Int, y:Float, name:String, about:String, price:Void->Int, buy:Void->Bool, once:Bool, color:FlxColor,
+			?describe:Void->String)
 	{
-		var button = new BigButton(MARGIN, y, 200, 90, "", () -> buy(u), 20);
-		add(button);
-		var t = new FlxText(MARGIN + 216, y + 12, FlxG.width - MARGIN * 2 - 216, "", 18);
-		t.color = C_DIM;
-		add(t);
-		items.push({upgrade: u, button: button, name: name, about: t, describe: describe});
-	}
-
-	function buy(u:Upgrade)
-	{
-		if (run.buy(u))
+		var w = (FlxG.width - MARGIN * 2 - GAP * 2) / 3;
+		var x = MARGIN + col * (w + GAP);
+		var card:Card = null;
+		var button = new BigButton(x, y, w, CARD_H, "", () ->
 		{
+			if (card.sold || !buy())
+			{
+				Sfx.play("invalid", 0.5);
+				return;
+			}
 			Sfx.play("word", 0.6);
+			card.sold = once;
 			refresh();
-		}
-		else
-			Sfx.play("invalid", 0.5);
+		}, 16);
+		if (color != 0xff3a4252)
+			button.makeGraphic(Std.int(w), Std.int(CARD_H), color);
+		button.label.color = color == 0xff3a4252 ? FlxColor.WHITE : 0xff1a1a1a;
+		add(button);
+		var t = new FlxText(x, y + CARD_H + 4, w, about, 13);
+		t.color = C_DIM;
+		t.alignment = CENTER;
+		add(t);
+		card = {name: name, price: price, button: button, about: t, describe: describe, sold: false};
+		cards.push(card);
 	}
 
 	function refresh()
 	{
 		coinsText.text = '${run.coins} coins';
-		for (it in items)
+		poolText.text = 'Special pegs in your pool: ${run.pool.length}';
+		for (c in cards)
 		{
-			var p = run.price(it.upgrade);
-			it.button.text = p < 0 ? '${it.name}\nSOLD OUT' : '${it.name}\n$p coins';
-			it.button.centerLabel();
-			it.button.enabled = p >= 0 && run.coins >= p;
-			it.about.text = it.describe();
+			var p = c.price();
+			var out = c.sold || p < 0;
+			c.button.text = out ? '${c.name}\nSOLD' : '${c.name}\n$p coins';
+			c.button.centerLabel();
+			c.button.enabled = !out && run.coins >= p;
+			if (c.describe != null)
+				c.about.text = c.describe();
 		}
 	}
 
@@ -114,6 +154,9 @@ class ShopState extends FlxState
 		t.alignment = CENTER;
 		t.color = color;
 		add(t);
+		lastText = t;
 		return y + t.height;
 	}
+
+	var lastText:FlxText;
 }
