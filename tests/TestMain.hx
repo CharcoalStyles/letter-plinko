@@ -3,7 +3,7 @@ class TestMain
 {
 	static function main()
 	{
-		var fails = WordListTest.run() + LettersTest.run();
+		var fails = WordListTest.run() + LettersTest.run() + RunTest.run();
 		Sys.exit(fails == 0 ? 0 : 1);
 	}
 }

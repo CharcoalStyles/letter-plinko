@@ -40,6 +40,7 @@ class MainMenuState extends FlxState
 
 		mainPage.addItem("Start Game", () ->
 		{
+			globalState.run = new utils.Run();
 			FlxG.switchState(() -> new PlayState());
 		});
 

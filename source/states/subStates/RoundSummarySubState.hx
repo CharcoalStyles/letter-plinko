@@ -13,17 +13,21 @@ class RoundSummarySubState extends FlxSubState
 {
 	var round:Int;
 	var words:Array<PlayedWord>;
+
+	/** Bonus lines under the words (leftover points, coins). */
+	var extras:Array<String>;
 	var total:Int;
 	var hint:String;
 
 	/** Ignore taps for a moment so the FINISH tap doesn't close this straight away. */
 	var wait = 0.4;
 
-	public function new(round:Int, words:Array<PlayedWord>, total:Int, hint:String)
+	public function new(round:Int, words:Array<PlayedWord>, extras:Array<String>, total:Int, hint:String)
 	{
 		super(0xf0101218);
 		this.round = round;
 		this.words = words;
+		this.extras = extras;
 		this.total = total;
 		this.hint = hint;
 	}
@@ -33,9 +37,12 @@ class RoundSummarySubState extends FlxSubState
 		super.create();
 		add(centred(120, 'ROUND $round', 28));
 		var lines = [for (w in words) '${w.word.toUpperCase()}   +${w.score}'];
-		if (lines.length > 14)
-			lines = lines.slice(0, 13).concat(['...and ${lines.length - 13} more']);
-		add(centred(180, words.length == 0 ? "No words this round." : lines.join("\n"), 24));
+		if (lines.length > 10)
+			lines = lines.slice(0, 9).concat(['...and ${lines.length - 9} more']);
+		var list = centred(180, words.length == 0 ? "No words this round." : lines.join("\n"), 24);
+		add(list);
+		if (extras.length > 0)
+			add(centred(list.y + list.height + 20, extras.join("\n"), 20, 0xfff2d492));
 
 		var score = centred(600, "+0", 72, 0xff8be07a);
 		add(score);

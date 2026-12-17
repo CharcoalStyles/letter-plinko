@@ -14,6 +14,9 @@ class GlobalState extends FlxBasic
 	public var words:WordList;
 	public var letters:Letters;
 
+	/** The run being played, or null between runs. */
+	public var run:Run;
+
 	public function new()
 	{
 		super();

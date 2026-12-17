@@ -36,7 +36,7 @@ class Rack extends FlxTypedGroup<LetterTile>
 	}
 
 	/** The rack's letters, in order. */
-	function text():String
+	public function text():String
 		return [for (t in tiles) t.letter].join("");
 
 	/** The selected letters as a word, in tap order. */

@@ -1,0 +1,43 @@
+import utils.Run;
+
+class RunTest
+{
+	public static function run():Int
+	{
+		var fails = 0;
+		function check(cond:Bool, msg:String)
+			if (!cond)
+			{
+				fails++;
+				Sys.println("FAIL " + msg);
+			}
+
+		check([for (s in 1...6) Run.targetFor(s)].join(",") == "100,160,250,400,600", "the run's five targets");
+		check(Run.targetFor(6) == 1200, "first endless stage is x2");
+		check(Run.targetFor(7) == 2640, "second endless stage is x2.2");
+		check(Run.targetFor(8) == 6340, "third endless stage is x2.4, rounded to 10");
+
+		check(Run.wordCoins("cat") == 0 && Run.wordCoins("planet") == 1 && Run.wordCoins("planets") == 2, "long word coins");
+		check(Run.overCoins(90, 100) == 0 && Run.overCoins(125, 100) == 2 && Run.overCoins(1000, 100) == Run.COINS_OVER_MAX, "over-target coins");
+		check(Run.leftoverBonus(7) == 3, "leftover bonus is half, rounded down");
+
+		var r = new Run();
+		check(r.pegs == Run.START_PEGS && !r.endless, "a new run");
+		check(!r.buy(MorePegs), "can't buy without coins");
+		r.coins = 100;
+		var p = r.price(MorePegs);
+		check(r.buy(MorePegs) && r.pegs == Run.START_PEGS + 4 && r.coins == 100 - p, "buying pegs");
+		check(r.price(MorePegs) > p, "pegs get dearer");
+		r.coins = 10000;
+		while (r.buy(MorePegs)) {}
+		check(r.pegs == Run.MAX_PEGS && r.price(MorePegs) == -1, "pegs stop at the max");
+		var shots = r.shots;
+		check(r.buy(ExtraShot) && r.shots == shots + 1, "buying a shot");
+		for (i in 0...5)
+			r.nextStage(10);
+		check(r.stage == 6 && r.endless && r.total == 50, "endless after five stages");
+
+		Sys.println('Run: $fails failures');
+		return fails;
+	}
+}

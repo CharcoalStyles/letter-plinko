@@ -36,6 +36,7 @@ import utils.Bests;
 import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
+import utils.Run;
 import utils.Sfx;
 
 enum Play_State
@@ -69,6 +70,7 @@ class PlayState extends FlxState
 
 	var globalState:GlobalState;
 	var letters:Letters;
+	var run:Run;
 
 	var currentState:Play_State;
 
@@ -120,6 +122,9 @@ class PlayState extends FlxState
 		FlxG.mouse.visible = true;
 		globalState = FlxG.plugins.get(GlobalState);
 		letters = globalState.letters;
+		if (globalState.run == null)
+			globalState.run = new Run();
+		run = globalState.run;
 
 		// FlxNapeSpace.init() adds a new stepping plugin every time it's called, and each one
 		// steps the same space. Drop the last game's so there is only ever one.
@@ -152,7 +157,7 @@ class PlayState extends FlxState
 		var rackY = BOARD_Y + BOARD_H + 14;
 		add(rack = new Rack(BOARD_X + 2, rackY + 1, letters));
 
-		hud = new FlxText(BOARD_X, 14, BOARD_W - 60, "", 22);
+		hud = new FlxText(BOARD_X, 6, BOARD_W - 60, "", 18);
 		add(hud);
 		add(pauseButton = new BigButton(BOARD_X + BOARD_W - 48, 8, 48, 40, "II", openPause, 20));
 		status = new FlxText(BOARD_X, 52, BOARD_W, "", 16);
@@ -192,7 +197,7 @@ class PlayState extends FlxState
 
 		var weights = letters.weights(Rules.VOWEL_BOOST);
 		var tries = 0;
-		while (pegs.length < Rules.PEG_COUNT && tries++ < 4000)
+		while (pegs.length < run.pegs && tries++ < 4000)
 		{
 			var x = FlxG.random.float(BOARD_X + 36, BOARD_X + BOARD_W - 36);
 			var y = FlxG.random.float(BOARD_Y + 108, BOARD_Y + BOARD_H - 99);
@@ -206,7 +211,7 @@ class PlayState extends FlxState
 			pegs.add(new Peg(x, y, ch, letters.points(ch), Rules.PEG_RADIUS, Rules.BOUNCINESS));
 		}
 
-		shotsLeft = Rules.SHOTS_PER_ROUND;
+		shotsLeft = run.shots;
 		setState(Aim);
 	}
 
@@ -232,7 +237,8 @@ class PlayState extends FlxState
 
 	function updateHud()
 	{
-		hud.text = 'Score $score/${Rules.TARGET}  Round $round/${Rules.ROUNDS}  Shots $shotsLeft';
+		var stage = run.endless ? 'Endless stage ${run.stage}' : 'Stage ${run.stage}/${Run.TARGETS.length}';
+		hud.text = '$stage   Score $score/${run.target()}\nRound $round/${run.rounds}   Shots $shotsLeft   Coins ${run.coins}';
 	}
 
 	override public function update(elapsed:Float)
@@ -244,6 +250,20 @@ class PlayState extends FlxState
 			openPause();
 			return;
 		}
+
+		#if debug
+		// debug builds: T tops the stage score up to the target, C adds 50 coins (for testing the shop)
+		if (FlxG.keys.justPressed.T)
+		{
+			score = Std.int(Math.max(score, run.target()));
+			updateHud();
+		}
+		if (FlxG.keys.justPressed.C)
+		{
+			run.coins += 50;
+			updateHud();
+		}
+		#end
 
 		switch (currentState)
 		{
@@ -419,28 +439,38 @@ class PlayState extends FlxState
 		openSubState(words);
 	}
 
-	/** Adds a finished round's total to the score. Returns the line the round summary shows. */
-	public function scoreRound(total:Int):String
+	/** Adds a finished round's total and coins. Returns the line the round summary shows. */
+	public function scoreRound(total:Int, coins:Int):String
 	{
 		score += total;
+		run.coins += coins;
 		updateHud();
-		var gameOver = score >= Rules.TARGET || round >= Rules.ROUNDS;
-		var best = gameOver && Bests.recordScore(score) ? " New best score!" : "";
-		if (score >= Rules.TARGET)
-			return 'You win with $score!$best Tap to play again.';
-		if (round >= Rules.ROUNDS)
-			return 'Out of rounds at $score/${Rules.TARGET}.$best Tap to try again.';
-		return 'Score $score/${Rules.TARGET}. Tap to start round ${round + 1}.';
+		if (round < run.rounds)
+			return 'Score $score/${run.target()}. Tap to start round ${round + 1}.';
+		if (score >= run.target())
+			return 'Stage ${run.stage} cleared with $score/${run.target()}! Tap for the shop.';
+		var best = Bests.recordRun(run.stage, run.total + score) ? " New best run!" : "";
+		return 'Out of rounds at $score/${run.target()}. The run ends at stage ${run.stage}.$best Tap to go back to the menu.';
 	}
 
 	function nextRound()
 	{
-		if (score >= Rules.TARGET || round >= Rules.ROUNDS)
-			FlxG.resetState();
-		else
+		if (round < run.rounds)
 		{
 			round++;
 			startRound();
+		}
+		else if (score >= run.target())
+		{
+			var target = run.target();
+			var cleared = run.stage;
+			run.nextStage(score);
+			FlxG.switchState(() -> new ShopState(cleared, score, target));
+		}
+		else
+		{
+			globalState.run = null;
+			FlxG.switchState(() -> new MainMenuState());
 		}
 	}
 

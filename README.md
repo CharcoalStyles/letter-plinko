@@ -4,6 +4,7 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Features
 
+- Runs of stages: reach each stage's target score in 5 rounds (100, 160, 250, 400, 600), earn coins, and spend them in the shop between stages. After stage 5 it's endless.
 - Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go.
 - Spell words from the letters you hit, in any order. Several words a round; shuffle as often as you like.
 - The word you're building shows its score worked out live: letter points added up, times the length bonus.
@@ -19,9 +20,11 @@ A normal HaxeFlixel project: states, substates and entities, with Nape (through 
 
 - `source/states/PlayState.hx`: the game. A round starts in the collect phase: drag on the board to aim, fine-tune with the < > buttons, press FIRE. The first touch of each peg adds its letter to the rack; touched pegs fade out and are destroyed after the shot. After the last shot (or DONE) it opens the word phase.
 - `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters in any order (the word is in tap order), SUBMIT, SHUFFLE, FINISH. Shows the score breakdown and the length bonus ladder.
+- `source/states/ShopState.hx`: between stages. Pays out the stage-clear coins, then sells board upgrades (+4 pegs, +1 shot, +1 round).
 - `source/states/subStates/RoundSummarySubState.hx`: the round's words and score.
 - `source/states/subStates/HowToPlaySubState.hx`: rules and scoring, shown on the first game and from the menus.
 - `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `Rack` (the collected letters, a `FlxTypedGroup` of `LetterTile`s), `LengthLadder` (the length bonus table) and `BigButton` (a finger-sized `FlxButton`).
+- `source/utils/Run.hx`: the run: stage targets (and the endless ramp), coins and their payouts, upgrades and prices. Plain Haxe, unit tested.
 - `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).
 - `source/utils/Letters.hx` and `assets/data/letters.json`: letter points, pick weights and word scoring.
 - `source/utils/Sfx.hx`: sound effects. `source/utils/Bests.hx`: best score, best word and the first-launch flag, in an `FlxSave`.
@@ -61,5 +64,7 @@ tools/playtest/c.sh errs               # any page errors so far (should be empty
 ```
 
 Screenshots go to `$SHOTS` (default `/tmp`).
+
+Debug builds have two cheat keys for testing the run: T tops the stage score up to its target, C adds 50 coins.
 
 CI (`.github/workflows/build.yml`) runs the unit tests and builds HTML5 and an Android debug APK on every push and pull request.

@@ -15,6 +15,7 @@ import utils.Bests;
 import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
+import utils.Run;
 import utils.Sfx;
 
 typedef PlayedWord =
@@ -188,7 +189,24 @@ class WordSubState extends FlxSubState
 	/** Score the round, show the summary, and close once it is dismissed. */
 	function finish()
 	{
-		var summary = new RoundSummarySubState(round, roundWords, roundTotal, play.scoreRound(roundTotal));
+		// Leftover tiles are worth half their points; using every tile earns the clean-rack coins.
+		var extras = [];
+		var leftover = Run.leftoverBonus(letters.pointsOf(rack.text()));
+		if (leftover > 0)
+			extras.push('Leftover letters   +$leftover');
+		var total = roundTotal + leftover;
+
+		var coins = 0;
+		for (w in roundWords)
+			coins += Run.wordCoins(w.word);
+		if (coins > 0)
+			extras.push('Long words   +$coins coins');
+		if (rack.tiles.length == 0 && roundWords.length > 0)
+		{
+			coins += Run.COINS_CLEAN_RACK;
+			extras.push('Every letter used!   +${Run.COINS_CLEAN_RACK} coins');
+		}
+		var summary = new RoundSummarySubState(round, roundWords, extras, total, play.scoreRound(total, coins));
 		summary.closeCallback = close;
 		openSubState(summary);
 	}
