@@ -5,14 +5,12 @@ import csHxUtils.entities.SplitText;
 import flixel.FlxG;
 import flixel.FlxState;
 import flixel.text.FlxText;
-import flixel.util.FlxColor;
 import states.subStates.HowToPlaySubState;
 import utils.Bests;
 import utils.GlobalState;
 
 class MainMenuState extends FlxState
 {
-	var gameName:String = "Letter Plinko";
 	var globalState:GlobalState;
 
 	override public function create()
@@ -82,34 +80,9 @@ class MainMenuState extends FlxState
 		add(globalState.emitter.activeMembers);
 	}
 
-	function generateText(text:String, targetColour:FlxColor, onClick:(text:SplitText) -> Void)
-	{
-		var text = new SplitText(0, 0, text);
-		text.color = 0xff000000;
-		text.borderColor = 0xffffffff;
-		text.borderQuality = 4;
-		text.borderSize = 4;
-		text.borderStyle = OUTLINE;
-		text.onMouseIn = () ->
-		{
-			text.animateWave(36, 0.075, 0.6, true);
-			text.animateColour(targetColour, 0.075, 0.6);
-		}
-		text.onMouseOut = () ->
-		{
-			text.stopAnimation();
-		}
-		text.onClick = () ->
-		{
-			onClick(text);
-		};
-
-		return text;
-	}
-
 	function generateTitle()
 	{
-		var text = new SplitText(0, 0, gameName, SplitText.naiieveScaleDefaultOptions(1.1));
+		var text = new SplitText(0, 0, "Letter Plinko", SplitText.naiieveScaleDefaultOptions(1.1));
 		text.color = 0xff000000;
 		text.borderColor = 0xffffffff;
 		text.borderQuality = 4;

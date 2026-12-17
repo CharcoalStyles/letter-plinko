@@ -77,14 +77,6 @@ class Specials
 		{kind: Split, name: "MULTIBALL", about: "Hit it to split off a second ball.", price: 14, weight: 4},
 	];
 
-	public static function info(kind:PegKind):SpecialInfo
-	{
-		for (s in ALL)
-			if (Type.enumEq(s.kind, kind))
-				return s;
-		return null;
-	}
-
 	/** Tile colours, by kind (normal tiles use `LetterTile.NORMAL`). */
 	public static function color(kind:PegKind):Int
 	{
