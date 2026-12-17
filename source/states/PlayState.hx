@@ -34,13 +34,13 @@ import states.subStates.PauseState;
 import states.subStates.WordSubState;
 import utils.Bests;
 import utils.GlobalState;
-import utils.Letters;
-import utils.Rules;
 import utils.Items;
+import utils.Letters;
 import utils.Relics;
+import utils.Rules;
 import utils.Run;
-import utils.Specials;
 import utils.Sfx;
+import utils.Specials;
 
 enum Play_State
 {
@@ -52,6 +52,9 @@ enum Play_State
 
 	/** Word phase: the board is locked and `WordSubState` is open. */
 	Words;
+
+	/** The new round's pegs are popping in; aiming is locked until they've all landed. */
+	Dealing;
 }
 
 /**
@@ -78,13 +81,20 @@ class PlayState extends FlxState
 	var currentState:Play_State;
 
 	var pegs:FlxTypedGroup<Peg>;
+
 	/** The main ball. Split pegs add more to `balls`; a shot ends when every ball is gone. */
 	var ball:Ball;
 
 	var balls:FlxTypedGroup<Ball>;
 
 	/** Split pegs hit during the physics step; their balls are launched in `update`. */
-	var splits:Array<{x:Float, y:Float, vx:Float, vy:Float}> = [];
+	var splits:Array<{
+		x:Float,
+		y:Float,
+		vx:Float,
+		vy:Float
+	}> = [];
+
 	var cannon:FlxSprite;
 	var aimGuide:AimGuide;
 
@@ -216,7 +226,11 @@ class PlayState extends FlxState
 	function startRound()
 	{
 		for (p in pegs)
+		{
+			FlxTween.cancelTweensOf(p);
+			FlxTween.cancelTweensOf(p.scale);
 			p.destroy();
+		}
 		pegs.clear();
 		rack.clear();
 
@@ -248,7 +262,29 @@ class PlayState extends FlxState
 		shotsLeft = run.shots;
 		echo = false;
 		shotHits = [];
-		setState(Aim);
+		dealPegs();
+	}
+
+	/** Pops the new pegs in one after another, then hands over to the player. */
+	function dealPegs()
+	{
+		if (pegs.length == 0)
+		{
+			setState(Aim);
+			return;
+		}
+		setState(Dealing);
+		var last = pegs.length - 1;
+		for (i in 0...pegs.length)
+		{
+			var peg = pegs.members[i];
+			peg.scale.set(0, 0);
+			FlxTween.tween(peg.scale, {x: 1, y: 1}, 0.2, {
+				ease: FlxEase.backOut,
+				startDelay: i * 0.01,
+				onComplete: i == last ? _ -> setState(Aim) : null
+			});
+		}
 	}
 
 	function setState(s:Play_State)
@@ -266,7 +302,7 @@ class PlayState extends FlxState
 		status.text = switch (s)
 		{
 			case Aim: "Drag to aim, nudge with < >, then FIRE.";
-			case Flying: "";
+			case Flying | Dealing: "";
 			case Words: status.text;
 		}
 		updateHud();
@@ -324,7 +360,7 @@ class PlayState extends FlxState
 				updateAim(elapsed);
 			case Flying:
 				updateFlight(elapsed);
-			case Words:
+			case Words | Dealing:
 		}
 	}
 
@@ -511,7 +547,9 @@ class PlayState extends FlxState
 				// collect everything in range (bombs in range go off too)
 				FlxG.camera.shake(0.008, 0.15);
 				for (p in pegs.members.copy())
-					if (p != null && !p.spent && p.kind != Bumper
+					if (p != null
+						&& !p.spent
+						&& p.kind != Bumper
 						&& Vec2.distance(p.body.position, peg.body.position) <= Specials.BOMB_RADIUS)
 						collect(p);
 			default:
@@ -616,6 +654,10 @@ class PlayState extends FlxState
 		if (currentState == Words || (currentState == Aim && rack.tiles.length < Rules.MIN_WORD_LENGTH))
 			return;
 		setState(Words);
+		// clear the board, so the word screen and the next deal start from an empty one
+		for (p in pegs)
+			p.spent = true;
+		removeSpentPegs(false);
 		var words = new WordSubState(this, round);
 		words.closeCallback = nextRound;
 		openSubState(words);
@@ -669,6 +711,9 @@ class PlayState extends FlxState
 
 	override public function destroy()
 	{
+		// a deal in progress would otherwise finish on a destroyed state
+		for (p in pegs)
+			FlxTween.cancelTweensOf(p.scale);
 		super.destroy();
 	}
 }

@@ -16,15 +16,19 @@ class RoundSummarySubState extends FlxSubState
 
 	/** Bonus lines under the words (leftover points, coins). */
 	var extras:Array<String>;
+
 	var total:Int;
 	var hint:String;
 
 	/** Ignore taps for a moment so the FINISH tap doesn't close this straight away. */
 	var wait = 0.4;
 
+	/** Global tween: cancel on destroy, or it fires on the destroyed score text if closed early. */
+	var countUp:FlxTween;
+
 	public function new(round:Int, words:Array<PlayedWord>, extras:Array<String>, total:Int, hint:String)
 	{
-		super(0xf0101218);
+		super(0xff101218);
 		this.round = round;
 		this.words = words;
 		this.extras = extras;
@@ -46,7 +50,7 @@ class RoundSummarySubState extends FlxSubState
 
 		var score = centred(600, "+0", 72, 0xff8be07a);
 		add(score);
-		FlxTween.num(0, total, total == 0 ? 0.01 : 0.9, {
+		countUp = FlxTween.num(0, total, total == 0 ? 0.01 : 0.9, {
 			ease: FlxEase.quadOut,
 			onComplete: _ ->
 			{
@@ -65,6 +69,13 @@ class RoundSummarySubState extends FlxSubState
 		t.alignment = CENTER;
 		t.color = color;
 		return t;
+	}
+
+	override public function destroy()
+	{
+		if (countUp != null)
+			countUp.cancel();
+		super.destroy();
 	}
 
 	override public function update(elapsed:Float)

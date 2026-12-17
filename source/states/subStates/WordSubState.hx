@@ -221,8 +221,21 @@ class WordSubState extends FlxSubState
 			extras.push('Every letter used!   +${Run.COINS_CLEAN_RACK} coins');
 		}
 		var summary = new RoundSummarySubState(round, roundWords, extras, total, play.scoreRound(total, coins));
-		summary.closeCallback = close;
+		summary.closeCallback = () ->
+		{
+			finished = true;
+			close();
+		};
 		openSubState(summary);
+	}
+
+	/** Set once the summary is dismissed. PlayState only drops this substate on its next update, so skip drawing it meanwhile. */
+	var finished = false;
+
+	override public function draw()
+	{
+		if (!finished)
+			super.draw();
 	}
 
 	function shuffle()
