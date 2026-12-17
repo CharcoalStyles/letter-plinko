@@ -1,0 +1,62 @@
+# Capitalised words to keep. The build drops every capitalised SCOWL word (they're proper nouns:
+# names, places, brands), which also loses everyday words like days, months and holidays.
+# A word here is kept (lowercased) if SCOWL has it capitalised at the chosen level.
+# One word per line, lowercase. Lines starting with # are comments.
+
+# days
+monday
+mondays
+tuesday
+tuesdays
+wednesday
+wednesdays
+thursday
+thursdays
+friday
+fridays
+saturday
+saturdays
+sunday
+sundays
+
+# months (may and march are already ordinary words)
+january
+januaries
+february
+februaries
+april
+aprils
+june
+junes
+july
+julys
+august
+augusts
+september
+septembers
+october
+octobers
+november
+novembers
+december
+decembers
+
+# holidays
+halloween
+halloweens
+christmas
+christmases
+christmastime
+easter
+easters
+thanksgiving
+thanksgivings
+hanukkah
+passover
+passovers
+ramadan
+ramadans
+diwali
+lent
+advent
+xmas

@@ -15,6 +15,8 @@ What it keeps:
     technical vocabulary that starts at 60.
   * Lowercase a-z only, 3+ letters. That drops proper nouns (SCOWL
     capitalises them), possessives, abbreviations and accented words.
+  * Plus the everyday capitalised words in tools/dict/allowlist-capitalised.txt
+    (days, months, holidays), lowercased.
 What it removes:
   * SCOWL's own taboo lists: misc/offensive.1, misc/offensive.2,
     misc/profane.1 (slurs and strong swearing).
@@ -78,6 +80,11 @@ def load_blocklist(path):
     return exact, stems
 
 
+def load_allowlist(path):
+    with open(path, encoding="utf-8") as fh:
+        return {l.strip() for l in fh if l.strip() and not l.startswith("#")}
+
+
 def front_code(words):
     out, prev = [], ""
     for w in words:
@@ -98,18 +105,25 @@ def main():
     args = ap.parse_args()
 
     tar = load_tar(args.scowl)
-    words, taboo = set(), set()
+    words, upper, taboo = set(), set(), set()
     final_re = re.compile(r"/final/(%s)-words\.(\d+)$" % "|".join(SPELLINGS))
+    upper_re = re.compile(r"/final/(%s)-upper\.(\d+)$" % "|".join(SPELLINGS))
     for m in tar.getmembers():
         if not m.isfile():
             continue
         f = final_re.search(m.name)
         if f and int(f.group(2)) <= args.level:
             words.update(read_member(tar, m))
+        elif (u := upper_re.search(m.name)) and int(u.group(2)) <= args.level:
+            upper.update(read_member(tar, m))
         elif any(m.name.endswith("/" + t) for t in TABOO):
             taboo.update(w.lower() for w in read_member(tar, m))
 
     kept = {w for w in words if len(w) >= MIN_LEN and WORD_RE.match(w)}
+    # everyday capitalised words (days, months, holidays), kept lowercased
+    allow = load_allowlist(os.path.join(HERE, "allowlist-capitalised.txt"))
+    caps = {w.lower() for w in words | upper if w[:1].isupper() and w.lower() in allow}
+    kept |= caps
     exact, stems = load_blocklist(os.path.join(HERE, "blocklist-extra.txt"))
     blocked = {w for w in kept if w in taboo or w in exact or any(w.startswith(s) for s in stems)}
     final = sorted(kept - blocked)
@@ -120,7 +134,7 @@ def main():
 
     raw = sum(len(w) + 1 for w in final)
     print(f"SCOWL {SCOWL_VERSION} level<={args.level}: {len(words)} entries, "
-          f"{len(kept)} lowercase a-z 3+, {len(blocked)} blocked, {len(final)} kept", file=sys.stderr)
+          f"{len(kept)} lowercase a-z 3+ (incl. {len(caps)} allowlisted capitalised), {len(blocked)} blocked, {len(final)} kept", file=sys.stderr)
     print(f"wrote {args.out}: {os.path.getsize(args.out)} bytes (plain list would be {raw})", file=sys.stderr)
 
 

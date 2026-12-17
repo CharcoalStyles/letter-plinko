@@ -1,4 +1,4 @@
-#letter-plinko-words 1 69322
+#letter-plinko-words 1 69366
 0aah
 2rdvark
 8s
@@ -2628,6 +2628,8 @@
 9nces
 2ricot
 7s
+4l
+5s
 3on
 5s
 4pos
@@ -3499,6 +3501,7 @@
 4st
 6er
 7st
+6s
 2k
 3s
 2nt
@@ -10024,6 +10027,8 @@
 9ngs
 8s
 6ian
+6mas
+9es
 3omatic
 5e
 6d
@@ -15074,6 +15079,8 @@
 9es
 9ing
 9ion
+4mber
+8s
 4ncies
 6y
 5t
@@ -19187,12 +19194,14 @@
 5g
 3t
 4bound
-4erlies
+4er
+6lies
 7y
 6n
 7er
 9s
 7most
+6s
 4ward
 8s
 3y
@@ -22369,6 +22378,8 @@
 7s
 6ing
 2brile
+4uaries
+7y
 2cal
 3es
 3kless
@@ -24460,7 +24471,9 @@
 9s
 4tion
 8s
-3dge
+3day
+6s
+4ge
 6s
 3ed
 4nd
@@ -27317,6 +27330,8 @@
 8s
 4ow
 6ed
+7en
+9s
 6ing
 6s
 4s
@@ -27510,6 +27525,7 @@
 4y
 3som
 6s
+3ukkah
 2phazard
 9ly
 3less
@@ -32546,6 +32562,8 @@
 3itor
 7ial
 7s
+3uaries
+6y
 2pan
 5ned
 6ing
@@ -32992,6 +33010,7 @@
 2lep
 5s
 3ienne
+3y
 2mble
 6d
 6s
@@ -33018,6 +33037,8 @@
 8s
 5ure
 8s
+3e
+4s
 3gle
 6s
 3ior
@@ -38330,6 +38351,8 @@
 8ism
 8s
 4ural
+3day
+6s
 3etarily
 8sm
 9t
@@ -40345,6 +40368,8 @@
 5s
 5ties
 6y
+4mber
+8s
 3ice
 6s
 4tiate
@@ -40792,7 +40817,9 @@
 6s
 3et
 5s
-3ogenarian
+3ober
+7s
+4genarian
 9ians
 4pus
 7es
@@ -43010,6 +43037,8 @@
 8ing
 4key
 7s
+4over
+8s
 4port
 8s
 4word
@@ -48469,6 +48498,8 @@
 4y
 5ing
 2m
+3adan
+7s
 3ble
 6d
 6r
@@ -52808,6 +52839,8 @@
 8s
 7ing
 8on
+5day
+8s
 5nine
 3yr
 5s
@@ -54104,7 +54137,9 @@
 3ia
 3sis
 3ta
-4et
+4ember
+9s
+5t
 6s
 4ic
 6aemia
@@ -59865,6 +59900,8 @@
 7s
 3dae
 6s
+5y
+6s
 4eck
 7s
 5r
@@ -62173,6 +62210,8 @@
 9orms
 9ruck
 7y
+3rsday
+8s
 3s
 2wack
 6ed
@@ -63910,6 +63949,8 @@
 6s
 4ing
 4s
+2esday
+7s
 2ft
 4ed
 4ing
@@ -67674,6 +67715,8 @@
 5s
 4ing
 3lock
+3nesday
+9s
 3s
 2e
 3d
@@ -68980,6 +69023,7 @@
 5ed
 6s
 5ing
+1mas
 1ylem
 3ophone
 9s
