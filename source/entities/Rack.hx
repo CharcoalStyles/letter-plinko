@@ -4,6 +4,7 @@ import flixel.FlxG;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
+import utils.Colors;
 import utils.Letters;
 import utils.Specials;
 
@@ -77,7 +78,7 @@ class Rack extends FlxTypedGroup<LetterTile>
 		else
 		{
 			selected.push(t);
-			t.color = LetterTile.SELECTED;
+			t.color = Colors.HIGHLIGHT;
 		}
 		FlxTween.cancelTweensOf(t.scale);
 		t.scale.set(1.2, 1.2);
@@ -119,11 +120,7 @@ class Rack extends FlxTypedGroup<LetterTile>
 	override public function clear()
 	{
 		for (t in members)
-		{
-			FlxTween.cancelTweensOf(t);
-			FlxTween.cancelTweensOf(t.scale);
 			t.destroy();
-		}
 		super.clear();
 		tiles = [];
 		selected = [];

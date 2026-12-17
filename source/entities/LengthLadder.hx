@@ -4,6 +4,7 @@ import flixel.FlxSprite;
 import flixel.group.FlxSpriteGroup;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
+import utils.Colors;
 import utils.Letters;
 import utils.Rules;
 
@@ -21,9 +22,6 @@ class LengthLadder extends FlxSpriteGroup
 	static inline var BOX_H = 58.0;
 
 	static inline var C_BOX:FlxColor = 0xff2a303c;
-	static inline var C_LIT:FlxColor = 0xffffa040;
-	static inline var C_TEXT_DIM:FlxColor = 0xffb8c0d0;
-	static inline var C_TEXT_LIT:FlxColor = 0xff1a1a1a;
 
 	var boxes:Array<FlxSprite> = [];
 	var labels:Array<FlxText> = [];
@@ -45,14 +43,10 @@ class LengthLadder extends FlxSpriteGroup
 			boxes.push(box);
 			var last = i == rows - 1;
 			// "letters" only fits when the boxes are wide enough
-			var label = new FlxText(bx, 6, w, '${n}${last ? "+" : ""}${w >= 76 ? " letters" : ""}', 12);
-			label.alignment = CENTER;
-			label.color = C_TEXT_DIM;
+			var label = new Label(bx, 6, w, '${n}${last ? "+" : ""}${w >= 76 ? " letters" : ""}', 12, Colors.DIM, CENTER);
 			add(label);
 			labels.push(label);
-			var mult = new FlxText(bx, 24, w, 'x${letters.multFor(n)}', 22);
-			mult.alignment = CENTER;
-			mult.color = C_TEXT_DIM;
+			var mult = new Label(bx, 24, w, 'x${letters.multFor(n)}', 22, Colors.DIM, CENTER);
 			add(mult);
 			mults.push(mult);
 		}
@@ -64,9 +58,9 @@ class LengthLadder extends FlxSpriteGroup
 		for (i in 0...rows())
 		{
 			var lit = length >= Rules.MIN_WORD_LENGTH && Letters.lengthKey(length) == Rules.MIN_WORD_LENGTH + i;
-			boxes[i].color = lit ? C_LIT : C_BOX;
-			labels[i].color = lit ? C_TEXT_LIT : C_TEXT_DIM;
-			mults[i].color = lit ? C_TEXT_LIT : FlxColor.WHITE;
+			boxes[i].color = lit ? Colors.HIGHLIGHT : C_BOX;
+			labels[i].color = lit ? Colors.INK : Colors.DIM;
+			mults[i].color = lit ? Colors.INK : FlxColor.WHITE;
 		}
 	}
 }

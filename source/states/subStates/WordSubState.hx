@@ -1,6 +1,7 @@
 package states.subStates;
 
 import entities.BigButton;
+import entities.Label;
 import entities.LengthLadder;
 import entities.Rack;
 import flixel.FlxG;
@@ -12,6 +13,7 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import states.PlayState;
 import utils.Bests;
+import utils.Colors;
 import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
@@ -35,9 +37,6 @@ typedef PlayedWord =
  */
 class WordSubState extends FlxSubState
 {
-	static inline var C_OK = 0xff8be07a;
-	static inline var C_BAD = 0xffe08b7a;
-
 	/** Most played words listed before the list is cut short. */
 	static inline var LIST_MAX = 7;
 
@@ -66,7 +65,6 @@ class WordSubState extends FlxSubState
 	var clearButton:BigButton;
 	var shuffleButton:BigButton;
 	var submitButton:BigButton;
-	var finishButton:BigButton;
 
 	public function new(play:PlayState, round:Int)
 	{
@@ -88,44 +86,30 @@ class WordSubState extends FlxSubState
 		FlxTween.tween(dim, {alpha: 1}, 0.25);
 		add(dim);
 
-		wordsText = new FlxText(x, y + 16, w, "", 20);
-		wordsText.alignment = CENTER;
-		add(wordsText);
-
-		wordText = new FlxText(x, y + 262, w, "", 36);
-		wordText.alignment = CENTER;
-		add(wordText);
-		pointsText = new FlxText(x + 10, y + 314, w - 20, "", 18);
-		pointsText.alignment = CENTER;
-		add(pointsText);
-		multText = new FlxText(x + 10, y + 344, w - 20, "", 18);
-		multText.alignment = CENTER;
-		add(multText);
-		var lengthLabel = new FlxText(x, y + 392, w, "LENGTH BONUS (LETTERS IN THE WORD)", 14);
-		lengthLabel.alignment = CENTER;
-		lengthLabel.color = PlayState.C_DIM;
-		add(lengthLabel);
+		add(wordsText = new Label(x, y + 16, w, "", 20, FlxColor.WHITE, CENTER));
+		add(wordText = new Label(x, y + 262, w, "", 36, FlxColor.WHITE, CENTER));
+		add(pointsText = new Label(x + 10, y + 314, w - 20, "", 18, FlxColor.WHITE, CENTER));
+		add(multText = new Label(x + 10, y + 344, w - 20, "", 18, FlxColor.WHITE, CENTER));
+		add(new Label(x, y + 392, w, "LENGTH BONUS (LETTERS IN THE WORD)", 14, Colors.DIM, CENTER));
 		add(ladder = new LengthLadder(x + 16, y + 414, w - 32, letters));
-
-		totalText = new FlxText(x, y + h - 60, w, "", 30);
-		totalText.alignment = CENTER;
-		totalText.color = C_OK;
-		add(totalText);
+		add(totalText = new Label(x, y + h - 60, w, "", 30, Colors.GOOD, CENTER));
 
 		add(new BigButton(x + w - 48, y + 8, 40, 40, "?", () -> openSubState(new HowToPlaySubState()), 20));
 		// the play state's pause button doesn't update while this is open, so put one on top of it
 		var p = play.pauseButton;
 		add(new BigButton(p.x, p.y, p.width, p.height, "II", openPause, 20));
 
-		var bw = (w - 12 * 3) / 4, bh = 64.0, by = y + h + 142;
-		add(clearButton = new BigButton(x, by, bw, bh, "CLEAR", () ->
-		{
-			rack.clearSelection();
-			refresh();
-		}));
-		add(shuffleButton = new BigButton(x + (bw + 12), by, bw, bh, "SHUFFLE", shuffle, 20));
-		add(submitButton = new BigButton(x + (bw + 12) * 2, by, bw, bh, "SUBMIT", submit));
-		add(finishButton = new BigButton(x + (bw + 12) * 3, by, bw, bh, "FINISH", finish));
+		var row = BigButton.row(x, y + h + 142, w, [
+			{text: "CLEAR", onClick: clearWord},
+			{text: "SHUFFLE", onClick: shuffle, size: 20},
+			{text: "SUBMIT", onClick: submit},
+			{text: "FINISH", onClick: finish}
+		]);
+		for (b in row)
+			add(b);
+		clearButton = row[0];
+		shuffleButton = row[1];
+		submitButton = row[2];
 
 		setStatus("Tap letters in any order, then SUBMIT.");
 		refresh();
@@ -188,9 +172,7 @@ class WordSubState extends FlxSubState
 	/** A "+N" that floats up from the word and fades. */
 	function popScore(score:Int)
 	{
-		var t = new FlxText(wordText.x, wordText.y, wordText.width, '+$score', 40);
-		t.alignment = CENTER;
-		t.color = C_OK;
+		var t = new Label(wordText.x, wordText.y, wordText.width, '+$score', 40, Colors.GOOD, CENTER);
 		add(t);
 		FlxTween.tween(t, {y: t.y - 70, alpha: 0}, 0.8, {ease: FlxEase.quadOut, onComplete: _ -> remove(t, true).destroy()});
 	}
@@ -236,6 +218,12 @@ class WordSubState extends FlxSubState
 	{
 		if (!finished)
 			super.draw();
+	}
+
+	function clearWord()
+	{
+		rack.clearSelection();
+		refresh();
 	}
 
 	function shuffle()
@@ -284,7 +272,7 @@ class WordSubState extends FlxSubState
 		{
 			wordText.text = "";
 			pointsText.text = "Tap letters below to build a word.";
-			pointsText.color = PlayState.C_DIM;
+			pointsText.color = Colors.DIM;
 			multText.text = "";
 			return;
 		}
@@ -300,24 +288,24 @@ class WordSubState extends FlxSubState
 
 		if (word.length < Rules.MIN_WORD_LENGTH)
 		{
-			wordText.color = PlayState.C_DIM;
+			wordText.color = Colors.DIM;
 			multText.text = 'Words need at least ${Rules.MIN_WORD_LENGTH} letters.';
-			multText.color = PlayState.C_DIM;
+			multText.color = Colors.DIM;
 		}
 		else if (!globalState.words.has(word))
 		{
-			wordText.color = C_BAD;
+			wordText.color = Colors.BAD;
 			multText.text = 'Not in the dictionary';
-			multText.color = C_BAD;
+			multText.color = Colors.BAD;
 		}
 		else
 		{
-			wordText.color = C_OK;
+			wordText.color = Colors.GOOD;
 			var base = letters.baseFor(word.length);
 			var scored = scoreSelected(word);
 			multText.text = (base > 0 ? '($sum + $base) x' : '$sum x') + '${scored.lengthMult} length'
 				+ [for (p in scored.parts) ' x${p.mult} ${p.name}'].join("") + ' = ${scored.score}';
-			multText.color = C_OK;
+			multText.color = Colors.GOOD;
 		}
 	}
 

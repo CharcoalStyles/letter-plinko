@@ -1,6 +1,7 @@
 package entities;
 
 import flixel.addons.nape.FlxNapeSprite;
+import flixel.tweens.FlxTween;
 import nape.callbacks.CbType;
 import nape.phys.Body;
 import nape.phys.BodyType;
@@ -43,5 +44,13 @@ class Peg extends FlxNapeSprite
 		this.letter = letter;
 		this.kind = kind;
 		LetterTile.drawTile(this, letter, points, radius, kind);
+	}
+
+	/** Stops its tweens too, so none finish on a destroyed peg. */
+	override public function destroy()
+	{
+		FlxTween.cancelTweensOf(this);
+		FlxTween.cancelTweensOf(scale);
+		super.destroy();
 	}
 }

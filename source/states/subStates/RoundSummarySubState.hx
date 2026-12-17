@@ -1,11 +1,14 @@
 package states.subStates;
 
+import entities.Label;
 import flixel.FlxG;
 import flixel.FlxSubState;
 import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
+import flixel.util.FlxColor;
 import states.subStates.WordSubState.PlayedWord;
+import utils.Colors;
 import utils.Sfx;
 
 /** Full-screen round score after FINISH: the words, then the total counting up. Tap to close. */
@@ -46,9 +49,9 @@ class RoundSummarySubState extends FlxSubState
 		var list = centred(180, words.length == 0 ? "No words this round." : lines.join("\n"), 24);
 		add(list);
 		if (extras.length > 0)
-			add(centred(list.y + list.height + 20, extras.join("\n"), 20, 0xfff2d492));
+			add(centred(list.y + list.height + 20, extras.join("\n"), 20, Colors.TILE));
 
-		var score = centred(600, "+0", 72, 0xff8be07a);
+		var score = centred(600, "+0", 72, Colors.GOOD);
 		add(score);
 		countUp = FlxTween.num(0, total, total == 0 ? 0.01 : 0.9, {
 			ease: FlxEase.quadOut,
@@ -60,16 +63,11 @@ class RoundSummarySubState extends FlxSubState
 					Sfx.play("round", 0.7);
 			}
 		}, v -> score.text = '+${Math.round(v)}');
-		add(centred(720, hint, 20, 0xffb8c0d0));
+		add(centred(720, hint, 20, Colors.DIM));
 	}
 
-	function centred(y:Float, text:String, size:Int, color = 0xffffffff):FlxText
-	{
-		var t = new FlxText(0, y, FlxG.width, text, size);
-		t.alignment = CENTER;
-		t.color = color;
-		return t;
-	}
+	function centred(y:Float, text:String, size:Int, color = FlxColor.WHITE):FlxText
+		return new Label(0, y, FlxG.width, text, size, color, CENTER);
 
 	override public function destroy()
 	{

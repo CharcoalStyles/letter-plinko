@@ -49,30 +49,27 @@ class Ball extends FlxNapeSprite
 	public var stuckX = 0.0;
 	public var stuckY = 0.0;
 
+	/** Launch from (x, y); `angle` is in radians, 0 is straight down, positive is to the right. */
+	public function fire(x:Float, y:Float, angle:Float)
+		start(makeBody(x, y, angle));
+
 	/** Launch from (x, y) with velocity (vx, vy). Used for split balls. */
 	public function launch(x:Float, y:Float, vx:Float, vy:Float)
 	{
-		revive();
-		centerOffsets(false);
-		body = makeBody(x, y, 0);
-		body.velocity.setxy(vx, vy);
-		body.space = FlxNapeSpace.space;
-		stuckTimer = 0;
-		stuckX = x;
-		stuckY = y;
-		updatePhysObjects();
+		var b = makeBody(x, y, 0);
+		b.velocity.setxy(vx, vy);
+		start(b);
 	}
 
-	/** Launch from (x, y); `angle` is in radians, 0 is straight down, positive is to the right. */
-	public function fire(x:Float, y:Float, angle:Float)
+	function start(b:Body)
 	{
 		revive();
 		centerOffsets(false);
-		body = makeBody(x, y, angle);
+		body = b;
 		body.space = FlxNapeSpace.space;
 		stuckTimer = 0;
-		stuckX = x;
-		stuckY = y;
+		stuckX = b.position.x;
+		stuckY = b.position.y;
 		updatePhysObjects();
 	}
 

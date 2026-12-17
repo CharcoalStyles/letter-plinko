@@ -77,12 +77,12 @@ class Specials
 		{kind: Split, name: "MULTIBALL", about: "Hit it to split off a second ball.", price: 14, weight: 4},
 	];
 
-	/** Tile colours, by kind (normal tiles use `LetterTile.NORMAL`). */
+	/** Tile colours, by kind. */
 	public static function color(kind:PegKind):Int
 	{
 		return switch (kind)
 		{
-			case Normal: 0xfff2d492;
+			case Normal: Colors.TILE;
 			case LetterMult(_): 0xff7ab8ff;
 			case WordMult(_): 0xffff7a9c;
 			case Gold: 0xffffc81e;

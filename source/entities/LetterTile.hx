@@ -4,13 +4,13 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.util.FlxSpriteUtil;
+import flixel.tweens.FlxTween;
+import utils.Colors;
 import utils.Specials;
 
 /** A round letter tile with its points in the corner. Tint it with `color`. */
 class LetterTile extends FlxSprite
 {
-	public static inline var NORMAL:FlxColor = 0xfff2d492;
-	public static inline var SELECTED:FlxColor = 0xffffa040;
 	public static inline var SPENT:FlxColor = 0xff4a5060;
 
 	public var letter(default, null):String;
@@ -50,23 +50,31 @@ class LetterTile extends FlxSprite
 		if (letter == "")
 			return;
 
-		var big = new FlxText(0, 0, d, letter.toUpperCase(), Std.int(radius * 1.2));
-		big.setFormat(null, big.size, 0xff1a1a1a, CENTER);
-		sprite.stamp(big, 0, Std.int(radius - big.height / 2));
-		big.destroy();
-
-		var small = new FlxText(0, 0, 0, Std.string(points), Std.int(Math.max(8, radius * 0.45)));
-		small.color = 0xff1a1a1a;
-		sprite.stamp(small, Std.int(radius * 1.05), Std.int(radius * 1.15));
-		small.destroy();
-
+		stampText(sprite, letter.toUpperCase(), Std.int(radius * 1.2), 0, radius, d, true);
+		var small = Std.int(Math.max(8, radius * 0.45));
+		stampText(sprite, Std.string(points), small, Std.int(radius * 1.05), radius * 1.15);
 		var tag = Specials.tag(kind);
 		if (tag != "" && radius >= 15)
-		{
-			var t = new FlxText(0, 0, 0, tag, Std.int(Math.max(8, radius * 0.45)));
-			t.color = 0xff1a1a1a;
-			sprite.stamp(t, Std.int(radius * 0.05), 0);
-			t.destroy();
-		}
+			stampText(sprite, tag, small, Std.int(radius * 0.05), 0);
+	}
+
+	/**
+	 * Draws `text` onto `sprite` in dark ink, its top left at (x, y). A `width` centres it
+	 * across that width; `middle` puts its middle, not its top, at `y`.
+	 */
+	static function stampText(sprite:FlxSprite, text:String, size:Int, x:Int, y:Float, width = 0, middle = false)
+	{
+		var t = new FlxText(0, 0, width, text, size);
+		t.setFormat(null, size, Colors.INK, CENTER);
+		sprite.stamp(t, x, Std.int(middle ? y - t.height / 2 : y));
+		t.destroy();
+	}
+
+	/** Stops its tweens too, so none finish on a destroyed tile. */
+	override public function destroy()
+	{
+		FlxTween.cancelTweensOf(this);
+		FlxTween.cancelTweensOf(scale);
+		super.destroy();
 	}
 }

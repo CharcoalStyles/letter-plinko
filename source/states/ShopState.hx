@@ -1,10 +1,12 @@
 package states;
 
 import entities.BigButton;
+import entities.Label;
 import flixel.FlxG;
 import flixel.FlxState;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
+import utils.Colors;
 import utils.GlobalState;
 import utils.Run;
 import utils.Sfx;
@@ -31,14 +33,11 @@ typedef Card =
 class ShopState extends FlxState
 {
 	static inline var MARGIN = 30.0;
-	static inline var C_DIM:FlxColor = 0xffb8c0d0;
-	static inline var C_GOLD:FlxColor = 0xfff2d492;
 	static inline var CARD_H = 60.0;
 
 	/** Height of a shelf of cards, with the text under them. */
 	static inline var SHELF = 120.0;
 
-	static inline var PLAIN:FlxColor = 0xff3a4252;
 	static inline var LEVEL_COLOR:FlxColor = 0xff9fd0c8;
 	static inline var ITEM_COLOR:FlxColor = 0xffb89ce0;
 	static inline var RELIC_COLOR:FlxColor = 0xffe0b060;
@@ -67,7 +66,7 @@ class ShopState extends FlxState
 	override public function create()
 	{
 		super.create();
-		bgColor = 0xff14161c;
+		bgColor = Colors.BG;
 		FlxG.mouse.visible = true;
 		run = FlxG.plugins.get(GlobalState).run;
 
@@ -76,24 +75,21 @@ class ShopState extends FlxState
 		run.coins += Run.COINS_STAGE + over + interest;
 
 		var y = 16.0;
-		y = text(y, 'STAGE $cleared CLEARED   $stageScore / $target', 24, FlxColor.WHITE) + 2;
+		y = bottom(text(y, 'STAGE $cleared CLEARED   $stageScore / $target', 24)) + 2;
 		if (cleared == Run.TARGETS.length)
-			y = text(y, "Run complete! It's endless from here.", 16, 0xff8be07a) + 2;
+			y = bottom(text(y, "Run complete! It's endless from here.", 16, Colors.GOOD)) + 2;
 		var pay = ['+${Run.COINS_STAGE} for clearing'];
 		if (over > 0)
 			pay.push('+$over for going over');
 		if (interest > 0)
 			pay.push('+$interest interest');
-		y = text(y, pay.join("   "), 16, C_GOLD) + 2;
-		coinsText = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, "", 26);
-		coinsText.alignment = CENTER;
-		coinsText.color = C_GOLD;
-		add(coinsText);
+		y = bottom(text(y, pay.join("   "), 16, Colors.TILE)) + 2;
+		coinsText = text(y, "", 26, Colors.TILE);
 		y += 40;
 		var random = () -> FlxG.random.float();
 
-		y = text(y, "", 18, FlxColor.WHITE) + 4;
-		poolText = lastText;
+		poolText = text(y, "", 18);
+		y = bottom(poolText) + 4;
 		var offers = Specials.offers(3, random);
 		for (i in 0...offers.length)
 		{
@@ -102,7 +98,7 @@ class ShopState extends FlxState
 		}
 		y += SHELF;
 
-		y = text(y, "LETTER LEVEL-UPS", 18, FlxColor.WHITE) + 4;
+		y = bottom(text(y, "LETTER LEVEL-UPS", 18)) + 4;
 		var lo = Items.letterOffers(random);
 		for (i in 0...lo.length)
 		{
@@ -117,8 +113,8 @@ class ShopState extends FlxState
 			LEVEL_COLOR, () -> '+${Letters.LEVEL_BASE} points, +${Letters.LEVEL_MULT} mult (level ${run.lengthLevel(len)})');
 		y += SHELF;
 
-		y = text(y, "", 18, FlxColor.WHITE) + 4;
-		itemsText = lastText;
+		itemsText = text(y, "", 18);
+		y = bottom(itemsText) + 4;
 		var co = Items.consumableOffers(3, random);
 		for (i in 0...co.length)
 		{
@@ -127,24 +123,24 @@ class ShopState extends FlxState
 		}
 		y += SHELF;
 
-		y = text(y, "", 18, FlxColor.WHITE) + 4;
-		relicsText = lastText;
+		relicsText = text(y, "", 18);
+		y = bottom(relicsText) + 4;
 		var relic = Relics.offer(run.relics, random);
 		if (relic != null)
 			addCard(0, y, relic.name, "", () -> relic.price, () -> run.buyRelic(relic), true, RELIC_COLOR, () -> relic.about, true);
 		else
-			text(y + 20, "You have every relic!", 16, C_DIM);
+			text(y + 20, "You have every relic!", 16, Colors.DIM);
 		y += SHELF - 24;
 
-		y = text(y, "UPGRADES", 18, FlxColor.WHITE) + 4;
-		addCard(0, y, '+${Run.PEGS_PER_UPGRADE} PEGS', "", () -> run.price(MorePegs), () -> run.buy(MorePegs), false, PLAIN,
+		y = bottom(text(y, "UPGRADES", 18)) + 4;
+		addCard(0, y, '+${Run.PEGS_PER_UPGRADE} PEGS', "", () -> run.price(MorePegs), () -> run.buy(MorePegs), false, Colors.BUTTON,
 			() -> 'Now ${run.pegs}, max ${Run.MAX_PEGS}');
-		addCard(1, y, "+1 SHOT", "", () -> run.price(ExtraShot), () -> run.buy(ExtraShot), false, PLAIN, () -> 'Shots a round: ${run.shots}');
-		addCard(2, y, "+1 ROUND", "", () -> run.price(ExtraRound), () -> run.buy(ExtraRound), false, PLAIN,
+		addCard(1, y, "+1 SHOT", "", () -> run.price(ExtraShot), () -> run.buy(ExtraShot), false, Colors.BUTTON, () -> 'Shots a round: ${run.shots}');
+		addCard(2, y, "+1 ROUND", "", () -> run.price(ExtraRound), () -> run.buy(ExtraRound), false, Colors.BUTTON,
 			() -> 'Rounds a stage: ${run.rounds}');
 		y += SHELF;
 
-		text(y, 'Next: stage ${run.stage}, target ${run.target()}', 18, C_DIM);
+		text(y, 'Next: stage ${run.stage}, target ${run.target()}', 18, Colors.DIM);
 		add(new BigButton(MARGIN, FlxG.height - 84, FlxG.width - MARGIN * 2, 64, "NEXT STAGE", () -> FlxG.switchState(() -> new PlayState()), 26));
 		refresh();
 	}
@@ -170,14 +166,12 @@ class ShopState extends FlxState
 			card.sold = once;
 			refresh();
 		}, 15);
-		if (color != PLAIN)
+		if (color != Colors.BUTTON)
 			button.makeGraphic(Std.int(w), Std.int(CARD_H), color);
-		button.label.color = color == PLAIN ? FlxColor.WHITE : 0xff1a1a1a;
+		button.label.color = color == Colors.BUTTON ? FlxColor.WHITE : Colors.INK;
 		add(button);
 		// `beside` puts the text in the two columns to the right, for a wordier item
-		var t = beside ? new FlxText(x + w + GAP, y + 6, w * 2 + GAP, about, 15) : new FlxText(x, y + CARD_H + 3, w, about, 12);
-		t.color = C_DIM;
-		t.alignment = beside ? LEFT : CENTER;
+		var t = beside ? new Label(x + w + GAP, y + 6, w * 2 + GAP, about, 15, Colors.DIM) : new Label(x, y + CARD_H + 3, w, about, 12, Colors.DIM, CENTER);
 		add(t);
 		card = {name: name, price: price, button: button, about: t, describe: describe, sold: false};
 		cards.push(card);
@@ -201,15 +195,14 @@ class ShopState extends FlxState
 		}
 	}
 
-	function text(y:Float, s:String, size:Int, color:FlxColor):Float
+	/** Adds a centred line across the screen at `y`. */
+	function text(y:Float, s:String, size:Int, color:FlxColor = FlxColor.WHITE):FlxText
 	{
-		var t = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, s, size);
-		t.alignment = CENTER;
-		t.color = color;
+		var t = new Label(MARGIN, y, FlxG.width - MARGIN * 2, s, size, color, CENTER);
 		add(t);
-		lastText = t;
-		return y + t.height;
+		return t;
 	}
 
-	var lastText:FlxText;
+	static function bottom(t:FlxText):Float
+		return t.y + t.height;
 }

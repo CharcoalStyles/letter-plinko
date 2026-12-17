@@ -20,7 +20,7 @@ class Bests
 	public static var bestScore(get, never):Int;
 
 	static function get_bestScore():Int
-		return data().bestScore == null ? 0 : data().bestScore;
+		return data().bestScore ?? 0;
 
 	public static var bestWord(get, never):Null<String>;
 
@@ -30,7 +30,7 @@ class Bests
 	public static var bestWordScore(get, never):Int;
 
 	static function get_bestWordScore():Int
-		return data().bestWordScore == null ? 0 : data().bestWordScore;
+		return data().bestWordScore ?? 0;
 
 	public static var seenHowToPlay(get, never):Bool;
 
@@ -41,7 +41,7 @@ class Bests
 	public static var bestStage(get, never):Int;
 
 	static function get_bestStage():Int
-		return data().bestStage == null ? 0 : data().bestStage;
+		return data().bestStage ?? 0;
 
 	/**
 	 * Records a finished run: the stage it ended on and its total score. True if it is a new

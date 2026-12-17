@@ -2,11 +2,13 @@ package states;
 
 import csHxUtils.entities.CsMenu;
 import csHxUtils.entities.SplitText;
+import entities.Label;
 import flixel.FlxG;
 import flixel.FlxState;
 import flixel.text.FlxText;
 import states.subStates.HowToPlaySubState;
 import utils.Bests;
+import utils.Colors;
 import utils.GlobalState;
 
 class MainMenuState extends FlxState
@@ -21,10 +23,7 @@ class MainMenuState extends FlxState
 			globalState = FlxG.plugins.addPlugin(new GlobalState());
 
 		FlxG.mouse.visible = true;
-		// no run between runs: plain letter points and length multipliers
-		globalState.run = null;
-		globalState.letters.bonus = [];
-		globalState.letters.lengthLevels = [];
+		globalState.endRun();
 
 		var text = generateTitle();
 		add(text);
@@ -42,7 +41,7 @@ class MainMenuState extends FlxState
 
 		mainPage.addItem("Start Game", () ->
 		{
-			globalState.run = new utils.Run();
+			globalState.startRun();
 			FlxG.switchState(() -> new PlayState());
 		});
 
@@ -71,10 +70,7 @@ class MainMenuState extends FlxState
 
 		add(menu);
 
-		var bests = new FlxText(0, FlxG.height - 120, FlxG.width, Bests.summary(), 18);
-		bests.alignment = CENTER;
-		bests.color = 0xffb8c0d0;
-		add(bests);
+		add(new Label(0, FlxG.height - 120, FlxG.width, Bests.summary(), 18, Colors.DIM, CENTER));
 
 		globalState.createEmitter();
 		add(globalState.emitter.activeMembers);
