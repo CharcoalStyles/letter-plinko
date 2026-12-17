@@ -3877,7 +3877,7 @@ ManifestResources.init = function(config) {
 	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$nokiafc22_$ttf);
 	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$monsterrat_$ttf);
 	var bundle;
-	var data = "{\"name\":null,\"assets\":\"aoy4:pathy26:assets%2Fimages%2Fcsty.pngy4:sizei271y4:typey5:IMAGEy2:idR1y7:preloadtgoR0y36:assets%2Fimages%2Fimages-go-here.txtR2zR3y4:TEXTR5R7R6tgoR0y36:assets%2Fmusic%2Fmusic-goes-here.txtR2zR3R8R5R9R6tgoR0y33:assets%2Fdata%2Fwords-LICENSE.txtR2i12312R3R8R5R10R6tgoR0y28:assets%2Fdata%2Fletters.jsonR2i890R3R8R5R11R6tgoR0y25:assets%2Fdata%2Fwords.txtR2i311504R3R8R5R12R6tgoR0y36:assets%2Fsounds%2Fsounds-go-here.txtR2zR3R8R5R13R6tgoR2i39706R3y5:MUSICR5y28:flixel%2Fsounds%2Fflixel.mp3y9:pathGroupaR15y28:flixel%2Fsounds%2Fflixel.ogghR6tgoR2i8220R3R14R5y26:flixel%2Fsounds%2Fbeep.mp3R16aR18y26:flixel%2Fsounds%2Fbeep.ogghR6tgoR2i33629R3y5:SOUNDR5R17R16aR15R17hgoR2i6840R3R20R5R19R16aR18R19hgoR2i15744R3y4:FONTy9:classNamey35:__ASSET__flixel_fonts_nokiafc22_ttfR5y30:flixel%2Ffonts%2Fnokiafc22.ttfR6tgoR2i29724R3R21R22y36:__ASSET__flixel_fonts_monsterrat_ttfR5y31:flixel%2Ffonts%2Fmonsterrat.ttfR6tgoR0y33:flixel%2Fimages%2Fui%2Fbutton.pngR2i222R3R4R5R27R6tgoR0y36:flixel%2Fimages%2Flogo%2Fdefault.pngR2i484R3R4R5R28R6tgoR0y42:flixel%2Fimages%2Ftransitions%2Fcircle.pngR2i299R3R4R5R29R6tgoR0y43:flixel%2Fimages%2Ftransitions%2Fdiamond.pngR2i236R3R4R5R30R6tgoR0y42:flixel%2Fimages%2Ftransitions%2Fsquare.pngR2i209R3R4R5R31R6tgoR0y53:flixel%2Fimages%2Ftransitions%2Fdiagonal_gradient.pngR2i730R3R4R5R32R6tgh\",\"rootPath\":null,\"version\":2,\"libraryArgs\":[],\"libraryType\":null}";
+	var data = "{\"name\":null,\"assets\":\"aoy4:pathy26:assets%2Fimages%2Fcsty.pngy4:sizei271y4:typey5:IMAGEy2:idR1y7:preloadtgoR0y36:assets%2Fimages%2Fimages-go-here.txtR2zR3y4:TEXTR5R7R6tgoR0y36:assets%2Fmusic%2Fmusic-goes-here.txtR2zR3R8R5R9R6tgoR0y33:assets%2Fdata%2Fwords-LICENSE.txtR2i12312R3R8R5R10R6tgoR0y28:assets%2Fdata%2Fletters.jsonR2i890R3R8R5R11R6tgoR0y25:assets%2Fdata%2Fwords.txtR2i311504R3R8R5R12R6tgoR2i15478R3y5:SOUNDR5y26:assets%2Fsounds%2Fpeg6.wavy9:pathGroupaR14hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg8.wavR15aR16hR6tgoR2i15478R3R13R5y27:assets%2Fsounds%2Fpeg11.wavR15aR17hR6tgoR0y36:assets%2Fsounds%2Fsounds-go-here.txtR2zR3R8R5R18R6tgoR2i2248R3R13R5y28:assets%2Fsounds%2Fbutton.wavR15aR19hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg0.wavR15aR20hR6tgoR2i3130R3R13R5y27:assets%2Fsounds%2Funtap.wavR15aR21hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg7.wavR15aR22hR6tgoR2i15478R3R13R5y27:assets%2Fsounds%2Fpeg10.wavR15aR23hR6tgoR2i32678R3R13R5y26:assets%2Fsounds%2Fword.wavR15aR24hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg2.wavR15aR25hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg3.wavR15aR26hR6tgoR2i9746R3R13R5y29:assets%2Fsounds%2Finvalid.wavR15aR27hR6tgoR2i9082R3R13R5y29:assets%2Fsounds%2Fshuffle.wavR15aR28hR6tgoR2i7982R3R13R5y26:assets%2Fsounds%2Ffire.wavR15aR29hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg9.wavR15aR30hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg5.wavR15aR31hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg4.wavR15aR32hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg1.wavR15aR33hR6tgoR2i3130R3R13R5y25:assets%2Fsounds%2Ftap.wavR15aR34hR6tgoR2i54286R3R13R5y27:assets%2Fsounds%2Fround.wavR15aR35hR6tgoR2i39706R3y5:MUSICR5y28:flixel%2Fsounds%2Fflixel.mp3R15aR37y28:flixel%2Fsounds%2Fflixel.ogghR6tgoR2i8220R3R36R5y26:flixel%2Fsounds%2Fbeep.mp3R15aR39y26:flixel%2Fsounds%2Fbeep.ogghR6tgoR2i33629R3R13R5R38R15aR37R38hgoR2i6840R3R13R5R40R15aR39R40hgoR2i15744R3y4:FONTy9:classNamey35:__ASSET__flixel_fonts_nokiafc22_ttfR5y30:flixel%2Ffonts%2Fnokiafc22.ttfR6tgoR2i29724R3R41R42y36:__ASSET__flixel_fonts_monsterrat_ttfR5y31:flixel%2Ffonts%2Fmonsterrat.ttfR6tgoR0y33:flixel%2Fimages%2Fui%2Fbutton.pngR2i222R3R4R5R47R6tgoR0y36:flixel%2Fimages%2Flogo%2Fdefault.pngR2i484R3R4R5R48R6tgoR0y42:flixel%2Fimages%2Ftransitions%2Fcircle.pngR2i299R3R4R5R49R6tgoR0y43:flixel%2Fimages%2Ftransitions%2Fdiamond.pngR2i236R3R4R5R50R6tgoR0y42:flixel%2Fimages%2Ftransitions%2Fsquare.pngR2i209R3R4R5R51R6tgoR0y53:flixel%2Fimages%2Ftransitions%2Fdiagonal_gradient.pngR2i730R3R4R5R52R6tgh\",\"rootPath\":null,\"version\":2,\"libraryArgs\":[],\"libraryType\":null}";
 	var manifest = lime_utils_AssetManifest.parse(data,ManifestResources.rootPath);
 	var library = lime_utils_AssetLibrary.fromManifest(manifest);
 	lime_utils_Assets.registerLibrary("default",library);
@@ -11592,7 +11592,7 @@ var entities_AimGuide = function(floorY) {
 	flixel_group_FlxTypedGroup.call(this);
 	this.floorY = floorY;
 	this.add(this.dots);
-	var r = 8.0;
+	var r = 7.0;
 	this.endMarker = new flixel_FlxSprite();
 	this.endMarker.makeGraphic(Math.ceil(r * 2),Math.ceil(r * 2),0,true);
 	flixel_util_FlxSpriteUtil.drawCircle(this.endMarker,r,r,r,-9448449);
@@ -15286,7 +15286,7 @@ zpp_$nape_util_ZNPList_$ZPP_$CbSet.prototype = {
 };
 var entities_Ball = function() {
 	flixel_addons_nape_FlxNapeSprite.call(this,0,0,null,false,false);
-	var r = 8.0;
+	var r = 7.0;
 	this.makeGraphic(Math.ceil(r * 2),Math.ceil(r * 2),0,true);
 	flixel_util_FlxSpriteUtil.drawCircle(this,r,r,r,-1);
 	this.kill();
@@ -15370,7 +15370,7 @@ entities_Ball.makeBody = function(x,y,angle) {
 	ret.zpp_inner.weak = weak;
 	var b1 = new nape_phys_Body(b,ret);
 	var _this = b1.zpp_inner.wrap_shapes;
-	var obj = new nape_shape_Circle(8.0,null,new nape_phys_Material(0.66,0,0,1,0));
+	var obj = new nape_shape_Circle(7.0,null,new nape_phys_Material(0.7,0,0,1,0));
 	if(_this.zpp_inner.reverse_flag) {
 		_this.push(obj);
 	} else {
@@ -15391,8 +15391,8 @@ entities_Ball.makeBody = function(x,y,angle) {
 		b1.zpp_inner.setupVelocity();
 	}
 	var _this = b1.zpp_inner.wrap_vel;
-	var x = Math.sin(angle) * 504.0;
-	var y = Math.cos(angle) * 504.0;
+	var x = Math.sin(angle) * 1200.;
+	var y = Math.cos(angle) * 1200.;
 	var tmp;
 	var _this1 = _this.zpp_inner;
 	if(_this1._validate != null) {
@@ -15940,7 +15940,10 @@ var entities_BigButton = function(x,y,width,height,text,onClick,textSize) {
 	if(textSize == null) {
 		textSize = 22;
 	}
-	flixel_ui_FlxButton.call(this,x,y,text,onClick);
+	flixel_ui_FlxButton.call(this,x,y,text,onClick == null ? null : function() {
+		utils_Sfx.play("button");
+		onClick();
+	});
 	this.makeGraphic(width | 0,height | 0,-12959150);
 	this.label.setFormat(null,textSize,-1,"center");
 	this.centerLabel();
@@ -15969,6 +15972,1165 @@ entities_BigButton.prototype = $extend(flixel_ui_FlxButton.prototype,{
 	}
 	,__class__: entities_BigButton
 	,__properties__: $extend(flixel_ui_FlxButton.prototype.__properties__,{set_enabled:"set_enabled",get_enabled:"get_enabled"})
+});
+var flixel_group_FlxTypedSpriteGroup = function(x,y,maxSize) {
+	if(maxSize == null) {
+		maxSize = 0;
+	}
+	if(y == null) {
+		y = 0.0;
+	}
+	if(x == null) {
+		x = 0.0;
+	}
+	this._skipTransformChildren = false;
+	this.directAlpha = false;
+	this.initGroup(maxSize);
+	flixel_FlxSprite.call(this,x,y);
+};
+$hxClasses["flixel.group.FlxTypedSpriteGroup"] = flixel_group_FlxTypedSpriteGroup;
+flixel_group_FlxTypedSpriteGroup.__name__ = "flixel.group.FlxTypedSpriteGroup";
+flixel_group_FlxTypedSpriteGroup.__super__ = flixel_FlxSprite;
+flixel_group_FlxTypedSpriteGroup.prototype = $extend(flixel_FlxSprite.prototype,{
+	transformChildren_flixel_math_FlxRect: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_openfl_display_BlendMode: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_Int: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_flixel_util_FlxDirectionFlags: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_Bool: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_Array_flixel_FlxCamera: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_flixel_FlxCamera: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,multiTransformChildren_Float: function(FunctionArray,ValueArray) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var numProps = FunctionArray.length;
+		if(numProps > ValueArray.length) {
+			return;
+		}
+		var lambda;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null && sprite.exists) {
+				var _g2 = 0;
+				var _g3 = numProps;
+				while(_g2 < _g3) {
+					var i = _g2++;
+					lambda = FunctionArray[i];
+					lambda(sprite,ValueArray[i]);
+				}
+			}
+		}
+	}
+	,transformChildren_Float: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,transformChildren_flixel_math_FlxPoint: function(Function1,Value) {
+		if(this._skipTransformChildren || this.group == null) {
+			return;
+		}
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				Function1(sprite,Value);
+			}
+		}
+	}
+	,group: null
+	,directAlpha: null
+	,_skipTransformChildren: null
+	,initGroup: function(maxSize) {
+		this.set_group(new flixel_group_FlxTypedGroup(maxSize));
+	}
+	,initVars: function() {
+		this.flixelType = 4;
+		this.offset = new flixel_math_FlxCallbackPoint($bind(this,this.offsetCallback));
+		this.origin = new flixel_math_FlxCallbackPoint($bind(this,this.originCallback));
+		this.scale = new flixel_math_FlxCallbackPoint($bind(this,this.scaleCallback));
+		this.scrollFactor = new flixel_math_FlxCallbackPoint($bind(this,this.scrollFactorCallback));
+		this.scale.set(1,1);
+		this.scrollFactor.set(1,1);
+		var x = 0;
+		var y = 0;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+		point._inPool = false;
+		this.velocity = point;
+		var x = 0;
+		var y = 0;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+		point._inPool = false;
+		this.acceleration = point;
+		var x = 0;
+		var y = 0;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+		point._inPool = false;
+		this.drag = point;
+		var x = 10000;
+		var y = 10000;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		var x1 = x;
+		var y1 = y;
+		if(y1 == null) {
+			y1 = 0;
+		}
+		if(x1 == null) {
+			x1 = 0;
+		}
+		var point = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
+		point._inPool = false;
+		this.maxVelocity = point;
+	}
+	,destroy: function() {
+		this.offset = flixel_util_FlxDestroyUtil.destroy(this.offset);
+		this.origin = flixel_util_FlxDestroyUtil.destroy(this.origin);
+		this.scale = flixel_util_FlxDestroyUtil.destroy(this.scale);
+		this.scrollFactor = flixel_util_FlxDestroyUtil.destroy(this.scrollFactor);
+		this.group = flixel_util_FlxDestroyUtil.destroy(this.group);
+		flixel_FlxSprite.prototype.destroy.call(this);
+	}
+	,clone: function() {
+		var newGroup = new flixel_group_FlxTypedSpriteGroup(this.x,this.y,this.group.maxSize);
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				newGroup.add(sprite.clone());
+			}
+		}
+		return newGroup;
+	}
+	,isOnScreen: function(Camera) {
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null && sprite.exists && sprite.visible && sprite.isOnScreen(Camera)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	,overlapsPoint: function(point,InScreenSpace,Camera) {
+		if(InScreenSpace == null) {
+			InScreenSpace = false;
+		}
+		var result = false;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null && sprite.exists && sprite.visible) {
+				result = result || sprite.overlapsPoint(point,InScreenSpace,Camera);
+			}
+		}
+		return result;
+	}
+	,pixelsOverlapPoint: function(point,Mask,Camera) {
+		if(Mask == null) {
+			Mask = 255;
+		}
+		var result = false;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null && sprite.exists && sprite.visible) {
+				result = result || sprite.pixelsOverlapPoint(point,Mask,Camera);
+			}
+		}
+		return result;
+	}
+	,update: function(elapsed) {
+		this.group.update(elapsed);
+		if(this.path != null && this.path.active) {
+			this.path.update(elapsed);
+		}
+		if(this.moves) {
+			this.updateMotion(elapsed);
+		}
+	}
+	,draw: function() {
+		this.group.draw();
+	}
+	,replaceColor: function(Color,NewColor,FetchPositions) {
+		if(FetchPositions == null) {
+			FetchPositions = false;
+		}
+		var positions = null;
+		if(FetchPositions) {
+			positions = [];
+		}
+		var spritePositions;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				spritePositions = sprite.replaceColor(Color,NewColor,FetchPositions);
+				if(FetchPositions) {
+					positions = positions.concat(spritePositions);
+				}
+			}
+		}
+		return positions;
+	}
+	,add: function(Sprite) {
+		this.preAdd(Sprite);
+		return this.group.add(Sprite);
+	}
+	,insert: function(Position,Sprite) {
+		this.preAdd(Sprite);
+		return this.group.insert(Position,Sprite);
+	}
+	,preAdd: function(sprite) {
+		sprite.set_x(sprite.x + this.x);
+		sprite.set_y(sprite.y + this.y);
+		sprite.set_alpha(sprite.alpha * this.alpha);
+		var p = this.scrollFactor;
+		sprite.scrollFactor.set(p.x,p.y);
+		if(p._weak) {
+			p.put();
+		}
+		sprite.set_cameras(this._cameras);
+		if(this.clipRect != null) {
+			this.clipRectTransform(sprite,this.clipRect);
+		}
+	}
+	,recycle: function(ObjectClass,ObjectFactory,Force,Revive) {
+		if(Revive == null) {
+			Revive = true;
+		}
+		if(Force == null) {
+			Force = false;
+		}
+		return this.group.recycle(ObjectClass,ObjectFactory,Force,Revive);
+	}
+	,remove: function(sprite,splice) {
+		if(splice == null) {
+			splice = false;
+		}
+		sprite.set_x(sprite.x - this.x);
+		sprite.set_y(sprite.y - this.y);
+		sprite.set_cameras(null);
+		return this.group.remove(sprite,splice);
+	}
+	,replace: function(oldObject,newObject) {
+		this.preAdd(newObject);
+		return this.group.replace(oldObject,newObject);
+	}
+	,sort: function(Function1,Order) {
+		if(Order == null) {
+			Order = -1;
+		}
+		var order = Order;
+		if(order == null) {
+			order = -1;
+		}
+		var _g = Function1;
+		var a1 = order;
+		var tmp = function(a2,a3) {
+			return _g(a1,a2,a3);
+		};
+		this.group.members.sort(tmp);
+	}
+	,getFirstAvailable: function(ObjectClass,Force) {
+		if(Force == null) {
+			Force = false;
+		}
+		return this.group.getFirstAvailable(ObjectClass,Force);
+	}
+	,getFirstNull: function() {
+		return this.group.getFirstNull();
+	}
+	,getFirstExisting: function() {
+		return this.group.getFirstExisting();
+	}
+	,getFirstAlive: function() {
+		return this.group.getFirstAlive();
+	}
+	,getFirstDead: function() {
+		return this.group.getFirstDead();
+	}
+	,countLiving: function() {
+		return this.group.countLiving();
+	}
+	,countDead: function() {
+		return this.group.countDead();
+	}
+	,getRandom: function(StartIndex,Length) {
+		if(Length == null) {
+			Length = 0;
+		}
+		if(StartIndex == null) {
+			StartIndex = 0;
+		}
+		return this.group.getRandom(StartIndex,Length);
+	}
+	,iterator: function(filter) {
+		return new flixel_group_FlxTypedGroupIterator(this.group.members,filter);
+	}
+	,forEach: function(Function1,Recurse) {
+		if(Recurse == null) {
+			Recurse = false;
+		}
+		this.group.forEach(Function1,Recurse);
+	}
+	,forEachAlive: function(Function1,Recurse) {
+		if(Recurse == null) {
+			Recurse = false;
+		}
+		this.group.forEachAlive(Function1,Recurse);
+	}
+	,forEachDead: function(Function1,Recurse) {
+		if(Recurse == null) {
+			Recurse = false;
+		}
+		this.group.forEachDead(Function1,Recurse);
+	}
+	,forEachExists: function(Function1,Recurse) {
+		if(Recurse == null) {
+			Recurse = false;
+		}
+		this.group.forEachExists(Function1,Recurse);
+	}
+	,forEachOfType: function(ObjectClass,Function1,Recurse) {
+		if(Recurse == null) {
+			Recurse = false;
+		}
+		this.group.forEachOfType(ObjectClass,Function1,Recurse);
+	}
+	,clear: function() {
+		this.group.clear();
+	}
+	,kill: function() {
+		this._skipTransformChildren = true;
+		flixel_FlxSprite.prototype.kill.call(this);
+		this._skipTransformChildren = false;
+		this.group.kill();
+	}
+	,revive: function() {
+		this._skipTransformChildren = true;
+		flixel_FlxSprite.prototype.revive.call(this);
+		this._skipTransformChildren = false;
+		this.group.revive();
+	}
+	,reset: function(X,Y) {
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var sprite = _g1[_g];
+			++_g;
+			if(sprite != null) {
+				sprite.reset(sprite.x + X - this.x,sprite.y + Y - this.y);
+			}
+		}
+		this._skipTransformChildren = true;
+		this.touching = 0;
+		this.wasTouching = 0;
+		this.set_x(X);
+		this.set_y(Y);
+		this.velocity.set(0,0);
+		flixel_FlxSprite.prototype.revive.call(this);
+		this._skipTransformChildren = false;
+	}
+	,setPosition: function(X,Y) {
+		if(Y == null) {
+			Y = 0;
+		}
+		if(X == null) {
+			X = 0;
+		}
+		var dx = X - this.x;
+		var dy = Y - this.y;
+		this.multiTransformChildren_Float([$bind(this,this.xTransform),$bind(this,this.yTransform)],[dx,dy]);
+		this._skipTransformChildren = true;
+		this.set_x(X);
+		this.set_y(Y);
+		this._skipTransformChildren = false;
+	}
+	,set_camera: function(Value) {
+		if(this.get_camera() != Value) {
+			this.transformChildren_flixel_FlxCamera($bind(this,this.cameraTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_camera.call(this,Value);
+	}
+	,set_cameras: function(Value) {
+		if(this._cameras != Value) {
+			this.transformChildren_Array_flixel_FlxCamera($bind(this,this.camerasTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_cameras.call(this,Value);
+	}
+	,set_exists: function(Value) {
+		if(this.exists != Value) {
+			this.transformChildren_Bool($bind(this,this.existsTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_exists.call(this,Value);
+	}
+	,set_visible: function(Value) {
+		if(this.exists && this.visible != Value) {
+			this.transformChildren_Bool($bind(this,this.visibleTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_visible.call(this,Value);
+	}
+	,set_active: function(Value) {
+		if(this.exists && this.active != Value) {
+			this.transformChildren_Bool($bind(this,this.activeTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_active.call(this,Value);
+	}
+	,set_alive: function(Value) {
+		if(this.alive != Value) {
+			this.transformChildren_Bool($bind(this,this.aliveTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_alive.call(this,Value);
+	}
+	,set_x: function(Value) {
+		if(this.exists && this.x != Value) {
+			this.transformChildren_Float($bind(this,this.xTransform),Value - this.x);
+		}
+		return this.x = Value;
+	}
+	,set_y: function(Value) {
+		if(this.exists && this.y != Value) {
+			this.transformChildren_Float($bind(this,this.yTransform),Value - this.y);
+		}
+		return this.y = Value;
+	}
+	,set_angle: function(Value) {
+		if(this.exists && this.angle != Value) {
+			this.transformChildren_Float($bind(this,this.angleTransform),Value - this.angle);
+		}
+		return this.angle = Value;
+	}
+	,set_alpha: function(Value) {
+		var lowerBound = Value < 0 ? 0 : Value;
+		Value = lowerBound > 1 ? 1 : lowerBound;
+		if(this.exists && this.alpha != Value) {
+			var factor = this.alpha > 0 ? Value / this.alpha : 0;
+			if(!this.directAlpha && this.alpha != 0) {
+				this.transformChildren_Float($bind(this,this.alphaTransform),factor);
+			} else {
+				this.transformChildren_Float($bind(this,this.directAlphaTransform),Value);
+			}
+		}
+		return this.alpha = Value;
+	}
+	,set_facing: function(Value) {
+		if(this.exists && this.facing != Value) {
+			this.transformChildren_flixel_util_FlxDirectionFlags($bind(this,this.facingTransform),Value);
+		}
+		return this.facing = Value;
+	}
+	,set_flipX: function(Value) {
+		if(this.exists && this.flipX != Value) {
+			this.transformChildren_Bool($bind(this,this.flipXTransform),Value);
+		}
+		return this.flipX = Value;
+	}
+	,set_flipY: function(Value) {
+		if(this.exists && this.flipY != Value) {
+			this.transformChildren_Bool($bind(this,this.flipYTransform),Value);
+		}
+		return this.flipY = Value;
+	}
+	,set_moves: function(Value) {
+		if(this.exists && this.moves != Value) {
+			this.transformChildren_Bool($bind(this,this.movesTransform),Value);
+		}
+		return this.moves = Value;
+	}
+	,set_immovable: function(Value) {
+		if(this.exists && this.immovable != Value) {
+			this.transformChildren_Bool($bind(this,this.immovableTransform),Value);
+		}
+		return this.immovable = Value;
+	}
+	,set_solid: function(Value) {
+		if(this.exists && (this.allowCollisions & 4369) > 0 != Value) {
+			this.transformChildren_Bool($bind(this,this.solidTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_solid.call(this,Value);
+	}
+	,set_color: function(Value) {
+		if(this.exists && this.color != Value) {
+			this.transformChildren_Int($bind(this,this.gColorTransform),Value);
+		}
+		return this.color = Value;
+	}
+	,set_blend: function(Value) {
+		if(this.exists && this.blend != Value) {
+			this.transformChildren_openfl_display_BlendMode($bind(this,this.blendTransform),Value);
+		}
+		return this.blend = Value;
+	}
+	,set_clipRect: function(rect) {
+		if(this.exists) {
+			this.transformChildren_flixel_math_FlxRect($bind(this,this.clipRectTransform),rect);
+		}
+		return flixel_FlxSprite.prototype.set_clipRect.call(this,rect);
+	}
+	,set_pixelPerfectRender: function(Value) {
+		if(this.exists && this.pixelPerfectRender != Value) {
+			this.transformChildren_Bool($bind(this,this.pixelPerfectTransform),Value);
+		}
+		return flixel_FlxSprite.prototype.set_pixelPerfectRender.call(this,Value);
+	}
+	,set_width: function(Value) {
+		return Value;
+	}
+	,get_width: function() {
+		if(this.group.length == 0) {
+			return 0;
+		}
+		return this.findMaxXHelper() - this.findMinXHelper();
+	}
+	,findMinX: function() {
+		if(this.group.length == 0) {
+			return this.x;
+		} else {
+			return this.findMinXHelper();
+		}
+	}
+	,findMinXHelper: function() {
+		var value = Infinity;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			if(member == null) {
+				continue;
+			}
+			var minX;
+			if(member.flixelType == 4) {
+				minX = member.findMinX();
+			} else {
+				minX = member.x;
+			}
+			if(minX < value) {
+				value = minX;
+			}
+		}
+		return value;
+	}
+	,findMaxX: function() {
+		if(this.group.length == 0) {
+			return this.x;
+		} else {
+			return this.findMaxXHelper();
+		}
+	}
+	,findMaxXHelper: function() {
+		var value = -Infinity;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			if(member == null) {
+				continue;
+			}
+			var maxX;
+			if(member.flixelType == 4) {
+				maxX = member.findMaxX();
+			} else {
+				maxX = member.x + member.get_width();
+			}
+			if(maxX > value) {
+				value = maxX;
+			}
+		}
+		return value;
+	}
+	,set_height: function(Value) {
+		return Value;
+	}
+	,get_height: function() {
+		if(this.group.length == 0) {
+			return 0;
+		}
+		return this.findMaxYHelper() - this.findMinYHelper();
+	}
+	,findMinY: function() {
+		if(this.group.length == 0) {
+			return this.y;
+		} else {
+			return this.findMinYHelper();
+		}
+	}
+	,findMinYHelper: function() {
+		var value = Infinity;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			if(member == null) {
+				continue;
+			}
+			var minY;
+			if(member.flixelType == 4) {
+				minY = member.findMinY();
+			} else {
+				minY = member.y;
+			}
+			if(minY < value) {
+				value = minY;
+			}
+		}
+		return value;
+	}
+	,findMaxY: function() {
+		if(this.group.length == 0) {
+			return this.y;
+		} else {
+			return this.findMaxYHelper();
+		}
+	}
+	,findMaxYHelper: function() {
+		var value = -Infinity;
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			if(member == null) {
+				continue;
+			}
+			var maxY;
+			if(member.flixelType == 4) {
+				maxY = member.findMaxY();
+			} else {
+				maxY = member.y + member.get_height();
+			}
+			if(maxY > value) {
+				value = maxY;
+			}
+		}
+		return value;
+	}
+	,get_length: function() {
+		return this.group.length;
+	}
+	,get_maxSize: function() {
+		return this.group.maxSize;
+	}
+	,set_maxSize: function(Size) {
+		return this.group.set_maxSize(Size);
+	}
+	,get_members: function() {
+		return this.group.members;
+	}
+	,xTransform: function(Sprite,X) {
+		Sprite.set_x(Sprite.x + X);
+	}
+	,yTransform: function(Sprite,Y) {
+		Sprite.set_y(Sprite.y + Y);
+	}
+	,angleTransform: function(Sprite,Angle) {
+		Sprite.set_angle(Sprite.angle + Angle);
+	}
+	,alphaTransform: function(Sprite,Alpha) {
+		if(Sprite.alpha != 0 || Alpha == 0) {
+			Sprite.set_alpha(Sprite.alpha * Alpha);
+		} else {
+			Sprite.set_alpha(1 / Alpha);
+		}
+	}
+	,directAlphaTransform: function(Sprite,Alpha) {
+		Sprite.set_alpha(Alpha);
+	}
+	,facingTransform: function(Sprite,Facing) {
+		Sprite.set_facing(Facing);
+	}
+	,flipXTransform: function(Sprite,FlipX) {
+		Sprite.set_flipX(FlipX);
+	}
+	,flipYTransform: function(Sprite,FlipY) {
+		Sprite.set_flipY(FlipY);
+	}
+	,movesTransform: function(Sprite,Moves) {
+		Sprite.set_moves(Moves);
+	}
+	,pixelPerfectTransform: function(Sprite,PixelPerfect) {
+		Sprite.set_pixelPerfectRender(PixelPerfect);
+	}
+	,gColorTransform: function(Sprite,Color) {
+		Sprite.set_color(Color);
+	}
+	,blendTransform: function(Sprite,Blend) {
+		Sprite.set_blend(Blend);
+	}
+	,immovableTransform: function(Sprite,Immovable) {
+		Sprite.set_immovable(Immovable);
+	}
+	,visibleTransform: function(Sprite,Visible) {
+		Sprite.set_visible(Visible);
+	}
+	,activeTransform: function(Sprite,Active) {
+		Sprite.set_active(Active);
+	}
+	,solidTransform: function(Sprite,Solid) {
+		Sprite.set_solid(Solid);
+	}
+	,aliveTransform: function(Sprite,Alive) {
+		Sprite.set_alive(Alive);
+	}
+	,existsTransform: function(Sprite,Exists) {
+		Sprite.set_exists(Exists);
+	}
+	,cameraTransform: function(Sprite,Camera) {
+		Sprite.set_camera(Camera);
+	}
+	,camerasTransform: function(Sprite,Cameras) {
+		Sprite.set_cameras(Cameras);
+	}
+	,offsetTransform: function(Sprite,Offset) {
+		Sprite.offset.set(Offset.x,Offset.y);
+		if(Offset._weak) {
+			Offset.put();
+		}
+	}
+	,originTransform: function(Sprite,Origin) {
+		Sprite.origin.set(this.x + this.origin.x - Sprite.x,this.y + this.origin.y - Sprite.y);
+	}
+	,scaleTransform: function(Sprite,Scale) {
+		Sprite.scale.set(Scale.x,Scale.y);
+		if(Scale._weak) {
+			Scale.put();
+		}
+	}
+	,scrollFactorTransform: function(Sprite,ScrollFactor) {
+		Sprite.scrollFactor.set(ScrollFactor.x,ScrollFactor.y);
+		if(ScrollFactor._weak) {
+			ScrollFactor.put();
+		}
+	}
+	,clipRectTransform: function(Sprite,ClipRect) {
+		if(ClipRect == null) {
+			Sprite.set_clipRect(null);
+		} else {
+			var x = ClipRect.x - Sprite.x + this.x;
+			var y = ClipRect.y - Sprite.y + this.y;
+			var width = ClipRect.width;
+			var height = ClipRect.height;
+			if(height == null) {
+				height = 0.0;
+			}
+			if(width == null) {
+				width = 0.0;
+			}
+			if(y == null) {
+				y = 0.0;
+			}
+			if(x == null) {
+				x = 0.0;
+			}
+			var rect = flixel_math_FlxRect._pool.get();
+			rect._inPool = false;
+			rect._weak = false;
+			var _this = rect;
+			var x1 = x;
+			var y1 = y;
+			var width1 = width;
+			var height1 = height;
+			if(height1 == null) {
+				height1 = 0.0;
+			}
+			if(width1 == null) {
+				width1 = 0.0;
+			}
+			if(y1 == null) {
+				y1 = 0.0;
+			}
+			if(x1 == null) {
+				x1 = 0.0;
+			}
+			_this.x = x1;
+			_this.y = y1;
+			_this.width = width1;
+			_this.height = height1;
+			Sprite.set_clipRect(_this);
+		}
+	}
+	,offsetCallback: function(Offset) {
+		this.transformChildren_flixel_math_FlxPoint($bind(this,this.offsetTransform),Offset);
+	}
+	,originCallback: function(Origin) {
+		this.transformChildren_flixel_math_FlxPoint($bind(this,this.originTransform),Origin);
+	}
+	,scaleCallback: function(Scale) {
+		this.transformChildren_flixel_math_FlxPoint($bind(this,this.scaleTransform),Scale);
+	}
+	,scrollFactorCallback: function(ScrollFactor) {
+		this.transformChildren_flixel_math_FlxPoint($bind(this,this.scrollFactorTransform),ScrollFactor);
+	}
+	,loadGraphicFromSprite: function(Sprite) {
+		return this;
+	}
+	,loadGraphic: function(Graphic,Animated,Width,Height,Unique,Key) {
+		if(Unique == null) {
+			Unique = false;
+		}
+		if(Height == null) {
+			Height = 0;
+		}
+		if(Width == null) {
+			Width = 0;
+		}
+		if(Animated == null) {
+			Animated = false;
+		}
+		return this;
+	}
+	,loadRotatedGraphic: function(Graphic,Rotations,Frame,AntiAliasing,AutoBuffer,Key) {
+		if(AutoBuffer == null) {
+			AutoBuffer = false;
+		}
+		if(AntiAliasing == null) {
+			AntiAliasing = false;
+		}
+		if(Frame == null) {
+			Frame = -1;
+		}
+		if(Rotations == null) {
+			Rotations = 16;
+		}
+		return this;
+	}
+	,makeGraphic: function(Width,Height,Color,Unique,Key) {
+		if(Unique == null) {
+			Unique = false;
+		}
+		if(Color == null) {
+			Color = -1;
+		}
+		return this;
+	}
+	,set_pixels: function(Value) {
+		return Value;
+	}
+	,set_frame: function(Value) {
+		return Value;
+	}
+	,get_pixels: function() {
+		return null;
+	}
+	,get__sprites: function() {
+		return this.group.members;
+	}
+	,set_group: function(value) {
+		return this.group = value;
+	}
+	,calcFrame: function(RunOnCpp) {
+		if(RunOnCpp == null) {
+			RunOnCpp = false;
+		}
+	}
+	,resetHelpers: function() {
+	}
+	,stamp: function(Brush,X,Y) {
+		if(Y == null) {
+			Y = 0;
+		}
+		if(X == null) {
+			X = 0;
+		}
+	}
+	,set_frames: function(Frames) {
+		return Frames;
+	}
+	,updateColorTransform: function() {
+	}
+	,clipToWorldBounds: function(left,top,right,bottom) {
+		this._skipTransformChildren = true;
+		flixel_FlxSprite.prototype.clipToWorldBounds.call(this,left,top,right,bottom);
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			member.clipToWorldBounds(left,top,right,bottom);
+		}
+		this._skipTransformChildren = false;
+	}
+	,clipToViewBounds: function(left,top,right,bottom,camera) {
+		this._skipTransformChildren = true;
+		flixel_FlxSprite.prototype.clipToViewBounds.call(this,left,top,right,bottom,camera);
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			member.clipToViewBounds(left,top,right,bottom,camera);
+		}
+		this._skipTransformChildren = false;
+	}
+	,clipToWorldBoundsSimple: function(left,top,right,bottom) {
+		this._skipTransformChildren = true;
+		flixel_FlxSprite.prototype.clipToWorldBoundsSimple.call(this,left,top,right,bottom);
+		var _g = 0;
+		var _g1 = this.group.members;
+		while(_g < _g1.length) {
+			var member = _g1[_g];
+			++_g;
+			member.clipToWorldBoundsSimple(left,top,right,bottom);
+		}
+		this._skipTransformChildren = false;
+	}
+	,viewToFrameHelper: function(viewX,viewY,camera,result) {
+		if(camera == null) {
+			camera = this.getDefaultCamera();
+		}
+		var scrollFactor = this.scrollFactor;
+		var result1 = result;
+		result1 = camera.viewToWorldHelper(viewX,viewY,scrollFactor == null ? 1.0 : scrollFactor.x,scrollFactor == null ? 1.0 : scrollFactor.y,result1);
+		flixel_util_FlxDestroyUtil.putWeak(scrollFactor);
+		result = result1;
+		var x = this.x;
+		var y = this.y;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		result.set(result.x - x,result.y - y);
+		var point = this.offset;
+		var x = point.x;
+		var y = point.y;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		result.set(result.x + x,result.y + y);
+		if(point._weak) {
+			point.put();
+		}
+		var point = this.origin;
+		var x = point.x;
+		var y = point.y;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		result.set(result.x - x,result.y - y);
+		if(point._weak) {
+			point.put();
+		}
+		result.set(result.x * (1 / this.scale.x),result.y * (1 / this.scale.y));
+		var degs = flixel_math_FlxPoint.get_radians(result) * (180 / Math.PI) - this.angle;
+		var rads = degs * (Math.PI / 180);
+		var len = Math.sqrt(result.x * result.x + result.y * result.y);
+		result.set(len * Math.cos(rads),len * Math.sin(rads));
+		var point = this.origin;
+		var x = point.x;
+		var y = point.y;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		result.set(result.x + x,result.y + y);
+		if(point._weak) {
+			point.put();
+		}
+		return result;
+	}
+	,__class__: flixel_group_FlxTypedSpriteGroup
+	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{get__sprites:"get__sprites",set_maxSize:"set_maxSize",get_maxSize:"get_maxSize",get_length:"get_length",get_members:"get_members",set_group:"set_group"})
+});
+var entities_LengthLadder = function(x,y,width) {
+	this.mults = [];
+	this.labels = [];
+	this.boxes = [];
+	flixel_group_FlxTypedSpriteGroup.call(this,x,y);
+	var table = utils_Letters.lengthTable();
+	var w = (width - 8.0 * (table.length - 1)) / table.length;
+	var _g = 0;
+	var _g1 = table.length;
+	while(_g < _g1) {
+		var i = _g++;
+		var row = table[i];
+		var bx = i * (w + 8.0);
+		var box = new flixel_FlxSprite(bx,0).makeGraphic(w | 0,58,-1);
+		box.set_color(-14012356);
+		this.add(box);
+		this.boxes.push(box);
+		var last = i == table.length - 1;
+		var label = new flixel_text_FlxText(bx,6,w,"" + row.length + (last ? "+" : "") + (w >= 76 ? " letters" : ""),12);
+		label.set_alignment("center");
+		label.set_color(-4669232);
+		this.add(label);
+		this.labels.push(label);
+		var mult = new flixel_text_FlxText(bx,24,w,"x" + row.mult,22);
+		mult.set_alignment("center");
+		mult.set_color(-4669232);
+		this.add(mult);
+		this.mults.push(mult);
+	}
+};
+$hxClasses["entities.LengthLadder"] = entities_LengthLadder;
+entities_LengthLadder.__name__ = "entities.LengthLadder";
+entities_LengthLadder.__super__ = flixel_group_FlxTypedSpriteGroup;
+entities_LengthLadder.prototype = $extend(flixel_group_FlxTypedSpriteGroup.prototype,{
+	boxes: null
+	,labels: null
+	,mults: null
+	,highlight: function(length) {
+		var table = utils_Letters.lengthTable();
+		var _g = 0;
+		var _g1 = table.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var lit = length == table[i].length || i == table.length - 1 && length > table[i].length;
+			this.boxes[i].set_color(lit ? -24512 : -14012356);
+			this.labels[i].set_color(lit ? -15066598 : -4669232);
+			this.mults[i].set_color(lit ? -15066598 : -1);
+		}
+	}
+	,__class__: entities_LengthLadder
 });
 var entities_LetterTile = function(letter,points,radius) {
 	flixel_FlxSprite.call(this);
@@ -16042,7 +17204,7 @@ entities_Peg.prototype = $extend(flixel_addons_nape_FlxNapeSprite.prototype,{
 	,spent: null
 	,__class__: entities_Peg
 });
-var entities_Tape = function(x,y,letters) {
+var entities_Rack = function(x,y,letters) {
 	this.selected = [];
 	this.tiles = [];
 	flixel_group_FlxTypedGroup.call(this);
@@ -16050,10 +17212,10 @@ var entities_Tape = function(x,y,letters) {
 	this.y = y;
 	this.letters = letters;
 };
-$hxClasses["entities.Tape"] = entities_Tape;
-entities_Tape.__name__ = "entities.Tape";
-entities_Tape.__super__ = flixel_group_FlxTypedGroup;
-entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
+$hxClasses["entities.Rack"] = entities_Rack;
+entities_Rack.__name__ = "entities.Rack";
+entities_Rack.__super__ = flixel_group_FlxTypedGroup;
+entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 	x: null
 	,y: null
 	,letters: null
@@ -16068,31 +17230,16 @@ entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			++_g1;
 			_g.push(t.letter);
 		}
-		return _g;
+		return _g.join("");
 	}
-	,selectedIndexes: function() {
+	,selectedWord: function() {
 		var _g = [];
 		var _g1 = 0;
 		var _g2 = this.selected;
 		while(_g1 < _g2.length) {
 			var t = _g2[_g1];
 			++_g1;
-			_g.push(this.tiles.indexOf(t));
-		}
-		var idx = _g;
-		idx.sort(function(a,b) {
-			return a - b;
-		});
-		return idx;
-	}
-	,selectedWord: function() {
-		var _g = [];
-		var _g1 = 0;
-		var _g2 = this.selectedIndexes();
-		while(_g1 < _g2.length) {
-			var i = _g2[_g1];
-			++_g1;
-			_g.push(this.tiles[i].letter);
+			_g.push(t.letter);
 		}
 		return _g.join("");
 	}
@@ -16124,6 +17271,9 @@ entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			this.selected.push(t);
 			t.set_color(-24512);
 		}
+		flixel_tweens_FlxTween.cancelTweensOf(t.scale);
+		t.scale.set(1.2,1.2);
+		flixel_tweens_FlxTween.tween(t.scale,{ x : 1, y : 1},0.15,{ ease : flixel_tweens_FlxEase.quadOut});
 	}
 	,clearSelection: function() {
 		var _g = 0;
@@ -16143,6 +17293,7 @@ entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			var t = [_g1[_g]];
 			++_g;
 			HxOverrides.remove(this.tiles,t[0]);
+			flixel_tweens_FlxTween.cancelTweensOf(t[0].scale);
 			flixel_tweens_FlxTween.tween(t[0],{ alpha : 0, "scale.x" : 0.2, "scale.y" : 0.2},0.2,{ onComplete : (function(t) {
 				return function(_) {
 					_gthis.remove(t[0],true).destroy();
@@ -16153,10 +17304,9 @@ entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		this.layout();
 	}
 	,shuffle: function() {
-		this.clearSelection();
-		var before = this.text().join("");
+		var before = this.text();
 		var tries = 0;
-		do flixel_FlxG.random.shuffle(this.tiles); while(this.text().join("") == before && ++tries < 10);
+		do flixel_FlxG.random.shuffle(this.tiles); while(this.text() == before && ++tries < 10);
 		this.layout();
 	}
 	,clear: function() {
@@ -16166,6 +17316,7 @@ entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			var t = _g1[_g];
 			++_g;
 			flixel_tweens_FlxTween.cancelTweensOf(t);
+			flixel_tweens_FlxTween.cancelTweensOf(t.scale);
 			t.destroy();
 		}
 		flixel_group_FlxTypedGroup.prototype.clear.call(this);
@@ -16185,7 +17336,7 @@ entities_Tape.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 	,slot: function(i) {
 		return { x : this.x + i % 12 * 42.0, y : this.y + (i / 12 | 0) * 44.0};
 	}
-	,__class__: entities_Tape
+	,__class__: entities_Rack
 });
 var flixel_IFlxBasic = function() { };
 $hxClasses["flixel.IFlxBasic"] = flixel_IFlxBasic;
@@ -22606,6 +23757,348 @@ flixel_FlxSubState.prototype = $extend(flixel_FlxState.prototype,{
 		return this._bgColor = value;
 	}
 	,__class__: flixel_FlxSubState
+});
+var flixel_group_FlxTypedSpriteContainer = function(x,y,maxSize) {
+	flixel_group_FlxTypedSpriteGroup.call(this,x,y,maxSize);
+};
+$hxClasses["flixel.group.FlxTypedSpriteContainer"] = flixel_group_FlxTypedSpriteContainer;
+flixel_group_FlxTypedSpriteContainer.__name__ = "flixel.group.FlxTypedSpriteContainer";
+flixel_group_FlxTypedSpriteContainer.__super__ = flixel_group_FlxTypedSpriteGroup;
+flixel_group_FlxTypedSpriteContainer.prototype = $extend(flixel_group_FlxTypedSpriteGroup.prototype,{
+	initGroup: function(maxSize) {
+		this.group = new flixel_group__$FlxSpriteContainer_SpriteContainer(this,maxSize);
+	}
+	,draw: function() {
+		var oldDefaultCameras = flixel_FlxCamera._defaultCameras;
+		if(this._cameras != null) {
+			flixel_FlxCamera._defaultCameras = this._cameras;
+		}
+		flixel_group_FlxTypedSpriteGroup.prototype.draw.call(this);
+		flixel_FlxCamera._defaultCameras = oldDefaultCameras;
+	}
+	,set_group: function(value) {
+		throw haxe_Exception.thrown("FlxSpriteContainer.group cannot be set in FlxSpriteContainers");
+	}
+	,set_camera: function(value) {
+		this._cameras = value == null ? null : [value];
+		return value;
+	}
+	,set_cameras: function(value) {
+		return this._cameras = value;
+	}
+	,__class__: flixel_group_FlxTypedSpriteContainer
+});
+var flixel_addons_effects_FlxTrail = function(target,graphic,length,delay,alpha,diff) {
+	if(diff == null) {
+		diff = 0.05;
+	}
+	if(alpha == null) {
+		alpha = 0.4;
+	}
+	if(delay == null) {
+		delay = 3;
+	}
+	if(length == null) {
+		length = 10;
+	}
+	this._recentAnimations = [];
+	this._recentFlipY = [];
+	this._recentFlipX = [];
+	this._recentFrames = [];
+	this._recentScales = [];
+	this._recentAngles = [];
+	this._recentPositions = [];
+	this._transp = 1;
+	this._trailLength = 0;
+	this._counter = 0;
+	this.framesEnabled = true;
+	this.scalesEnabled = true;
+	this.rotationsEnabled = true;
+	this.yEnabled = true;
+	this.xEnabled = true;
+	flixel_group_FlxTypedSpriteContainer.call(this);
+	var x = 0;
+	var y = 0;
+	if(y == null) {
+		y = 0;
+	}
+	if(x == null) {
+		x = 0;
+	}
+	var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+	point._inPool = false;
+	var this1 = point;
+	var p = target.origin;
+	this1.set(p.x,p.y);
+	if(p._weak) {
+		p.put();
+	}
+	this._spriteOrigin = this1;
+	this.target = target;
+	this.delay = delay;
+	this._graphic = graphic;
+	this._transp = alpha;
+	this._difference = diff;
+	this.increaseLength(length);
+	this.set_solid(false);
+};
+$hxClasses["flixel.addons.effects.FlxTrail"] = flixel_addons_effects_FlxTrail;
+flixel_addons_effects_FlxTrail.__name__ = "flixel.addons.effects.FlxTrail";
+flixel_addons_effects_FlxTrail.__super__ = flixel_group_FlxTypedSpriteContainer;
+flixel_addons_effects_FlxTrail.prototype = $extend(flixel_group_FlxTypedSpriteContainer.prototype,{
+	target: null
+	,delay: null
+	,xEnabled: null
+	,yEnabled: null
+	,rotationsEnabled: null
+	,scalesEnabled: null
+	,framesEnabled: null
+	,_counter: null
+	,_trailLength: null
+	,_graphic: null
+	,_transp: null
+	,_difference: null
+	,_recentPositions: null
+	,_recentAngles: null
+	,_recentScales: null
+	,_recentFrames: null
+	,_recentFlipX: null
+	,_recentFlipY: null
+	,_recentAnimations: null
+	,_spriteOrigin: null
+	,destroy: function() {
+		flixel_util_FlxDestroyUtil.putArray(this._recentPositions);
+		flixel_util_FlxDestroyUtil.putArray(this._recentScales);
+		this._recentAngles = null;
+		this._recentPositions = null;
+		this._recentScales = null;
+		this._recentFrames = null;
+		this._recentFlipX = null;
+		this._recentFlipY = null;
+		this._recentAnimations = null;
+		this._spriteOrigin = null;
+		this.target = null;
+		this._graphic = null;
+		flixel_group_FlxTypedSpriteContainer.prototype.destroy.call(this);
+	}
+	,update: function(elapsed) {
+		this._counter++;
+		if(this._counter >= this.delay && this._trailLength >= 1) {
+			this._counter = 0;
+			this.addTrailFrame();
+			this.redrawTrailSprites();
+		}
+		flixel_group_FlxTypedSpriteContainer.prototype.update.call(this,elapsed);
+	}
+	,recyclePoint: function(list,x,y) {
+		var pos;
+		if(list.length >= this._trailLength) {
+			pos = list.pop().set(x,y);
+		} else {
+			var x1 = x;
+			var y1 = y;
+			if(y1 == null) {
+				y1 = 0;
+			}
+			if(x1 == null) {
+				x1 = 0;
+			}
+			var x = x1;
+			var y = y1;
+			if(y == null) {
+				y = 0;
+			}
+			if(x == null) {
+				x = 0;
+			}
+			var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+			point._inPool = false;
+			pos = point;
+		}
+		list.unshift(pos);
+	}
+	,addTrailFrame: function() {
+		var list = this._recentPositions;
+		var x = this.target.x - this.target.offset.x;
+		var y = this.target.y - this.target.offset.y;
+		var pos;
+		if(list.length >= this._trailLength) {
+			pos = list.pop().set(x,y);
+		} else {
+			var x1 = x;
+			var y1 = y;
+			if(y1 == null) {
+				y1 = 0;
+			}
+			if(x1 == null) {
+				x1 = 0;
+			}
+			var x = x1;
+			var y = y1;
+			if(y == null) {
+				y = 0;
+			}
+			if(x == null) {
+				x = 0;
+			}
+			var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+			point._inPool = false;
+			pos = point;
+		}
+		list.unshift(pos);
+		if(this.rotationsEnabled) {
+			this.cacheValue(this._recentAngles,this.target.angle);
+		}
+		if(this.scalesEnabled) {
+			var list = this._recentScales;
+			var x = this.target.scale.x;
+			var y = this.target.scale.y;
+			var pos;
+			if(list.length >= this._trailLength) {
+				pos = list.pop().set(x,y);
+			} else {
+				var x1 = x;
+				var y1 = y;
+				if(y1 == null) {
+					y1 = 0;
+				}
+				if(x1 == null) {
+					x1 = 0;
+				}
+				var x = x1;
+				var y = y1;
+				if(y == null) {
+					y = 0;
+				}
+				if(x == null) {
+					x = 0;
+				}
+				var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
+				point._inPool = false;
+				pos = point;
+			}
+			list.unshift(pos);
+		}
+		if(this.framesEnabled && this._graphic == null) {
+			this.cacheValue(this._recentFrames,this.target.animation.frameIndex);
+			this.cacheValue(this._recentFlipX,this.target.flipX);
+			this.cacheValue(this._recentFlipY,this.target.flipY);
+			this.cacheValue(this._recentAnimations,this.target.animation._curAnim);
+		}
+	}
+	,redrawTrailSprites: function() {
+		var _g = 0;
+		var _g1 = this._recentPositions.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var trailSprite = this.group.members[i];
+			trailSprite.set_x(this._recentPositions[i].x);
+			trailSprite.set_y(this._recentPositions[i].y);
+			if(this.rotationsEnabled) {
+				trailSprite.set_angle(this._recentAngles[i]);
+				trailSprite.origin.set_x(this._spriteOrigin.x);
+				trailSprite.origin.set_y(this._spriteOrigin.y);
+			}
+			if(this.scalesEnabled) {
+				var p = this._recentScales[i];
+				trailSprite.scale.set(p.x,p.y);
+				if(p._weak) {
+					p.put();
+				}
+			}
+			if(this.framesEnabled && this._graphic == null) {
+				trailSprite.animation.set_frameIndex(this._recentFrames[i]);
+				trailSprite.set_flipX(this._recentFlipX[i]);
+				trailSprite.set_flipY(this._recentFlipY[i]);
+				var _this = trailSprite.animation;
+				var anim = this._recentAnimations[i];
+				if(anim != _this._curAnim) {
+					if(_this._curAnim != null) {
+						_this._curAnim.stop();
+					}
+					if(anim != null) {
+						anim.play();
+					}
+				}
+				_this._curAnim = anim;
+			}
+			trailSprite.set_exists(true);
+		}
+	}
+	,cacheValue: function(array,value) {
+		array.unshift(value);
+		if(array.length > this._trailLength) {
+			array.length = this._trailLength;
+		}
+	}
+	,resetTrail: function() {
+		flixel_util_FlxDestroyUtil.putArray(this._recentPositions);
+		flixel_util_FlxDestroyUtil.putArray(this._recentScales);
+		this._recentAngles.length = 0;
+		this._recentFrames.length = 0;
+		this._recentFlipX.length = 0;
+		this._recentFlipY.length = 0;
+		this._recentAnimations.length = 0;
+		var _g = 0;
+		var _g1 = this.group.members.length;
+		while(_g < _g1) {
+			var i = _g++;
+			if(this.group.members[i] != null) {
+				this.group.members[i].set_exists(false);
+			}
+		}
+	}
+	,increaseLength: function(amount) {
+		if(amount <= 0) {
+			return;
+		}
+		this._trailLength += amount;
+		var _g = 0;
+		var _g1 = amount;
+		while(_g < _g1) {
+			var i = _g++;
+			var trailSprite = new flixel_FlxSprite(0,0);
+			if(this._graphic == null) {
+				trailSprite.loadGraphicFromSprite(this.target);
+			} else {
+				trailSprite.loadGraphic(this._graphic);
+			}
+			trailSprite.set_exists(false);
+			trailSprite.set_active(false);
+			this.add(trailSprite);
+			trailSprite.set_alpha(this._transp);
+			this._transp -= this._difference;
+			trailSprite.set_solid((this.allowCollisions & 4369) > 0);
+			if(trailSprite.alpha <= 0) {
+				trailSprite.kill();
+			}
+		}
+	}
+	,changeGraphic: function(image) {
+		this._graphic = image;
+		var _g = 0;
+		var _g1 = this._trailLength;
+		while(_g < _g1) {
+			var i = _g++;
+			this.group.members[i].loadGraphic(image);
+		}
+	}
+	,changeValuesEnabled: function(angle,x,y,scale) {
+		if(scale == null) {
+			scale = true;
+		}
+		if(y == null) {
+			y = true;
+		}
+		if(x == null) {
+			x = true;
+		}
+		this.rotationsEnabled = angle;
+		this.xEnabled = x;
+		this.yEnabled = y;
+		this.scalesEnabled = scale;
+	}
+	,__class__: flixel_addons_effects_FlxTrail
 });
 var flixel_addons_nape_FlxNapeSpace = function() {
 	flixel_FlxBasic.call(this);
@@ -33982,1113 +35475,33 @@ flixel_group_FlxTypedGroupIterator.prototype = {
 	}
 	,__class__: flixel_group_FlxTypedGroupIterator
 };
-var flixel_group_FlxTypedSpriteGroup = function(x,y,maxSize) {
-	if(maxSize == null) {
-		maxSize = 0;
-	}
-	if(y == null) {
-		y = 0.0;
-	}
-	if(x == null) {
-		x = 0.0;
-	}
-	this._skipTransformChildren = false;
-	this.directAlpha = false;
-	this.initGroup(maxSize);
-	flixel_FlxSprite.call(this,x,y);
+var flixel_group__$FlxSpriteContainer_SpriteContainer = function(parent,maxSize) {
+	this.parentSprite = parent;
+	flixel_group_FlxTypedContainer.call(this,maxSize);
 };
-$hxClasses["flixel.group.FlxTypedSpriteGroup"] = flixel_group_FlxTypedSpriteGroup;
-flixel_group_FlxTypedSpriteGroup.__name__ = "flixel.group.FlxTypedSpriteGroup";
-flixel_group_FlxTypedSpriteGroup.__super__ = flixel_FlxSprite;
-flixel_group_FlxTypedSpriteGroup.prototype = $extend(flixel_FlxSprite.prototype,{
-	transformChildren_flixel_math_FlxRect: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_openfl_display_BlendMode: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_Int: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_flixel_util_FlxDirectionFlags: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_Bool: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_Array_flixel_FlxCamera: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_flixel_FlxCamera: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,multiTransformChildren_Float: function(FunctionArray,ValueArray) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var numProps = FunctionArray.length;
-		if(numProps > ValueArray.length) {
-			return;
-		}
-		var lambda;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null && sprite.exists) {
-				var _g2 = 0;
-				var _g3 = numProps;
-				while(_g2 < _g3) {
-					var i = _g2++;
-					lambda = FunctionArray[i];
-					lambda(sprite,ValueArray[i]);
-				}
-			}
-		}
-	}
-	,transformChildren_Float: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,transformChildren_flixel_math_FlxPoint: function(Function1,Value) {
-		if(this._skipTransformChildren || this.group == null) {
-			return;
-		}
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				Function1(sprite,Value);
-			}
-		}
-	}
-	,group: null
-	,directAlpha: null
-	,_skipTransformChildren: null
-	,initGroup: function(maxSize) {
-		this.set_group(new flixel_group_FlxTypedGroup(maxSize));
-	}
-	,initVars: function() {
-		this.flixelType = 4;
-		this.offset = new flixel_math_FlxCallbackPoint($bind(this,this.offsetCallback));
-		this.origin = new flixel_math_FlxCallbackPoint($bind(this,this.originCallback));
-		this.scale = new flixel_math_FlxCallbackPoint($bind(this,this.scaleCallback));
-		this.scrollFactor = new flixel_math_FlxCallbackPoint($bind(this,this.scrollFactorCallback));
-		this.scale.set(1,1);
-		this.scrollFactor.set(1,1);
-		var x = 0;
-		var y = 0;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
-		point._inPool = false;
-		this.velocity = point;
-		var x = 0;
-		var y = 0;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
-		point._inPool = false;
-		this.acceleration = point;
-		var x = 0;
-		var y = 0;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
-		point._inPool = false;
-		this.drag = point;
-		var x = 10000;
-		var y = 10000;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		var x1 = x;
-		var y1 = y;
-		if(y1 == null) {
-			y1 = 0;
-		}
-		if(x1 == null) {
-			x1 = 0;
-		}
-		var point = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
-		point._inPool = false;
-		this.maxVelocity = point;
-	}
-	,destroy: function() {
-		this.offset = flixel_util_FlxDestroyUtil.destroy(this.offset);
-		this.origin = flixel_util_FlxDestroyUtil.destroy(this.origin);
-		this.scale = flixel_util_FlxDestroyUtil.destroy(this.scale);
-		this.scrollFactor = flixel_util_FlxDestroyUtil.destroy(this.scrollFactor);
-		this.group = flixel_util_FlxDestroyUtil.destroy(this.group);
-		flixel_FlxSprite.prototype.destroy.call(this);
-	}
-	,clone: function() {
-		var newGroup = new flixel_group_FlxTypedSpriteGroup(this.x,this.y,this.group.maxSize);
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				newGroup.add(sprite.clone());
-			}
-		}
-		return newGroup;
-	}
-	,isOnScreen: function(Camera) {
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null && sprite.exists && sprite.visible && sprite.isOnScreen(Camera)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	,overlapsPoint: function(point,InScreenSpace,Camera) {
-		if(InScreenSpace == null) {
-			InScreenSpace = false;
-		}
-		var result = false;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null && sprite.exists && sprite.visible) {
-				result = result || sprite.overlapsPoint(point,InScreenSpace,Camera);
-			}
-		}
-		return result;
-	}
-	,pixelsOverlapPoint: function(point,Mask,Camera) {
-		if(Mask == null) {
-			Mask = 255;
-		}
-		var result = false;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null && sprite.exists && sprite.visible) {
-				result = result || sprite.pixelsOverlapPoint(point,Mask,Camera);
-			}
-		}
-		return result;
-	}
-	,update: function(elapsed) {
-		this.group.update(elapsed);
-		if(this.path != null && this.path.active) {
-			this.path.update(elapsed);
-		}
-		if(this.moves) {
-			this.updateMotion(elapsed);
-		}
-	}
-	,draw: function() {
-		this.group.draw();
-	}
-	,replaceColor: function(Color,NewColor,FetchPositions) {
-		if(FetchPositions == null) {
-			FetchPositions = false;
-		}
-		var positions = null;
-		if(FetchPositions) {
-			positions = [];
-		}
-		var spritePositions;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				spritePositions = sprite.replaceColor(Color,NewColor,FetchPositions);
-				if(FetchPositions) {
-					positions = positions.concat(spritePositions);
-				}
-			}
-		}
-		return positions;
-	}
-	,add: function(Sprite) {
-		this.preAdd(Sprite);
-		return this.group.add(Sprite);
-	}
-	,insert: function(Position,Sprite) {
-		this.preAdd(Sprite);
-		return this.group.insert(Position,Sprite);
-	}
-	,preAdd: function(sprite) {
-		sprite.set_x(sprite.x + this.x);
-		sprite.set_y(sprite.y + this.y);
-		sprite.set_alpha(sprite.alpha * this.alpha);
-		var p = this.scrollFactor;
-		sprite.scrollFactor.set(p.x,p.y);
-		if(p._weak) {
-			p.put();
-		}
-		sprite.set_cameras(this._cameras);
-		if(this.clipRect != null) {
-			this.clipRectTransform(sprite,this.clipRect);
-		}
-	}
-	,recycle: function(ObjectClass,ObjectFactory,Force,Revive) {
-		if(Revive == null) {
-			Revive = true;
-		}
-		if(Force == null) {
-			Force = false;
-		}
-		return this.group.recycle(ObjectClass,ObjectFactory,Force,Revive);
-	}
-	,remove: function(sprite,splice) {
-		if(splice == null) {
-			splice = false;
-		}
-		sprite.set_x(sprite.x - this.x);
-		sprite.set_y(sprite.y - this.y);
-		sprite.set_cameras(null);
-		return this.group.remove(sprite,splice);
-	}
-	,replace: function(oldObject,newObject) {
-		this.preAdd(newObject);
-		return this.group.replace(oldObject,newObject);
-	}
-	,sort: function(Function1,Order) {
-		if(Order == null) {
-			Order = -1;
-		}
-		var order = Order;
-		if(order == null) {
-			order = -1;
-		}
-		var _g = Function1;
-		var a1 = order;
-		var tmp = function(a2,a3) {
-			return _g(a1,a2,a3);
-		};
-		this.group.members.sort(tmp);
-	}
-	,getFirstAvailable: function(ObjectClass,Force) {
-		if(Force == null) {
-			Force = false;
-		}
-		return this.group.getFirstAvailable(ObjectClass,Force);
-	}
-	,getFirstNull: function() {
-		return this.group.getFirstNull();
-	}
-	,getFirstExisting: function() {
-		return this.group.getFirstExisting();
-	}
-	,getFirstAlive: function() {
-		return this.group.getFirstAlive();
-	}
-	,getFirstDead: function() {
-		return this.group.getFirstDead();
-	}
-	,countLiving: function() {
-		return this.group.countLiving();
-	}
-	,countDead: function() {
-		return this.group.countDead();
-	}
-	,getRandom: function(StartIndex,Length) {
-		if(Length == null) {
-			Length = 0;
-		}
-		if(StartIndex == null) {
-			StartIndex = 0;
-		}
-		return this.group.getRandom(StartIndex,Length);
-	}
-	,iterator: function(filter) {
-		return new flixel_group_FlxTypedGroupIterator(this.group.members,filter);
-	}
-	,forEach: function(Function1,Recurse) {
-		if(Recurse == null) {
-			Recurse = false;
-		}
-		this.group.forEach(Function1,Recurse);
-	}
-	,forEachAlive: function(Function1,Recurse) {
-		if(Recurse == null) {
-			Recurse = false;
-		}
-		this.group.forEachAlive(Function1,Recurse);
-	}
-	,forEachDead: function(Function1,Recurse) {
-		if(Recurse == null) {
-			Recurse = false;
-		}
-		this.group.forEachDead(Function1,Recurse);
-	}
-	,forEachExists: function(Function1,Recurse) {
-		if(Recurse == null) {
-			Recurse = false;
-		}
-		this.group.forEachExists(Function1,Recurse);
-	}
-	,forEachOfType: function(ObjectClass,Function1,Recurse) {
-		if(Recurse == null) {
-			Recurse = false;
-		}
-		this.group.forEachOfType(ObjectClass,Function1,Recurse);
-	}
-	,clear: function() {
-		this.group.clear();
-	}
-	,kill: function() {
-		this._skipTransformChildren = true;
-		flixel_FlxSprite.prototype.kill.call(this);
-		this._skipTransformChildren = false;
-		this.group.kill();
-	}
-	,revive: function() {
-		this._skipTransformChildren = true;
-		flixel_FlxSprite.prototype.revive.call(this);
-		this._skipTransformChildren = false;
-		this.group.revive();
-	}
-	,reset: function(X,Y) {
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var sprite = _g1[_g];
-			++_g;
-			if(sprite != null) {
-				sprite.reset(sprite.x + X - this.x,sprite.y + Y - this.y);
-			}
-		}
-		this._skipTransformChildren = true;
-		this.touching = 0;
-		this.wasTouching = 0;
-		this.set_x(X);
-		this.set_y(Y);
-		this.velocity.set(0,0);
-		flixel_FlxSprite.prototype.revive.call(this);
-		this._skipTransformChildren = false;
-	}
-	,setPosition: function(X,Y) {
-		if(Y == null) {
-			Y = 0;
-		}
-		if(X == null) {
-			X = 0;
-		}
-		var dx = X - this.x;
-		var dy = Y - this.y;
-		this.multiTransformChildren_Float([$bind(this,this.xTransform),$bind(this,this.yTransform)],[dx,dy]);
-		this._skipTransformChildren = true;
-		this.set_x(X);
-		this.set_y(Y);
-		this._skipTransformChildren = false;
-	}
-	,set_camera: function(Value) {
-		if(this.get_camera() != Value) {
-			this.transformChildren_flixel_FlxCamera($bind(this,this.cameraTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_camera.call(this,Value);
-	}
-	,set_cameras: function(Value) {
-		if(this._cameras != Value) {
-			this.transformChildren_Array_flixel_FlxCamera($bind(this,this.camerasTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_cameras.call(this,Value);
-	}
-	,set_exists: function(Value) {
-		if(this.exists != Value) {
-			this.transformChildren_Bool($bind(this,this.existsTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_exists.call(this,Value);
-	}
-	,set_visible: function(Value) {
-		if(this.exists && this.visible != Value) {
-			this.transformChildren_Bool($bind(this,this.visibleTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_visible.call(this,Value);
-	}
-	,set_active: function(Value) {
-		if(this.exists && this.active != Value) {
-			this.transformChildren_Bool($bind(this,this.activeTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_active.call(this,Value);
-	}
-	,set_alive: function(Value) {
-		if(this.alive != Value) {
-			this.transformChildren_Bool($bind(this,this.aliveTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_alive.call(this,Value);
-	}
-	,set_x: function(Value) {
-		if(this.exists && this.x != Value) {
-			this.transformChildren_Float($bind(this,this.xTransform),Value - this.x);
-		}
-		return this.x = Value;
-	}
-	,set_y: function(Value) {
-		if(this.exists && this.y != Value) {
-			this.transformChildren_Float($bind(this,this.yTransform),Value - this.y);
-		}
-		return this.y = Value;
-	}
-	,set_angle: function(Value) {
-		if(this.exists && this.angle != Value) {
-			this.transformChildren_Float($bind(this,this.angleTransform),Value - this.angle);
-		}
-		return this.angle = Value;
-	}
-	,set_alpha: function(Value) {
-		var lowerBound = Value < 0 ? 0 : Value;
-		Value = lowerBound > 1 ? 1 : lowerBound;
-		if(this.exists && this.alpha != Value) {
-			var factor = this.alpha > 0 ? Value / this.alpha : 0;
-			if(!this.directAlpha && this.alpha != 0) {
-				this.transformChildren_Float($bind(this,this.alphaTransform),factor);
-			} else {
-				this.transformChildren_Float($bind(this,this.directAlphaTransform),Value);
-			}
-		}
-		return this.alpha = Value;
-	}
-	,set_facing: function(Value) {
-		if(this.exists && this.facing != Value) {
-			this.transformChildren_flixel_util_FlxDirectionFlags($bind(this,this.facingTransform),Value);
-		}
-		return this.facing = Value;
-	}
-	,set_flipX: function(Value) {
-		if(this.exists && this.flipX != Value) {
-			this.transformChildren_Bool($bind(this,this.flipXTransform),Value);
-		}
-		return this.flipX = Value;
-	}
-	,set_flipY: function(Value) {
-		if(this.exists && this.flipY != Value) {
-			this.transformChildren_Bool($bind(this,this.flipYTransform),Value);
-		}
-		return this.flipY = Value;
-	}
-	,set_moves: function(Value) {
-		if(this.exists && this.moves != Value) {
-			this.transformChildren_Bool($bind(this,this.movesTransform),Value);
-		}
-		return this.moves = Value;
-	}
-	,set_immovable: function(Value) {
-		if(this.exists && this.immovable != Value) {
-			this.transformChildren_Bool($bind(this,this.immovableTransform),Value);
-		}
-		return this.immovable = Value;
-	}
-	,set_solid: function(Value) {
-		if(this.exists && (this.allowCollisions & 4369) > 0 != Value) {
-			this.transformChildren_Bool($bind(this,this.solidTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_solid.call(this,Value);
-	}
-	,set_color: function(Value) {
-		if(this.exists && this.color != Value) {
-			this.transformChildren_Int($bind(this,this.gColorTransform),Value);
-		}
-		return this.color = Value;
-	}
-	,set_blend: function(Value) {
-		if(this.exists && this.blend != Value) {
-			this.transformChildren_openfl_display_BlendMode($bind(this,this.blendTransform),Value);
-		}
-		return this.blend = Value;
-	}
-	,set_clipRect: function(rect) {
-		if(this.exists) {
-			this.transformChildren_flixel_math_FlxRect($bind(this,this.clipRectTransform),rect);
-		}
-		return flixel_FlxSprite.prototype.set_clipRect.call(this,rect);
-	}
-	,set_pixelPerfectRender: function(Value) {
-		if(this.exists && this.pixelPerfectRender != Value) {
-			this.transformChildren_Bool($bind(this,this.pixelPerfectTransform),Value);
-		}
-		return flixel_FlxSprite.prototype.set_pixelPerfectRender.call(this,Value);
-	}
-	,set_width: function(Value) {
-		return Value;
-	}
-	,get_width: function() {
-		if(this.group.length == 0) {
-			return 0;
-		}
-		return this.findMaxXHelper() - this.findMinXHelper();
-	}
-	,findMinX: function() {
-		if(this.group.length == 0) {
-			return this.x;
+$hxClasses["flixel.group._FlxSpriteContainer.SpriteContainer"] = flixel_group__$FlxSpriteContainer_SpriteContainer;
+flixel_group__$FlxSpriteContainer_SpriteContainer.__name__ = "flixel.group._FlxSpriteContainer.SpriteContainer";
+flixel_group__$FlxSpriteContainer_SpriteContainer.__super__ = flixel_group_FlxTypedContainer;
+flixel_group__$FlxSpriteContainer_SpriteContainer.prototype = $extend(flixel_group_FlxTypedContainer.prototype,{
+	parentSprite: null
+	,get_container: function() {
+		return this.parentSprite.get_container();
+	}
+	,getCamerasLegacy: function() {
+		if(this._cameras != null) {
+			return this._cameras;
 		} else {
-			return this.findMinXHelper();
+			return this.parentSprite.getCamerasLegacy();
 		}
 	}
-	,findMinXHelper: function() {
-		var value = Infinity;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			if(member == null) {
-				continue;
-			}
-			var minX;
-			if(member.flixelType == 4) {
-				minX = member.findMinX();
-			} else {
-				minX = member.x;
-			}
-			if(minX < value) {
-				value = minX;
-			}
-		}
-		return value;
-	}
-	,findMaxX: function() {
-		if(this.group.length == 0) {
-			return this.x;
+	,getCameras: function() {
+		if(this._cameras != null) {
+			return this._cameras;
 		} else {
-			return this.findMaxXHelper();
+			return this.parentSprite.getCameras();
 		}
 	}
-	,findMaxXHelper: function() {
-		var value = -Infinity;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			if(member == null) {
-				continue;
-			}
-			var maxX;
-			if(member.flixelType == 4) {
-				maxX = member.findMaxX();
-			} else {
-				maxX = member.x + member.get_width();
-			}
-			if(maxX > value) {
-				value = maxX;
-			}
-		}
-		return value;
-	}
-	,set_height: function(Value) {
-		return Value;
-	}
-	,get_height: function() {
-		if(this.group.length == 0) {
-			return 0;
-		}
-		return this.findMaxYHelper() - this.findMinYHelper();
-	}
-	,findMinY: function() {
-		if(this.group.length == 0) {
-			return this.y;
-		} else {
-			return this.findMinYHelper();
-		}
-	}
-	,findMinYHelper: function() {
-		var value = Infinity;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			if(member == null) {
-				continue;
-			}
-			var minY;
-			if(member.flixelType == 4) {
-				minY = member.findMinY();
-			} else {
-				minY = member.y;
-			}
-			if(minY < value) {
-				value = minY;
-			}
-		}
-		return value;
-	}
-	,findMaxY: function() {
-		if(this.group.length == 0) {
-			return this.y;
-		} else {
-			return this.findMaxYHelper();
-		}
-	}
-	,findMaxYHelper: function() {
-		var value = -Infinity;
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			if(member == null) {
-				continue;
-			}
-			var maxY;
-			if(member.flixelType == 4) {
-				maxY = member.findMaxY();
-			} else {
-				maxY = member.y + member.get_height();
-			}
-			if(maxY > value) {
-				value = maxY;
-			}
-		}
-		return value;
-	}
-	,get_length: function() {
-		return this.group.length;
-	}
-	,get_maxSize: function() {
-		return this.group.maxSize;
-	}
-	,set_maxSize: function(Size) {
-		return this.group.set_maxSize(Size);
-	}
-	,get_members: function() {
-		return this.group.members;
-	}
-	,xTransform: function(Sprite,X) {
-		Sprite.set_x(Sprite.x + X);
-	}
-	,yTransform: function(Sprite,Y) {
-		Sprite.set_y(Sprite.y + Y);
-	}
-	,angleTransform: function(Sprite,Angle) {
-		Sprite.set_angle(Sprite.angle + Angle);
-	}
-	,alphaTransform: function(Sprite,Alpha) {
-		if(Sprite.alpha != 0 || Alpha == 0) {
-			Sprite.set_alpha(Sprite.alpha * Alpha);
-		} else {
-			Sprite.set_alpha(1 / Alpha);
-		}
-	}
-	,directAlphaTransform: function(Sprite,Alpha) {
-		Sprite.set_alpha(Alpha);
-	}
-	,facingTransform: function(Sprite,Facing) {
-		Sprite.set_facing(Facing);
-	}
-	,flipXTransform: function(Sprite,FlipX) {
-		Sprite.set_flipX(FlipX);
-	}
-	,flipYTransform: function(Sprite,FlipY) {
-		Sprite.set_flipY(FlipY);
-	}
-	,movesTransform: function(Sprite,Moves) {
-		Sprite.set_moves(Moves);
-	}
-	,pixelPerfectTransform: function(Sprite,PixelPerfect) {
-		Sprite.set_pixelPerfectRender(PixelPerfect);
-	}
-	,gColorTransform: function(Sprite,Color) {
-		Sprite.set_color(Color);
-	}
-	,blendTransform: function(Sprite,Blend) {
-		Sprite.set_blend(Blend);
-	}
-	,immovableTransform: function(Sprite,Immovable) {
-		Sprite.set_immovable(Immovable);
-	}
-	,visibleTransform: function(Sprite,Visible) {
-		Sprite.set_visible(Visible);
-	}
-	,activeTransform: function(Sprite,Active) {
-		Sprite.set_active(Active);
-	}
-	,solidTransform: function(Sprite,Solid) {
-		Sprite.set_solid(Solid);
-	}
-	,aliveTransform: function(Sprite,Alive) {
-		Sprite.set_alive(Alive);
-	}
-	,existsTransform: function(Sprite,Exists) {
-		Sprite.set_exists(Exists);
-	}
-	,cameraTransform: function(Sprite,Camera) {
-		Sprite.set_camera(Camera);
-	}
-	,camerasTransform: function(Sprite,Cameras) {
-		Sprite.set_cameras(Cameras);
-	}
-	,offsetTransform: function(Sprite,Offset) {
-		Sprite.offset.set(Offset.x,Offset.y);
-		if(Offset._weak) {
-			Offset.put();
-		}
-	}
-	,originTransform: function(Sprite,Origin) {
-		Sprite.origin.set(this.x + this.origin.x - Sprite.x,this.y + this.origin.y - Sprite.y);
-	}
-	,scaleTransform: function(Sprite,Scale) {
-		Sprite.scale.set(Scale.x,Scale.y);
-		if(Scale._weak) {
-			Scale.put();
-		}
-	}
-	,scrollFactorTransform: function(Sprite,ScrollFactor) {
-		Sprite.scrollFactor.set(ScrollFactor.x,ScrollFactor.y);
-		if(ScrollFactor._weak) {
-			ScrollFactor.put();
-		}
-	}
-	,clipRectTransform: function(Sprite,ClipRect) {
-		if(ClipRect == null) {
-			Sprite.set_clipRect(null);
-		} else {
-			var x = ClipRect.x - Sprite.x + this.x;
-			var y = ClipRect.y - Sprite.y + this.y;
-			var width = ClipRect.width;
-			var height = ClipRect.height;
-			if(height == null) {
-				height = 0.0;
-			}
-			if(width == null) {
-				width = 0.0;
-			}
-			if(y == null) {
-				y = 0.0;
-			}
-			if(x == null) {
-				x = 0.0;
-			}
-			var rect = flixel_math_FlxRect._pool.get();
-			rect._inPool = false;
-			rect._weak = false;
-			var _this = rect;
-			var x1 = x;
-			var y1 = y;
-			var width1 = width;
-			var height1 = height;
-			if(height1 == null) {
-				height1 = 0.0;
-			}
-			if(width1 == null) {
-				width1 = 0.0;
-			}
-			if(y1 == null) {
-				y1 = 0.0;
-			}
-			if(x1 == null) {
-				x1 = 0.0;
-			}
-			_this.x = x1;
-			_this.y = y1;
-			_this.width = width1;
-			_this.height = height1;
-			Sprite.set_clipRect(_this);
-		}
-	}
-	,offsetCallback: function(Offset) {
-		this.transformChildren_flixel_math_FlxPoint($bind(this,this.offsetTransform),Offset);
-	}
-	,originCallback: function(Origin) {
-		this.transformChildren_flixel_math_FlxPoint($bind(this,this.originTransform),Origin);
-	}
-	,scaleCallback: function(Scale) {
-		this.transformChildren_flixel_math_FlxPoint($bind(this,this.scaleTransform),Scale);
-	}
-	,scrollFactorCallback: function(ScrollFactor) {
-		this.transformChildren_flixel_math_FlxPoint($bind(this,this.scrollFactorTransform),ScrollFactor);
-	}
-	,loadGraphicFromSprite: function(Sprite) {
-		return this;
-	}
-	,loadGraphic: function(Graphic,Animated,Width,Height,Unique,Key) {
-		if(Unique == null) {
-			Unique = false;
-		}
-		if(Height == null) {
-			Height = 0;
-		}
-		if(Width == null) {
-			Width = 0;
-		}
-		if(Animated == null) {
-			Animated = false;
-		}
-		return this;
-	}
-	,loadRotatedGraphic: function(Graphic,Rotations,Frame,AntiAliasing,AutoBuffer,Key) {
-		if(AutoBuffer == null) {
-			AutoBuffer = false;
-		}
-		if(AntiAliasing == null) {
-			AntiAliasing = false;
-		}
-		if(Frame == null) {
-			Frame = -1;
-		}
-		if(Rotations == null) {
-			Rotations = 16;
-		}
-		return this;
-	}
-	,makeGraphic: function(Width,Height,Color,Unique,Key) {
-		if(Unique == null) {
-			Unique = false;
-		}
-		if(Color == null) {
-			Color = -1;
-		}
-		return this;
-	}
-	,set_pixels: function(Value) {
-		return Value;
-	}
-	,set_frame: function(Value) {
-		return Value;
-	}
-	,get_pixels: function() {
-		return null;
-	}
-	,get__sprites: function() {
-		return this.group.members;
-	}
-	,set_group: function(value) {
-		return this.group = value;
-	}
-	,calcFrame: function(RunOnCpp) {
-		if(RunOnCpp == null) {
-			RunOnCpp = false;
-		}
-	}
-	,resetHelpers: function() {
-	}
-	,stamp: function(Brush,X,Y) {
-		if(Y == null) {
-			Y = 0;
-		}
-		if(X == null) {
-			X = 0;
-		}
-	}
-	,set_frames: function(Frames) {
-		return Frames;
-	}
-	,updateColorTransform: function() {
-	}
-	,clipToWorldBounds: function(left,top,right,bottom) {
-		this._skipTransformChildren = true;
-		flixel_FlxSprite.prototype.clipToWorldBounds.call(this,left,top,right,bottom);
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			member.clipToWorldBounds(left,top,right,bottom);
-		}
-		this._skipTransformChildren = false;
-	}
-	,clipToViewBounds: function(left,top,right,bottom,camera) {
-		this._skipTransformChildren = true;
-		flixel_FlxSprite.prototype.clipToViewBounds.call(this,left,top,right,bottom,camera);
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			member.clipToViewBounds(left,top,right,bottom,camera);
-		}
-		this._skipTransformChildren = false;
-	}
-	,clipToWorldBoundsSimple: function(left,top,right,bottom) {
-		this._skipTransformChildren = true;
-		flixel_FlxSprite.prototype.clipToWorldBoundsSimple.call(this,left,top,right,bottom);
-		var _g = 0;
-		var _g1 = this.group.members;
-		while(_g < _g1.length) {
-			var member = _g1[_g];
-			++_g;
-			member.clipToWorldBoundsSimple(left,top,right,bottom);
-		}
-		this._skipTransformChildren = false;
-	}
-	,viewToFrameHelper: function(viewX,viewY,camera,result) {
-		if(camera == null) {
-			camera = this.getDefaultCamera();
-		}
-		var scrollFactor = this.scrollFactor;
-		var result1 = result;
-		result1 = camera.viewToWorldHelper(viewX,viewY,scrollFactor == null ? 1.0 : scrollFactor.x,scrollFactor == null ? 1.0 : scrollFactor.y,result1);
-		flixel_util_FlxDestroyUtil.putWeak(scrollFactor);
-		result = result1;
-		var x = this.x;
-		var y = this.y;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		result.set(result.x - x,result.y - y);
-		var point = this.offset;
-		var x = point.x;
-		var y = point.y;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		result.set(result.x + x,result.y + y);
-		if(point._weak) {
-			point.put();
-		}
-		var point = this.origin;
-		var x = point.x;
-		var y = point.y;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		result.set(result.x - x,result.y - y);
-		if(point._weak) {
-			point.put();
-		}
-		result.set(result.x * (1 / this.scale.x),result.y * (1 / this.scale.y));
-		var degs = flixel_math_FlxPoint.get_radians(result) * (180 / Math.PI) - this.angle;
-		var rads = degs * (Math.PI / 180);
-		var len = Math.sqrt(result.x * result.x + result.y * result.y);
-		result.set(len * Math.cos(rads),len * Math.sin(rads));
-		var point = this.origin;
-		var x = point.x;
-		var y = point.y;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		result.set(result.x + x,result.y + y);
-		if(point._weak) {
-			point.put();
-		}
-		return result;
-	}
-	,__class__: flixel_group_FlxTypedSpriteGroup
-	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{get__sprites:"get__sprites",set_maxSize:"set_maxSize",get_maxSize:"get_maxSize",get_length:"get_length",get_members:"get_members",set_group:"set_group"})
+	,__class__: flixel_group__$FlxSpriteContainer_SpriteContainer
 });
 var flixel_input_FlxAccelerometer = function() {
 	this.z = 0;
@@ -94081,7 +94494,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 780695;
+	this.version = 132246;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -176402,6 +176815,7 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 	gameName: null
 	,globalState: null
 	,create: function() {
+		var _gthis = this;
 		flixel_FlxState.prototype.create.call(this);
 		this.globalState = flixel_FlxG.plugins.get(utils_GlobalState);
 		if(this.globalState == null) {
@@ -176429,6 +176843,9 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 				}
 			});
 		});
+		mainPage.addItem("How to Play",function() {
+			_gthis.openSubState(new states_subStates_HowToPlaySubState());
+		});
 		mainPage.addItem("Settings",function() {
 			menu.openPage("Settings");
 		});
@@ -176441,6 +176858,10 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 		mainPage.show(true);
 		settingsPage.hide(true);
 		this.add(menu);
+		var bests = new flixel_text_FlxText(0,flixel_FlxG.height - 120,flixel_FlxG.width,utils_Bests.summary(),18);
+		bests.set_alignment("center");
+		bests.set_color(-4669232);
+		this.add(bests);
 		this.globalState.createEmitter();
 		this.add(this.globalState.emitter.activeMembers);
 	}
@@ -176503,6 +176924,7 @@ var states_PlayState = function() {
 	this.shotsLeft = 0;
 	this.round = 1;
 	this.score = 0;
+	this.hitsThisShot = 0;
 	flixel_FlxState.call(this);
 };
 $hxClasses["states.PlayState"] = states_PlayState;
@@ -176531,13 +176953,17 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,ball: null
 	,cannon: null
 	,aimGuide: null
-	,tape: null
+	,rack: null
+	,trail: null
+	,rings: null
+	,hitsThisShot: null
 	,hud: null
 	,status: null
 	,leftButton: null
 	,fireButton: null
 	,rightButton: null
 	,doneButton: null
+	,pauseButton: null
 	,score: null
 	,round: null
 	,shotsLeft: null
@@ -176555,6 +176981,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		flixel_FlxG.mouse.set_visible(true);
 		this.globalState = flixel_FlxG.plugins.get(utils_GlobalState);
 		this.letters = this.globalState.letters;
+		flixel_FlxG.plugins.removeAllByType(flixel_addons_nape_FlxNapeSpace);
 		flixel_addons_nape_FlxNapeSpace.init();
 		var _this = flixel_addons_nape_FlxNapeSpace.space;
 		if(_this.zpp_inner.wrap_gravity == null) {
@@ -176571,13 +176998,13 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			if(_this._validate != null) {
 				_this._validate();
 			}
-			tmp = _this1.zpp_inner.y == 810.0;
+			tmp = _this1.zpp_inner.y == 3200.;
 		} else {
 			tmp = false;
 		}
 		if(!tmp) {
 			_this1.zpp_inner.x = 0;
-			_this1.zpp_inner.y = 810.0;
+			_this1.zpp_inner.y = 3200.;
 			var _this = _this1.zpp_inner;
 			if(_this._invalidate != null) {
 				_this._invalidate(_this);
@@ -176606,6 +177033,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		board.makeGraphic(504,594,-14802389);
 		this.add(board);
 		this.add(this.pegs = new flixel_group_FlxTypedGroup());
+		this.add(this.rings = new flixel_group_FlxTypedGroup());
 		this.add(this.aimGuide = new entities_AimGuide(690.));
 		this.cannon = new flixel_FlxSprite();
 		this.cannon.makeGraphic(34,34,0,true);
@@ -176613,17 +177041,21 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		flixel_util_FlxSpriteUtil.drawRect(this.cannon,13,17,8,17,-7695450);
 		this.cannon.setPosition(253.,102.);
 		this.add(this.cannon);
-		this.add(this.ball = new entities_Ball());
-		var tapeY = 704.;
-		this.add(this.tape = new entities_Tape(20.,tapeY + 1,this.letters));
-		this.hud = new flixel_text_FlxText(18.0,14,504.0,"",22);
+		this.ball = new entities_Ball();
+		this.add(this.trail = new flixel_addons_effects_FlxTrail(this.ball,null,10,2,0.35,0.035));
+		this.trail.set_visible(false);
+		this.add(this.ball);
+		var rackY = 704.;
+		this.add(this.rack = new entities_Rack(20.,rackY + 1,this.letters));
+		this.hud = new flixel_text_FlxText(18.0,14,444.,"",22);
 		this.add(this.hud);
+		this.add(this.pauseButton = new entities_BigButton(474.,8,48,40,"II",$bind(this,this.openPause),20));
 		this.status = new flixel_text_FlxText(18.0,52,504.0,"",16);
 		this.status.set_color(-4669232);
 		this.add(this.status);
 		var w = 117.;
 		var h = 64.0;
-		var y = tapeY + 128;
+		var y = rackY + 128;
 		this.add(this.leftButton = new entities_BigButton(18.0,y,w,h,"<",null,34));
 		this.add(this.fireButton = new entities_BigButton(18.0 + (w + 12),y,w,h,"FIRE",$bind(this,this.fire)));
 		this.add(this.rightButton = new entities_BigButton(18.0 + (w + 12) * 2,y,w,h,">",null,34));
@@ -176635,6 +177067,9 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			_gthis.nudge(1);
 		};
 		this.startRound();
+		if(!utils_Bests.get_seenHowToPlay()) {
+			this.openSubState(new states_subStates_HowToPlaySubState());
+		}
 	}
 	,createWalls: function() {
 		if(zpp_$nape_util_ZPP_$Flags.BodyType_STATIC == null) {
@@ -176643,7 +177078,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			zpp_$nape_util_ZPP_$Flags.internal = false;
 		}
 		var walls = new nape_phys_Body(zpp_$nape_util_ZPP_$Flags.BodyType_STATIC);
-		var material = new nape_phys_Material(0.66,0,0,1,0);
+		var material = new nape_phys_Material(0.7,0,0,1,0);
 		var _this = walls.zpp_inner.wrap_shapes;
 		var obj = new nape_shape_Polygon(nape_shape_Polygon.rect(-32.,-904.,50,2594.),material);
 		if(_this.zpp_inner.reverse_flag) {
@@ -176693,10 +177128,10 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			p.destroy();
 		}
 		this.pegs.clear();
-		this.tape.clear();
-		var weights = this.letters.weights(1.5);
+		this.rack.clear();
+		var weights = this.letters.weights(1.1);
 		var tries = 0;
-		while(this.pegs.length < 34 && tries++ < 4000) {
+		while(this.pegs.length < 48 && tries++ < 4000) {
 			var x = flixel_FlxG.random.float(54.,486.);
 			var y = flixel_FlxG.random.float(204.,591.);
 			var crowded = false;
@@ -176845,7 +177280,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 					o3.next = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
 					zpp_$nape_geom_ZPP_$Vec2.zpp_pool = o3;
 				}
-				if(ret2 <= 58.0) {
+				if(ret2 <= 48.0) {
 					crowded = true;
 				}
 			}
@@ -176853,7 +177288,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 				continue;
 			}
 			var ch = this.letters.alphabet[flixel_FlxG.random.weightedPick(weights)];
-			this.pegs.add(new entities_Peg(x,y,ch,this.letters.points(ch),10.0,0.66));
+			this.pegs.add(new entities_Peg(x,y,ch,this.letters.points(ch),10.0,0.7));
 		}
 		this.shotsLeft = 2;
 		this.setState(states_Play_$State.Aim);
@@ -176875,7 +177310,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		b.set_enabled(s == states_Play_$State.Aim);
 		var b = this.rightButton;
 		b.set_enabled(s == states_Play_$State.Aim);
-		this.doneButton.set_enabled(s == states_Play_$State.Aim && this.tape.tiles.length >= 3);
+		this.doneButton.set_enabled(s == states_Play_$State.Aim && this.rack.tiles.length >= 3);
 		if(s != states_Play_$State.Aim) {
 			this.aimGuide.hide();
 		}
@@ -177034,7 +177469,14 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		if(this.currentState != states_Play_$State.Aim) {
 			return;
 		}
+		this.removeSpentPegs(true);
 		this.ball.fire(270.,119.,this.aim);
+		this.trail.resetTrail();
+		this.trail.set_visible(true);
+		this.hitsThisShot = 0;
+		utils_Sfx.play("fire",0.6);
+		this.cannon.scale.set(1.25,1.25);
+		flixel_tweens_FlxTween.tween(this.cannon.scale,{ x : 1, y : 1},0.2,{ ease : flixel_tweens_FlxEase.quadOut});
 		this.flightTime = this.stuckTimer = 0;
 		this.stuckFrom.set(270.,119.);
 		this.setState(states_Play_$State.Flying);
@@ -177051,8 +177493,46 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		peg.spent = true;
 		peg.set_color(-11906976);
-		this.tape.push(peg.letter);
+		this.rack.push(peg.letter);
+		utils_Sfx.peg(this.hitsThisShot++);
 		flixel_FlxG.camera.shake(0.002,0.05);
+		this.popPeg(peg);
+	}
+	,popPeg: function(peg) {
+		peg.scale.set(1.5,1.5);
+		flixel_tweens_FlxTween.tween(peg.scale,{ x : 1, y : 1},0.25,{ ease : flixel_tweens_FlxEase.backOut});
+		var ring = this.rings.recycle(flixel_FlxSprite,function() {
+			var r = new flixel_FlxSprite();
+			r.makeGraphic(48,48,0,true);
+			flixel_util_FlxSpriteUtil.drawCircle(r,24,24,21,0,{ thickness : 3, color : -863086});
+			return r;
+		});
+		var ring1 = ring;
+		var _this = peg.body;
+		if(_this.zpp_inner.wrap_pos == null) {
+			_this.zpp_inner.setupPosition();
+		}
+		var _this1 = _this.zpp_inner.wrap_pos;
+		var _this = _this1.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var tmp = _this1.zpp_inner.x - 24;
+		var _this = peg.body;
+		if(_this.zpp_inner.wrap_pos == null) {
+			_this.zpp_inner.setupPosition();
+		}
+		var _this1 = _this.zpp_inner.wrap_pos;
+		var _this = _this1.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		ring1.setPosition(tmp,_this1.zpp_inner.y - 24);
+		ring.scale.set(0.4,0.4);
+		ring.set_alpha(1);
+		flixel_tweens_FlxTween.tween(ring,{ alpha : 0, "scale.x" : 1.4, "scale.y" : 1.4},0.35,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
+			ring.kill();
+		}});
 	}
 	,updateFlight: function(elapsed) {
 		var _this = this.ball.body;
@@ -177141,7 +177621,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		if(_this._validate != null) {
 			_this._validate();
 		}
-		if(!(at.zpp_inner.y > 698.)) {
+		if(!(at.zpp_inner.y > 697.)) {
 			var _this = at.zpp_inner;
 			if(_this._validate != null) {
 				_this._validate();
@@ -177156,48 +177636,8 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	}
 	,endShot: function() {
 		this.ball.kill();
-		var _g__groupMembers = this.pegs.members;
-		var _g__filter = null;
-		var _g__cursor = 0;
-		var _g__length = _g__groupMembers.length;
-		while(true) {
-			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-			if(!(_g__cursor < _g__length)) {
-				break;
-			}
-			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-			var p = [_g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null];
-			if(p[0].spent && p[0].physicsEnabled) {
-				if(p[0].body != null) {
-					var _this = p[0].body;
-					var space = null;
-					_this.zpp_inner.immutable_midstep("Body::space");
-					if((_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer) != space) {
-						if((_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer) != null) {
-							_this.zpp_inner.component.woken = false;
-						}
-						if((_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer) != null) {
-							(_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer).zpp_inner.wrap_bodies.remove(_this);
-						}
-						if(space != null) {
-							var _this1 = space.zpp_inner.wrap_bodies;
-							if(_this1.zpp_inner.reverse_flag) {
-								_this1.push(_this);
-							} else {
-								_this1.unshift(_this);
-							}
-						}
-					}
-					var tmp = _this.zpp_inner.space == null;
-				}
-				p[0].physicsEnabled = false;
-				flixel_tweens_FlxTween.tween(p[0],{ alpha : 0},0.3,{ onComplete : (function(p) {
-					return function(_) {
-						p[0].kill();
-					};
-				})(p)});
-			}
-		}
+		this.trail.set_visible(false);
+		this.removeSpentPegs(false);
 		this.shotsLeft--;
 		if(this.shotsLeft > 0) {
 			this.setState(states_Play_$State.Aim);
@@ -177205,8 +177645,54 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			this.startWords();
 		}
 	}
+	,removeSpentPegs: function(now) {
+		var _gthis = this;
+		var _g = 0;
+		var _g1 = this.pegs.members.slice();
+		while(_g < _g1.length) {
+			var p = [_g1[_g]];
+			++_g;
+			if(p[0] == null || !p[0].spent) {
+				continue;
+			}
+			if(p[0].body != null) {
+				var _this = p[0].body;
+				var space = null;
+				_this.zpp_inner.immutable_midstep("Body::space");
+				if((_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer) != space) {
+					if((_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer) != null) {
+						_this.zpp_inner.component.woken = false;
+					}
+					if((_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer) != null) {
+						(_this.zpp_inner.space == null ? null : _this.zpp_inner.space.outer).zpp_inner.wrap_bodies.remove(_this);
+					}
+					if(space != null) {
+						var _this1 = space.zpp_inner.wrap_bodies;
+						if(_this1.zpp_inner.reverse_flag) {
+							_this1.push(_this);
+						} else {
+							_this1.unshift(_this);
+						}
+					}
+				}
+				var tmp = _this.zpp_inner.space == null;
+			}
+			p[0].physicsEnabled = false;
+			flixel_tweens_FlxTween.cancelTweensOf(p[0]);
+			flixel_tweens_FlxTween.cancelTweensOf(p[0].scale);
+			if(now) {
+				this.pegs.remove(p[0],true).destroy();
+			} else {
+				flixel_tweens_FlxTween.tween(p[0],{ alpha : 0},0.3,{ onComplete : (function(p) {
+					return function(_) {
+						_gthis.pegs.remove(p[0],true).destroy();
+					};
+				})(p)});
+			}
+		}
+	}
 	,startWords: function() {
-		if(this.currentState == states_Play_$State.Words || this.currentState == states_Play_$State.Aim && this.tape.tiles.length < 3) {
+		if(this.currentState == states_Play_$State.Words || this.currentState == states_Play_$State.Aim && this.rack.tiles.length < 3) {
 			return;
 		}
 		this.setState(states_Play_$State.Words);
@@ -177217,11 +177703,13 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,scoreRound: function(total) {
 		this.score += total;
 		this.updateHud();
+		var gameOver = this.score >= 200 || this.round >= 5;
+		var best = gameOver && utils_Bests.recordScore(this.score) ? " New best score!" : "";
 		if(this.score >= 200) {
-			return "You win with " + this.score + "! Tap to play again.";
+			return "You win with " + this.score + "!" + best + " Tap to play again.";
 		}
 		if(this.round >= 5) {
-			return "Out of rounds at " + this.score + "/" + 200 + ". Tap to try again.";
+			return "Out of rounds at " + this.score + "/" + 200 + "." + best + " Tap to try again.";
 		}
 		return "Score " + this.score + "/" + 200 + ". Tap to start round " + (this.round + 1) + ".";
 	}
@@ -177243,6 +177731,9 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 	}
 	,openPause: function() {
+		if(this.subState != null) {
+			return;
+		}
 		var physics = flixel_FlxG.plugins.get(flixel_addons_nape_FlxNapeSpace);
 		physics.set_active(false);
 		var pause = new states_subStates_PauseState(this.globalState.controllerId);
@@ -177257,6 +177748,59 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	}
 	,__class__: states_PlayState
 });
+var states_subStates_HowToPlaySubState = function() {
+	this.wait = 0.3;
+	flixel_FlxSubState.call(this,-233827816);
+};
+$hxClasses["states.subStates.HowToPlaySubState"] = states_subStates_HowToPlaySubState;
+states_subStates_HowToPlaySubState.__name__ = "states.subStates.HowToPlaySubState";
+states_subStates_HowToPlaySubState.__super__ = flixel_FlxSubState;
+states_subStates_HowToPlaySubState.prototype = $extend(flixel_FlxSubState.prototype,{
+	wait: null
+	,create: function() {
+		flixel_FlxSubState.prototype.create.call(this);
+		utils_Bests.markHowToPlaySeen();
+		var w = flixel_FlxG.width - 60.;
+		var y = 40.0;
+		y = this.text(y,"HOW TO PLAY",30,-1,"center") + 16;
+		y = this.text(y,"1. Drag on the board to aim. Fine-tune with < and >, then press FIRE.",18) + 10;
+		y = this.text(y,"Every peg the ball touches gives you its letter. You get " + 2 + " shots a round.",18) + 10;
+		y = this.text(y,"2. Spell words with your letters, in any order. Tap letters, then SUBMIT. Make as many words as you like.",18) + 10;
+		y = this.text(y,"SHUFFLE mixes your letters up to help you spot words. FINISH ends the round.",18) + 26;
+		y = this.text(y,"SCORING",26,-1,"center") + 12;
+		y = this.text(y,"Add up the letter points (the small number on each tile), then multiply by the length bonus for the number of letters:",18) + 12;
+		var ladder = new entities_LengthLadder(30.0,y,w);
+		ladder.highlight(4);
+		this.add(ladder);
+		y += 72;
+		var quiz = flixel_FlxG.plugins.get(utils_GlobalState).letters.score("quiz");
+		y = this.text(y,"QUIZ = (10 + 1 + 1 + 10) x" + utils_Letters.lengthMultiplier(4) + " = " + quiz,20,-7610246,"center") + 10;
+		y = this.text(y,"Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.",18) + 26;
+		y = this.text(y,"Reach " + 200 + " points in " + 5 + " rounds to win.",20,-1,"center") + 30;
+		this.text(flixel_FlxG.height - 70,"Tap to continue",18,-4669232,"center");
+	}
+	,text: function(y,s,size,color,align) {
+		if(align == null) {
+			align = "left";
+		}
+		if(color == null) {
+			color = -2564632;
+		}
+		var t = new flixel_text_FlxText(30.0,y,flixel_FlxG.width - 60.,s,size);
+		t.set_color(color);
+		t.set_alignment(align);
+		this.add(t);
+		return y + t.get_height();
+	}
+	,update: function(elapsed) {
+		flixel_FlxSubState.prototype.update.call(this,elapsed);
+		this.wait -= elapsed;
+		if(this.wait <= 0 && (flixel_FlxG.mouse._leftButton.current == 2 || flixel_FlxG.keys.justPressed.get_ANY())) {
+			this.close();
+		}
+	}
+	,__class__: states_subStates_HowToPlaySubState
+});
 var states_subStates_PauseState = function(cId) {
 	flixel_FlxSubState.call(this,-15724528);
 	this.controllerId = cId;
@@ -177267,11 +177811,16 @@ states_subStates_PauseState.__super__ = flixel_FlxSubState;
 states_subStates_PauseState.prototype = $extend(flixel_FlxSubState.prototype,{
 	controllerId: null
 	,create: function() {
+		var _gthis = this;
 		flixel_FlxSubState.prototype.create.call(this);
 		var menu = new csHxUtils_entities_CsMenu(flixel_FlxG.width / 2,flixel_FlxG.height / 4,"center",{ keyboard : true, mouse : true, gamepad : true, gamepadId : this.controllerId});
 		var mainPage = menu.createPage("Main");
 		mainPage.addLabel("PAUSED");
 		mainPage.addLabel(" ");
+		mainPage.addItem("Resume",$bind(this,this.close));
+		mainPage.addItem("How to Play",function() {
+			_gthis.openSubState(new states_subStates_HowToPlaySubState());
+		});
 		mainPage.addItem("Toggle Fullscreen",function() {
 			flixel_FlxG.set_fullscreen(!flixel_FlxG.get_fullscreen());
 		});
@@ -177289,14 +177838,13 @@ states_subStates_PauseState.prototype = $extend(flixel_FlxSubState.prototype,{
 				}
 			});
 		});
-		mainPage.addLabel(" ");
-		mainPage.addItem("Back",$bind(this,this.close));
 		mainPage.show(true);
 		this.add(menu);
 	}
 	,__class__: states_subStates_PauseState
 });
 var states_subStates_RoundSummarySubState = function(round,words,total,hint) {
+	this.wait = 0.4;
 	flixel_FlxSubState.call(this,-267382248);
 	this.round = round;
 	this.words = words;
@@ -177311,28 +177859,36 @@ states_subStates_RoundSummarySubState.prototype = $extend(flixel_FlxSubState.pro
 	,words: null
 	,total: null
 	,hint: null
+	,wait: null
 	,create: function() {
+		var _gthis = this;
 		flixel_FlxSubState.prototype.create.call(this);
 		this.add(this.centred(120,"ROUND " + this.round,28));
-		var tmp;
-		if(this.words.length == 0) {
-			tmp = "No words this round.";
-		} else {
-			var _g = [];
-			var _g1 = 0;
-			var _g2 = this.words;
-			while(_g1 < _g2.length) {
-				var w = _g2[_g1];
-				++_g1;
-				_g.push("" + w.word.toUpperCase() + "   +" + w.score);
-			}
-			tmp = _g.join("\n");
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.words;
+		while(_g1 < _g2.length) {
+			var w = _g2[_g1];
+			++_g1;
+			_g.push("" + w.word.toUpperCase() + "   +" + w.score);
 		}
-		this.add(this.centred(180,tmp,24));
-		var score = this.centred(600,"+" + this.total,72,-7610246);
-		score.scale.set(0.3,0.3);
-		flixel_tweens_FlxTween.tween(score.scale,{ x : 1, y : 1},0.4,{ ease : flixel_tweens_FlxEase.backOut});
+		var lines = _g;
+		if(lines.length > 14) {
+			var lines1 = "...and " + (lines.length - 13) + " more";
+			lines = lines.slice(0,13).concat([lines1]);
+		}
+		this.add(this.centred(180,this.words.length == 0 ? "No words this round." : lines.join("\n"),24));
+		var score = this.centred(600,"+0",72,-7610246);
 		this.add(score);
+		flixel_tweens_FlxTween.num(0,this.total,this.total == 0 ? 0.01 : 0.9,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
+			score.scale.set(1.3,1.3);
+			flixel_tweens_FlxTween.tween(score.scale,{ x : 1, y : 1},0.3,{ ease : flixel_tweens_FlxEase.backOut});
+			if(_gthis.total > 0) {
+				utils_Sfx.play("round",0.7);
+			}
+		}},function(v) {
+			score.set_text("+" + Math.round(v));
+		});
 		this.add(this.centred(720,this.hint,20,-4669232));
 	}
 	,centred: function(y,text,size,color) {
@@ -177346,20 +177902,21 @@ states_subStates_RoundSummarySubState.prototype = $extend(flixel_FlxSubState.pro
 	}
 	,update: function(elapsed) {
 		flixel_FlxSubState.prototype.update.call(this,elapsed);
-		if(flixel_FlxG.mouse._leftButton.current == 2) {
+		this.wait -= elapsed;
+		if(this.wait <= 0 && flixel_FlxG.mouse._leftButton.current == 2) {
 			this.close();
 		}
 	}
 	,__class__: states_subStates_RoundSummarySubState
 });
 var states_subStates_WordSubState = function(play,round) {
-	this.shufflesLeft = 3;
+	this.shownTotal = 0.0;
 	this.roundTotal = 0;
 	this.roundWords = [];
 	flixel_FlxSubState.call(this);
 	this.play = play;
 	this.round = round;
-	this.tape = play.tape;
+	this.rack = play.rack;
 };
 $hxClasses["states.subStates.WordSubState"] = states_subStates_WordSubState;
 states_subStates_WordSubState.__name__ = "states.subStates.WordSubState";
@@ -177368,15 +177925,18 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 	roundWords: null
 	,roundTotal: null
 	,play: null
-	,tape: null
+	,rack: null
 	,globalState: null
 	,letters: null
 	,round: null
-	,shufflesLeft: null
-	,best: null
 	,wordsText: null
 	,totalText: null
-	,currentText: null
+	,shownTotal: null
+	,totalTween: null
+	,wordText: null
+	,pointsText: null
+	,multText: null
+	,ladder: null
 	,clearButton: null
 	,shuffleButton: null
 	,submitButton: null
@@ -177390,65 +177950,102 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		var y = 96.0;
 		var w = 504.0;
 		var h = 594.0;
-		var dim = new flixel_FlxSprite(x,y).makeGraphic(w | 0,h | 0,-804253160);
+		var dim = new flixel_FlxSprite(x,y).makeGraphic(w | 0,h | 0,-535817704);
 		dim.set_alpha(0);
 		flixel_tweens_FlxTween.tween(dim,{ alpha : 1},0.25);
 		this.add(dim);
-		this.wordsText = new flixel_text_FlxText(x,y + 24,w,"",24);
+		this.wordsText = new flixel_text_FlxText(x,y + 16,w,"",20);
 		this.wordsText.set_alignment("center");
 		this.add(this.wordsText);
+		this.wordText = new flixel_text_FlxText(x,y + 262,w,"",36);
+		this.wordText.set_alignment("center");
+		this.add(this.wordText);
+		this.pointsText = new flixel_text_FlxText(x + 10,y + 314,w - 20,"",18);
+		this.pointsText.set_alignment("center");
+		this.add(this.pointsText);
+		this.multText = new flixel_text_FlxText(x + 10,y + 344,w - 20,"",18);
+		this.multText.set_alignment("center");
+		this.add(this.multText);
+		var lengthLabel = new flixel_text_FlxText(x,y + 392,w,"LENGTH BONUS (LETTERS IN THE WORD)",14);
+		lengthLabel.set_alignment("center");
+		lengthLabel.set_color(-4669232);
+		this.add(lengthLabel);
+		this.add(this.ladder = new entities_LengthLadder(x + 16,y + 414,w - 32));
 		this.totalText = new flixel_text_FlxText(x,y + h - 60,w,"",30);
 		this.totalText.set_alignment("center");
 		this.totalText.set_color(-7610246);
 		this.add(this.totalText);
-		this.currentText = new flixel_text_FlxText(x,y + h + 106,w,"",22);
-		this.currentText.set_alignment("center");
-		this.add(this.currentText);
+		this.add(new entities_BigButton(x + w - 48,y + 8,40,40,"?",function() {
+			_gthis.openSubState(new states_subStates_HowToPlaySubState());
+		},20));
+		var p = this.play.pauseButton;
+		this.add(new entities_BigButton(p.x,p.y,p.get_width(),p.get_height(),"II",$bind(this,this.openPause),20));
 		var bw = (w - 36) / 4;
 		var bh = 64.0;
 		var by = y + h + 142;
 		this.add(this.clearButton = new entities_BigButton(x,by,bw,bh,"CLEAR",function() {
-			_gthis.tape.clearSelection();
+			_gthis.rack.clearSelection();
 			_gthis.refresh();
 		}));
-		this.add(this.shuffleButton = new entities_BigButton(x + (bw + 12),by,bw,bh,"",$bind(this,this.shuffle),18));
+		this.add(this.shuffleButton = new entities_BigButton(x + (bw + 12),by,bw,bh,"SHUFFLE",$bind(this,this.shuffle),20));
 		this.add(this.submitButton = new entities_BigButton(x + (bw + 12) * 2,by,bw,bh,"SUBMIT",$bind(this,this.submit)));
 		this.add(this.finishButton = new entities_BigButton(x + (bw + 12) * 3,by,bw,bh,"FINISH",$bind(this,this.finish)));
-		this.findBest();
+		this.setStatus("Tap letters in any order, then SUBMIT.");
 		this.refresh();
 	}
 	,update: function(elapsed) {
 		flixel_FlxSubState.prototype.update.call(this,elapsed);
 		var _this = flixel_FlxG.keys.justPressed;
 		if(_this.keyManager.checkStatusUnsafe(27,_this.status)) {
-			this.openSubState(new states_subStates_PauseState(this.globalState.controllerId));
+			this.openPause();
 			return;
 		}
 		if(flixel_FlxG.mouse._leftButton.current == 2) {
-			var tile = this.tape.tileAtPointer();
+			var tile = this.rack.tileAtPointer();
 			if(tile != null) {
-				this.tape.toggle(tile);
+				var adding = this.rack.selected.indexOf(tile) < 0;
+				this.rack.toggle(tile);
+				utils_Sfx.play(adding ? "tap" : "untap",0.6);
 				this.refresh();
 			}
 		}
 	}
-	,current: function() {
-		var word = this.tape.selectedWord();
-		var valid = word.length >= 3 && Object.prototype.hasOwnProperty.call(this.globalState.words.set.h,word.toLowerCase());
-		return { word : word, score : valid ? this.letters.score(word,utils_Letters.adjacentPairs(this.tape.selectedIndexes())) : 0};
+	,openPause: function() {
+		this.openSubState(new states_subStates_PauseState(this.globalState.controllerId));
+	}
+	,valid: function(word) {
+		if(word.length >= 3) {
+			return Object.prototype.hasOwnProperty.call(this.globalState.words.set.h,word.toLowerCase());
+		} else {
+			return false;
+		}
 	}
 	,submit: function() {
-		var c = this.current();
-		if(c.score == 0) {
-			this.setStatus(c.word.length == 0 ? "Tap letters below to spell a word." : "" + c.word.toUpperCase() + " is not a word.");
+		var word = this.rack.selectedWord();
+		if(!this.valid(word)) {
+			utils_Sfx.play("invalid",0.5);
+			this.setStatus(word.length == 0 ? "Tap letters below to spell a word." : "" + word.toUpperCase() + " is not a word.");
 			return;
 		}
-		this.roundWords.push(c);
-		this.roundTotal += c.score;
-		this.tape.removeSelected();
-		this.findBest();
+		var score = this.letters.score(word);
+		this.roundWords.push({ word : word, score : score});
+		this.roundTotal += score;
+		utils_Sfx.play("word",0.7);
+		this.popScore(score);
+		this.rack.removeSelected();
 		this.refresh();
-		this.setStatus("" + c.word.toUpperCase() + " for " + c.score + "!");
+		var best = utils_Bests.recordWord(word,score);
+		this.setStatus("" + word.toUpperCase() + " for " + score + "!" + (best ? " New best word!" : ""));
+	}
+	,popScore: function(score) {
+		var _gthis = this;
+		var t = new flixel_text_FlxText(this.wordText.x,this.wordText.y,this.wordText.get_width(),"+" + score,40);
+		t.set_alignment("center");
+		t.set_color(-7610246);
+		this.add(t);
+		flixel_tweens_FlxTween.tween(t,{ y : t.y - 70, alpha : 0},0.8,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
+			_gthis.remove(t,true).destroy();
+		}});
 	}
 	,finish: function() {
 		var summary = new states_subStates_RoundSummarySubState(this.round,this.roundWords,this.roundTotal,this.play.scoreRound(this.roundTotal));
@@ -177456,62 +178053,143 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		this.openSubState(summary);
 	}
 	,shuffle: function() {
-		if(this.shufflesLeft <= 0 || this.tape.tiles.length < 2) {
-			this.setStatus("No shuffles left this round.");
+		if(this.rack.tiles.length < 2) {
 			return;
 		}
-		this.shufflesLeft--;
-		this.tape.shuffle();
-		this.findBest();
-		this.refresh();
-		this.setStatus(this.shufflesLeft == 1 ? "Shuffled. 1 shuffle left." : "Shuffled. " + this.shufflesLeft + " shuffles left.");
-	}
-	,findBest: function() {
-		this.best = this.letters.bestWord(this.globalState.words.words,this.tape.text(),3);
+		this.rack.shuffle();
+		utils_Sfx.play("shuffle",0.6);
 	}
 	,setStatus: function(text) {
 		this.play.status.set_text(text);
 	}
 	,refresh: function() {
-		var c = this.current();
-		this.currentText.set_text(c.word.length == 0 ? "" : c.word.toUpperCase() + (c.score > 0 ? "  +" + c.score : ""));
-		this.currentText.set_color(c.score > 0 ? -7610246 : -4669232);
-		this.submitButton.set_enabled(c.score > 0);
-		this.shuffleButton.set_enabled(this.shufflesLeft > 0 && this.tape.tiles.length > 1);
-		var _this = this.shuffleButton;
-		var Text1 = "SHUFFLE\n" + this.shufflesLeft + " LEFT";
-		if(_this.label == null) {
-			if(Text1 != null) {
-				_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
-				_this.label.setFormat(null,8,3355443,"center");
-				_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
-				_this.label.drawFrame(true);
-			}
-		} else {
-			_this.label.set_text(Text1);
+		var _gthis = this;
+		var word = this.rack.selectedWord();
+		this.showBreakdown(word);
+		this.submitButton.set_enabled(this.valid(word));
+		this.shuffleButton.set_enabled(this.rack.tiles.length > 1);
+		this.clearButton.set_enabled(word.length > 0);
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.roundWords;
+		while(_g1 < _g2.length) {
+			var w = _g2[_g1];
+			++_g1;
+			_g.push("" + w.word.toUpperCase() + "   +" + w.score);
 		}
-		this.shuffleButton.centerLabel();
-		var tmp = this.wordsText;
-		var tmp1;
-		if(this.roundWords.length == 0) {
-			tmp1 = "(none yet)";
-		} else {
-			var _g = [];
-			var _g1 = 0;
-			var _g2 = this.roundWords;
-			while(_g1 < _g2.length) {
-				var w = _g2[_g1];
-				++_g1;
-				_g.push("" + w.word.toUpperCase() + "   +" + w.score);
-			}
-			tmp1 = _g.join("\n");
+		var list = _g;
+		if(list.length > 7) {
+			list = ["...and " + (list.length - 7 + 1) + " more"].concat(list.slice(list.length - 7 + 1));
 		}
-		tmp.set_text("WORDS THIS ROUND\n\n" + tmp1);
-		this.totalText.set_text("Round total " + this.roundTotal);
-		this.setStatus(this.best != null ? "Tap letters (left to right), then SUBMIT. Best: " + this.best.score : "No more words. Press FINISH.");
+		this.wordsText.set_text("WORDS THIS ROUND\n\n" + (list.length == 0 ? "(none yet)" : list.join("\n")));
+		if(this.totalTween != null) {
+			this.totalTween.cancel();
+		}
+		this.totalTween = flixel_tweens_FlxTween.num(this.shownTotal,this.roundTotal,0.5,{ ease : flixel_tweens_FlxEase.quadOut},function(v) {
+			_gthis.shownTotal = v;
+			_gthis.totalText.set_text("Round total " + Math.round(v));
+		});
+	}
+	,showBreakdown: function(word) {
+		this.ladder.highlight(word.length);
+		if(word.length == 0) {
+			this.wordText.set_text("");
+			this.pointsText.set_text("Tap letters below to build a word.");
+			this.pointsText.set_color(-4669232);
+			this.multText.set_text("");
+			return;
+		}
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = word.length;
+		while(_g1 < _g2) {
+			var i = _g1++;
+			_g.push(this.letters.points(word.charAt(i)));
+		}
+		var pts = _g;
+		var sum = this.letters.pointsOf(word);
+		this.wordText.set_text(word.toUpperCase());
+		this.pointsText.set_text((pts.length > 1 ? pts.join(" + ") + " = " : "") + ("" + sum + " " + (sum == 1 ? "point" : "points")));
+		this.pointsText.set_color(-1);
+		if(word.length < 3) {
+			this.wordText.set_color(-4669232);
+			this.multText.set_text("Words need at least " + 3 + " letters.");
+			this.multText.set_color(-4669232);
+		} else if(!Object.prototype.hasOwnProperty.call(this.globalState.words.set.h,word.toLowerCase())) {
+			this.wordText.set_color(-2061446);
+			this.multText.set_text("Not in the dictionary");
+			this.multText.set_color(-2061446);
+		} else {
+			this.wordText.set_color(-7610246);
+			this.multText.set_text("" + sum + " x" + utils_Letters.lengthMultiplier(word.length) + " length bonus = " + this.letters.score(word));
+			this.multText.set_color(-7610246);
+		}
 	}
 	,__class__: states_subStates_WordSubState
 });
+var utils_Bests = function() { };
+$hxClasses["utils.Bests"] = utils_Bests;
+utils_Bests.__name__ = "utils.Bests";
+utils_Bests.__properties__ = {get_seenHowToPlay:"get_seenHowToPlay",get_bestWordScore:"get_bestWordScore",get_bestWord:"get_bestWord",get_bestScore:"get_bestScore"};
+utils_Bests.save = null;
+utils_Bests.data = function() {
+	if(utils_Bests.save == null) {
+		utils_Bests.save = new flixel_util_FlxSave();
+		utils_Bests.save.bind("letter-plinko-bests");
+	}
+	return utils_Bests.save.data;
+};
+utils_Bests.get_bestScore = function() {
+	if(utils_Bests.data().bestScore == null) {
+		return 0;
+	} else {
+		return utils_Bests.data().bestScore;
+	}
+};
+utils_Bests.get_bestWord = function() {
+	return utils_Bests.data().bestWord;
+};
+utils_Bests.get_bestWordScore = function() {
+	if(utils_Bests.data().bestWordScore == null) {
+		return 0;
+	} else {
+		return utils_Bests.data().bestWordScore;
+	}
+};
+utils_Bests.get_seenHowToPlay = function() {
+	return utils_Bests.data().seenHowToPlay == true;
+};
+utils_Bests.recordScore = function(score) {
+	if(score <= utils_Bests.get_bestScore()) {
+		return false;
+	}
+	utils_Bests.data().bestScore = score;
+	utils_Bests.save.flush();
+	return true;
+};
+utils_Bests.recordWord = function(word,score) {
+	if(score <= utils_Bests.get_bestWordScore()) {
+		return false;
+	}
+	utils_Bests.data().bestWord = word;
+	utils_Bests.data().bestWordScore = score;
+	utils_Bests.save.flush();
+	return true;
+};
+utils_Bests.markHowToPlaySeen = function() {
+	utils_Bests.data().seenHowToPlay = true;
+	utils_Bests.save.flush();
+};
+utils_Bests.summary = function() {
+	var parts = [];
+	if(utils_Bests.get_bestScore() > 0) {
+		parts.push("Best score " + utils_Bests.get_bestScore());
+	}
+	if(utils_Bests.get_bestWord() != null) {
+		parts.push("Best word " + utils_Bests.get_bestWord().toUpperCase() + " (" + utils_Bests.get_bestWordScore() + ")");
+	}
+	return parts.join("   ");
+};
 var utils_GlobalState = function() {
 	this.controllerId = 0;
 	this.isUsingController = false;
@@ -177557,131 +178235,20 @@ var utils_Letters = function(json) {
 $hxClasses["utils.Letters"] = utils_Letters;
 utils_Letters.__name__ = "utils.Letters";
 utils_Letters.lengthMultiplier = function(n) {
-	if(n <= 2) {
-		return 0.5;
-	} else if(n == 3) {
-		return 1;
-	} else if(n == 4) {
-		return 1.5;
-	} else if(n == 5) {
-		return 2;
-	} else if(n == 6) {
-		return 3;
-	} else {
-		return 4;
+	if(n >= utils_Rules.SCORE_RAMP.length) {
+		return utils_Rules.SCORE_RAMP[utils_Rules.SCORE_RAMP.length - 1];
 	}
+	return utils_Rules.SCORE_RAMP[n];
 };
-utils_Letters.adjacentPairs = function(idx) {
-	var adj = 0;
-	var _g = 1;
-	var _g1 = idx.length;
-	while(_g < _g1) {
-		var k = _g++;
-		if(idx[k] == idx[k - 1] + 1) {
-			++adj;
-		}
-	}
-	return adj;
-};
-utils_Letters.embed = function(word,tape) {
-	var n = word.length;
-	var m = tape.length;
-	if(n > m || n == 0) {
-		return null;
-	}
+utils_Letters.lengthTable = function() {
 	var _g = [];
-	var _g1 = 0;
-	var _g2 = n;
+	var _g1 = 3;
+	var _g2 = utils_Rules.SCORE_RAMP.length;
 	while(_g1 < _g2) {
-		var _ = _g1++;
-		var _g3 = [];
-		var _g4 = 0;
-		var _g5 = m;
-		while(_g4 < _g5) {
-			var _1 = _g4++;
-			_g3.push(-1);
-		}
-		_g.push(_g3);
+		var n = _g1++;
+		_g.push({ length : n, mult : utils_Letters.lengthMultiplier(n)});
 	}
-	var dp = _g;
-	var _g = [];
-	var _g1 = 0;
-	var _g2 = n;
-	while(_g1 < _g2) {
-		var _ = _g1++;
-		var _g3 = [];
-		var _g4 = 0;
-		var _g5 = m;
-		while(_g4 < _g5) {
-			var _1 = _g4++;
-			_g3.push(-1);
-		}
-		_g.push(_g3);
-	}
-	var from = _g;
-	var _g = 0;
-	var _g1 = m;
-	while(_g < _g1) {
-		var j = _g++;
-		if(tape[j] == word.charAt(0)) {
-			dp[0][j] = 0;
-		}
-	}
-	var _g = 1;
-	var _g1 = n;
-	while(_g < _g1) {
-		var i = _g++;
-		var _g2 = i;
-		var _g3 = m;
-		while(_g2 < _g3) {
-			var j = _g2++;
-			if(tape[j] != word.charAt(i)) {
-				continue;
-			}
-			var _g4 = i - 1;
-			var _g5 = j;
-			while(_g4 < _g5) {
-				var k = _g4++;
-				if(dp[i - 1][k] < 0) {
-					continue;
-				}
-				var v = dp[i - 1][k] + (k == j - 1 ? 1 : 0);
-				if(v > dp[i][j]) {
-					dp[i][j] = v;
-					from[i][j] = k;
-				}
-			}
-		}
-	}
-	var best = -1;
-	var bestV = -1;
-	var _g = 0;
-	var _g1 = m;
-	while(_g < _g1) {
-		var j = _g++;
-		if(dp[n - 1][j] > bestV) {
-			bestV = dp[n - 1][j];
-			best = j;
-		}
-	}
-	if(best < 0) {
-		return null;
-	}
-	var _g = [];
-	var _g1 = 0;
-	var _g2 = n;
-	while(_g1 < _g2) {
-		var _ = _g1++;
-		_g.push(0);
-	}
-	var idx = _g;
-	var i = n - 1;
-	while(i >= 0) {
-		idx[i] = best;
-		best = from[i][best];
-		--i;
-	}
-	return idx;
+	return _g;
 };
 utils_Letters.prototype = {
 	alphabet: null
@@ -177705,7 +178272,7 @@ utils_Letters.prototype = {
 		}
 		return _g;
 	}
-	,score: function(word,adjacent) {
+	,pointsOf: function(word) {
 		var sum = 0;
 		var _g = 0;
 		var _g1 = word.length;
@@ -177713,55 +178280,34 @@ utils_Letters.prototype = {
 			var i = _g++;
 			sum += this.points(word.charAt(i));
 		}
-		var n = word.length;
-		var tight = n > 1 ? adjacent / (n - 1) : 0.0;
-		return Math.floor(sum * utils_Letters.lengthMultiplier(n) * (1 + tight) + 0.5);
+		return sum;
 	}
-	,bestWord: function(words,tape,minLength) {
-		var have_h = Object.create(null);
-		var _g = 0;
-		while(_g < tape.length) {
-			var c = tape[_g];
-			++_g;
-			have_h[c] = true;
-		}
-		var best = null;
-		var _g = 0;
-		while(_g < words.length) {
-			var w = words[_g];
-			++_g;
-			if(w.length < minLength || w.length > tape.length) {
-				continue;
-			}
-			var ok = true;
-			var _g1 = 0;
-			var _g2 = w.length;
-			while(_g1 < _g2) {
-				var i = _g1++;
-				if(!Object.prototype.hasOwnProperty.call(have_h,w.charAt(i))) {
-					ok = false;
-					break;
-				}
-			}
-			if(!ok) {
-				continue;
-			}
-			var idx = utils_Letters.embed(w,tape);
-			if(idx == null) {
-				continue;
-			}
-			var s = this.score(w,utils_Letters.adjacentPairs(idx));
-			if(best == null || s > best.score) {
-				best = { word : w, score : s, idx : idx};
-			}
-		}
-		return best;
+	,score: function(word) {
+		return Math.floor(this.pointsOf(word) * utils_Letters.lengthMultiplier(word.length) + 0.5);
 	}
 	,__class__: utils_Letters
 };
 var utils_Rules = function() { };
 $hxClasses["utils.Rules"] = utils_Rules;
 utils_Rules.__name__ = "utils.Rules";
+utils_Rules.shotSpeed = function() {
+	return 1200.;
+};
+utils_Rules.gravity = function() {
+	return 3200.;
+};
+var utils_Sfx = function() { };
+$hxClasses["utils.Sfx"] = utils_Sfx;
+utils_Sfx.__name__ = "utils.Sfx";
+utils_Sfx.play = function(name,volume) {
+	if(volume == null) {
+		volume = 1.0;
+	}
+	flixel_FlxG.sound.play("assets/sounds/" + name + ".wav",volume);
+};
+utils_Sfx.peg = function(n) {
+	utils_Sfx.play("peg" + (n < 12 ? n : 11),0.7);
+};
 var words_WordList = function(words) {
 	this.words = words;
 	this.set = new haxe_ds_StringMap();
@@ -261152,14 +261698,20 @@ flixel_ui_FlxButton.NORMAL = 0;
 flixel_ui_FlxButton.HIGHLIGHT = 1;
 flixel_ui_FlxButton.PRESSED = 2;
 flixel_ui_FlxButton.DISABLED = 3;
+entities_LengthLadder.GAP = 8.0;
+entities_LengthLadder.BOX_H = 58.0;
+entities_LengthLadder.C_BOX = -14012356;
+entities_LengthLadder.C_LIT = -24512;
+entities_LengthLadder.C_TEXT_DIM = -4669232;
+entities_LengthLadder.C_TEXT_LIT = -15066598;
 entities_LetterTile.NORMAL = -863086;
 entities_LetterTile.SELECTED = -24512;
 entities_LetterTile.SPENT = -11906976;
 entities_Peg.CB_TYPE = new nape_callbacks_CbType();
-entities_Tape.PER_ROW = 12;
-entities_Tape.RADIUS = 19.0;
-entities_Tape.STEP_X = 42.0;
-entities_Tape.STEP_Y = 44.0;
+entities_Rack.PER_ROW = 12;
+entities_Rack.RADIUS = 19.0;
+entities_Rack.STEP_X = 42.0;
+entities_Rack.STEP_Y = 44.0;
 flixel_math_FlxBasePoint.pool = (function($this) {
 	var $r;
 	var x = 0;
@@ -264930,25 +265482,30 @@ states_PlayState.BOARD_H = 594.0;
 states_PlayState.CANNON_X = 270.;
 states_PlayState.CANNON_Y = 119.;
 states_PlayState.C_DIM = -4669232;
+states_subStates_HowToPlaySubState.MARGIN = 30.0;
 states_subStates_WordSubState.C_OK = -7610246;
+states_subStates_WordSubState.C_BAD = -2061446;
+states_subStates_WordSubState.LIST_MAX = 7;
 utils_Rules.TARGET = 200;
 utils_Rules.ROUNDS = 5;
 utils_Rules.SHOTS_PER_ROUND = 2;
-utils_Rules.SHUFFLES_PER_ROUND = 3;
 utils_Rules.MIN_WORD_LENGTH = 3;
-utils_Rules.PEG_COUNT = 34;
+utils_Rules.PEG_COUNT = 48;
 utils_Rules.PEG_RADIUS = 10.0;
-utils_Rules.PEG_SPACING = 58.0;
-utils_Rules.VOWEL_BOOST = 1.5;
-utils_Rules.BALL_RADIUS = 8.0;
-utils_Rules.SHOT_SPEED = 504.0;
-utils_Rules.GRAVITY = 810.0;
-utils_Rules.BOUNCINESS = 0.66;
+utils_Rules.PEG_SPACING = 48.0;
+utils_Rules.VOWEL_BOOST = 1.1;
+utils_Rules.BALL_RADIUS = 7.0;
+utils_Rules.SHOT_SPEED = 600.0;
+utils_Rules.GRAVITY = 800.0;
+utils_Rules.BOUNCINESS = 0.7;
+utils_Rules.SCORE_RAMP = [0,0,0,1,1.2,1.6,2.5,3.5,5];
+utils_Rules.TIME_SCALE = 2.0;
 utils_Rules.PREVIEW_BOUNCES = 2;
 utils_Rules.NUDGE = 0.0005;
 utils_Rules.NUDGE_DELAY = 0.35;
 utils_Rules.NUDGE_REPEAT = 0.05;
 utils_Rules.MAX_AIM = 1.4;
+utils_Sfx.PEG_NOTES = 12;
 words_WordList.ASSET_PATH = "assets/data/words.txt";
 words_WordList.HEADER = "#letter-plinko-words 1 ";
 zpp_$nape_ZPP_$Const.FMAX = 1e100;
