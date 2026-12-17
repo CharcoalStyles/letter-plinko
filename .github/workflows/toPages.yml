@@ -45,6 +45,11 @@ jobs:
         run: |
           haxelib list
       
+      - name: Add the licensed fonts
+        env:
+          HEARTH_GRAND: ${{ secrets.FONT_HEARTH_GRAND_B64 }}
+          HEARTH_BOLD_CUSTOM: ${{ secrets.FONT_HEARTH_BOLD_CUSTOM_B64 }}
+        run: tools/add-fonts.sh
       - name: Build the HTML5 version
         run: |
           cd "$GITHUB_WORKSPACE"

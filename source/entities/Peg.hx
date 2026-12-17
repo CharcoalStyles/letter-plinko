@@ -43,7 +43,7 @@ class Peg extends FlxNapeSprite
 	{
 		this.letter = letter;
 		this.kind = kind;
-		LetterTile.drawTile(this, letter, points, radius, kind);
+		LetterTile.drawTile(this, letter, points, radius, kind, false);
 	}
 
 	/** Stops its tweens too, so none finish on a destroyed peg. */

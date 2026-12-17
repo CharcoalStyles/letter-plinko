@@ -1,2 +1,5 @@
 export/
 __pycache__/
+
+# The PixelType fonts are licensed: embedding them in a build is fine, redistributing the TTFs is not (see README, "Fonts")
+assets/fonts/*.ttf

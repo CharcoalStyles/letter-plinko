@@ -99,7 +99,7 @@ class WordSubState extends FlxSubState
 		var p = play.pauseButton;
 		add(new BigButton(p.x, p.y, p.width, p.height, "II", openPause, 20));
 
-		var row = BigButton.row(x, y + h + 142, w, [
+		var row = BigButton.row(x, PlayState.BUTTONS_Y, w, [
 			{text: "CLEAR", onClick: clearWord},
 			{text: "SHUFFLE", onClick: shuffle, size: 20},
 			{text: "SUBMIT", onClick: submit},

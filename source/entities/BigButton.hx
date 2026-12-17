@@ -3,6 +3,7 @@ package entities;
 import flixel.ui.FlxButton;
 import flixel.util.FlxColor;
 import utils.Colors;
+import utils.Fonts;
 import utils.Sfx;
 
 /** A flat, finger-sized FlxButton that clicks when pressed. */
@@ -16,7 +17,7 @@ class BigButton extends FlxButton
 			onClick();
 		});
 		makeGraphic(Std.int(width), Std.int(height), Colors.BUTTON);
-		label.setFormat(null, textSize, FlxColor.WHITE, CENTER);
+		label.setFormat(Fonts.UI, Fonts.size(textSize), FlxColor.WHITE, CENTER);
 		centerLabel();
 	}
 

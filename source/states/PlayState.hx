@@ -70,6 +70,9 @@ class PlayState extends FlxState
 	public static inline var BOARD_W = 504.0;
 	public static inline var BOARD_H = 594.0;
 
+	/** The row of four buttons under the rack. */
+	public static inline var BUTTONS_Y = BOARD_Y + BOARD_H + 142;
+
 	static inline var CANNON_X = BOARD_X + BOARD_W / 2;
 	static inline var CANNON_Y = BOARD_Y + 23.0;
 
@@ -190,7 +193,7 @@ class PlayState extends FlxState
 		add(itemButtons = new FlxTypedGroup<BigButton>());
 		add(status = new Label(BOARD_X, 52, BOARD_W, "", 16, Colors.DIM));
 
-		var row = BigButton.row(BOARD_X, rackY + 128, BOARD_W, [
+		var row = BigButton.row(BOARD_X, BUTTONS_Y, BOARD_W, [
 			{text: "<", size: 34},
 			{text: "FIRE", onClick: fire},
 			{text: ">", size: 34},
