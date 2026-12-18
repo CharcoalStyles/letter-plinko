@@ -42,10 +42,16 @@ class PegTone
 	}
 
 	/**
-		The base tone: a soft square pluck with a little punch, low-passed so the high notes don't get shrill.
+		The base tone: a soft saw pluck with a little punch, low-passed so the high notes don't get shrill.
 		Tweak here to change how every peg sounds.
 	**/
 	public static function base(n:Int):Parameters
+	{
+		return tone(noteHz(n));
+	}
+
+	/** The peg tone at any pitch. The word and round jingles use it too, so they match the pegs. */
+	public static function tone(hz:Float):Parameters
 	{
 		return {
 			wave_type: 1,
@@ -57,16 +63,19 @@ class PegTone
 			decay_time: 0.2,
 			lp_filter_cutoff: 0.8,
 			hp_filter_cutoff: 0.05,
-			start_frequency: frequencyParam(noteHz(n)),
+			start_frequency: frequencyParam(hz),
 		};
 	}
 
 	/** A variant of note `n`. `rand` gives a number from 0 to 1. Variant 0 is the base tone. */
 	public static function variant(n:Int, v:Int, rand:Void->Float):Parameters
 	{
-		var p = base(n);
-		if (v == 0)
-			return p;
+		return v == 0 ? base(n) : nudgeTone(base(n), rand);
+	}
+
+	/** Nudges the tone of `p` (not its pitch) a little. */
+	public static function nudgeTone(p:Parameters, rand:Void->Float):Parameters
+	{
 		inline function nudge(x:Float, by:Float)
 			return Math.min(1, Math.max(0, x + (rand() * 2 - 1) * by));
 		p.square_duty = nudge(p.square_duty, 0.1);
