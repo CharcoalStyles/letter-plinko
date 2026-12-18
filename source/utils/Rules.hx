@@ -39,6 +39,25 @@ class Rules
 	/** Peg hits the aim guide shows before it stops. */
 	public static inline var PREVIEW_BOUNCES = 2;
 
+	/** Seconds the aim has to stay still before the aim guide's dots start flowing. */
+	public static inline var GUIDE_DELAY = 0.25;
+
+	/** The dots' top flow speed, as a fraction of the real shot's speed. */
+	public static inline var GUIDE_SPEED = 0.5;
+
+	/** Seconds the dots take to ease up to full flow speed. */
+	public static inline var GUIDE_RAMP = 0.4;
+
+	/**
+	 * Swipe sensitivity: radians the cannon turns per pixel swiped across the board. Bigger
+	 * turns faster. At 0.003 a swipe across the whole board (504 px) turns about 1.5 radians,
+	 * a bit over half the full range (`MAX_AIM` each side).
+	 */
+	public static inline var SWIPE_AIM = 0.003;
+
+	/** A touch that moves less than this many pixels is a tap (shows a peg's info), not a swipe. */
+	public static inline var TAP_SLOP = 12.0;
+
 	/** Radians per tap of a nudge button. */
 	public static inline var NUDGE = 0.0005;
 
