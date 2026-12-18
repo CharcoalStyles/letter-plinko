@@ -55,7 +55,7 @@ class LetterTile extends FlxSprite
 
 		var tag = corners && radius >= 15 ? Specials.tag(kind) : "";
 		// with badges about, the letter makes room: up and left of the points, below the tag
-		stampLetter(sprite, letter.toUpperCase(), corners ? radius - 1 : radius, corners ? (tag == "" ? radius - 1 : radius + 3) : radius);
+		stampLetter(sprite, letter.toUpperCase(), corners ? radius - 1 : radius, corners ? (tag == "" ? radius - 1 : radius + 1) : radius);
 		if (!corners)
 			return;
 		stampBadge(sprite, Std.string(points), d - 1, d - 1, true);
