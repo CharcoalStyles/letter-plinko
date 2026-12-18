@@ -3874,10 +3874,12 @@ ManifestResources.init = function(config) {
 	if(ManifestResources.rootPath == null) {
 		ManifestResources.rootPath = "./";
 	}
+	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf);
+	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf);
 	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$nokiafc22_$ttf);
 	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$monsterrat_$ttf);
 	var bundle;
-	var data = "{\"name\":null,\"assets\":\"aoy4:pathy26:assets%2Fimages%2Fcsty.pngy4:sizei271y4:typey5:IMAGEy2:idR1y7:preloadtgoR0y36:assets%2Fimages%2Fimages-go-here.txtR2zR3y4:TEXTR5R7R6tgoR0y36:assets%2Fmusic%2Fmusic-goes-here.txtR2zR3R8R5R9R6tgoR0y33:assets%2Fdata%2Fwords-LICENSE.txtR2i12312R3R8R5R10R6tgoR0y28:assets%2Fdata%2Fletters.jsonR2i890R3R8R5R11R6tgoR0y25:assets%2Fdata%2Fwords.txtR2i311504R3R8R5R12R6tgoR2i15478R3y5:SOUNDR5y26:assets%2Fsounds%2Fpeg6.wavy9:pathGroupaR14hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg8.wavR15aR16hR6tgoR2i15478R3R13R5y27:assets%2Fsounds%2Fpeg11.wavR15aR17hR6tgoR0y36:assets%2Fsounds%2Fsounds-go-here.txtR2zR3R8R5R18R6tgoR2i2248R3R13R5y28:assets%2Fsounds%2Fbutton.wavR15aR19hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg0.wavR15aR20hR6tgoR2i3130R3R13R5y27:assets%2Fsounds%2Funtap.wavR15aR21hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg7.wavR15aR22hR6tgoR2i15478R3R13R5y27:assets%2Fsounds%2Fpeg10.wavR15aR23hR6tgoR2i32678R3R13R5y26:assets%2Fsounds%2Fword.wavR15aR24hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg2.wavR15aR25hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg3.wavR15aR26hR6tgoR2i9746R3R13R5y29:assets%2Fsounds%2Finvalid.wavR15aR27hR6tgoR2i9082R3R13R5y29:assets%2Fsounds%2Fshuffle.wavR15aR28hR6tgoR2i7982R3R13R5y26:assets%2Fsounds%2Ffire.wavR15aR29hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg9.wavR15aR30hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg5.wavR15aR31hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg4.wavR15aR32hR6tgoR2i15478R3R13R5y26:assets%2Fsounds%2Fpeg1.wavR15aR33hR6tgoR2i3130R3R13R5y25:assets%2Fsounds%2Ftap.wavR15aR34hR6tgoR2i54286R3R13R5y27:assets%2Fsounds%2Fround.wavR15aR35hR6tgoR2i39706R3y5:MUSICR5y28:flixel%2Fsounds%2Fflixel.mp3R15aR37y28:flixel%2Fsounds%2Fflixel.ogghR6tgoR2i8220R3R36R5y26:flixel%2Fsounds%2Fbeep.mp3R15aR39y26:flixel%2Fsounds%2Fbeep.ogghR6tgoR2i33629R3R13R5R38R15aR37R38hgoR2i6840R3R13R5R40R15aR39R40hgoR2i15744R3y4:FONTy9:classNamey35:__ASSET__flixel_fonts_nokiafc22_ttfR5y30:flixel%2Ffonts%2Fnokiafc22.ttfR6tgoR2i29724R3R41R42y36:__ASSET__flixel_fonts_monsterrat_ttfR5y31:flixel%2Ffonts%2Fmonsterrat.ttfR6tgoR0y33:flixel%2Fimages%2Fui%2Fbutton.pngR2i222R3R4R5R47R6tgoR0y36:flixel%2Fimages%2Flogo%2Fdefault.pngR2i484R3R4R5R48R6tgoR0y42:flixel%2Fimages%2Ftransitions%2Fcircle.pngR2i299R3R4R5R49R6tgoR0y43:flixel%2Fimages%2Ftransitions%2Fdiamond.pngR2i236R3R4R5R50R6tgoR0y42:flixel%2Fimages%2Ftransitions%2Fsquare.pngR2i209R3R4R5R51R6tgoR0y53:flixel%2Fimages%2Ftransitions%2Fdiagonal_gradient.pngR2i730R3R4R5R52R6tgh\",\"rootPath\":null,\"version\":2,\"libraryArgs\":[],\"libraryType\":null}";
+	var data = "{\"name\":null,\"assets\":\"aoy4:sizei29676y4:typey4:FONTy9:classNamey47:__ASSET__assets_fonts_pixeltype_hearthgrand_ttfy2:idy42:assets%2Ffonts%2FPixelType-HearthGrand.ttfy7:preloadtgoR0i20916R1R2R3y53:__ASSET__assets_fonts_pixeltype_hearthbold_custom_ttfR5y48:assets%2Ffonts%2FPixelType-HearthBold-Custom.ttfR7tgoy4:pathy36:assets%2Fsounds%2Fsounds-go-here.txtR0zR1y4:TEXTR5R11R7tgoR0i15478R1y5:SOUNDR5y26:assets%2Fsounds%2Fpeg2.wavy9:pathGroupaR14hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg5.wavR15aR16hR7tgoR0i7982R1R13R5y26:assets%2Fsounds%2Ffire.wavR15aR17hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg0.wavR15aR18hR7tgoR0i9746R1R13R5y29:assets%2Fsounds%2Finvalid.wavR15aR19hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg8.wavR15aR20hR7tgoR0i15478R1R13R5y27:assets%2Fsounds%2Fpeg10.wavR15aR21hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg6.wavR15aR22hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg4.wavR15aR23hR7tgoR0i2248R1R13R5y28:assets%2Fsounds%2Fbutton.wavR15aR24hR7tgoR0i32678R1R13R5y26:assets%2Fsounds%2Fword.wavR15aR25hR7tgoR0i3130R1R13R5y27:assets%2Fsounds%2Funtap.wavR15aR26hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg7.wavR15aR27hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg1.wavR15aR28hR7tgoR0i9082R1R13R5y29:assets%2Fsounds%2Fshuffle.wavR15aR29hR7tgoR0i54286R1R13R5y27:assets%2Fsounds%2Fround.wavR15aR30hR7tgoR0i15478R1R13R5y27:assets%2Fsounds%2Fpeg11.wavR15aR31hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg9.wavR15aR32hR7tgoR0i3130R1R13R5y25:assets%2Fsounds%2Ftap.wavR15aR33hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg3.wavR15aR34hR7tgoR10y33:assets%2Fdata%2Fwords-LICENSE.txtR0i12312R1R12R5R35R7tgoR10y28:assets%2Fdata%2Fletters.jsonR0i890R1R12R5R36R7tgoR10y25:assets%2Fdata%2Fwords.txtR0i1192464R1R12R5R37R7tgoR10y36:assets%2Fmusic%2Fmusic-goes-here.txtR0zR1R12R5R38R7tgoR10y26:assets%2Fimages%2Fcsty.pngR0i271R1y5:IMAGER5R39R7tgoR10y36:assets%2Fimages%2Fimages-go-here.txtR0zR1R12R5R41R7tgoR0i8220R1y5:MUSICR5y26:flixel%2Fsounds%2Fbeep.mp3R15aR43y26:flixel%2Fsounds%2Fbeep.ogghR7tgoR0i39706R1R42R5y28:flixel%2Fsounds%2Fflixel.mp3R15aR45y28:flixel%2Fsounds%2Fflixel.ogghR7tgoR0i6840R1R13R5R44R15aR43R44hgoR0i33629R1R13R5R46R15aR45R46hgoR0i15744R1R2R3y35:__ASSET__flixel_fonts_nokiafc22_ttfR5y30:flixel%2Ffonts%2Fnokiafc22.ttfR7tgoR0i29724R1R2R3y36:__ASSET__flixel_fonts_monsterrat_ttfR5y31:flixel%2Ffonts%2Fmonsterrat.ttfR7tgoR10y33:flixel%2Fimages%2Fui%2Fbutton.pngR0i222R1R40R5R51R7tgoR10y36:flixel%2Fimages%2Flogo%2Fdefault.pngR0i484R1R40R5R52R7tgoR10y42:flixel%2Fimages%2Ftransitions%2Fsquare.pngR0i209R1R40R5R53R7tgoR10y53:flixel%2Fimages%2Ftransitions%2Fdiagonal_gradient.pngR0i730R1R40R5R54R7tgoR10y43:flixel%2Fimages%2Ftransitions%2Fdiamond.pngR0i236R1R40R5R55R7tgoR10y42:flixel%2Fimages%2Ftransitions%2Fcircle.pngR0i299R1R40R5R56R7tgh\",\"rootPath\":null,\"version\":2,\"libraryArgs\":[],\"libraryType\":null}";
 	var manifest = lime_utils_AssetManifest.parse(data,ManifestResources.rootPath);
 	var library = lime_utils_AssetLibrary.fromManifest(manifest);
 	lime_utils_Assets.registerLibrary("default",library);
@@ -4093,6 +4095,40 @@ lime_text_Font.prototype = {
 	}
 	,__class__: lime_text_Font
 };
+var _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf = $hx_exports["__ASSET__assets_fonts_pixeltype_hearthgrand_ttf"] = function() {
+	this.ascender = 2250;
+	this.descender = -500;
+	this.height = 2875;
+	this.numGlyphs = 288;
+	this.underlinePosition = 0;
+	this.underlineThickness = 0;
+	this.unitsPerEM = 2000;
+	this.name = "Pixel Type Hearth Grand";
+	lime_text_Font.call(this);
+};
+$hxClasses["__ASSET__assets_fonts_pixeltype_hearthgrand_ttf"] = _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf;
+_$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf.__name__ = "__ASSET__assets_fonts_pixeltype_hearthgrand_ttf";
+_$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf.__super__ = lime_text_Font;
+_$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf.prototype = $extend(lime_text_Font.prototype,{
+	__class__: _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf
+});
+var _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf = $hx_exports["__ASSET__assets_fonts_pixeltype_hearthbold_custom_ttf"] = function() {
+	this.ascender = 1125;
+	this.descender = -250;
+	this.height = 1500;
+	this.numGlyphs = 288;
+	this.underlinePosition = 0;
+	this.underlineThickness = 0;
+	this.unitsPerEM = 1000;
+	this.name = "Pixel Type Hearth Bold Custom";
+	lime_text_Font.call(this);
+};
+$hxClasses["__ASSET__assets_fonts_pixeltype_hearthbold_custom_ttf"] = _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf;
+_$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf.__name__ = "__ASSET__assets_fonts_pixeltype_hearthbold_custom_ttf";
+_$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf.__super__ = lime_text_Font;
+_$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf.prototype = $extend(lime_text_Font.prototype,{
+	__class__: _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf
+});
 var _$_$ASSET_$_$flixel_$fonts_$nokiafc22_$ttf = $hx_exports["__ASSET__flixel_fonts_nokiafc22_ttf"] = function() {
 	this.ascender = 2048;
 	this.descender = -512;
@@ -4203,6 +4239,26 @@ openfl_text_Font.prototype = $extend(lime_text_Font.prototype,{
 	}
 	,__class__: openfl_text_Font
 	,__properties__: {set_fontName:"set_fontName",get_fontName:"get_fontName"}
+});
+var _$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf = $hx_exports["__ASSET__OPENFL__assets_fonts_pixeltype_hearthgrand_ttf"] = function() {
+	this.__fromLimeFont(new _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf());
+	openfl_text_Font.call(this);
+};
+$hxClasses["__ASSET__OPENFL__assets_fonts_pixeltype_hearthgrand_ttf"] = _$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf;
+_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf.__name__ = "__ASSET__OPENFL__assets_fonts_pixeltype_hearthgrand_ttf";
+_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf.__super__ = openfl_text_Font;
+_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf.prototype = $extend(openfl_text_Font.prototype,{
+	__class__: _$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthgrand_$ttf
+});
+var _$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf = $hx_exports["__ASSET__OPENFL__assets_fonts_pixeltype_hearthbold_custom_ttf"] = function() {
+	this.__fromLimeFont(new _$_$ASSET_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf());
+	openfl_text_Font.call(this);
+};
+$hxClasses["__ASSET__OPENFL__assets_fonts_pixeltype_hearthbold_custom_ttf"] = _$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf;
+_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf.__name__ = "__ASSET__OPENFL__assets_fonts_pixeltype_hearthbold_custom_ttf";
+_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf.__super__ = openfl_text_Font;
+_$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf.prototype = $extend(openfl_text_Font.prototype,{
+	__class__: _$_$ASSET_$_$OPENFL_$_$assets_$fonts_$pixeltype_$hearthbold_$custom_$ttf
 });
 var _$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$nokiafc22_$ttf = $hx_exports["__ASSET__OPENFL__flixel_fonts_nokiafc22_ttf"] = function() {
 	this.__fromLimeFont(new _$_$ASSET_$_$flixel_$fonts_$nokiafc22_$ttf());
@@ -11589,10 +11645,11 @@ csHxUtils_entities_SplitText.prototype = $extend(flixel_group_FlxTypedGroup.prot
 });
 var entities_AimGuide = function(floorY) {
 	this.dots = new flixel_group_FlxTypedGroup();
+	this.bounces = 2;
 	flixel_group_FlxTypedGroup.call(this);
 	this.floorY = floorY;
 	this.add(this.dots);
-	var r = 7.0;
+	var r = entities_Ball.radius;
 	this.endMarker = new flixel_FlxSprite();
 	this.endMarker.makeGraphic(Math.ceil(r * 2),Math.ceil(r * 2),0,true);
 	flixel_util_FlxSpriteUtil.drawCircle(this.endMarker,r,r,r,-9448449);
@@ -11603,7 +11660,8 @@ $hxClasses["entities.AimGuide"] = entities_AimGuide;
 entities_AimGuide.__name__ = "entities.AimGuide";
 entities_AimGuide.__super__ = flixel_group_FlxTypedGroup;
 entities_AimGuide.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
-	dots: null
+	bounces: null
+	,dots: null
 	,endMarker: null
 	,floorY: null
 	,show: function(x,y,angle) {
@@ -11705,7 +11763,7 @@ entities_AimGuide.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		var steps = 0;
 		while(true) {
 			var tmp;
-			if(hits <= 2 && steps < 1200) {
+			if(hits <= this.bounces && steps < 1200) {
 				if(ball.zpp_inner.wrap_pos == null) {
 					ball.zpp_inner.setupPosition();
 				}
@@ -15285,8 +15343,11 @@ zpp_$nape_util_ZNPList_$ZPP_$CbSet.prototype = {
 	,__class__: zpp_$nape_util_ZNPList_$ZPP_$CbSet
 };
 var entities_Ball = function() {
+	this.stuckY = 0.0;
+	this.stuckX = 0.0;
+	this.stuckTimer = 0.0;
 	flixel_addons_nape_FlxNapeSprite.call(this,0,0,null,false,false);
-	var r = 7.0;
+	var r = entities_Ball.radius;
 	this.makeGraphic(Math.ceil(r * 2),Math.ceil(r * 2),0,true);
 	flixel_util_FlxSpriteUtil.drawCircle(this,r,r,r,-1);
 	this.kill();
@@ -15370,7 +15431,7 @@ entities_Ball.makeBody = function(x,y,angle) {
 	ret.zpp_inner.weak = weak;
 	var b1 = new nape_phys_Body(b,ret);
 	var _this = b1.zpp_inner.wrap_shapes;
-	var obj = new nape_shape_Circle(7.0,null,new nape_phys_Material(0.7,0,0,1,0));
+	var obj = new nape_shape_Circle(entities_Ball.radius,null,new nape_phys_Material(0.7,0,0,1,0));
 	if(_this.zpp_inner.reverse_flag) {
 		_this.push(obj);
 	} else {
@@ -15419,10 +15480,46 @@ entities_Ball.makeBody = function(x,y,angle) {
 };
 entities_Ball.__super__ = flixel_addons_nape_FlxNapeSprite;
 entities_Ball.prototype = $extend(flixel_addons_nape_FlxNapeSprite.prototype,{
-	fire: function(x,y,angle) {
+	stuckTimer: null
+	,stuckX: null
+	,stuckY: null
+	,fire: function(x,y,angle) {
+		this.start(entities_Ball.makeBody(x,y,angle));
+	}
+	,launch: function(x,y,vx,vy) {
+		var b = entities_Ball.makeBody(x,y,0);
+		if(b.zpp_inner.wrap_vel == null) {
+			b.zpp_inner.setupVelocity();
+		}
+		var _this = b.zpp_inner.wrap_vel;
+		var tmp;
+		var _this1 = _this.zpp_inner;
+		if(_this1._validate != null) {
+			_this1._validate();
+		}
+		if(_this.zpp_inner.x == vx) {
+			var _this1 = _this.zpp_inner;
+			if(_this1._validate != null) {
+				_this1._validate();
+			}
+			tmp = _this.zpp_inner.y == vy;
+		} else {
+			tmp = false;
+		}
+		if(!tmp) {
+			_this.zpp_inner.x = vx;
+			_this.zpp_inner.y = vy;
+			var _this1 = _this.zpp_inner;
+			if(_this1._invalidate != null) {
+				_this1._invalidate(_this1);
+			}
+		}
+		this.start(b);
+	}
+	,start: function(b) {
 		this.revive();
 		this.centerOffsets(false);
-		this.body = entities_Ball.makeBody(x,y,angle);
+		this.body = b;
 		var _this = this.body;
 		var space = flixel_addons_nape_FlxNapeSpace.space;
 		_this.zpp_inner.immutable_midstep("Body::space");
@@ -15443,6 +15540,25 @@ entities_Ball.prototype = $extend(flixel_addons_nape_FlxNapeSprite.prototype,{
 			}
 		}
 		var tmp = _this.zpp_inner.space == null;
+		this.stuckTimer = 0;
+		if(b.zpp_inner.wrap_pos == null) {
+			b.zpp_inner.setupPosition();
+		}
+		var _this = b.zpp_inner.wrap_pos;
+		var _this1 = _this.zpp_inner;
+		if(_this1._validate != null) {
+			_this1._validate();
+		}
+		this.stuckX = _this.zpp_inner.x;
+		if(b.zpp_inner.wrap_pos == null) {
+			b.zpp_inner.setupPosition();
+		}
+		var _this = b.zpp_inner.wrap_pos;
+		var _this1 = _this.zpp_inner;
+		if(_this1._validate != null) {
+			_this1._validate();
+		}
+		this.stuckY = _this.zpp_inner.y;
 		this.updatePhysObjects();
 	}
 	,kill: function() {
@@ -15945,11 +16061,24 @@ var entities_BigButton = function(x,y,width,height,text,onClick,textSize) {
 		onClick();
 	});
 	this.makeGraphic(width | 0,height | 0,-12959150);
-	this.label.setFormat(null,textSize,-1,"center");
+	this.label.setFormat("assets/fonts/PixelType-HearthGrand.ttf",utils_Fonts.size(textSize),-1,"center");
 	this.centerLabel();
 };
 $hxClasses["entities.BigButton"] = entities_BigButton;
 entities_BigButton.__name__ = "entities.BigButton";
+entities_BigButton.row = function(x,y,width,buttons) {
+	var gap = 12.0;
+	var h = 64.0;
+	var w = (width - gap * (buttons.length - 1)) / buttons.length;
+	var _g = [];
+	var _g1 = 0;
+	var _g2 = buttons.length;
+	while(_g1 < _g2) {
+		var i = _g1++;
+		_g.push(new entities_BigButton(x + i * (w + gap),y,w,h,buttons[i].text,buttons[i].onClick,buttons[i].size == null ? 22 : buttons[i].size));
+	}
+	return _g;
+};
 entities_BigButton.__super__ = flixel_ui_FlxButton;
 entities_BigButton.prototype = $extend(flixel_ui_FlxButton.prototype,{
 	centerLabel: function() {
@@ -15972,6 +16101,1024 @@ entities_BigButton.prototype = $extend(flixel_ui_FlxButton.prototype,{
 	}
 	,__class__: entities_BigButton
 	,__properties__: $extend(flixel_ui_FlxButton.prototype.__properties__,{set_enabled:"set_enabled",get_enabled:"get_enabled"})
+});
+var flixel_text_FlxText = function(x,y,fieldWidth,text,size,embeddedFont) {
+	if(embeddedFont == null) {
+		embeddedFont = true;
+	}
+	if(size == null) {
+		size = 8;
+	}
+	if(fieldWidth == null) {
+		fieldWidth = 0.0;
+	}
+	if(y == null) {
+		y = 0.0;
+	}
+	if(x == null) {
+		x = 0.0;
+	}
+	this._hasBorderAlpha = false;
+	this._regen = true;
+	this._formatRanges = [];
+	this._formatAdjusted = new openfl_text_TextFormat();
+	var x1 = 0;
+	var y1 = 0;
+	if(y1 == null) {
+		y1 = 0;
+	}
+	if(x1 == null) {
+		x1 = 0;
+	}
+	var x11 = x1;
+	var y11 = y1;
+	if(y11 == null) {
+		y11 = 0;
+	}
+	if(x11 == null) {
+		x11 = 0;
+	}
+	var point = flixel_math_FlxBasePoint.pool.get().set(x11,y11);
+	point._inPool = false;
+	this._graphicOffset = point;
+	var x1 = 1;
+	var y1 = 1;
+	if(y1 == null) {
+		y1 = 0;
+	}
+	if(x1 == null) {
+		x1 = 0;
+	}
+	var x11 = x1;
+	var y11 = y1;
+	if(y11 == null) {
+		y11 = 0;
+	}
+	if(x11 == null) {
+		x11 = 0;
+	}
+	var point = flixel_math_FlxBasePoint.pool.get().set(x11,y11);
+	point._inPool = false;
+	this._shadowOffset = point;
+	this._autoHeight = true;
+	this.textField = new openfl_text_TextField();
+	this.borderQuality = 1;
+	this.borderSize = 1;
+	this.borderColor = 0;
+	this.borderStyle = flixel_text_FlxTextBorderStyle.NONE;
+	this.text = "";
+	this.textField.set_selectable(false);
+	this.textField.set_multiline(true);
+	this.textField.set_wordWrap(true);
+	this._defaultFormat = new openfl_text_TextFormat(null,size,16777215);
+	flixel_FlxSprite.call(this,x,y);
+	if(text == null || text == "") {
+		text = " ";
+	} else {
+		this.set_text(text);
+	}
+	this.set_letterSpacing(0);
+	this.set_font(flixel_system_FlxAssets.FONT_DEFAULT);
+	this.textField.set_defaultTextFormat(this._defaultFormat);
+	this.textField.set_text(text);
+	this.set_fieldWidth(fieldWidth);
+	this.textField.set_embedFonts(embeddedFont);
+	this.textField.set_height(text.length <= 0 ? 1 : 10);
+	this.set_antialiasing(this.antialiasing);
+	this.set_allowCollisions(0);
+	this.set_moves(false);
+	this.drawFrame();
+};
+$hxClasses["flixel.text.FlxText"] = flixel_text_FlxText;
+flixel_text_FlxText.__name__ = "flixel.text.FlxText";
+flixel_text_FlxText.getFontHelper = function(font) {
+	if(font != null) {
+		if(flixel_FlxG.assets.exists(font,"font")) {
+			return flixel_FlxG.assets.getAssetUnsafe(font,"font",true).name;
+		}
+		return font;
+	}
+	return flixel_system_FlxAssets.FONT_DEFAULT;
+};
+flixel_text_FlxText.__super__ = flixel_FlxSprite;
+flixel_text_FlxText.prototype = $extend(flixel_FlxSprite.prototype,{
+	text: null
+	,borderStyle: null
+	,borderColor: null
+	,borderSize: null
+	,borderQuality: null
+	,textField: null
+	,_autoHeight: null
+	,_shadowOffset: null
+	,_graphicOffset: null
+	,_defaultFormat: null
+	,_formatAdjusted: null
+	,_formatRanges: null
+	,_font: null
+	,_regen: null
+	,_borderPixels: null
+	,_borderColorTransform: null
+	,_hasBorderAlpha: null
+	,destroy: function() {
+		this.textField = null;
+		this._font = null;
+		this._defaultFormat = null;
+		this._formatAdjusted = null;
+		this._shadowOffset = flixel_util_FlxDestroyUtil.put(this._shadowOffset);
+		this._graphicOffset = flixel_util_FlxDestroyUtil.put(this._graphicOffset);
+		flixel_FlxSprite.prototype.destroy.call(this);
+	}
+	,drawFrame: function(Force) {
+		if(Force == null) {
+			Force = false;
+		}
+		this._regen = this._regen || Force;
+		flixel_FlxSprite.prototype.drawFrame.call(this,this._regen);
+	}
+	,stampOnAtlas: function(atlas) {
+		this.regenGraphic();
+		var node = atlas.addNode(this.graphic.bitmap,this.graphic.key);
+		var result = node != null;
+		if(node != null) {
+			this.set_frames(node.getImageFrame());
+		}
+		return result;
+	}
+	,applyMarkup: function(input,rules) {
+		if(rules == null || rules.length == 0) {
+			return this;
+		}
+		this.clearFormats();
+		var rangeStarts = [];
+		var rangeEnds = [];
+		var rulesToApply = [];
+		var i = 0;
+		var _g = 0;
+		while(_g < rules.length) {
+			var rule = rules[_g];
+			++_g;
+			if(rule.marker == null || rule.format == null) {
+				continue;
+			}
+			var start = false;
+			var markerLength = UnicodeString.get_length(rule.marker);
+			if(input.indexOf(rule.marker) == -1) {
+				continue;
+			}
+			var _g1 = 0;
+			var _g2 = UnicodeString.get_length(input);
+			while(_g1 < _g2) {
+				var charIndex = _g1++;
+				if(UnicodeString.substr(input,charIndex,markerLength) != rule.marker) {
+					continue;
+				}
+				if(start) {
+					start = false;
+					rangeEnds.push(charIndex);
+				} else {
+					start = true;
+					rangeStarts.push(charIndex);
+					rulesToApply.push(rule);
+				}
+			}
+			if(start) {
+				rangeEnds.push(-1);
+			}
+			++i;
+		}
+		var _g = 0;
+		while(_g < rules.length) {
+			var rule = rules[_g];
+			++_g;
+			input = StringTools.replace(input,rule.marker,"");
+		}
+		var _g = 0;
+		var _g1 = rangeStarts.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var delIndex = rangeStarts[i];
+			var markerLength = UnicodeString.get_length(rulesToApply[i].marker);
+			var _g2 = 0;
+			var _g3 = rangeStarts.length;
+			while(_g2 < _g3) {
+				var j = _g2++;
+				if(rangeStarts[j] > delIndex) {
+					rangeStarts[j] -= markerLength;
+				}
+				if(rangeEnds[j] > delIndex) {
+					rangeEnds[j] -= markerLength;
+				}
+			}
+			delIndex = rangeEnds[i];
+			var _g4 = 0;
+			var _g5 = rangeStarts.length;
+			while(_g4 < _g5) {
+				var j1 = _g4++;
+				if(rangeStarts[j1] > delIndex) {
+					rangeStarts[j1] -= markerLength;
+				}
+				if(rangeEnds[j1] > delIndex) {
+					rangeEnds[j1] -= markerLength;
+				}
+			}
+		}
+		this.set_text(input);
+		var _g = 0;
+		var _g1 = rangeStarts.length;
+		while(_g < _g1) {
+			var i = _g++;
+			this.addFormat(rulesToApply[i].format,rangeStarts[i],rangeEnds[i]);
+		}
+		return this;
+	}
+	,addFormat: function(Format,Start,End) {
+		if(End == null) {
+			End = -1;
+		}
+		if(Start == null) {
+			Start = -1;
+		}
+		this._formatRanges.push(new flixel_text__$FlxText_FlxTextFormatRange(Format,Start,End));
+		this._formatRanges.sort(function(left,right) {
+			if(left.range.start < right.range.start) {
+				return -1;
+			} else {
+				return 1;
+			}
+		});
+		this._regen = true;
+		return this;
+	}
+	,removeFormat: function(Format,Start,End) {
+		var i = this._formatRanges.length;
+		while(i-- > 0) {
+			var formatRange = this._formatRanges[i];
+			if(formatRange.format != Format) {
+				continue;
+			}
+			if(Start != null && End != null) {
+				var range = formatRange.range;
+				if(Start >= range.end || End <= range.start) {
+					continue;
+				}
+				if(Start > range.start && End < range.end) {
+					this.addFormat(formatRange.format,End + 1,range.end);
+					range.end = Start;
+					continue;
+				}
+				if(Start <= range.start && End < range.end) {
+					range.start = End;
+					continue;
+				}
+				if(Start > range.start && End >= range.end) {
+					range.end = Start;
+					continue;
+				}
+			}
+			HxOverrides.remove(this._formatRanges,formatRange);
+		}
+		this._regen = true;
+		return this;
+	}
+	,clearFormats: function() {
+		this._formatRanges = [];
+		this.textField.set_defaultTextFormat(this._defaultFormat);
+		this.textField.setTextFormat(this._defaultFormat);
+		this._regen = true;
+		return this;
+	}
+	,setFormat: function(Font,Size,Color,Alignment,BorderStyle,BorderColor,EmbeddedFont) {
+		if(EmbeddedFont == null) {
+			EmbeddedFont = true;
+		}
+		if(BorderColor == null) {
+			BorderColor = 0;
+		}
+		if(Color == null) {
+			Color = -1;
+		}
+		if(Size == null) {
+			Size = 8;
+		}
+		if(BorderStyle == null) {
+			BorderStyle = flixel_text_FlxTextBorderStyle.NONE;
+		}
+		if(EmbeddedFont) {
+			this.set_font(Font);
+		} else if(Font != null) {
+			this.set_systemFont(Font);
+		}
+		this.set_size(Size);
+		this.set_color(Color);
+		if(Alignment != null) {
+			this.set_alignment(Alignment);
+		}
+		var Color = BorderColor;
+		if(Color == null) {
+			Color = 0;
+		}
+		this.set_borderStyle(BorderStyle);
+		this.set_borderColor(Color);
+		this.set_borderSize(1);
+		this.set_borderQuality(1);
+		this.textField.set_defaultTextFormat(this._defaultFormat);
+		this.textField.setTextFormat(this._defaultFormat);
+		this._regen = true;
+		return this;
+	}
+	,setBorderStyle: function(Style,Color,Size,Quality) {
+		if(Quality == null) {
+			Quality = 1;
+		}
+		if(Size == null) {
+			Size = 1;
+		}
+		if(Color == null) {
+			Color = 0;
+		}
+		this.set_borderStyle(Style);
+		this.set_borderColor(Color);
+		this.set_borderSize(Size);
+		this.set_borderQuality(Quality);
+		return this;
+	}
+	,updateHitbox: function() {
+		this.regenGraphic();
+		flixel_FlxSprite.prototype.updateHitbox.call(this);
+	}
+	,getScreenBounds: function(newRect,camera) {
+		this.regenGraphic();
+		return flixel_FlxSprite.prototype.getScreenBounds.call(this,newRect,camera);
+	}
+	,set_fieldWidth: function(value) {
+		if(this.textField == null) {
+			return value;
+		}
+		if(value <= 0) {
+			this.set_autoSize(true);
+			this.set_wordWrap(false);
+			this._regen = this._regen || !this._autoHeight;
+			this._autoHeight = true;
+		} else {
+			this.set_autoSize(false);
+			this.set_wordWrap(true);
+			this._regen = this._regen || this.textField.get_width() != value;
+			this.textField.set_width(value);
+		}
+		return value;
+	}
+	,get_fieldWidth: function() {
+		if(this.textField != null) {
+			return this.textField.get_width();
+		} else {
+			return 0;
+		}
+	}
+	,get_fieldHeight: function() {
+		if(this.textField != null) {
+			return this.textField.get_height();
+		} else {
+			return 0;
+		}
+	}
+	,set_fieldHeight: function(value) {
+		if(this.textField == null) {
+			var _this = flixel_FlxG.log;
+			_this.advanced("Cannot set fieldHeight of destroyed FlxText",_this.styles.error,true,{ fileName : "flixel/text/FlxText.hx", lineNumber : 604, className : "flixel.text.FlxText", methodName : "set_fieldHeight"});
+			return value;
+		}
+		if(value <= 0) {
+			this._regen = this._regen || !this._autoHeight;
+			this._autoHeight = true;
+		} else {
+			this._regen = this._regen || this._autoHeight || this.textField.get_height() != value;
+			this._autoHeight = false;
+			this.textField.set_height(value);
+		}
+		return value;
+	}
+	,set_autoSize: function(value) {
+		if(this.textField != null) {
+			var newValue = value ? 1 : 2;
+			this._regen = this._regen || this.textField.get_autoSize() != newValue;
+			this.textField.set_autoSize(newValue);
+		} else {
+			var _this = flixel_FlxG.log;
+			_this.advanced("Cannot set autosize of destroyed FlxText",_this.styles.error,true,{ fileName : "flixel/text/FlxText.hx", lineNumber : 632, className : "flixel.text.FlxText", methodName : "set_autoSize"});
+		}
+		return value;
+	}
+	,get_autoSize: function() {
+		if(this.textField != null) {
+			return this.textField.get_autoSize() != 2;
+		} else {
+			return false;
+		}
+	}
+	,set_text: function(value) {
+		if(this.textField != null) {
+			this._regen = this._regen || this.text != value;
+			this.textField.set_text(value);
+		} else {
+			var _this = flixel_FlxG.log;
+			_this.advanced("Cannot set text of destroyed FlxText",_this.styles.error,true,{ fileName : "flixel/text/FlxText.hx", lineNumber : 651, className : "flixel.text.FlxText", methodName : "set_text"});
+		}
+		return this.text = value;
+	}
+	,get_size: function() {
+		return this._defaultFormat.size | 0;
+	}
+	,set_size: function(value) {
+		if(this._defaultFormat.size != value) {
+			this._defaultFormat.set_size(value);
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return value;
+	}
+	,get_letterSpacing: function() {
+		return this._defaultFormat.letterSpacing;
+	}
+	,set_letterSpacing: function(value) {
+		if(this._defaultFormat.letterSpacing != value) {
+			this._defaultFormat.letterSpacing = value;
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return value;
+	}
+	,setColorTransform: function(redMultiplier,greenMultiplier,blueMultiplier,alphaMultiplier,redOffset,greenOffset,blueOffset,alphaOffset) {
+		if(alphaOffset == null) {
+			alphaOffset = 0.0;
+		}
+		if(blueOffset == null) {
+			blueOffset = 0.0;
+		}
+		if(greenOffset == null) {
+			greenOffset = 0.0;
+		}
+		if(redOffset == null) {
+			redOffset = 0.0;
+		}
+		if(alphaMultiplier == null) {
+			alphaMultiplier = 1.0;
+		}
+		if(blueMultiplier == null) {
+			blueMultiplier = 1.0;
+		}
+		if(greenMultiplier == null) {
+			greenMultiplier = 1.0;
+		}
+		if(redMultiplier == null) {
+			redMultiplier = 1.0;
+		}
+		flixel_FlxSprite.prototype.setColorTransform.call(this,1,1,1,1,redOffset,greenOffset,blueOffset,alphaOffset);
+		var Alpha = 0;
+		if(Alpha == null) {
+			Alpha = 1;
+		}
+		var color = flixel_util_FlxColor._new();
+		var Alpha1 = Alpha;
+		if(Alpha1 == null) {
+			Alpha1 = 1;
+		}
+		var Value = Math.round(redMultiplier * 255);
+		color &= -16711681;
+		color |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 16;
+		var Value = Math.round(greenMultiplier * 255);
+		color &= -65281;
+		color |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 8;
+		var Value = Math.round(blueMultiplier * 255);
+		color &= -256;
+		color |= Value > 255 ? 255 : Value < 0 ? 0 : Value;
+		var Value = Math.round(Alpha1 * 255);
+		color &= 16777215;
+		color |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 24;
+		this._defaultFormat.color = color;
+		this.textField.set_defaultTextFormat(this._defaultFormat);
+		this.textField.setTextFormat(this._defaultFormat);
+		this._regen = true;
+	}
+	,set_color: function(value) {
+		if(this._defaultFormat.color == (value & 16777215)) {
+			return value;
+		}
+		this._defaultFormat.color = value & 16777215;
+		this.color = value;
+		this.textField.set_defaultTextFormat(this._defaultFormat);
+		this.textField.setTextFormat(this._defaultFormat);
+		this._regen = true;
+		return value;
+	}
+	,get_font: function() {
+		return this._font;
+	}
+	,set_font: function(value) {
+		var newFont = flixel_text_FlxText.getFontHelper(value);
+		this._regen = this._regen || !this.textField.get_embedFonts();
+		this.textField.set_embedFonts(true);
+		if(this._defaultFormat.font != newFont) {
+			this._defaultFormat.set_font(newFont);
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return this._font = newFont;
+	}
+	,get_embedded: function() {
+		return this.textField.get_embedFonts();
+	}
+	,get_systemFont: function() {
+		return this._defaultFormat.font;
+	}
+	,set_systemFont: function(value) {
+		this._regen = this._regen || this.textField.get_embedFonts();
+		this.textField.set_embedFonts(false);
+		if(this._defaultFormat.font != value) {
+			this._defaultFormat.set_font(value);
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return value;
+	}
+	,get_bold: function() {
+		return this._defaultFormat.bold;
+	}
+	,set_bold: function(value) {
+		if(this._defaultFormat.bold != value) {
+			this._defaultFormat.set_bold(value);
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return value;
+	}
+	,get_italic: function() {
+		return this._defaultFormat.italic;
+	}
+	,set_italic: function(value) {
+		if(this._defaultFormat.italic != value) {
+			this._defaultFormat.set_italic(value);
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return value;
+	}
+	,get_underline: function() {
+		return this._defaultFormat.underline;
+	}
+	,set_underline: function(value) {
+		if(this._defaultFormat.underline != value) {
+			this._defaultFormat.underline = value;
+			this.textField.set_defaultTextFormat(this._defaultFormat);
+			this.textField.setTextFormat(this._defaultFormat);
+			this._regen = true;
+		}
+		return value;
+	}
+	,get_wordWrap: function() {
+		return this.textField.get_wordWrap();
+	}
+	,set_wordWrap: function(value) {
+		if(this.textField.get_wordWrap() != value) {
+			this.textField.set_wordWrap(value);
+			this._regen = true;
+		}
+		return value;
+	}
+	,get_alignment: function() {
+		return flixel_text_FlxTextAlign.fromOpenFL(this._defaultFormat.align);
+	}
+	,set_alignment: function(Alignment) {
+		this._defaultFormat.align = flixel_text_FlxTextAlign.toOpenFL(Alignment);
+		this.textField.set_defaultTextFormat(this._defaultFormat);
+		this.textField.setTextFormat(this._defaultFormat);
+		this._regen = true;
+		return Alignment;
+	}
+	,set_borderStyle: function(style) {
+		if(style != this.borderStyle) {
+			this._regen = true;
+		}
+		return this.borderStyle = style;
+	}
+	,set_borderColor: function(Color) {
+		if(this.borderColor != Color && this.borderStyle != flixel_text_FlxTextBorderStyle.NONE) {
+			this._regen = true;
+		}
+		this._hasBorderAlpha = (Color >> 24 & 255) / 255 < 1;
+		return this.borderColor = Color;
+	}
+	,set_borderSize: function(Value) {
+		if(Value != this.borderSize && this.borderStyle != flixel_text_FlxTextBorderStyle.NONE) {
+			this._regen = true;
+		}
+		return this.borderSize = Value;
+	}
+	,set_borderQuality: function(Value) {
+		var lowerBound = Value < 0 ? 0 : Value;
+		Value = lowerBound > 1 ? 1 : lowerBound;
+		if(Value != this.borderQuality && this.borderStyle != flixel_text_FlxTextBorderStyle.NONE) {
+			this._regen = true;
+		}
+		return this.borderQuality = Value;
+	}
+	,set_graphic: function(Value) {
+		var oldGraphic = this.graphic;
+		var graph = flixel_FlxSprite.prototype.set_graphic.call(this,Value);
+		flixel_FlxG.bitmap.removeIfNoUse(oldGraphic);
+		return graph;
+	}
+	,get_width: function() {
+		this.regenGraphic();
+		return flixel_FlxSprite.prototype.get_width.call(this);
+	}
+	,get_height: function() {
+		this.regenGraphic();
+		return flixel_FlxSprite.prototype.get_height.call(this);
+	}
+	,get_shadowOffset: function() {
+		return this._shadowOffset;
+	}
+	,updateColorTransform: function() {
+		this.colorTransform.alphaMultiplier = this.alpha;
+		this.dirty = true;
+	}
+	,regenGraphic: function() {
+		if(this.textField == null || !this._regen) {
+			return;
+		}
+		this._regen = false;
+		var oldWidth = this.graphic != null ? this.graphic.width : 0;
+		var oldHeight = this.graphic != null ? this.graphic.height : 4;
+		var newWidthFloat = this.textField.get_width();
+		var newHeightFloat = this._autoHeight ? this.textField.get_textHeight() + 4 : this.textField.get_height();
+		var borderWidth = 0;
+		var borderHeight = 0;
+		var _g = this.borderStyle;
+		switch(_g._hx_index) {
+		case 0:
+			break;
+		case 1:
+			if(this._shadowOffset.x != 1 || this._shadowOffset.y != 1) {
+				borderWidth += Math.abs(this._shadowOffset.x);
+				borderHeight += Math.abs(this._shadowOffset.y);
+			} else {
+				borderWidth += Math.abs(this.borderSize);
+				borderHeight += Math.abs(this.borderSize);
+			}
+			break;
+		case 2:
+			var offsetX = _g.offsetX;
+			var offsetY = _g.offsetY;
+			borderWidth += Math.abs(offsetX);
+			borderHeight += Math.abs(offsetY);
+			break;
+		case 3:case 4:case 5:
+			borderWidth += Math.abs(this.borderSize) * 2;
+			borderHeight += Math.abs(this.borderSize) * 2;
+			break;
+		}
+		var newWidth = Math.ceil(newWidthFloat + borderWidth);
+		var newHeight = Math.ceil(newHeightFloat + borderHeight);
+		if(this.textField.get_textHeight() != 0 && (oldWidth != newWidth || oldHeight != newHeight)) {
+			var key = flixel_FlxG.bitmap.getUniqueKey("text");
+			this.makeGraphic(newWidth,newHeight,0,false,key);
+			this.set_width(Math.ceil(newWidthFloat));
+			this.set_height(Math.ceil(newHeightFloat));
+			if(this._hasBorderAlpha) {
+				this._borderPixels = this.graphic.bitmap.clone();
+			}
+			if(this._autoHeight) {
+				this.textField.set_height(newHeight);
+			}
+			this._flashRect.x = 0;
+			this._flashRect.y = 0;
+			this._flashRect.width = newWidth;
+			this._flashRect.height = newHeight;
+		} else {
+			this.graphic.bitmap.fillRect(this._flashRect,0);
+			if(this._hasBorderAlpha) {
+				if(this._borderPixels == null) {
+					this._borderPixels = new openfl_display_BitmapData(this.frameWidth,this.frameHeight,true);
+				} else {
+					this._borderPixels.fillRect(this._flashRect,0);
+				}
+			}
+		}
+		if(this.textField != null && this.textField.get_text() != null) {
+			this.copyTextFormat(this._defaultFormat,this._formatAdjusted);
+			this._matrix.identity();
+			this.applyBorderStyle();
+			if(this._hasBorderAlpha) {
+				if(this._borderColorTransform == null) {
+					this._borderColorTransform = new openfl_geom_ColorTransform();
+				}
+				this._borderColorTransform.alphaMultiplier = (this.borderColor >> 24 & 255) / 255;
+				this._borderPixels.colorTransform(this._borderPixels.rect,this._borderColorTransform);
+				this.graphic.bitmap.draw(this._borderPixels);
+			}
+			this.applyFormats(this._formatAdjusted,false);
+			this.drawTextFieldTo(this.graphic.bitmap);
+		}
+		this.set_frame(this.frame);
+	}
+	,drawTextFieldTo: function(graphic) {
+		graphic.draw(this.textField,this._matrix);
+	}
+	,draw: function() {
+		this.regenGraphic();
+		flixel_FlxSprite.prototype.draw.call(this);
+	}
+	,getScreenPosition: function(result,camera) {
+		var this1 = flixel_FlxSprite.prototype.getScreenPosition.call(this,result,camera);
+		var point = this._graphicOffset;
+		var x = point.x;
+		var y = point.y;
+		if(y == null) {
+			y = 0;
+		}
+		if(x == null) {
+			x = 0;
+		}
+		this1.set(this1.x - x,this1.y - y);
+		if(point._weak) {
+			point.put();
+		}
+		return this1;
+	}
+	,calcFrame: function(RunOnCpp) {
+		if(RunOnCpp == null) {
+			RunOnCpp = false;
+		}
+		if(this.textField == null) {
+			return;
+		}
+		if(flixel_FlxG.renderTile && !RunOnCpp) {
+			return;
+		}
+		this.regenGraphic();
+		flixel_FlxSprite.prototype.calcFrame.call(this,RunOnCpp);
+	}
+	,applyBorderStyle: function() {
+		var _g = this.borderStyle;
+		switch(_g._hx_index) {
+		case 0:
+			this._graphicOffset.set(0,0);
+			break;
+		case 1:
+			if(this._shadowOffset.x != 1 || this._shadowOffset.y != 1) {
+				this._graphicOffset.set_x(this._shadowOffset.x > 0 ? this._shadowOffset.x : 0);
+				this._graphicOffset.set_y(this._shadowOffset.y > 0 ? this._shadowOffset.y : 0);
+			} else if(this.borderSize < 0) {
+				this._graphicOffset.set(-this.borderSize,-this.borderSize);
+			}
+			break;
+		case 2:
+			var offsetX = _g.offsetX;
+			var offsetY = _g.offsetY;
+			this._graphicOffset.set_x(offsetX < 0 ? -offsetX : 0);
+			this._graphicOffset.set_y(offsetY < 0 ? -offsetY : 0);
+			break;
+		case 3:case 4:case 5:
+			if(this.borderSize < 0) {
+				this._graphicOffset.set(-this.borderSize,-this.borderSize);
+			} else {
+				this._graphicOffset.set(0,0);
+			}
+			break;
+		}
+		this._matrix.translate(this._graphicOffset.x,this._graphicOffset.y);
+		var _g = this.borderStyle;
+		switch(_g._hx_index) {
+		case 0:
+			break;
+		case 1:
+			if(this._shadowOffset.x != 1 || this._shadowOffset.y != 1) {
+				this.applyFormats(this._formatAdjusted,true);
+				var iterations = this.borderQuality < 1 ? 1 : Math.abs(this.borderSize) * this.borderQuality | 0;
+				var delta = this.borderSize / iterations;
+				var _g1 = 0;
+				var _g2 = iterations;
+				while(_g1 < _g2) {
+					var i = _g1++;
+					var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+					this._matrix.translate(delta,delta);
+					this.drawTextFieldTo(graphic);
+				}
+				this._matrix.translate(-this._shadowOffset.x * this.borderSize,-this._shadowOffset.y * this.borderSize);
+			} else {
+				this.applyFormats(this._formatAdjusted,true);
+				var originX = this._matrix.tx;
+				var originY = this._matrix.ty;
+				var iterations = this.borderQuality < 1 ? 1 : Math.abs(this.borderSize) * this.borderQuality | 0;
+				var i = iterations + 1;
+				while(i-- > 1) {
+					var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+					this._matrix.translate(this.borderSize / iterations * i,this.borderSize / iterations * i);
+					this.drawTextFieldTo(graphic);
+					this._matrix.tx = originX;
+					this._matrix.ty = originY;
+				}
+			}
+			break;
+		case 2:
+			var shadowX = _g.offsetX;
+			var shadowY = _g.offsetY;
+			this.applyFormats(this._formatAdjusted,true);
+			var originX = this._matrix.tx;
+			var originY = this._matrix.ty;
+			var size = Math.max(shadowX,shadowY);
+			var iterations = this.borderQuality < 1 ? 1 : size * this.borderQuality | 0;
+			var i = iterations + 1;
+			while(i-- > 1) {
+				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(shadowX / iterations * i,shadowY / iterations * i);
+				this.drawTextFieldTo(graphic);
+				this._matrix.tx = originX;
+				this._matrix.ty = originY;
+			}
+			break;
+		case 3:
+			this.applyFormats(this._formatAdjusted,true);
+			var b = this.borderSize * this.borderQuality | 0;
+			var iterations = 1 > b ? 1 : b;
+			var i = iterations + 1;
+			while(i-- > 1) {
+				var curDelta = this.borderSize / iterations * i;
+				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta,-curDelta);
+				this.drawTextFieldTo(graphic);
+				var graphic1 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(curDelta,0);
+				this.drawTextFieldTo(graphic1);
+				var graphic2 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(curDelta,0);
+				this.drawTextFieldTo(graphic2);
+				var graphic3 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(0,curDelta);
+				this.drawTextFieldTo(graphic3);
+				var graphic4 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(0,curDelta);
+				this.drawTextFieldTo(graphic4);
+				var graphic5 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta,0);
+				this.drawTextFieldTo(graphic5);
+				var graphic6 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta,0);
+				this.drawTextFieldTo(graphic6);
+				var graphic7 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(0,-curDelta);
+				this.drawTextFieldTo(graphic7);
+				this._matrix.translate(curDelta,0);
+			}
+			break;
+		case 4:
+			this.applyFormats(this._formatAdjusted,true);
+			var b = this.borderSize * this.borderQuality | 0;
+			var iterations = 1 > b ? 1 : b;
+			var i = iterations + 1;
+			while(i-- > 1) {
+				var curDelta = this.borderSize / iterations * i;
+				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta,0);
+				this.drawTextFieldTo(graphic);
+				var graphic1 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(curDelta * 2,0);
+				this.drawTextFieldTo(graphic1);
+				var graphic2 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta,-curDelta);
+				this.drawTextFieldTo(graphic2);
+				var graphic3 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(0,curDelta * 2);
+				this.drawTextFieldTo(graphic3);
+				this._matrix.translate(0,-curDelta);
+			}
+			break;
+		case 5:
+			this.applyFormats(this._formatAdjusted,true);
+			var b = this.borderSize * this.borderQuality | 0;
+			var iterations = 1 > b ? 1 : b;
+			var i = iterations + 1;
+			while(i-- > 1) {
+				var curDelta = this.borderSize / iterations * i;
+				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta,-curDelta);
+				this.drawTextFieldTo(graphic);
+				var graphic1 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(curDelta * 2,0);
+				this.drawTextFieldTo(graphic1);
+				var graphic2 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(0,curDelta * 2);
+				this.drawTextFieldTo(graphic2);
+				var graphic3 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+				this._matrix.translate(-curDelta * 2,0);
+				this.drawTextFieldTo(graphic3);
+				this._matrix.translate(curDelta,-curDelta);
+			}
+			break;
+		}
+	}
+	,applyBorderTransparency: function() {
+		if(!this._hasBorderAlpha) {
+			return;
+		}
+		if(this._borderColorTransform == null) {
+			this._borderColorTransform = new openfl_geom_ColorTransform();
+		}
+		this._borderColorTransform.alphaMultiplier = (this.borderColor >> 24 & 255) / 255;
+		this._borderPixels.colorTransform(this._borderPixels.rect,this._borderColorTransform);
+		this.graphic.bitmap.draw(this._borderPixels);
+	}
+	,copyTextWithOffset: function(x,y) {
+		var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
+		this._matrix.translate(x,y);
+		this.drawTextFieldTo(graphic);
+	}
+	,applyFormats: function(FormatAdjusted,UseBorderColor) {
+		if(UseBorderColor == null) {
+			UseBorderColor = false;
+		}
+		this.copyTextFormat(this._defaultFormat,FormatAdjusted,false);
+		FormatAdjusted.color = UseBorderColor ? this.borderColor & 16777215 : this._defaultFormat.color;
+		this.textField.setTextFormat(FormatAdjusted);
+		var _g = 0;
+		var _g1 = this._formatRanges;
+		while(_g < _g1.length) {
+			var formatRange = _g1[_g];
+			++_g;
+			if(this.textField.get_text().length - 1 < formatRange.range.start) {
+				break;
+			} else {
+				var textFormat = formatRange.format.format;
+				this.copyTextFormat(textFormat,FormatAdjusted,false);
+				FormatAdjusted.color = UseBorderColor ? formatRange.format.borderColor & 16777215 : textFormat.color;
+			}
+			this.textField.setTextFormat(FormatAdjusted,formatRange.range.start,Math.min(formatRange.range.end,this.textField.get_text().length) | 0);
+		}
+	}
+	,copyTextFormat: function(from,to,withAlign) {
+		if(withAlign == null) {
+			withAlign = true;
+		}
+		to.set_font(from.font);
+		to.set_bold(from.bold);
+		to.set_italic(from.italic);
+		to.underline = from.underline;
+		to.set_size(from.size);
+		to.color = from.color;
+		to.leading = from.leading;
+		if(withAlign) {
+			to.align = from.align;
+		}
+	}
+	,dtfCopy: function() {
+		var dtf = this.textField.get_defaultTextFormat();
+		return new openfl_text_TextFormat(dtf.font,dtf.size,dtf.color,dtf.bold,dtf.italic,dtf.underline,dtf.url,dtf.target,dtf.align);
+	}
+	,updateDefaultFormat: function() {
+		this.textField.set_defaultTextFormat(this._defaultFormat);
+		this.textField.setTextFormat(this._defaultFormat);
+		this._regen = true;
+	}
+	,set_frames: function(Frames) {
+		flixel_FlxSprite.prototype.set_frames.call(this,Frames);
+		this._regen = false;
+		return Frames;
+	}
+	,set_antialiasing: function(value) {
+		this._regen = this._regen || this.antialiasing != value;
+		if(value) {
+			this.textField.set_antiAliasType(1);
+			this.textField.set_sharpness(100);
+		} else {
+			this.textField.set_antiAliasType(0);
+			this.textField.set_sharpness(400);
+		}
+		return this.antialiasing = value;
+	}
+	,__class__: flixel_text_FlxText
+	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{get_shadowOffset:"get_shadowOffset",set_autoSize:"set_autoSize",get_autoSize:"get_autoSize",set_fieldHeight:"set_fieldHeight",get_fieldHeight:"get_fieldHeight",set_fieldWidth:"set_fieldWidth",get_fieldWidth:"get_fieldWidth",set_borderQuality:"set_borderQuality",set_borderSize:"set_borderSize",set_borderColor:"set_borderColor",set_borderStyle:"set_borderStyle",set_alignment:"set_alignment",get_alignment:"get_alignment",set_wordWrap:"set_wordWrap",get_wordWrap:"get_wordWrap",set_underline:"set_underline",get_underline:"get_underline",set_italic:"set_italic",get_italic:"get_italic",set_bold:"set_bold",get_bold:"get_bold",set_systemFont:"set_systemFont",get_systemFont:"get_systemFont",get_embedded:"get_embedded",set_font:"set_font",get_font:"get_font",set_letterSpacing:"set_letterSpacing",get_letterSpacing:"get_letterSpacing",set_size:"set_size",get_size:"get_size",set_text:"set_text"})
+});
+var entities_Label = function(x,y,width,text,size,color,align) {
+	if(align == null) {
+		align = "left";
+	}
+	if(color == null) {
+		color = -1;
+	}
+	flixel_text_FlxText.call(this,x,y,width,text);
+	this.setFormat("assets/fonts/PixelType-HearthGrand.ttf",utils_Fonts.size(size),color,align);
+};
+$hxClasses["entities.Label"] = entities_Label;
+entities_Label.__name__ = "entities.Label";
+entities_Label.__super__ = flixel_text_FlxText;
+entities_Label.prototype = $extend(flixel_text_FlxText.prototype,{
+	__class__: entities_Label
 });
 var flixel_group_FlxTypedSpriteGroup = function(x,y,maxSize) {
 	if(maxSize == null) {
@@ -17081,50 +18228,48 @@ flixel_group_FlxTypedSpriteGroup.prototype = $extend(flixel_FlxSprite.prototype,
 	,__class__: flixel_group_FlxTypedSpriteGroup
 	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{get__sprites:"get__sprites",set_maxSize:"set_maxSize",get_maxSize:"get_maxSize",get_length:"get_length",get_members:"get_members",set_group:"set_group"})
 });
-var entities_LengthLadder = function(x,y,width) {
+var entities_LengthLadder = function(x,y,width,letters) {
 	this.mults = [];
 	this.labels = [];
 	this.boxes = [];
 	flixel_group_FlxTypedSpriteGroup.call(this,x,y);
-	var table = utils_Letters.lengthTable();
-	var w = (width - 8.0 * (table.length - 1)) / table.length;
+	var rows = utils_Rules.SCORE_RAMP.length - 3;
+	var w = (width - 8.0 * (rows - 1)) / rows;
 	var _g = 0;
-	var _g1 = table.length;
+	var _g1 = rows;
 	while(_g < _g1) {
 		var i = _g++;
-		var row = table[i];
+		var n = 3 + i;
 		var bx = i * (w + 8.0);
 		var box = new flixel_FlxSprite(bx,0).makeGraphic(w | 0,58,-1);
 		box.set_color(-14012356);
 		this.add(box);
 		this.boxes.push(box);
-		var last = i == table.length - 1;
-		var label = new flixel_text_FlxText(bx,6,w,"" + row.length + (last ? "+" : "") + (w >= 76 ? " letters" : ""),12);
-		label.set_alignment("center");
-		label.set_color(-4669232);
+		var last = i == rows - 1;
+		var label = new entities_Label(bx,6,w,"" + n + (last ? "+" : "") + (w >= 76 ? " letters" : ""),12,-4669232,"center");
 		this.add(label);
 		this.labels.push(label);
-		var mult = new flixel_text_FlxText(bx,24,w,"x" + row.mult,22);
-		mult.set_alignment("center");
-		mult.set_color(-4669232);
+		var mult = new entities_Label(bx,24,w,"x" + letters.multFor(n),22,-4669232,"center");
 		this.add(mult);
 		this.mults.push(mult);
 	}
 };
 $hxClasses["entities.LengthLadder"] = entities_LengthLadder;
 entities_LengthLadder.__name__ = "entities.LengthLadder";
+entities_LengthLadder.rows = function() {
+	return utils_Rules.SCORE_RAMP.length - 3;
+};
 entities_LengthLadder.__super__ = flixel_group_FlxTypedSpriteGroup;
 entities_LengthLadder.prototype = $extend(flixel_group_FlxTypedSpriteGroup.prototype,{
 	boxes: null
 	,labels: null
 	,mults: null
 	,highlight: function(length) {
-		var table = utils_Letters.lengthTable();
 		var _g = 0;
-		var _g1 = table.length;
+		var _g1 = utils_Rules.SCORE_RAMP.length - 3;
 		while(_g < _g1) {
 			var i = _g++;
-			var lit = length == table[i].length || i == table.length - 1 && length > table[i].length;
+			var lit = length >= 3 && utils_Letters.lengthKey(length) == 3 + i;
 			this.boxes[i].set_color(lit ? -24512 : -14012356);
 			this.labels[i].set_color(lit ? -15066598 : -4669232);
 			this.mults[i].set_color(lit ? -15066598 : -1);
@@ -17132,37 +18277,77 @@ entities_LengthLadder.prototype = $extend(flixel_group_FlxTypedSpriteGroup.proto
 	}
 	,__class__: entities_LengthLadder
 });
-var entities_LetterTile = function(letter,points,radius) {
+var entities_LetterTile = function(letter,points,radius,kind) {
+	this.shot = 0;
 	flixel_FlxSprite.call(this);
 	this.letter = letter;
-	entities_LetterTile.drawTile(this,letter,points,radius);
+	this.kind = kind;
+	this.mods = utils_Specials.mods(kind);
+	entities_LetterTile.drawTile(this,letter,points,radius,kind);
+	this.baseColor = this.color;
 };
 $hxClasses["entities.LetterTile"] = entities_LetterTile;
 entities_LetterTile.__name__ = "entities.LetterTile";
-entities_LetterTile.drawTile = function(sprite,letter,points,radius) {
+entities_LetterTile.drawTile = function(sprite,letter,points,radius,kind,corners) {
+	if(corners == null) {
+		corners = true;
+	}
 	var d = Math.ceil(radius * 2);
 	sprite.makeGraphic(d,d,0,true);
 	flixel_util_FlxSpriteUtil.drawCircle(sprite,radius,radius,radius,-1);
-	var big = new flixel_text_FlxText(0,0,d,letter.toUpperCase(),radius * 1.2 | 0);
-	big.setFormat(null,big._defaultFormat.size | 0,-15066598,"center");
-	sprite.stamp(big,0,radius - big.get_height() / 2 | 0);
-	big.destroy();
-	var small = new flixel_text_FlxText(0,0,0,points == null ? "null" : "" + points,Math.max(8,radius * 0.45) | 0);
-	small.set_color(-15066598);
-	sprite.stamp(small,radius * 1.05 | 0,radius * 1.15 | 0);
-	small.destroy();
-	sprite.set_color(-863086);
+	sprite.set_color(utils_Specials.color(kind));
+	if(letter == "") {
+		return;
+	}
+	entities_LetterTile.stampLetter(sprite,letter.toUpperCase(),radius);
+	if(!corners) {
+		return;
+	}
+	var small = Math.max(8,radius * 0.45) | 0;
+	entities_LetterTile.stampText(sprite,points == null ? "null" : "" + points,small,radius * 1.05 | 0,radius * 1.15);
+	var tag = utils_Specials.tag(kind);
+	if(tag != "" && radius >= 15) {
+		entities_LetterTile.stampText(sprite,tag,small,radius * 0.05 | 0,0);
+	}
+};
+entities_LetterTile.stampText = function(sprite,text,size,x,y) {
+	var t = new flixel_text_FlxText(0,0,0,text);
+	t.setFormat(null,size,-15066598,"center");
+	sprite.stamp(t,x,y | 0);
+	t.destroy();
+};
+entities_LetterTile.stampLetter = function(sprite,letter,centre) {
+	var t = entities_LetterTile.ink(letter);
+	var h = entities_LetterTile.ink("H");
+	sprite.stamp(t.text,Math.round(centre - t.box.x - t.box.width / 2) | 0,Math.round(centre - h.box.y - h.box.height / 2) | 0);
+	t.text.destroy();
+	h.text.destroy();
+};
+entities_LetterTile.ink = function(letter) {
+	var t = new flixel_text_FlxText(0,0,0,letter);
+	t.setFormat("assets/fonts/PixelType-HearthBold-Custom.ttf",16,-15066598,"left");
+	t.drawFrame();
+	return { text : t, box : t.get_pixels().getColorBoundsRect(-16777216,0,false)};
 };
 entities_LetterTile.__super__ = flixel_FlxSprite;
 entities_LetterTile.prototype = $extend(flixel_FlxSprite.prototype,{
 	letter: null
+	,kind: null
+	,mods: null
+	,shot: null
+	,baseColor: null
+	,destroy: function() {
+		flixel_tweens_FlxTween.cancelTweensOf(this);
+		flixel_tweens_FlxTween.cancelTweensOf(this.scale);
+		flixel_FlxSprite.prototype.destroy.call(this);
+	}
 	,__class__: entities_LetterTile
 });
-var entities_Peg = function(x,y,letter,points,radius,bounciness) {
+var entities_Peg = function(x,y,letter,points,radius,bounciness,kind) {
 	this.spent = false;
 	flixel_addons_nape_FlxNapeSprite.call(this,x,y,null,false);
-	this.letter = letter;
-	entities_LetterTile.drawTile(this,letter,points,radius);
+	this.radius = radius;
+	this.redraw(letter,points,kind);
 	if(zpp_$nape_util_ZPP_$Flags.BodyType_STATIC == null) {
 		zpp_$nape_util_ZPP_$Flags.internal = true;
 		zpp_$nape_util_ZPP_$Flags.BodyType_STATIC = new nape_phys_BodyType();
@@ -17201,7 +18386,19 @@ entities_Peg.__name__ = "entities.Peg";
 entities_Peg.__super__ = flixel_addons_nape_FlxNapeSprite;
 entities_Peg.prototype = $extend(flixel_addons_nape_FlxNapeSprite.prototype,{
 	letter: null
+	,kind: null
+	,radius: null
 	,spent: null
+	,redraw: function(letter,points,kind) {
+		this.letter = letter;
+		this.kind = kind;
+		entities_LetterTile.drawTile(this,letter,points,this.radius,kind,false);
+	}
+	,destroy: function() {
+		flixel_tweens_FlxTween.cancelTweensOf(this);
+		flixel_tweens_FlxTween.cancelTweensOf(this.scale);
+		flixel_addons_nape_FlxNapeSprite.prototype.destroy.call(this);
+	}
 	,__class__: entities_Peg
 });
 var entities_Rack = function(x,y,letters) {
@@ -17232,6 +18429,17 @@ entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		}
 		return _g.join("");
 	}
+	,selectedMods: function() {
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.selected;
+		while(_g1 < _g2.length) {
+			var t = _g2[_g1];
+			++_g1;
+			_g.push(t.mods);
+		}
+		return _g;
+	}
 	,selectedWord: function() {
 		var _g = [];
 		var _g1 = 0;
@@ -17243,8 +18451,9 @@ entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		}
 		return _g.join("");
 	}
-	,push: function(letter) {
-		var t = new entities_LetterTile(letter,this.letters.points(letter),19.0);
+	,push: function(letter,kind,shot) {
+		var t = new entities_LetterTile(letter,this.letters.points(letter),19.0,kind);
+		t.shot = shot;
 		var p = this.slot(this.tiles.length);
 		t.setPosition(p.x,p.y);
 		t.scale.set(0.2,0.2);
@@ -17266,7 +18475,7 @@ entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 	}
 	,toggle: function(t) {
 		if(HxOverrides.remove(this.selected,t)) {
-			t.set_color(-863086);
+			t.set_color(t.baseColor);
 		} else {
 			this.selected.push(t);
 			t.set_color(-24512);
@@ -17281,7 +18490,7 @@ entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		while(_g < _g1.length) {
 			var t = _g1[_g];
 			++_g;
-			t.set_color(-863086);
+			t.set_color(t.baseColor);
 		}
 		this.selected = [];
 	}
@@ -17315,8 +18524,6 @@ entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		while(_g < _g1.length) {
 			var t = _g1[_g];
 			++_g;
-			flixel_tweens_FlxTween.cancelTweensOf(t);
-			flixel_tweens_FlxTween.cancelTweensOf(t.scale);
 			t.destroy();
 		}
 		flixel_group_FlxTypedGroup.prototype.clear.call(this);
@@ -59779,1008 +60986,6 @@ flixel_system_ui_FlxSystemButton.prototype = $extend(openfl_display_Sprite.proto
 	,__class__: flixel_system_ui_FlxSystemButton
 	,__properties__: $extend(openfl_display_Sprite.prototype.__properties__,{set_toggled:"set_toggled"})
 });
-var flixel_text_FlxText = function(x,y,fieldWidth,text,size,embeddedFont) {
-	if(embeddedFont == null) {
-		embeddedFont = true;
-	}
-	if(size == null) {
-		size = 8;
-	}
-	if(fieldWidth == null) {
-		fieldWidth = 0.0;
-	}
-	if(y == null) {
-		y = 0.0;
-	}
-	if(x == null) {
-		x = 0.0;
-	}
-	this._hasBorderAlpha = false;
-	this._regen = true;
-	this._formatRanges = [];
-	this._formatAdjusted = new openfl_text_TextFormat();
-	var x1 = 0;
-	var y1 = 0;
-	if(y1 == null) {
-		y1 = 0;
-	}
-	if(x1 == null) {
-		x1 = 0;
-	}
-	var x11 = x1;
-	var y11 = y1;
-	if(y11 == null) {
-		y11 = 0;
-	}
-	if(x11 == null) {
-		x11 = 0;
-	}
-	var point = flixel_math_FlxBasePoint.pool.get().set(x11,y11);
-	point._inPool = false;
-	this._graphicOffset = point;
-	var x1 = 1;
-	var y1 = 1;
-	if(y1 == null) {
-		y1 = 0;
-	}
-	if(x1 == null) {
-		x1 = 0;
-	}
-	var x11 = x1;
-	var y11 = y1;
-	if(y11 == null) {
-		y11 = 0;
-	}
-	if(x11 == null) {
-		x11 = 0;
-	}
-	var point = flixel_math_FlxBasePoint.pool.get().set(x11,y11);
-	point._inPool = false;
-	this._shadowOffset = point;
-	this._autoHeight = true;
-	this.textField = new openfl_text_TextField();
-	this.borderQuality = 1;
-	this.borderSize = 1;
-	this.borderColor = 0;
-	this.borderStyle = flixel_text_FlxTextBorderStyle.NONE;
-	this.text = "";
-	this.textField.set_selectable(false);
-	this.textField.set_multiline(true);
-	this.textField.set_wordWrap(true);
-	this._defaultFormat = new openfl_text_TextFormat(null,size,16777215);
-	flixel_FlxSprite.call(this,x,y);
-	if(text == null || text == "") {
-		text = " ";
-	} else {
-		this.set_text(text);
-	}
-	this.set_letterSpacing(0);
-	this.set_font(flixel_system_FlxAssets.FONT_DEFAULT);
-	this.textField.set_defaultTextFormat(this._defaultFormat);
-	this.textField.set_text(text);
-	this.set_fieldWidth(fieldWidth);
-	this.textField.set_embedFonts(embeddedFont);
-	this.textField.set_height(text.length <= 0 ? 1 : 10);
-	this.set_antialiasing(this.antialiasing);
-	this.set_allowCollisions(0);
-	this.set_moves(false);
-	this.drawFrame();
-};
-$hxClasses["flixel.text.FlxText"] = flixel_text_FlxText;
-flixel_text_FlxText.__name__ = "flixel.text.FlxText";
-flixel_text_FlxText.getFontHelper = function(font) {
-	if(font != null) {
-		if(flixel_FlxG.assets.exists(font,"font")) {
-			return flixel_FlxG.assets.getAssetUnsafe(font,"font",true).name;
-		}
-		return font;
-	}
-	return flixel_system_FlxAssets.FONT_DEFAULT;
-};
-flixel_text_FlxText.__super__ = flixel_FlxSprite;
-flixel_text_FlxText.prototype = $extend(flixel_FlxSprite.prototype,{
-	text: null
-	,borderStyle: null
-	,borderColor: null
-	,borderSize: null
-	,borderQuality: null
-	,textField: null
-	,_autoHeight: null
-	,_shadowOffset: null
-	,_graphicOffset: null
-	,_defaultFormat: null
-	,_formatAdjusted: null
-	,_formatRanges: null
-	,_font: null
-	,_regen: null
-	,_borderPixels: null
-	,_borderColorTransform: null
-	,_hasBorderAlpha: null
-	,destroy: function() {
-		this.textField = null;
-		this._font = null;
-		this._defaultFormat = null;
-		this._formatAdjusted = null;
-		this._shadowOffset = flixel_util_FlxDestroyUtil.put(this._shadowOffset);
-		this._graphicOffset = flixel_util_FlxDestroyUtil.put(this._graphicOffset);
-		flixel_FlxSprite.prototype.destroy.call(this);
-	}
-	,drawFrame: function(Force) {
-		if(Force == null) {
-			Force = false;
-		}
-		this._regen = this._regen || Force;
-		flixel_FlxSprite.prototype.drawFrame.call(this,this._regen);
-	}
-	,stampOnAtlas: function(atlas) {
-		this.regenGraphic();
-		var node = atlas.addNode(this.graphic.bitmap,this.graphic.key);
-		var result = node != null;
-		if(node != null) {
-			this.set_frames(node.getImageFrame());
-		}
-		return result;
-	}
-	,applyMarkup: function(input,rules) {
-		if(rules == null || rules.length == 0) {
-			return this;
-		}
-		this.clearFormats();
-		var rangeStarts = [];
-		var rangeEnds = [];
-		var rulesToApply = [];
-		var i = 0;
-		var _g = 0;
-		while(_g < rules.length) {
-			var rule = rules[_g];
-			++_g;
-			if(rule.marker == null || rule.format == null) {
-				continue;
-			}
-			var start = false;
-			var markerLength = UnicodeString.get_length(rule.marker);
-			if(input.indexOf(rule.marker) == -1) {
-				continue;
-			}
-			var _g1 = 0;
-			var _g2 = UnicodeString.get_length(input);
-			while(_g1 < _g2) {
-				var charIndex = _g1++;
-				if(UnicodeString.substr(input,charIndex,markerLength) != rule.marker) {
-					continue;
-				}
-				if(start) {
-					start = false;
-					rangeEnds.push(charIndex);
-				} else {
-					start = true;
-					rangeStarts.push(charIndex);
-					rulesToApply.push(rule);
-				}
-			}
-			if(start) {
-				rangeEnds.push(-1);
-			}
-			++i;
-		}
-		var _g = 0;
-		while(_g < rules.length) {
-			var rule = rules[_g];
-			++_g;
-			input = StringTools.replace(input,rule.marker,"");
-		}
-		var _g = 0;
-		var _g1 = rangeStarts.length;
-		while(_g < _g1) {
-			var i = _g++;
-			var delIndex = rangeStarts[i];
-			var markerLength = UnicodeString.get_length(rulesToApply[i].marker);
-			var _g2 = 0;
-			var _g3 = rangeStarts.length;
-			while(_g2 < _g3) {
-				var j = _g2++;
-				if(rangeStarts[j] > delIndex) {
-					rangeStarts[j] -= markerLength;
-				}
-				if(rangeEnds[j] > delIndex) {
-					rangeEnds[j] -= markerLength;
-				}
-			}
-			delIndex = rangeEnds[i];
-			var _g4 = 0;
-			var _g5 = rangeStarts.length;
-			while(_g4 < _g5) {
-				var j1 = _g4++;
-				if(rangeStarts[j1] > delIndex) {
-					rangeStarts[j1] -= markerLength;
-				}
-				if(rangeEnds[j1] > delIndex) {
-					rangeEnds[j1] -= markerLength;
-				}
-			}
-		}
-		this.set_text(input);
-		var _g = 0;
-		var _g1 = rangeStarts.length;
-		while(_g < _g1) {
-			var i = _g++;
-			this.addFormat(rulesToApply[i].format,rangeStarts[i],rangeEnds[i]);
-		}
-		return this;
-	}
-	,addFormat: function(Format,Start,End) {
-		if(End == null) {
-			End = -1;
-		}
-		if(Start == null) {
-			Start = -1;
-		}
-		this._formatRanges.push(new flixel_text__$FlxText_FlxTextFormatRange(Format,Start,End));
-		this._formatRanges.sort(function(left,right) {
-			if(left.range.start < right.range.start) {
-				return -1;
-			} else {
-				return 1;
-			}
-		});
-		this._regen = true;
-		return this;
-	}
-	,removeFormat: function(Format,Start,End) {
-		var i = this._formatRanges.length;
-		while(i-- > 0) {
-			var formatRange = this._formatRanges[i];
-			if(formatRange.format != Format) {
-				continue;
-			}
-			if(Start != null && End != null) {
-				var range = formatRange.range;
-				if(Start >= range.end || End <= range.start) {
-					continue;
-				}
-				if(Start > range.start && End < range.end) {
-					this.addFormat(formatRange.format,End + 1,range.end);
-					range.end = Start;
-					continue;
-				}
-				if(Start <= range.start && End < range.end) {
-					range.start = End;
-					continue;
-				}
-				if(Start > range.start && End >= range.end) {
-					range.end = Start;
-					continue;
-				}
-			}
-			HxOverrides.remove(this._formatRanges,formatRange);
-		}
-		this._regen = true;
-		return this;
-	}
-	,clearFormats: function() {
-		this._formatRanges = [];
-		this.textField.set_defaultTextFormat(this._defaultFormat);
-		this.textField.setTextFormat(this._defaultFormat);
-		this._regen = true;
-		return this;
-	}
-	,setFormat: function(Font,Size,Color,Alignment,BorderStyle,BorderColor,EmbeddedFont) {
-		if(EmbeddedFont == null) {
-			EmbeddedFont = true;
-		}
-		if(BorderColor == null) {
-			BorderColor = 0;
-		}
-		if(Color == null) {
-			Color = -1;
-		}
-		if(Size == null) {
-			Size = 8;
-		}
-		if(BorderStyle == null) {
-			BorderStyle = flixel_text_FlxTextBorderStyle.NONE;
-		}
-		if(EmbeddedFont) {
-			this.set_font(Font);
-		} else if(Font != null) {
-			this.set_systemFont(Font);
-		}
-		this.set_size(Size);
-		this.set_color(Color);
-		if(Alignment != null) {
-			this.set_alignment(Alignment);
-		}
-		var Color = BorderColor;
-		if(Color == null) {
-			Color = 0;
-		}
-		this.set_borderStyle(BorderStyle);
-		this.set_borderColor(Color);
-		this.set_borderSize(1);
-		this.set_borderQuality(1);
-		this.textField.set_defaultTextFormat(this._defaultFormat);
-		this.textField.setTextFormat(this._defaultFormat);
-		this._regen = true;
-		return this;
-	}
-	,setBorderStyle: function(Style,Color,Size,Quality) {
-		if(Quality == null) {
-			Quality = 1;
-		}
-		if(Size == null) {
-			Size = 1;
-		}
-		if(Color == null) {
-			Color = 0;
-		}
-		this.set_borderStyle(Style);
-		this.set_borderColor(Color);
-		this.set_borderSize(Size);
-		this.set_borderQuality(Quality);
-		return this;
-	}
-	,updateHitbox: function() {
-		this.regenGraphic();
-		flixel_FlxSprite.prototype.updateHitbox.call(this);
-	}
-	,getScreenBounds: function(newRect,camera) {
-		this.regenGraphic();
-		return flixel_FlxSprite.prototype.getScreenBounds.call(this,newRect,camera);
-	}
-	,set_fieldWidth: function(value) {
-		if(this.textField == null) {
-			return value;
-		}
-		if(value <= 0) {
-			this.set_autoSize(true);
-			this.set_wordWrap(false);
-			this._regen = this._regen || !this._autoHeight;
-			this._autoHeight = true;
-		} else {
-			this.set_autoSize(false);
-			this.set_wordWrap(true);
-			this._regen = this._regen || this.textField.get_width() != value;
-			this.textField.set_width(value);
-		}
-		return value;
-	}
-	,get_fieldWidth: function() {
-		if(this.textField != null) {
-			return this.textField.get_width();
-		} else {
-			return 0;
-		}
-	}
-	,get_fieldHeight: function() {
-		if(this.textField != null) {
-			return this.textField.get_height();
-		} else {
-			return 0;
-		}
-	}
-	,set_fieldHeight: function(value) {
-		if(this.textField == null) {
-			var _this = flixel_FlxG.log;
-			_this.advanced("Cannot set fieldHeight of destroyed FlxText",_this.styles.error,true,{ fileName : "flixel/text/FlxText.hx", lineNumber : 604, className : "flixel.text.FlxText", methodName : "set_fieldHeight"});
-			return value;
-		}
-		if(value <= 0) {
-			this._regen = this._regen || !this._autoHeight;
-			this._autoHeight = true;
-		} else {
-			this._regen = this._regen || this._autoHeight || this.textField.get_height() != value;
-			this._autoHeight = false;
-			this.textField.set_height(value);
-		}
-		return value;
-	}
-	,set_autoSize: function(value) {
-		if(this.textField != null) {
-			var newValue = value ? 1 : 2;
-			this._regen = this._regen || this.textField.get_autoSize() != newValue;
-			this.textField.set_autoSize(newValue);
-		} else {
-			var _this = flixel_FlxG.log;
-			_this.advanced("Cannot set autosize of destroyed FlxText",_this.styles.error,true,{ fileName : "flixel/text/FlxText.hx", lineNumber : 632, className : "flixel.text.FlxText", methodName : "set_autoSize"});
-		}
-		return value;
-	}
-	,get_autoSize: function() {
-		if(this.textField != null) {
-			return this.textField.get_autoSize() != 2;
-		} else {
-			return false;
-		}
-	}
-	,set_text: function(value) {
-		if(this.textField != null) {
-			this._regen = this._regen || this.text != value;
-			this.textField.set_text(value);
-		} else {
-			var _this = flixel_FlxG.log;
-			_this.advanced("Cannot set text of destroyed FlxText",_this.styles.error,true,{ fileName : "flixel/text/FlxText.hx", lineNumber : 651, className : "flixel.text.FlxText", methodName : "set_text"});
-		}
-		return this.text = value;
-	}
-	,get_size: function() {
-		return this._defaultFormat.size | 0;
-	}
-	,set_size: function(value) {
-		if(this._defaultFormat.size != value) {
-			this._defaultFormat.set_size(value);
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return value;
-	}
-	,get_letterSpacing: function() {
-		return this._defaultFormat.letterSpacing;
-	}
-	,set_letterSpacing: function(value) {
-		if(this._defaultFormat.letterSpacing != value) {
-			this._defaultFormat.letterSpacing = value;
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return value;
-	}
-	,setColorTransform: function(redMultiplier,greenMultiplier,blueMultiplier,alphaMultiplier,redOffset,greenOffset,blueOffset,alphaOffset) {
-		if(alphaOffset == null) {
-			alphaOffset = 0.0;
-		}
-		if(blueOffset == null) {
-			blueOffset = 0.0;
-		}
-		if(greenOffset == null) {
-			greenOffset = 0.0;
-		}
-		if(redOffset == null) {
-			redOffset = 0.0;
-		}
-		if(alphaMultiplier == null) {
-			alphaMultiplier = 1.0;
-		}
-		if(blueMultiplier == null) {
-			blueMultiplier = 1.0;
-		}
-		if(greenMultiplier == null) {
-			greenMultiplier = 1.0;
-		}
-		if(redMultiplier == null) {
-			redMultiplier = 1.0;
-		}
-		flixel_FlxSprite.prototype.setColorTransform.call(this,1,1,1,1,redOffset,greenOffset,blueOffset,alphaOffset);
-		var Alpha = 0;
-		if(Alpha == null) {
-			Alpha = 1;
-		}
-		var color = flixel_util_FlxColor._new();
-		var Alpha1 = Alpha;
-		if(Alpha1 == null) {
-			Alpha1 = 1;
-		}
-		var Value = Math.round(redMultiplier * 255);
-		color &= -16711681;
-		color |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 16;
-		var Value = Math.round(greenMultiplier * 255);
-		color &= -65281;
-		color |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 8;
-		var Value = Math.round(blueMultiplier * 255);
-		color &= -256;
-		color |= Value > 255 ? 255 : Value < 0 ? 0 : Value;
-		var Value = Math.round(Alpha1 * 255);
-		color &= 16777215;
-		color |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 24;
-		this._defaultFormat.color = color;
-		this.textField.set_defaultTextFormat(this._defaultFormat);
-		this.textField.setTextFormat(this._defaultFormat);
-		this._regen = true;
-	}
-	,set_color: function(value) {
-		if(this._defaultFormat.color == (value & 16777215)) {
-			return value;
-		}
-		this._defaultFormat.color = value & 16777215;
-		this.color = value;
-		this.textField.set_defaultTextFormat(this._defaultFormat);
-		this.textField.setTextFormat(this._defaultFormat);
-		this._regen = true;
-		return value;
-	}
-	,get_font: function() {
-		return this._font;
-	}
-	,set_font: function(value) {
-		var newFont = flixel_text_FlxText.getFontHelper(value);
-		this._regen = this._regen || !this.textField.get_embedFonts();
-		this.textField.set_embedFonts(true);
-		if(this._defaultFormat.font != newFont) {
-			this._defaultFormat.set_font(newFont);
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return this._font = newFont;
-	}
-	,get_embedded: function() {
-		return this.textField.get_embedFonts();
-	}
-	,get_systemFont: function() {
-		return this._defaultFormat.font;
-	}
-	,set_systemFont: function(value) {
-		this._regen = this._regen || this.textField.get_embedFonts();
-		this.textField.set_embedFonts(false);
-		if(this._defaultFormat.font != value) {
-			this._defaultFormat.set_font(value);
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return value;
-	}
-	,get_bold: function() {
-		return this._defaultFormat.bold;
-	}
-	,set_bold: function(value) {
-		if(this._defaultFormat.bold != value) {
-			this._defaultFormat.set_bold(value);
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return value;
-	}
-	,get_italic: function() {
-		return this._defaultFormat.italic;
-	}
-	,set_italic: function(value) {
-		if(this._defaultFormat.italic != value) {
-			this._defaultFormat.set_italic(value);
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return value;
-	}
-	,get_underline: function() {
-		return this._defaultFormat.underline;
-	}
-	,set_underline: function(value) {
-		if(this._defaultFormat.underline != value) {
-			this._defaultFormat.underline = value;
-			this.textField.set_defaultTextFormat(this._defaultFormat);
-			this.textField.setTextFormat(this._defaultFormat);
-			this._regen = true;
-		}
-		return value;
-	}
-	,get_wordWrap: function() {
-		return this.textField.get_wordWrap();
-	}
-	,set_wordWrap: function(value) {
-		if(this.textField.get_wordWrap() != value) {
-			this.textField.set_wordWrap(value);
-			this._regen = true;
-		}
-		return value;
-	}
-	,get_alignment: function() {
-		return flixel_text_FlxTextAlign.fromOpenFL(this._defaultFormat.align);
-	}
-	,set_alignment: function(Alignment) {
-		this._defaultFormat.align = flixel_text_FlxTextAlign.toOpenFL(Alignment);
-		this.textField.set_defaultTextFormat(this._defaultFormat);
-		this.textField.setTextFormat(this._defaultFormat);
-		this._regen = true;
-		return Alignment;
-	}
-	,set_borderStyle: function(style) {
-		if(style != this.borderStyle) {
-			this._regen = true;
-		}
-		return this.borderStyle = style;
-	}
-	,set_borderColor: function(Color) {
-		if(this.borderColor != Color && this.borderStyle != flixel_text_FlxTextBorderStyle.NONE) {
-			this._regen = true;
-		}
-		this._hasBorderAlpha = (Color >> 24 & 255) / 255 < 1;
-		return this.borderColor = Color;
-	}
-	,set_borderSize: function(Value) {
-		if(Value != this.borderSize && this.borderStyle != flixel_text_FlxTextBorderStyle.NONE) {
-			this._regen = true;
-		}
-		return this.borderSize = Value;
-	}
-	,set_borderQuality: function(Value) {
-		var lowerBound = Value < 0 ? 0 : Value;
-		Value = lowerBound > 1 ? 1 : lowerBound;
-		if(Value != this.borderQuality && this.borderStyle != flixel_text_FlxTextBorderStyle.NONE) {
-			this._regen = true;
-		}
-		return this.borderQuality = Value;
-	}
-	,set_graphic: function(Value) {
-		var oldGraphic = this.graphic;
-		var graph = flixel_FlxSprite.prototype.set_graphic.call(this,Value);
-		flixel_FlxG.bitmap.removeIfNoUse(oldGraphic);
-		return graph;
-	}
-	,get_width: function() {
-		this.regenGraphic();
-		return flixel_FlxSprite.prototype.get_width.call(this);
-	}
-	,get_height: function() {
-		this.regenGraphic();
-		return flixel_FlxSprite.prototype.get_height.call(this);
-	}
-	,get_shadowOffset: function() {
-		return this._shadowOffset;
-	}
-	,updateColorTransform: function() {
-		this.colorTransform.alphaMultiplier = this.alpha;
-		this.dirty = true;
-	}
-	,regenGraphic: function() {
-		if(this.textField == null || !this._regen) {
-			return;
-		}
-		this._regen = false;
-		var oldWidth = this.graphic != null ? this.graphic.width : 0;
-		var oldHeight = this.graphic != null ? this.graphic.height : 4;
-		var newWidthFloat = this.textField.get_width();
-		var newHeightFloat = this._autoHeight ? this.textField.get_textHeight() + 4 : this.textField.get_height();
-		var borderWidth = 0;
-		var borderHeight = 0;
-		var _g = this.borderStyle;
-		switch(_g._hx_index) {
-		case 0:
-			break;
-		case 1:
-			if(this._shadowOffset.x != 1 || this._shadowOffset.y != 1) {
-				borderWidth += Math.abs(this._shadowOffset.x);
-				borderHeight += Math.abs(this._shadowOffset.y);
-			} else {
-				borderWidth += Math.abs(this.borderSize);
-				borderHeight += Math.abs(this.borderSize);
-			}
-			break;
-		case 2:
-			var offsetX = _g.offsetX;
-			var offsetY = _g.offsetY;
-			borderWidth += Math.abs(offsetX);
-			borderHeight += Math.abs(offsetY);
-			break;
-		case 3:case 4:case 5:
-			borderWidth += Math.abs(this.borderSize) * 2;
-			borderHeight += Math.abs(this.borderSize) * 2;
-			break;
-		}
-		var newWidth = Math.ceil(newWidthFloat + borderWidth);
-		var newHeight = Math.ceil(newHeightFloat + borderHeight);
-		if(this.textField.get_textHeight() != 0 && (oldWidth != newWidth || oldHeight != newHeight)) {
-			var key = flixel_FlxG.bitmap.getUniqueKey("text");
-			this.makeGraphic(newWidth,newHeight,0,false,key);
-			this.set_width(Math.ceil(newWidthFloat));
-			this.set_height(Math.ceil(newHeightFloat));
-			if(this._hasBorderAlpha) {
-				this._borderPixels = this.graphic.bitmap.clone();
-			}
-			if(this._autoHeight) {
-				this.textField.set_height(newHeight);
-			}
-			this._flashRect.x = 0;
-			this._flashRect.y = 0;
-			this._flashRect.width = newWidth;
-			this._flashRect.height = newHeight;
-		} else {
-			this.graphic.bitmap.fillRect(this._flashRect,0);
-			if(this._hasBorderAlpha) {
-				if(this._borderPixels == null) {
-					this._borderPixels = new openfl_display_BitmapData(this.frameWidth,this.frameHeight,true);
-				} else {
-					this._borderPixels.fillRect(this._flashRect,0);
-				}
-			}
-		}
-		if(this.textField != null && this.textField.get_text() != null) {
-			this.copyTextFormat(this._defaultFormat,this._formatAdjusted);
-			this._matrix.identity();
-			this.applyBorderStyle();
-			if(this._hasBorderAlpha) {
-				if(this._borderColorTransform == null) {
-					this._borderColorTransform = new openfl_geom_ColorTransform();
-				}
-				this._borderColorTransform.alphaMultiplier = (this.borderColor >> 24 & 255) / 255;
-				this._borderPixels.colorTransform(this._borderPixels.rect,this._borderColorTransform);
-				this.graphic.bitmap.draw(this._borderPixels);
-			}
-			this.applyFormats(this._formatAdjusted,false);
-			this.drawTextFieldTo(this.graphic.bitmap);
-		}
-		this.set_frame(this.frame);
-	}
-	,drawTextFieldTo: function(graphic) {
-		graphic.draw(this.textField,this._matrix);
-	}
-	,draw: function() {
-		this.regenGraphic();
-		flixel_FlxSprite.prototype.draw.call(this);
-	}
-	,getScreenPosition: function(result,camera) {
-		var this1 = flixel_FlxSprite.prototype.getScreenPosition.call(this,result,camera);
-		var point = this._graphicOffset;
-		var x = point.x;
-		var y = point.y;
-		if(y == null) {
-			y = 0;
-		}
-		if(x == null) {
-			x = 0;
-		}
-		this1.set(this1.x - x,this1.y - y);
-		if(point._weak) {
-			point.put();
-		}
-		return this1;
-	}
-	,calcFrame: function(RunOnCpp) {
-		if(RunOnCpp == null) {
-			RunOnCpp = false;
-		}
-		if(this.textField == null) {
-			return;
-		}
-		if(flixel_FlxG.renderTile && !RunOnCpp) {
-			return;
-		}
-		this.regenGraphic();
-		flixel_FlxSprite.prototype.calcFrame.call(this,RunOnCpp);
-	}
-	,applyBorderStyle: function() {
-		var _g = this.borderStyle;
-		switch(_g._hx_index) {
-		case 0:
-			this._graphicOffset.set(0,0);
-			break;
-		case 1:
-			if(this._shadowOffset.x != 1 || this._shadowOffset.y != 1) {
-				this._graphicOffset.set_x(this._shadowOffset.x > 0 ? this._shadowOffset.x : 0);
-				this._graphicOffset.set_y(this._shadowOffset.y > 0 ? this._shadowOffset.y : 0);
-			} else if(this.borderSize < 0) {
-				this._graphicOffset.set(-this.borderSize,-this.borderSize);
-			}
-			break;
-		case 2:
-			var offsetX = _g.offsetX;
-			var offsetY = _g.offsetY;
-			this._graphicOffset.set_x(offsetX < 0 ? -offsetX : 0);
-			this._graphicOffset.set_y(offsetY < 0 ? -offsetY : 0);
-			break;
-		case 3:case 4:case 5:
-			if(this.borderSize < 0) {
-				this._graphicOffset.set(-this.borderSize,-this.borderSize);
-			} else {
-				this._graphicOffset.set(0,0);
-			}
-			break;
-		}
-		this._matrix.translate(this._graphicOffset.x,this._graphicOffset.y);
-		var _g = this.borderStyle;
-		switch(_g._hx_index) {
-		case 0:
-			break;
-		case 1:
-			if(this._shadowOffset.x != 1 || this._shadowOffset.y != 1) {
-				this.applyFormats(this._formatAdjusted,true);
-				var iterations = this.borderQuality < 1 ? 1 : Math.abs(this.borderSize) * this.borderQuality | 0;
-				var delta = this.borderSize / iterations;
-				var _g1 = 0;
-				var _g2 = iterations;
-				while(_g1 < _g2) {
-					var i = _g1++;
-					var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-					this._matrix.translate(delta,delta);
-					this.drawTextFieldTo(graphic);
-				}
-				this._matrix.translate(-this._shadowOffset.x * this.borderSize,-this._shadowOffset.y * this.borderSize);
-			} else {
-				this.applyFormats(this._formatAdjusted,true);
-				var originX = this._matrix.tx;
-				var originY = this._matrix.ty;
-				var iterations = this.borderQuality < 1 ? 1 : Math.abs(this.borderSize) * this.borderQuality | 0;
-				var i = iterations + 1;
-				while(i-- > 1) {
-					var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-					this._matrix.translate(this.borderSize / iterations * i,this.borderSize / iterations * i);
-					this.drawTextFieldTo(graphic);
-					this._matrix.tx = originX;
-					this._matrix.ty = originY;
-				}
-			}
-			break;
-		case 2:
-			var shadowX = _g.offsetX;
-			var shadowY = _g.offsetY;
-			this.applyFormats(this._formatAdjusted,true);
-			var originX = this._matrix.tx;
-			var originY = this._matrix.ty;
-			var size = Math.max(shadowX,shadowY);
-			var iterations = this.borderQuality < 1 ? 1 : size * this.borderQuality | 0;
-			var i = iterations + 1;
-			while(i-- > 1) {
-				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(shadowX / iterations * i,shadowY / iterations * i);
-				this.drawTextFieldTo(graphic);
-				this._matrix.tx = originX;
-				this._matrix.ty = originY;
-			}
-			break;
-		case 3:
-			this.applyFormats(this._formatAdjusted,true);
-			var b = this.borderSize * this.borderQuality | 0;
-			var iterations = 1 > b ? 1 : b;
-			var i = iterations + 1;
-			while(i-- > 1) {
-				var curDelta = this.borderSize / iterations * i;
-				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta,-curDelta);
-				this.drawTextFieldTo(graphic);
-				var graphic1 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(curDelta,0);
-				this.drawTextFieldTo(graphic1);
-				var graphic2 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(curDelta,0);
-				this.drawTextFieldTo(graphic2);
-				var graphic3 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(0,curDelta);
-				this.drawTextFieldTo(graphic3);
-				var graphic4 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(0,curDelta);
-				this.drawTextFieldTo(graphic4);
-				var graphic5 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta,0);
-				this.drawTextFieldTo(graphic5);
-				var graphic6 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta,0);
-				this.drawTextFieldTo(graphic6);
-				var graphic7 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(0,-curDelta);
-				this.drawTextFieldTo(graphic7);
-				this._matrix.translate(curDelta,0);
-			}
-			break;
-		case 4:
-			this.applyFormats(this._formatAdjusted,true);
-			var b = this.borderSize * this.borderQuality | 0;
-			var iterations = 1 > b ? 1 : b;
-			var i = iterations + 1;
-			while(i-- > 1) {
-				var curDelta = this.borderSize / iterations * i;
-				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta,0);
-				this.drawTextFieldTo(graphic);
-				var graphic1 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(curDelta * 2,0);
-				this.drawTextFieldTo(graphic1);
-				var graphic2 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta,-curDelta);
-				this.drawTextFieldTo(graphic2);
-				var graphic3 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(0,curDelta * 2);
-				this.drawTextFieldTo(graphic3);
-				this._matrix.translate(0,-curDelta);
-			}
-			break;
-		case 5:
-			this.applyFormats(this._formatAdjusted,true);
-			var b = this.borderSize * this.borderQuality | 0;
-			var iterations = 1 > b ? 1 : b;
-			var i = iterations + 1;
-			while(i-- > 1) {
-				var curDelta = this.borderSize / iterations * i;
-				var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta,-curDelta);
-				this.drawTextFieldTo(graphic);
-				var graphic1 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(curDelta * 2,0);
-				this.drawTextFieldTo(graphic1);
-				var graphic2 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(0,curDelta * 2);
-				this.drawTextFieldTo(graphic2);
-				var graphic3 = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-				this._matrix.translate(-curDelta * 2,0);
-				this.drawTextFieldTo(graphic3);
-				this._matrix.translate(curDelta,-curDelta);
-			}
-			break;
-		}
-	}
-	,applyBorderTransparency: function() {
-		if(!this._hasBorderAlpha) {
-			return;
-		}
-		if(this._borderColorTransform == null) {
-			this._borderColorTransform = new openfl_geom_ColorTransform();
-		}
-		this._borderColorTransform.alphaMultiplier = (this.borderColor >> 24 & 255) / 255;
-		this._borderPixels.colorTransform(this._borderPixels.rect,this._borderColorTransform);
-		this.graphic.bitmap.draw(this._borderPixels);
-	}
-	,copyTextWithOffset: function(x,y) {
-		var graphic = this._hasBorderAlpha ? this._borderPixels : this.graphic.bitmap;
-		this._matrix.translate(x,y);
-		this.drawTextFieldTo(graphic);
-	}
-	,applyFormats: function(FormatAdjusted,UseBorderColor) {
-		if(UseBorderColor == null) {
-			UseBorderColor = false;
-		}
-		this.copyTextFormat(this._defaultFormat,FormatAdjusted,false);
-		FormatAdjusted.color = UseBorderColor ? this.borderColor & 16777215 : this._defaultFormat.color;
-		this.textField.setTextFormat(FormatAdjusted);
-		var _g = 0;
-		var _g1 = this._formatRanges;
-		while(_g < _g1.length) {
-			var formatRange = _g1[_g];
-			++_g;
-			if(this.textField.get_text().length - 1 < formatRange.range.start) {
-				break;
-			} else {
-				var textFormat = formatRange.format.format;
-				this.copyTextFormat(textFormat,FormatAdjusted,false);
-				FormatAdjusted.color = UseBorderColor ? formatRange.format.borderColor & 16777215 : textFormat.color;
-			}
-			this.textField.setTextFormat(FormatAdjusted,formatRange.range.start,Math.min(formatRange.range.end,this.textField.get_text().length) | 0);
-		}
-	}
-	,copyTextFormat: function(from,to,withAlign) {
-		if(withAlign == null) {
-			withAlign = true;
-		}
-		to.set_font(from.font);
-		to.set_bold(from.bold);
-		to.set_italic(from.italic);
-		to.underline = from.underline;
-		to.set_size(from.size);
-		to.color = from.color;
-		to.leading = from.leading;
-		if(withAlign) {
-			to.align = from.align;
-		}
-	}
-	,dtfCopy: function() {
-		var dtf = this.textField.get_defaultTextFormat();
-		return new openfl_text_TextFormat(dtf.font,dtf.size,dtf.color,dtf.bold,dtf.italic,dtf.underline,dtf.url,dtf.target,dtf.align);
-	}
-	,updateDefaultFormat: function() {
-		this.textField.set_defaultTextFormat(this._defaultFormat);
-		this.textField.setTextFormat(this._defaultFormat);
-		this._regen = true;
-	}
-	,set_frames: function(Frames) {
-		flixel_FlxSprite.prototype.set_frames.call(this,Frames);
-		this._regen = false;
-		return Frames;
-	}
-	,set_antialiasing: function(value) {
-		this._regen = this._regen || this.antialiasing != value;
-		if(value) {
-			this.textField.set_antiAliasType(1);
-			this.textField.set_sharpness(100);
-		} else {
-			this.textField.set_antiAliasType(0);
-			this.textField.set_sharpness(400);
-		}
-		return this.antialiasing = value;
-	}
-	,__class__: flixel_text_FlxText
-	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{get_shadowOffset:"get_shadowOffset",set_autoSize:"set_autoSize",get_autoSize:"get_autoSize",set_fieldHeight:"set_fieldHeight",get_fieldHeight:"get_fieldHeight",set_fieldWidth:"set_fieldWidth",get_fieldWidth:"get_fieldWidth",set_borderQuality:"set_borderQuality",set_borderSize:"set_borderSize",set_borderColor:"set_borderColor",set_borderStyle:"set_borderStyle",set_alignment:"set_alignment",get_alignment:"get_alignment",set_wordWrap:"set_wordWrap",get_wordWrap:"get_wordWrap",set_underline:"set_underline",get_underline:"get_underline",set_italic:"set_italic",get_italic:"get_italic",set_bold:"set_bold",get_bold:"get_bold",set_systemFont:"set_systemFont",get_systemFont:"get_systemFont",get_embedded:"get_embedded",set_font:"set_font",get_font:"get_font",set_letterSpacing:"set_letterSpacing",get_letterSpacing:"get_letterSpacing",set_size:"set_size",get_size:"get_size",set_text:"set_text"})
-});
 var flixel_text_IFlxInputText = function() { };
 $hxClasses["flixel.text.IFlxInputText"] = flixel_text_IFlxInputText;
 flixel_text_IFlxInputText.__name__ = "flixel.text.IFlxInputText";
@@ -94494,7 +94699,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 132246;
+	this.version = 758502;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -176805,15 +177010,13 @@ states_FlxCstyLogo.prototype = $extend(flixel_FlxState.prototype,{
 	,__class__: states_FlxCstyLogo
 });
 var states_MainMenuState = function() {
-	this.gameName = "Letter Plinko";
 	flixel_FlxState.call(this);
 };
 $hxClasses["states.MainMenuState"] = states_MainMenuState;
 states_MainMenuState.__name__ = "states.MainMenuState";
 states_MainMenuState.__super__ = flixel_FlxState;
 states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
-	gameName: null
-	,globalState: null
+	globalState: null
 	,create: function() {
 		var _gthis = this;
 		flixel_FlxState.prototype.create.call(this);
@@ -176822,14 +177025,18 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 			this.globalState = flixel_FlxG.plugins.addPlugin(new utils_GlobalState());
 		}
 		flixel_FlxG.mouse.set_visible(true);
+		this.globalState.endRun();
 		var text = this.generateTitle();
 		this.add(text);
 		text.set_x((flixel_FlxG.width - text.width) / 2);
 		text.set_y(96);
 		var menu = new csHxUtils_entities_CsMenu(flixel_FlxG.width / 2,flixel_FlxG.height / 2,"center",{ keyboard : true, mouse : true, gamepad : true, gamepadId : 0});
 		var mainPage = menu.createPage("Main");
-		var settingsPage = menu.createPage("Settings");
 		mainPage.addItem("Start Game",function() {
+			if(flixel_FlxG.html5.onMobile) {
+				flixel_FlxG.set_fullscreen(true);
+			}
+			_gthis.globalState.startRun();
 			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
 				return new states_PlayState();
 			});
@@ -176846,46 +177053,19 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 		mainPage.addItem("How to Play",function() {
 			_gthis.openSubState(new states_subStates_HowToPlaySubState());
 		});
-		mainPage.addItem("Settings",function() {
-			menu.openPage("Settings");
-		});
-		settingsPage.addItem("Back",function() {
-			menu.openPage("Main");
-		});
-		settingsPage.addItem("Toggle Fullscreen",function() {
-			flixel_FlxG.set_fullscreen(!flixel_FlxG.get_fullscreen());
-		});
+		if(!flixel_FlxG.html5.onMobile) {
+			mainPage.addItem("Toggle Fullscreen",function() {
+				flixel_FlxG.set_fullscreen(!flixel_FlxG.get_fullscreen());
+			});
+		}
 		mainPage.show(true);
-		settingsPage.hide(true);
 		this.add(menu);
-		var bests = new flixel_text_FlxText(0,flixel_FlxG.height - 120,flixel_FlxG.width,utils_Bests.summary(),18);
-		bests.set_alignment("center");
-		bests.set_color(-4669232);
-		this.add(bests);
+		this.add(new entities_Label(0,flixel_FlxG.height - 120,flixel_FlxG.width,utils_Bests.summary(),18,-4669232,"center"));
 		this.globalState.createEmitter();
 		this.add(this.globalState.emitter.activeMembers);
 	}
-	,generateText: function(text,targetColour,onClick) {
-		var text1 = new csHxUtils_entities_SplitText(0,0,text);
-		text1.set_color(-16777216);
-		text1.set_borderColor(-1);
-		text1.set_borderQuality(4);
-		text1.set_borderSize(4);
-		text1.set_borderStyle(flixel_text_FlxTextBorderStyle.OUTLINE);
-		text1.onMouseIn = function() {
-			text1.animateWave(36,0.075,0.6,true);
-			text1.animateColour(targetColour,0.075,0.6);
-		};
-		text1.onMouseOut = function() {
-			text1.stopAnimation();
-		};
-		text1.onClick = function() {
-			onClick(text1);
-		};
-		return text1;
-	}
 	,generateTitle: function() {
-		var text = new csHxUtils_entities_SplitText(0,0,this.gameName,csHxUtils_entities_SplitText.naiieveScaleDefaultOptions(1.1));
+		var text = new csHxUtils_entities_SplitText(0,0,"Letter Plinko",csHxUtils_entities_SplitText.naiieveScaleDefaultOptions(1.1));
 		text.set_color(-16777216);
 		text.set_borderColor(-1);
 		text.set_borderQuality(4);
@@ -176901,21 +177081,10 @@ var states_Play_$State = $hxEnums["states.Play_State"] = { __ename__:"states.Pla
 	,Aim: {_hx_name:"Aim",_hx_index:0,__enum__:"states.Play_State",toString:$estr}
 	,Flying: {_hx_name:"Flying",_hx_index:1,__enum__:"states.Play_State",toString:$estr}
 	,Words: {_hx_name:"Words",_hx_index:2,__enum__:"states.Play_State",toString:$estr}
+	,Dealing: {_hx_name:"Dealing",_hx_index:3,__enum__:"states.Play_State",toString:$estr}
 };
-states_Play_$State.__constructs__ = [states_Play_$State.Aim,states_Play_$State.Flying,states_Play_$State.Words];
+states_Play_$State.__constructs__ = [states_Play_$State.Aim,states_Play_$State.Flying,states_Play_$State.Words,states_Play_$State.Dealing];
 var states_PlayState = function() {
-	var x = 0;
-	var y = 0;
-	if(y == null) {
-		y = 0;
-	}
-	if(x == null) {
-		x = 0;
-	}
-	var point = flixel_math_FlxBasePoint.pool.get().set(x,y);
-	point._inPool = false;
-	this.stuckFrom = point;
-	this.stuckTimer = 0.0;
 	this.flightTime = 0.0;
 	this.nudgeHeld = 0.0;
 	this.guideAim = NaN;
@@ -176924,7 +177093,9 @@ var states_PlayState = function() {
 	this.shotsLeft = 0;
 	this.round = 1;
 	this.score = 0;
-	this.hitsThisShot = 0;
+	this.echo = false;
+	this.shotHits = [];
+	this.splits = [];
 	flixel_FlxState.call(this);
 };
 $hxClasses["states.PlayState"] = states_PlayState;
@@ -176948,15 +177119,18 @@ states_PlayState.__super__ = flixel_FlxState;
 states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	globalState: null
 	,letters: null
+	,run: null
 	,currentState: null
 	,pegs: null
 	,ball: null
+	,balls: null
+	,splits: null
 	,cannon: null
 	,aimGuide: null
 	,rack: null
 	,trail: null
 	,rings: null
-	,hitsThisShot: null
+	,shotHits: null
 	,hud: null
 	,status: null
 	,leftButton: null
@@ -176964,6 +177138,8 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,rightButton: null
 	,doneButton: null
 	,pauseButton: null
+	,itemButtons: null
+	,echo: null
 	,score: null
 	,round: null
 	,shotsLeft: null
@@ -176972,8 +177148,6 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,guideAim: null
 	,nudgeHeld: null
 	,flightTime: null
-	,stuckTimer: null
-	,stuckFrom: null
 	,create: function() {
 		var _gthis = this;
 		flixel_FlxState.prototype.create.call(this);
@@ -176981,6 +177155,10 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		flixel_FlxG.mouse.set_visible(true);
 		this.globalState = flixel_FlxG.plugins.get(utils_GlobalState);
 		this.letters = this.globalState.letters;
+		if(this.globalState.run == null) {
+			this.globalState.startRun();
+		}
+		this.run = this.globalState.run;
 		flixel_FlxG.plugins.removeAllByType(flixel_addons_nape_FlxNapeSpace);
 		flixel_addons_nape_FlxNapeSpace.init();
 		var _this = flixel_addons_nape_FlxNapeSpace.space;
@@ -176988,6 +177166,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			_this.zpp_inner.getgravity();
 		}
 		var _this1 = _this.zpp_inner.wrap_gravity;
+		var y = 3200. * (this.run.has(utils_Relic.HeavyBall) ? 1.3 : 1);
 		var tmp;
 		var _this = _this1.zpp_inner;
 		if(_this._validate != null) {
@@ -176998,18 +177177,19 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			if(_this._validate != null) {
 				_this._validate();
 			}
-			tmp = _this1.zpp_inner.y == 3200.;
+			tmp = _this1.zpp_inner.y == y;
 		} else {
 			tmp = false;
 		}
 		if(!tmp) {
 			_this1.zpp_inner.x = 0;
-			_this1.zpp_inner.y = 3200.;
+			_this1.zpp_inner.y = y;
 			var _this = _this1.zpp_inner;
 			if(_this._invalidate != null) {
 				_this._invalidate(_this);
 			}
 		}
+		entities_Ball.radius = this.run.has(utils_Relic.HeavyBall) ? 10.0 : 7.0;
 		var _this = flixel_addons_nape_FlxNapeSpace.space.zpp_inner.wrap_listeners;
 		if(zpp_$nape_util_ZPP_$Flags.CbEvent_BEGIN == null) {
 			zpp_$nape_util_ZPP_$Flags.internal = true;
@@ -177035,6 +177215,9 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.add(this.pegs = new flixel_group_FlxTypedGroup());
 		this.add(this.rings = new flixel_group_FlxTypedGroup());
 		this.add(this.aimGuide = new entities_AimGuide(690.));
+		if(this.run.has(utils_Relic.SteadyHand)) {
+			this.aimGuide.bounces++;
+		}
 		this.cannon = new flixel_FlxSprite();
 		this.cannon.makeGraphic(34,34,0,true);
 		flixel_util_FlxSpriteUtil.drawCircle(this.cannon,17,17,17,-12959150);
@@ -177044,22 +177227,25 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.ball = new entities_Ball();
 		this.add(this.trail = new flixel_addons_effects_FlxTrail(this.ball,null,10,2,0.35,0.035));
 		this.trail.set_visible(false);
-		this.add(this.ball);
+		this.add(this.balls = new flixel_group_FlxTypedGroup());
+		this.balls.add(this.ball);
 		var rackY = 704.;
 		this.add(this.rack = new entities_Rack(20.,rackY + 1,this.letters));
-		this.hud = new flixel_text_FlxText(18.0,14,444.,"",22);
-		this.add(this.hud);
+		this.add(this.hud = new entities_Label(18.0,6,340.,"",18));
 		this.add(this.pauseButton = new entities_BigButton(474.,8,48,40,"II",$bind(this,this.openPause),20));
-		this.status = new flixel_text_FlxText(18.0,52,504.0,"",16);
-		this.status.set_color(-4669232);
-		this.add(this.status);
-		var w = 117.;
-		var h = 64.0;
-		var y = rackY + 128;
-		this.add(this.leftButton = new entities_BigButton(18.0,y,w,h,"<",null,34));
-		this.add(this.fireButton = new entities_BigButton(18.0 + (w + 12),y,w,h,"FIRE",$bind(this,this.fire)));
-		this.add(this.rightButton = new entities_BigButton(18.0 + (w + 12) * 2,y,w,h,">",null,34));
-		this.add(this.doneButton = new entities_BigButton(18.0 + (w + 12) * 3,y,w,h,"DONE",$bind(this,this.startWords)));
+		this.add(this.itemButtons = new flixel_group_FlxTypedGroup());
+		this.add(this.status = new entities_Label(18.0,52,504.0,"",16,-4669232));
+		var row = entities_BigButton.row(18.0,832.,504.0,[{ text : "<", size : 34},{ text : "FIRE", onClick : $bind(this,this.fire)},{ text : ">", size : 34},{ text : "DONE", onClick : $bind(this,this.startWords)}]);
+		var _g = 0;
+		while(_g < row.length) {
+			var b = row[_g];
+			++_g;
+			this.add(b);
+		}
+		this.leftButton = row[0];
+		this.fireButton = row[1];
+		this.rightButton = row[2];
+		this.doneButton = row[3];
 		this.leftButton.onDown.callback = function() {
 			_gthis.nudge(-1);
 		};
@@ -177129,9 +177315,10 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		this.pegs.clear();
 		this.rack.clear();
-		var weights = this.letters.weights(1.1);
+		var kinds = this.run.pool.slice();
+		flixel_FlxG.random.shuffle(kinds);
 		var tries = 0;
-		while(this.pegs.length < 48 && tries++ < 4000) {
+		while(this.pegs.length < this.run.pegs && tries++ < 4000) {
 			var x = flixel_FlxG.random.float(54.,486.);
 			var y = flixel_FlxG.random.float(204.,591.);
 			var crowded = false;
@@ -177287,11 +177474,41 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			if(crowded) {
 				continue;
 			}
-			var ch = this.letters.alphabet[flixel_FlxG.random.weightedPick(weights)];
-			this.pegs.add(new entities_Peg(x,y,ch,this.letters.points(ch),10.0,0.7));
+			var kind = this.pegs.length < kinds.length ? kinds[this.pegs.length] : utils_PegKind.Normal;
+			if(kind == utils_PegKind.Bumper) {
+				this.pegs.add(new entities_Peg(x,y,"",0,16.0,1.15,kind));
+			} else {
+				var ch = this.randomLetter();
+				this.pegs.add(new entities_Peg(x,y,ch,this.letters.points(ch),10.0,0.7,kind));
+			}
 		}
-		this.shotsLeft = 2;
-		this.setState(states_Play_$State.Aim);
+		this.shotsLeft = this.run.shots;
+		this.echo = false;
+		this.shotHits = [];
+		this.dealPegs();
+	}
+	,randomLetter: function() {
+		return this.letters.alphabet[flixel_FlxG.random.weightedPick(this.letters.weights(1.1))];
+	}
+	,dealPegs: function() {
+		var _gthis = this;
+		if(this.pegs.length == 0) {
+			this.setState(states_Play_$State.Aim);
+			return;
+		}
+		this.setState(states_Play_$State.Dealing);
+		var last = this.pegs.length - 1;
+		var _g = 0;
+		var _g1 = this.pegs.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var peg = this.pegs.members[i];
+			peg.scale.set(0,0);
+			var tmp = i == last ? function(_) {
+				_gthis.setState(states_Play_$State.Aim);
+			} : null;
+			flixel_tweens_FlxTween.tween(peg.scale,{ x : 1, y : 1},0.2,{ ease : flixel_tweens_FlxEase.backOut, startDelay : i * 0.01, onComplete : tmp});
+		}
 	}
 	,setState: function(s) {
 		this.currentState = s;
@@ -177311,6 +177528,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		var b = this.rightButton;
 		b.set_enabled(s == states_Play_$State.Aim);
 		this.doneButton.set_enabled(s == states_Play_$State.Aim && this.rack.tiles.length >= 3);
+		this.refreshItems();
 		if(s != states_Play_$State.Aim) {
 			this.aimGuide.hide();
 		}
@@ -177319,18 +177537,19 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		case 0:
 			tmp = "Drag to aim, nudge with < >, then FIRE.";
 			break;
-		case 1:
-			tmp = "";
-			break;
 		case 2:
 			tmp = this.status.text;
+			break;
+		case 1:case 3:
+			tmp = "";
 			break;
 		}
 		this.status.set_text(tmp);
 		this.updateHud();
 	}
 	,updateHud: function() {
-		this.hud.set_text("Score " + this.score + "/" + 200 + "  Round " + this.round + "/" + 5 + "  Shots " + this.shotsLeft);
+		var stage = this.run.get_endless() ? "Endless stage " + this.run.stage : "Stage " + this.run.stage + "/" + utils_Run.TARGETS.length;
+		this.hud.set_text("" + stage + "   Score " + this.score + "/" + this.run.target() + "\nRound " + this.round + "/" + this.run.rounds + "   Shots " + this.shotsLeft + "   Coins " + this.run.coins);
 	}
 	,update: function(elapsed) {
 		flixel_FlxState.prototype.update.call(this,elapsed);
@@ -177346,7 +177565,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		case 1:
 			this.updateFlight(elapsed);
 			break;
-		case 2:
+		case 2:case 3:
 			break;
 		}
 	}
@@ -177457,6 +177676,111 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		this.cannon.set_angle(-this.aim * 180 / Math.PI);
 	}
+	,refreshItems: function() {
+		var _gthis = this;
+		var _g__groupMembers = this.itemButtons.members;
+		var _g__filter = null;
+		var _g__cursor = 0;
+		var _g__length = _g__groupMembers.length;
+		while(true) {
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			if(!(_g__cursor < _g__length)) {
+				break;
+			}
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			var b = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+			b.destroy();
+		}
+		this.itemButtons.clear();
+		var _g = 0;
+		var _g1 = this.run.consumables.length;
+		while(_g < _g1) {
+			var i = [_g++];
+			var c = this.run.consumables[i[0]];
+			var info = utils_Items.consumable(c);
+			var b = new entities_BigButton(this.pauseButton.x - (this.run.consumables.length - i[0]) * 52.0,8,46.,40,info.tag,(function(i) {
+				return function() {
+					_gthis.useItem(i[0]);
+				};
+			})(i),16);
+			b.makeGraphic(46,40,-9810016);
+			b.set_enabled(this.currentState == states_Play_$State.Aim);
+			this.itemButtons.add(b);
+		}
+	}
+	,useItem: function(i) {
+		if(this.currentState != states_Play_$State.Aim || i >= this.run.consumables.length) {
+			return;
+		}
+		var c = this.run.consumables.splice(i,1)[0];
+		var info = utils_Items.consumable(c);
+		switch(c._hx_index) {
+		case 0:
+			this.convertPegs(utils_PegKind.LetterMult(2));
+			break;
+		case 1:
+			this.convertPegs(utils_PegKind.Gold);
+			break;
+		case 2:
+			this.shotsLeft++;
+			break;
+		case 3:
+			var _g__groupMembers = this.pegs.members;
+			var _g__filter = null;
+			var _g__cursor = 0;
+			var _g__length = _g__groupMembers.length;
+			while(true) {
+				while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+				if(!(_g__cursor < _g__length)) {
+					break;
+				}
+				while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+				var p = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+				if(p != null && !p.spent && p.kind != utils_PegKind.Bumper) {
+					var ch = this.randomLetter();
+					p.redraw(ch,this.letters.points(ch),p.kind);
+					this.popPeg(p);
+				}
+			}
+			break;
+		case 4:
+			this.echo = true;
+			break;
+		}
+		utils_Sfx.play("word",0.6);
+		this.status.set_text("" + info.name + ": " + info.about);
+		this.guideAim = NaN;
+		this.updateHud();
+		this.refreshItems();
+	}
+	,convertPegs: function(kind) {
+		var _g = [];
+		var _g__groupMembers = this.pegs.members;
+		var _g__filter = null;
+		var _g__cursor = 0;
+		var _g__length = _g__groupMembers.length;
+		while(true) {
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			if(!(_g__cursor < _g__length)) {
+				break;
+			}
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			var p = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+			if(p != null && !p.spent && p.kind == utils_PegKind.Normal) {
+				_g.push(p);
+			}
+		}
+		var plain = _g;
+		flixel_FlxG.random.shuffle(plain);
+		var _g = 0;
+		var _g1 = plain.slice(0,3);
+		while(_g < _g1.length) {
+			var p = _g1[_g];
+			++_g;
+			p.redraw(p.letter,this.letters.points(p.letter),kind);
+			this.popPeg(p);
+		}
+	}
 	,nudge: function(dir) {
 		this.nudgeHeld = 0;
 		if(this.currentState == states_Play_$State.Aim) {
@@ -177473,12 +177797,12 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.ball.fire(270.,119.,this.aim);
 		this.trail.resetTrail();
 		this.trail.set_visible(true);
-		this.hitsThisShot = 0;
+		this.shotHits.push(0);
 		utils_Sfx.play("fire",0.6);
 		this.cannon.scale.set(1.25,1.25);
 		flixel_tweens_FlxTween.tween(this.cannon.scale,{ x : 1, y : 1},0.2,{ ease : flixel_tweens_FlxEase.quadOut});
-		this.flightTime = this.stuckTimer = 0;
-		this.stuckFrom.set(270.,119.);
+		this.flightTime = 0;
+		this.splits = [];
 		this.setState(states_Play_$State.Flying);
 	}
 	,onPegHit: function(cb) {
@@ -177488,15 +177812,152 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			_this1.zpp_inner_i.userData = { };
 		}
 		var peg = _this1.zpp_inner_i.userData.peg;
-		if(peg.spent) {
+		if(peg.kind == utils_PegKind.Bumper) {
+			utils_Sfx.play("tap",0.5);
+			this.popPeg(peg);
 			return;
 		}
+		if(!peg.spent) {
+			this.collect(peg);
+		}
+	}
+	,collect: function(peg) {
 		peg.spent = true;
 		peg.set_color(-11906976);
-		this.rack.push(peg.letter);
-		utils_Sfx.peg(this.hitsThisShot++);
+		var shot = this.shotHits.length - 1;
+		var hits = ++this.shotHits[shot];
+		var kind = peg.kind;
+		if(this.run.has(utils_Relic.ChainReaction) && kind == utils_PegKind.Normal && hits % 5 == 0) {
+			kind = utils_PegKind.LetterMult(2);
+		}
+		this.rack.push(peg.letter,kind,shot);
+		utils_Sfx.peg(hits - 1);
 		flixel_FlxG.camera.shake(0.002,0.05);
 		this.popPeg(peg);
+		switch(peg.kind._hx_index) {
+		case 4:
+			this.shotsLeft++;
+			this.status.set_text("Extra ball!");
+			this.updateHud();
+			break;
+		case 5:
+			flixel_FlxG.camera.shake(0.008,0.15);
+			var _g = 0;
+			var _g1 = this.pegs.members.slice();
+			while(_g < _g1.length) {
+				var p = _g1[_g];
+				++_g;
+				var tmp;
+				if(p != null && !p.spent && p.kind != utils_PegKind.Bumper) {
+					var _this = p.body;
+					if(_this.zpp_inner.wrap_pos == null) {
+						_this.zpp_inner.setupPosition();
+					}
+					var a = _this.zpp_inner.wrap_pos;
+					var _this1 = peg.body;
+					if(_this1.zpp_inner.wrap_pos == null) {
+						_this1.zpp_inner.setupPosition();
+					}
+					var b = _this1.zpp_inner.wrap_pos;
+					var _this2 = a.zpp_inner;
+					if(_this2._validate != null) {
+						_this2._validate();
+					}
+					var ax = a.zpp_inner.x;
+					var _this3 = a.zpp_inner;
+					if(_this3._validate != null) {
+						_this3._validate();
+					}
+					var ay = a.zpp_inner.y;
+					var _this4 = b.zpp_inner;
+					if(_this4._validate != null) {
+						_this4._validate();
+					}
+					var bx = b.zpp_inner.x;
+					var _this5 = b.zpp_inner;
+					if(_this5._validate != null) {
+						_this5._validate();
+					}
+					var dx = 0.0;
+					var dy = 0.0;
+					dx = ax - bx;
+					dy = ay - b.zpp_inner.y;
+					var ret = Math.sqrt(dx * dx + dy * dy);
+					if(a.zpp_inner.weak) {
+						var inner = a.zpp_inner;
+						a.zpp_inner.outer = null;
+						a.zpp_inner = null;
+						var o = a;
+						o.zpp_pool = zpp_$nape_util_ZPP_$PubPool.poolVec2;
+						zpp_$nape_util_ZPP_$PubPool.poolVec2 = o;
+						var o1 = inner;
+						if(o1.outer != null) {
+							o1.outer.zpp_inner = null;
+							o1.outer = null;
+						}
+						o1._isimmutable = null;
+						o1._validate = null;
+						o1._invalidate = null;
+						o1.next = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
+						zpp_$nape_geom_ZPP_$Vec2.zpp_pool = o1;
+					}
+					if(b.zpp_inner.weak) {
+						var inner1 = b.zpp_inner;
+						b.zpp_inner.outer = null;
+						b.zpp_inner = null;
+						var o2 = b;
+						o2.zpp_pool = zpp_$nape_util_ZPP_$PubPool.poolVec2;
+						zpp_$nape_util_ZPP_$PubPool.poolVec2 = o2;
+						var o3 = inner1;
+						if(o3.outer != null) {
+							o3.outer.zpp_inner = null;
+							o3.outer = null;
+						}
+						o3._isimmutable = null;
+						o3._validate = null;
+						o3._invalidate = null;
+						o3.next = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
+						zpp_$nape_geom_ZPP_$Vec2.zpp_pool = o3;
+					}
+					tmp = ret <= 80.0;
+				} else {
+					tmp = false;
+				}
+				if(tmp) {
+					this.collect(p);
+				}
+			}
+			break;
+		case 7:
+			var tmp = this.splits;
+			var _this = peg.body;
+			if(_this.zpp_inner.wrap_pos == null) {
+				_this.zpp_inner.setupPosition();
+			}
+			var _this1 = _this.zpp_inner.wrap_pos;
+			var _this = _this1.zpp_inner;
+			if(_this._validate != null) {
+				_this._validate();
+			}
+			var tmp1 = _this1.zpp_inner.x;
+			var _this = peg.body;
+			if(_this.zpp_inner.wrap_pos == null) {
+				_this.zpp_inner.setupPosition();
+			}
+			var _this1 = _this.zpp_inner.wrap_pos;
+			var _this = _this1.zpp_inner;
+			if(_this._validate != null) {
+				_this._validate();
+			}
+			var Chance = 50;
+			if(Chance == null) {
+				Chance = 50;
+			}
+			tmp.push({ x : tmp1, y : _this1.zpp_inner.y - 10.0 - entities_Ball.radius - 2, vx : (flixel_FlxG.random.float(0,100) < Chance ? 1 : -1) * flixel_FlxG.random.float(150,300) * 2.0, vy : -flixel_FlxG.random.float(150,300) * 2.0});
+			this.status.set_text("Multiball!");
+			break;
+		default:
+		}
 	}
 	,popPeg: function(peg) {
 		peg.scale.set(1.5,1.5);
@@ -177535,107 +177996,157 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}});
 	}
 	,updateFlight: function(elapsed) {
-		var _this = this.ball.body;
-		if(_this.zpp_inner.wrap_pos == null) {
-			_this.zpp_inner.setupPosition();
-		}
-		var at = _this.zpp_inner.wrap_pos;
 		this.flightTime += elapsed;
-		this.stuckTimer += elapsed;
-		if(this.stuckTimer > 1) {
-			var Sprite = this.ball;
-			var Target = this.stuckFrom;
-			var dx = Sprite.x + Sprite.origin.x - Target.x;
-			var dy = Sprite.y + Sprite.origin.y - Target.y;
-			if(Target._weak) {
-				Target.put();
+		var _g = 0;
+		var _g1 = this.splits;
+		while(_g < _g1.length) {
+			var sp = _g1[_g];
+			++_g;
+			var b = this.balls.recycle(entities_Ball,function() {
+				return new entities_Ball();
+			});
+			b.launch(sp.x,sp.y,sp.vx,sp.vy);
+		}
+		this.splits = [];
+		var flying = 0;
+		var _g__groupMembers = this.balls.members;
+		var _g__filter = null;
+		var _g__cursor = 0;
+		var _g__length = _g__groupMembers.length;
+		while(true) {
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			if(!(_g__cursor < _g__length)) {
+				break;
 			}
-			if((Math.sqrt(dx * dx + dy * dy) | 0) < 6) {
-				var _this = this.ball.body;
-				if(_this.zpp_inner.wrap_vel == null) {
-					_this.zpp_inner.setupVelocity();
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			var b = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+			if(b == null || !b.alive || b.body == null) {
+				continue;
+			}
+			var _this = b.body;
+			if(_this.zpp_inner.wrap_pos == null) {
+				_this.zpp_inner.setupPosition();
+			}
+			var at = _this.zpp_inner.wrap_pos;
+			b.stuckTimer += elapsed;
+			if(b.stuckTimer > 1) {
+				var _this1 = at.zpp_inner;
+				if(_this1._validate != null) {
+					_this1._validate();
 				}
-				var _this1 = _this.zpp_inner.wrap_vel;
-				var _this = this.ball.body;
-				if(_this.zpp_inner.wrap_vel == null) {
-					_this.zpp_inner.setupVelocity();
+				var tmp = Math.abs(at.zpp_inner.x - b.stuckX);
+				var _this2 = at.zpp_inner;
+				if(_this2._validate != null) {
+					_this2._validate();
 				}
-				var _this2 = _this.zpp_inner.wrap_vel;
-				var _this = _this2.zpp_inner;
-				if(_this._validate != null) {
-					_this._validate();
-				}
-				var Chance = 50;
-				if(Chance == null) {
-					Chance = 50;
-				}
-				var x = _this2.zpp_inner.x + (flixel_FlxG.random.float(0,100) < Chance ? 1 : -1) * 90;
-				var _this = this.ball.body;
-				if(_this.zpp_inner.wrap_vel == null) {
-					_this.zpp_inner.setupVelocity();
-				}
-				var _this2 = _this.zpp_inner.wrap_vel;
-				var _this = _this2.zpp_inner;
-				if(_this._validate != null) {
-					_this._validate();
-				}
-				var y = _this2.zpp_inner.y - 60;
-				var tmp;
-				var _this = _this1.zpp_inner;
-				if(_this._validate != null) {
-					_this._validate();
-				}
-				if(_this1.zpp_inner.x == x) {
-					var _this = _this1.zpp_inner;
-					if(_this._validate != null) {
-						_this._validate();
+				if(tmp + Math.abs(at.zpp_inner.y - b.stuckY) < 6) {
+					var _this3 = b.body;
+					if(_this3.zpp_inner.wrap_vel == null) {
+						_this3.zpp_inner.setupVelocity();
 					}
-					tmp = _this1.zpp_inner.y == y;
-				} else {
-					tmp = false;
-				}
-				if(!tmp) {
-					_this1.zpp_inner.x = x;
-					_this1.zpp_inner.y = y;
-					var _this = _this1.zpp_inner;
-					if(_this._invalidate != null) {
-						_this._invalidate(_this);
+					var _this4 = _this3.zpp_inner.wrap_vel;
+					var _this5 = b.body;
+					if(_this5.zpp_inner.wrap_vel == null) {
+						_this5.zpp_inner.setupVelocity();
+					}
+					var _this6 = _this5.zpp_inner.wrap_vel;
+					var _this7 = _this6.zpp_inner;
+					if(_this7._validate != null) {
+						_this7._validate();
+					}
+					var Chance = 50;
+					if(Chance == null) {
+						Chance = 50;
+					}
+					var x = _this6.zpp_inner.x + (flixel_FlxG.random.float(0,100) < Chance ? 1 : -1) * 90;
+					var _this8 = b.body;
+					if(_this8.zpp_inner.wrap_vel == null) {
+						_this8.zpp_inner.setupVelocity();
+					}
+					var _this9 = _this8.zpp_inner.wrap_vel;
+					var _this10 = _this9.zpp_inner;
+					if(_this10._validate != null) {
+						_this10._validate();
+					}
+					var y = _this9.zpp_inner.y - 60;
+					var tmp1;
+					var _this11 = _this4.zpp_inner;
+					if(_this11._validate != null) {
+						_this11._validate();
+					}
+					if(_this4.zpp_inner.x == x) {
+						var _this12 = _this4.zpp_inner;
+						if(_this12._validate != null) {
+							_this12._validate();
+						}
+						tmp1 = _this4.zpp_inner.y == y;
+					} else {
+						tmp1 = false;
+					}
+					if(!tmp1) {
+						_this4.zpp_inner.x = x;
+						_this4.zpp_inner.y = y;
+						var _this13 = _this4.zpp_inner;
+						if(_this13._invalidate != null) {
+							_this13._invalidate(_this13);
+						}
 					}
 				}
+				var _this14 = at.zpp_inner;
+				if(_this14._validate != null) {
+					_this14._validate();
+				}
+				b.stuckX = at.zpp_inner.x;
+				var _this15 = at.zpp_inner;
+				if(_this15._validate != null) {
+					_this15._validate();
+				}
+				b.stuckY = at.zpp_inner.y;
+				b.stuckTimer = 0;
 			}
-			var this1 = this.stuckFrom;
-			var _this = at.zpp_inner;
-			if(_this._validate != null) {
-				_this._validate();
+			var tmp2;
+			var _this16 = at.zpp_inner;
+			if(_this16._validate != null) {
+				_this16._validate();
 			}
-			var x = at.zpp_inner.x;
-			var _this = at.zpp_inner;
-			if(_this._validate != null) {
-				_this._validate();
+			if(!(at.zpp_inner.y > 690. + entities_Ball.radius)) {
+				var _this17 = at.zpp_inner;
+				if(_this17._validate != null) {
+					_this17._validate();
+				}
+				tmp2 = at.zpp_inner.y < -104.;
+			} else {
+				tmp2 = true;
 			}
-			this1.set(x,at.zpp_inner.y);
-			this.stuckTimer = 0;
+			if(tmp2 || this.flightTime > 25) {
+				if(b == this.ball) {
+					this.trail.set_visible(false);
+				}
+				b.kill();
+			} else {
+				++flying;
+			}
 		}
-		var tmp;
-		var _this = at.zpp_inner;
-		if(_this._validate != null) {
-			_this._validate();
-		}
-		if(!(at.zpp_inner.y > 697.)) {
-			var _this = at.zpp_inner;
-			if(_this._validate != null) {
-				_this._validate();
-			}
-			tmp = at.zpp_inner.y < -104.;
-		} else {
-			tmp = true;
-		}
-		if(tmp || this.flightTime > 25) {
+		if(flying == 0) {
 			this.endShot();
 		}
 	}
 	,endShot: function() {
-		this.ball.kill();
+		var _g__groupMembers = this.balls.members;
+		var _g__filter = null;
+		var _g__cursor = 0;
+		var _g__length = _g__groupMembers.length;
+		while(true) {
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			if(!(_g__cursor < _g__length)) {
+				break;
+			}
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			var b = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+			if(b.alive) {
+				b.kill();
+			}
+		}
 		this.trail.set_visible(false);
 		this.removeSpentPegs(false);
 		this.shotsLeft--;
@@ -177696,26 +178207,49 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			return;
 		}
 		this.setState(states_Play_$State.Words);
+		var _g__groupMembers = this.pegs.members;
+		var _g__filter = null;
+		var _g__cursor = 0;
+		var _g__length = _g__groupMembers.length;
+		while(true) {
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			if(!(_g__cursor < _g__length)) {
+				break;
+			}
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			var p = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+			p.spent = true;
+		}
+		this.removeSpentPegs(false);
 		var words = new states_subStates_WordSubState(this,this.round);
 		words.closeCallback = $bind(this,this.nextRound);
 		this.openSubState(words);
 	}
-	,scoreRound: function(total) {
+	,scoreRound: function(total,coins) {
 		this.score += total;
+		this.run.coins += coins;
 		this.updateHud();
-		var gameOver = this.score >= 200 || this.round >= 5;
-		var best = gameOver && utils_Bests.recordScore(this.score) ? " New best score!" : "";
-		if(this.score >= 200) {
-			return "You win with " + this.score + "!" + best + " Tap to play again.";
+		if(this.round < this.run.rounds) {
+			return "Score " + this.score + "/" + this.run.target() + ". Tap to start round " + (this.round + 1) + ".";
 		}
-		if(this.round >= 5) {
-			return "Out of rounds at " + this.score + "/" + 200 + "." + best + " Tap to try again.";
+		if(this.score >= this.run.target()) {
+			return "Stage " + this.run.stage + " cleared with " + this.score + "/" + this.run.target() + "! Tap for the shop.";
 		}
-		return "Score " + this.score + "/" + 200 + ". Tap to start round " + (this.round + 1) + ".";
+		var best = utils_Bests.recordRun(this.run.stage,this.run.total + this.score) ? " New best run!" : "";
+		return "Out of rounds at " + this.score + "/" + this.run.target() + ". The run ends at stage " + this.run.stage + "." + best + " Tap to go back to the menu.";
 	}
 	,nextRound: function() {
-		if(this.score >= 200 || this.round >= 5) {
-			var nextState = flixel_util_typeLimit_NextState.fromMaker(flixel_FlxG.game._state._constructor);
+		var _gthis = this;
+		if(this.round < this.run.rounds) {
+			this.round++;
+			this.startRound();
+		} else if(this.score >= this.run.target()) {
+			var target = this.run.target();
+			var cleared = this.run.stage;
+			this.run.nextStage(this.score);
+			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+				return new states_ShopState(cleared,_gthis.score,target);
+			});
 			var stateOnCall = flixel_FlxG.game._state;
 			flixel_FlxG.game._state.startOutro(function() {
 				if(flixel_FlxG.game._state == stateOnCall) {
@@ -177726,8 +178260,19 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 				}
 			});
 		} else {
-			this.round++;
-			this.startRound();
+			this.globalState.endRun();
+			var nextState1 = flixel_util_typeLimit_NextState.fromMaker(function() {
+				return new states_MainMenuState();
+			});
+			var stateOnCall1 = flixel_FlxG.game._state;
+			flixel_FlxG.game._state.startOutro(function() {
+				if(flixel_FlxG.game._state == stateOnCall1) {
+					flixel_FlxG.game._nextState = nextState1;
+				} else {
+					var _this = flixel_FlxG.log;
+					_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+				}
+			});
 		}
 	}
 	,openPause: function() {
@@ -177742,11 +178287,246 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		};
 		this.openSubState(pause);
 	}
-	,destroy: function() {
-		this.stuckFrom.put();
-		flixel_FlxState.prototype.destroy.call(this);
-	}
 	,__class__: states_PlayState
+});
+var states_ShopState = function(cleared,stageScore,target) {
+	this.cards = [];
+	flixel_FlxState.call(this);
+	this.cleared = cleared;
+	this.stageScore = stageScore;
+	this.target = target;
+};
+$hxClasses["states.ShopState"] = states_ShopState;
+states_ShopState.__name__ = "states.ShopState";
+states_ShopState.bottom = function(t) {
+	return t.y + t.get_height();
+};
+states_ShopState.__super__ = flixel_FlxState;
+states_ShopState.prototype = $extend(flixel_FlxState.prototype,{
+	run: null
+	,cleared: null
+	,stageScore: null
+	,target: null
+	,coinsText: null
+	,poolText: null
+	,itemsText: null
+	,relicsText: null
+	,cards: null
+	,create: function() {
+		var _gthis = this;
+		flixel_FlxState.prototype.create.call(this);
+		this.set_bgColor(-15460836);
+		flixel_FlxG.mouse.set_visible(true);
+		this.run = flixel_FlxG.plugins.get(utils_GlobalState).run;
+		var over = utils_Run.overCoins(this.stageScore,this.target);
+		var interest = this.run.has(utils_Relic.Interest) ? utils_Relics.interest(this.run.coins) : 0;
+		this.run.coins += 8 + over + interest;
+		var y = 16.0;
+		y = states_ShopState.bottom(this.text(y,"STAGE " + this.cleared + " CLEARED   " + this.stageScore + " / " + this.target,24)) + 2;
+		if(this.cleared == utils_Run.TARGETS.length) {
+			y = states_ShopState.bottom(this.text(y,"Run complete! It's endless from here.",16,-7610246)) + 2;
+		}
+		var pay = ["+" + 8 + " for clearing"];
+		if(over > 0) {
+			pay.push("+" + over + " for going over");
+		}
+		if(interest > 0) {
+			pay.push("+" + interest + " interest");
+		}
+		y = states_ShopState.bottom(this.text(y,pay.join("   "),16,-863086)) + 2;
+		this.coinsText = this.text(y,"",26,-863086);
+		y += 40;
+		var random = function() {
+			return flixel_FlxG.random.float();
+		};
+		this.poolText = this.text(y,"",18);
+		y = states_ShopState.bottom(this.poolText) + 4;
+		var offers = utils_Specials.offers(3,random);
+		var _g = 0;
+		var _g1 = offers.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var o = [offers[i]];
+			this.addCard(i,y,o[0].name,o[0].about,(function(o) {
+				return function() {
+					return o[0].price;
+				};
+			})(o),(function(o) {
+				return function() {
+					return _gthis.run.buySpecial(o[0]);
+				};
+			})(o),true,utils_Specials.color(o[0].kind));
+		}
+		y += 120.0;
+		y = states_ShopState.bottom(this.text(y,"LETTER LEVEL-UPS",18)) + 4;
+		var lo = utils_Items.letterOffers(random);
+		var _g = 0;
+		var _g1 = lo.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var o1 = [lo[i]];
+			var name = o1[0].letters == "aeiou" ? "VOWELS" : o1[0].letters.toUpperCase();
+			this.addCard(i,y,"" + name + " +1",o1[0].letters.length == 1 ? "Worth 1 more point all run." : "Each worth 1 more point all run.",(function(o) {
+				return function() {
+					return o[0].price;
+				};
+			})(o1),(function(o) {
+				return function() {
+					return _gthis.run.buyLetters(o[0]);
+				};
+			})(o1),true,-6303544);
+		}
+		var len = 3 + (random() * (utils_Rules.SCORE_RAMP.length - 3) | 0);
+		var last = len == utils_Rules.SCORE_RAMP.length - 1;
+		this.addCard(2,y,"" + len + (last ? "+" : "") + " LETTER\nWORDS","",function() {
+			return utils_Items.lengthPrice(_gthis.run.lengthLevel(len));
+		},function() {
+			return _gthis.run.buyLength(len);
+		},false,-6303544,function() {
+			return "+" + 5 + " points, +" + 0.2 + " mult (level " + _gthis.run.lengthLevel(len) + ")";
+		});
+		y += 120.0;
+		this.itemsText = this.text(y,"",18);
+		y = states_ShopState.bottom(this.itemsText) + 4;
+		var co = utils_Items.consumableOffers(3,random);
+		var _g = 0;
+		var _g1 = co.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var c = [co[i]];
+			this.addCard(i,y,c[0].name,c[0].about,(function(c) {
+				return function() {
+					return c[0].price;
+				};
+			})(c),(function(c) {
+				return function() {
+					return _gthis.run.buyConsumable(c[0]);
+				};
+			})(c),true,-4678432);
+		}
+		y += 120.0;
+		this.relicsText = this.text(y,"",18);
+		y = states_ShopState.bottom(this.relicsText) + 4;
+		var relic = utils_Relics.offer(this.run.relics,random);
+		if(relic != null) {
+			this.addCard(0,y,relic.name,"",function() {
+				return relic.price;
+			},function() {
+				return _gthis.run.buyRelic(relic);
+			},true,-2052000,function() {
+				return relic.about;
+			},true);
+		} else {
+			this.text(y + 20,"You have every relic!",16,-4669232);
+		}
+		y += 96.;
+		y = states_ShopState.bottom(this.text(y,"UPGRADES",18)) + 4;
+		this.addCard(0,y,"+" + 4 + " PEGS","",function() {
+			return _gthis.run.price(utils_Upgrade.MorePegs);
+		},function() {
+			return _gthis.run.buy(utils_Upgrade.MorePegs);
+		},false,-12959150,function() {
+			return "Now " + _gthis.run.pegs + ", max " + 48;
+		});
+		this.addCard(1,y,"+1 SHOT","",function() {
+			return _gthis.run.price(utils_Upgrade.ExtraShot);
+		},function() {
+			return _gthis.run.buy(utils_Upgrade.ExtraShot);
+		},false,-12959150,function() {
+			return "Shots a round: " + _gthis.run.shots;
+		});
+		this.addCard(2,y,"+1 ROUND","",function() {
+			return _gthis.run.price(utils_Upgrade.ExtraRound);
+		},function() {
+			return _gthis.run.buy(utils_Upgrade.ExtraRound);
+		},false,-12959150,function() {
+			return "Rounds a stage: " + _gthis.run.rounds;
+		});
+		y += 120.0;
+		this.text(y,"Next: stage " + this.run.stage + ", target " + this.run.target(),18,-4669232);
+		this.add(new entities_BigButton(30.0,flixel_FlxG.height - 84,flixel_FlxG.width - 60.,64,"NEXT STAGE",function() {
+			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+				return new states_PlayState();
+			});
+			var stateOnCall = flixel_FlxG.game._state;
+			flixel_FlxG.game._state.startOutro(function() {
+				if(flixel_FlxG.game._state == stateOnCall) {
+					flixel_FlxG.game._nextState = nextState;
+				} else {
+					var _this = flixel_FlxG.log;
+					_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+				}
+			});
+		},26));
+		this.refresh();
+	}
+	,addCard: function(col,y,name,about,price,buy,once,color,describe,beside) {
+		if(beside == null) {
+			beside = false;
+		}
+		var _gthis = this;
+		var w = (flixel_FlxG.width - 60. - 24.) / 3;
+		var x = 30.0 + col * (w + 12.0);
+		var card = null;
+		var button = new entities_BigButton(x,y,w,60.0,"",function() {
+			if(card.sold || !buy()) {
+				utils_Sfx.play("invalid",0.5);
+				return;
+			}
+			utils_Sfx.play("word",0.6);
+			card.sold = once;
+			_gthis.refresh();
+		},15);
+		if(color != -12959150) {
+			button.makeGraphic(w | 0,60,color);
+		}
+		button.label.set_color(color == -12959150 ? -1 : -15066598);
+		this.add(button);
+		var t = beside ? new entities_Label(x + w + 12.0,y + 6,w * 2 + 12.0,about,15,-4669232) : new entities_Label(x,y + 60.0 + 3,w,about,12,-4669232,"center");
+		this.add(t);
+		card = { name : name, price : price, button : button, about : t, describe : describe, sold : false};
+		this.cards.push(card);
+	}
+	,refresh: function() {
+		this.coinsText.set_text("" + this.run.coins + " coins");
+		this.poolText.set_text("SPECIAL PEGS (" + this.run.pool.length + " in your pool)");
+		this.relicsText.set_text("RELIC (you have " + this.run.relics.length + ")");
+		this.itemsText.set_text("ITEMS (holding " + this.run.consumables.length + "/" + this.run.slots + ", use them while aiming)");
+		var _g = 0;
+		var _g1 = this.cards;
+		while(_g < _g1.length) {
+			var c = _g1[_g];
+			++_g;
+			var p = c.price();
+			var out = c.sold || p < 0;
+			var _this = c.button;
+			var Text1 = out ? "" + c.name + "\nSOLD" : "" + c.name + "\n" + p + " coins";
+			if(_this.label == null) {
+				if(Text1 != null) {
+					_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
+					_this.label.setFormat(null,8,3355443,"center");
+					_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
+					_this.label.drawFrame(true);
+				}
+			} else {
+				_this.label.set_text(Text1);
+			}
+			c.button.centerLabel();
+			c.button.set_enabled(!out && this.run.coins >= p);
+			if(c.describe != null) {
+				c.about.set_text(c.describe());
+			}
+		}
+	}
+	,text: function(y,s,size,color) {
+		if(color == null) {
+			color = -1;
+		}
+		var t = new entities_Label(30.0,y,flixel_FlxG.width - 60.,s,size,color,"center");
+		this.add(t);
+		return t;
+	}
+	,__class__: states_ShopState
 });
 var states_subStates_HowToPlaySubState = function() {
 	this.wait = 0.3;
@@ -177769,14 +178549,14 @@ states_subStates_HowToPlaySubState.prototype = $extend(flixel_FlxSubState.protot
 		y = this.text(y,"SHUFFLE mixes your letters up to help you spot words. FINISH ends the round.",18) + 26;
 		y = this.text(y,"SCORING",26,-1,"center") + 12;
 		y = this.text(y,"Add up the letter points (the small number on each tile), then multiply by the length bonus for the number of letters:",18) + 12;
-		var ladder = new entities_LengthLadder(30.0,y,w);
+		var ladder = new entities_LengthLadder(30.0,y,w,flixel_FlxG.plugins.get(utils_GlobalState).letters);
 		ladder.highlight(4);
 		this.add(ladder);
 		y += 72;
-		var quiz = flixel_FlxG.plugins.get(utils_GlobalState).letters.score("quiz");
+		var quiz = Math.floor(22 * utils_Letters.lengthMultiplier(4) + 0.5);
 		y = this.text(y,"QUIZ = (10 + 1 + 1 + 10) x" + utils_Letters.lengthMultiplier(4) + " = " + quiz,20,-7610246,"center") + 10;
 		y = this.text(y,"Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.",18) + 26;
-		y = this.text(y,"Reach " + 200 + " points in " + 5 + " rounds to win.",20,-1,"center") + 30;
+		y = this.text(y,"Each stage has a target score to reach in " + 5 + " rounds. Clear it to earn coins and spend them in the shop. Clear " + utils_Run.TARGETS.length + " stages to finish the run, then keep going in endless mode.",18,-1,"center") + 30;
 		this.text(flixel_FlxG.height - 70,"Tap to continue",18,-4669232,"center");
 	}
 	,text: function(y,s,size,color,align) {
@@ -177786,9 +178566,7 @@ states_subStates_HowToPlaySubState.prototype = $extend(flixel_FlxSubState.protot
 		if(color == null) {
 			color = -2564632;
 		}
-		var t = new flixel_text_FlxText(30.0,y,flixel_FlxG.width - 60.,s,size);
-		t.set_color(color);
-		t.set_alignment(align);
+		var t = new entities_Label(30.0,y,flixel_FlxG.width - 60.,s,size,color,align);
 		this.add(t);
 		return y + t.get_height();
 	}
@@ -177821,9 +178599,11 @@ states_subStates_PauseState.prototype = $extend(flixel_FlxSubState.prototype,{
 		mainPage.addItem("How to Play",function() {
 			_gthis.openSubState(new states_subStates_HowToPlaySubState());
 		});
-		mainPage.addItem("Toggle Fullscreen",function() {
-			flixel_FlxG.set_fullscreen(!flixel_FlxG.get_fullscreen());
-		});
+		if(!flixel_FlxG.html5.onMobile) {
+			mainPage.addItem("Toggle Fullscreen",function() {
+				flixel_FlxG.set_fullscreen(!flixel_FlxG.get_fullscreen());
+			});
+		}
 		mainPage.addItem("Quit",function() {
 			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
 				return new states_MainMenuState();
@@ -177843,11 +178623,12 @@ states_subStates_PauseState.prototype = $extend(flixel_FlxSubState.prototype,{
 	}
 	,__class__: states_subStates_PauseState
 });
-var states_subStates_RoundSummarySubState = function(round,words,total,hint) {
+var states_subStates_RoundSummarySubState = function(round,words,extras,total,hint) {
 	this.wait = 0.4;
-	flixel_FlxSubState.call(this,-267382248);
+	flixel_FlxSubState.call(this,-15724008);
 	this.round = round;
 	this.words = words;
+	this.extras = extras;
 	this.total = total;
 	this.hint = hint;
 };
@@ -177857,9 +178638,11 @@ states_subStates_RoundSummarySubState.__super__ = flixel_FlxSubState;
 states_subStates_RoundSummarySubState.prototype = $extend(flixel_FlxSubState.prototype,{
 	round: null
 	,words: null
+	,extras: null
 	,total: null
 	,hint: null
 	,wait: null
+	,countUp: null
 	,create: function() {
 		var _gthis = this;
 		flixel_FlxSubState.prototype.create.call(this);
@@ -177873,14 +178656,18 @@ states_subStates_RoundSummarySubState.prototype = $extend(flixel_FlxSubState.pro
 			_g.push("" + w.word.toUpperCase() + "   +" + w.score);
 		}
 		var lines = _g;
-		if(lines.length > 14) {
-			var lines1 = "...and " + (lines.length - 13) + " more";
-			lines = lines.slice(0,13).concat([lines1]);
+		if(lines.length > 10) {
+			var lines1 = "...and " + (lines.length - 9) + " more";
+			lines = lines.slice(0,9).concat([lines1]);
 		}
-		this.add(this.centred(180,this.words.length == 0 ? "No words this round." : lines.join("\n"),24));
+		var list = this.centred(180,this.words.length == 0 ? "No words this round." : lines.join("\n"),24);
+		this.add(list);
+		if(this.extras.length > 0) {
+			this.add(this.centred(list.y + list.get_height() + 20,this.extras.join("\n"),20,-863086));
+		}
 		var score = this.centred(600,"+0",72,-7610246);
 		this.add(score);
-		flixel_tweens_FlxTween.num(0,this.total,this.total == 0 ? 0.01 : 0.9,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
+		this.countUp = flixel_tweens_FlxTween.num(0,this.total,this.total == 0 ? 0.01 : 0.9,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
 			score.scale.set(1.3,1.3);
 			flixel_tweens_FlxTween.tween(score.scale,{ x : 1, y : 1},0.3,{ ease : flixel_tweens_FlxEase.backOut});
 			if(_gthis.total > 0) {
@@ -177895,10 +178682,13 @@ states_subStates_RoundSummarySubState.prototype = $extend(flixel_FlxSubState.pro
 		if(color == null) {
 			color = -1;
 		}
-		var t = new flixel_text_FlxText(0,y,flixel_FlxG.width,text,size);
-		t.set_alignment("center");
-		t.set_color(color);
-		return t;
+		return new entities_Label(0,y,flixel_FlxG.width,text,size,color,"center");
+	}
+	,destroy: function() {
+		if(this.countUp != null) {
+			this.countUp.cancel();
+		}
+		flixel_FlxSubState.prototype.destroy.call(this);
 	}
 	,update: function(elapsed) {
 		flixel_FlxSubState.prototype.update.call(this,elapsed);
@@ -177910,7 +178700,9 @@ states_subStates_RoundSummarySubState.prototype = $extend(flixel_FlxSubState.pro
 	,__class__: states_subStates_RoundSummarySubState
 });
 var states_subStates_WordSubState = function(play,round) {
+	this.finished = false;
 	this.shownTotal = 0.0;
+	this.goldCoins = 0;
 	this.roundTotal = 0;
 	this.roundWords = [];
 	flixel_FlxSubState.call(this);
@@ -177924,6 +178716,7 @@ states_subStates_WordSubState.__super__ = flixel_FlxSubState;
 states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 	roundWords: null
 	,roundTotal: null
+	,goldCoins: null
 	,play: null
 	,rack: null
 	,globalState: null
@@ -177940,7 +178733,6 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 	,clearButton: null
 	,shuffleButton: null
 	,submitButton: null
-	,finishButton: null
 	,create: function() {
 		var _gthis = this;
 		flixel_FlxSubState.prototype.create.call(this);
@@ -177954,42 +178746,28 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		dim.set_alpha(0);
 		flixel_tweens_FlxTween.tween(dim,{ alpha : 1},0.25);
 		this.add(dim);
-		this.wordsText = new flixel_text_FlxText(x,y + 16,w,"",20);
-		this.wordsText.set_alignment("center");
-		this.add(this.wordsText);
-		this.wordText = new flixel_text_FlxText(x,y + 262,w,"",36);
-		this.wordText.set_alignment("center");
-		this.add(this.wordText);
-		this.pointsText = new flixel_text_FlxText(x + 10,y + 314,w - 20,"",18);
-		this.pointsText.set_alignment("center");
-		this.add(this.pointsText);
-		this.multText = new flixel_text_FlxText(x + 10,y + 344,w - 20,"",18);
-		this.multText.set_alignment("center");
-		this.add(this.multText);
-		var lengthLabel = new flixel_text_FlxText(x,y + 392,w,"LENGTH BONUS (LETTERS IN THE WORD)",14);
-		lengthLabel.set_alignment("center");
-		lengthLabel.set_color(-4669232);
-		this.add(lengthLabel);
-		this.add(this.ladder = new entities_LengthLadder(x + 16,y + 414,w - 32));
-		this.totalText = new flixel_text_FlxText(x,y + h - 60,w,"",30);
-		this.totalText.set_alignment("center");
-		this.totalText.set_color(-7610246);
-		this.add(this.totalText);
+		this.add(this.wordsText = new entities_Label(x,y + 16,w,"",20,-1,"center"));
+		this.add(this.wordText = new entities_Label(x,y + 262,w,"",36,-1,"center"));
+		this.add(this.pointsText = new entities_Label(x + 10,y + 314,w - 20,"",18,-1,"center"));
+		this.add(this.multText = new entities_Label(x + 10,y + 344,w - 20,"",18,-1,"center"));
+		this.add(new entities_Label(x,y + 392,w,"LENGTH BONUS (LETTERS IN THE WORD)",14,-4669232,"center"));
+		this.add(this.ladder = new entities_LengthLadder(x + 16,y + 414,w - 32,this.letters));
+		this.add(this.totalText = new entities_Label(x,y + h - 60,w,"",30,-7610246,"center"));
 		this.add(new entities_BigButton(x + w - 48,y + 8,40,40,"?",function() {
 			_gthis.openSubState(new states_subStates_HowToPlaySubState());
 		},20));
 		var p = this.play.pauseButton;
 		this.add(new entities_BigButton(p.x,p.y,p.get_width(),p.get_height(),"II",$bind(this,this.openPause),20));
-		var bw = (w - 36) / 4;
-		var bh = 64.0;
-		var by = y + h + 142;
-		this.add(this.clearButton = new entities_BigButton(x,by,bw,bh,"CLEAR",function() {
-			_gthis.rack.clearSelection();
-			_gthis.refresh();
-		}));
-		this.add(this.shuffleButton = new entities_BigButton(x + (bw + 12),by,bw,bh,"SHUFFLE",$bind(this,this.shuffle),20));
-		this.add(this.submitButton = new entities_BigButton(x + (bw + 12) * 2,by,bw,bh,"SUBMIT",$bind(this,this.submit)));
-		this.add(this.finishButton = new entities_BigButton(x + (bw + 12) * 3,by,bw,bh,"FINISH",$bind(this,this.finish)));
+		var row = entities_BigButton.row(x,832.,w,[{ text : "CLEAR", onClick : $bind(this,this.clearWord)},{ text : "SHUFFLE", onClick : $bind(this,this.shuffle), size : 20},{ text : "SUBMIT", onClick : $bind(this,this.submit)},{ text : "FINISH", onClick : $bind(this,this.finish)}]);
+		var _g = 0;
+		while(_g < row.length) {
+			var b = row[_g];
+			++_g;
+			this.add(b);
+		}
+		this.clearButton = row[0];
+		this.shuffleButton = row[1];
+		this.submitButton = row[2];
 		this.setStatus("Tap letters in any order, then SUBMIT.");
 		this.refresh();
 	}
@@ -178027,7 +178805,20 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 			this.setStatus(word.length == 0 ? "Tap letters below to spell a word." : "" + word.toUpperCase() + " is not a word.");
 			return;
 		}
-		var score = this.letters.score(word);
+		var mods = this.rack.selectedMods();
+		var score = this.scoreSelected(word).score;
+		this.play.echo = false;
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < mods.length) {
+			var m = mods[_g1];
+			++_g1;
+			if(m.gold) {
+				_g.push(m);
+			}
+		}
+		var gold = utils_Specials.goldCoins(_g.length,score);
+		this.goldCoins += gold;
 		this.roundWords.push({ word : word, score : score});
 		this.roundTotal += score;
 		utils_Sfx.play("word",0.7);
@@ -178035,22 +178826,59 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		this.rack.removeSelected();
 		this.refresh();
 		var best = utils_Bests.recordWord(word,score);
-		this.setStatus("" + word.toUpperCase() + " for " + score + "!" + (best ? " New best word!" : ""));
+		this.setStatus("" + word.toUpperCase() + " for " + score + "!" + (gold > 0 ? " +" + gold + " coins!" : "") + (best ? " New best word!" : ""));
 	}
 	,popScore: function(score) {
 		var _gthis = this;
-		var t = new flixel_text_FlxText(this.wordText.x,this.wordText.y,this.wordText.get_width(),"+" + score,40);
-		t.set_alignment("center");
-		t.set_color(-7610246);
+		var t = new entities_Label(this.wordText.x,this.wordText.y,this.wordText.get_width(),"+" + score,40,-7610246,"center");
 		this.add(t);
 		flixel_tweens_FlxTween.tween(t,{ y : t.y - 70, alpha : 0},0.8,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
 			_gthis.remove(t,true).destroy();
 		}});
 	}
 	,finish: function() {
-		var summary = new states_subStates_RoundSummarySubState(this.round,this.roundWords,this.roundTotal,this.play.scoreRound(this.roundTotal));
-		summary.closeCallback = $bind(this,this.close);
+		var _gthis = this;
+		var extras = [];
+		var leftover = utils_Run.leftoverBonus(this.letters.pointsWith(this.rack.text()));
+		if(leftover > 0) {
+			extras.push("Leftover letters   +" + leftover);
+		}
+		var total = this.roundTotal + leftover;
+		var coins = 0;
+		var _g = 0;
+		var _g1 = this.roundWords;
+		while(_g < _g1.length) {
+			var w = _g1[_g];
+			++_g;
+			coins += utils_Run.wordCoins(w.word);
+		}
+		if(coins > 0) {
+			extras.push("Long words   +" + coins + " coins");
+		}
+		if(this.goldCoins > 0) {
+			coins += this.goldCoins;
+			extras.push("Gold letters   +" + this.goldCoins + " coins");
+		}
+		if(this.rack.tiles.length == 0 && this.roundWords.length > 0) {
+			coins += 20;
+			extras.push("Every letter used!   +" + 20 + " coins");
+		}
+		var summary = new states_subStates_RoundSummarySubState(this.round,this.roundWords,extras,total,this.play.scoreRound(total,coins));
+		summary.closeCallback = function() {
+			_gthis.finished = true;
+			_gthis.close();
+		};
 		this.openSubState(summary);
+	}
+	,finished: null
+	,draw: function() {
+		if(!this.finished) {
+			flixel_FlxSubState.prototype.draw.call(this);
+		}
+	}
+	,clearWord: function() {
+		this.rack.clearSelection();
+		this.refresh();
 	}
 	,shuffle: function() {
 		if(this.rack.tiles.length < 2) {
@@ -178099,15 +178927,16 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 			this.multText.set_text("");
 			return;
 		}
+		var mods = this.rack.selectedMods();
 		var _g = [];
 		var _g1 = 0;
 		var _g2 = word.length;
 		while(_g1 < _g2) {
 			var i = _g1++;
-			_g.push(this.letters.points(word.charAt(i)));
+			_g.push(this.letters.points(word.charAt(i)) + (mods[i].letterMult > 1 ? "x" + mods[i].letterMult : ""));
 		}
 		var pts = _g;
-		var sum = this.letters.pointsOf(word);
+		var sum = this.letters.pointsWith(word,mods);
 		this.wordText.set_text(word.toUpperCase());
 		this.pointsText.set_text((pts.length > 1 ? pts.join(" + ") + " = " : "") + ("" + sum + " " + (sum == 1 ? "point" : "points")));
 		this.pointsText.set_color(-1);
@@ -178121,16 +178950,57 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 			this.multText.set_color(-2061446);
 		} else {
 			this.wordText.set_color(-7610246);
-			this.multText.set_text("" + sum + " x" + utils_Letters.lengthMultiplier(word.length) + " length bonus = " + this.letters.score(word));
+			var base = this.letters.baseFor(word.length);
+			var scored = this.scoreSelected(word);
+			var tmp = this.multText;
+			var tmp1 = (base > 0 ? "(" + sum + " + " + base + ") x" : "" + sum + " x") + ("" + scored.lengthMult + " length");
+			var _g = [];
+			var _g1 = 0;
+			var _g2 = scored.parts;
+			while(_g1 < _g2.length) {
+				var p = _g2[_g1];
+				++_g1;
+				_g.push(" x" + p.mult + " " + p.name);
+			}
+			tmp.set_text(tmp1 + _g.join("") + (" = " + scored.score));
 			this.multText.set_color(-7610246);
 		}
+	}
+	,scoreSelected: function(word) {
+		var run = this.globalState.run;
+		var extras = [];
+		if(this.play.echo) {
+			extras.push({ name : "echo", mult : 2.0});
+		}
+		if(run.has(utils_Relic.Opener) && this.roundWords.length == 0) {
+			extras.push({ name : "opener", mult : 1.5});
+		}
+		if(run.has(utils_Relic.LastWord) && this.rack.selected.length == this.rack.tiles.length) {
+			extras.push({ name : "last word", mult : 2.0});
+		}
+		if(run.has(utils_Relic.Combo)) {
+			var _g = [];
+			var _g1 = 0;
+			var _g2 = this.rack.selected;
+			while(_g1 < _g2.length) {
+				var t = _g2[_g1];
+				++_g1;
+				_g.push(this.play.shotHits[t.shot]);
+			}
+			var c = utils_Relics.comboMult(_g);
+			if(c > 1) {
+				extras.push({ name : "combo", mult : c});
+			}
+		}
+		var longHaul = run.has(utils_Relic.LongHaul) && word.length >= 7 ? 1.0 : 0;
+		return this.letters.scoreWith(word,this.rack.selectedMods(),longHaul,extras);
 	}
 	,__class__: states_subStates_WordSubState
 });
 var utils_Bests = function() { };
 $hxClasses["utils.Bests"] = utils_Bests;
 utils_Bests.__name__ = "utils.Bests";
-utils_Bests.__properties__ = {get_seenHowToPlay:"get_seenHowToPlay",get_bestWordScore:"get_bestWordScore",get_bestWord:"get_bestWord",get_bestScore:"get_bestScore"};
+utils_Bests.__properties__ = {get_bestStage:"get_bestStage",get_seenHowToPlay:"get_seenHowToPlay",get_bestWordScore:"get_bestWordScore",get_bestWord:"get_bestWord",get_bestScore:"get_bestScore"};
 utils_Bests.save = null;
 utils_Bests.data = function() {
 	if(utils_Bests.save == null) {
@@ -178140,29 +179010,40 @@ utils_Bests.data = function() {
 	return utils_Bests.save.data;
 };
 utils_Bests.get_bestScore = function() {
-	if(utils_Bests.data().bestScore == null) {
-		return 0;
+	var tmp = utils_Bests.data().bestScore;
+	if(tmp != null) {
+		return tmp;
 	} else {
-		return utils_Bests.data().bestScore;
+		return 0;
 	}
 };
 utils_Bests.get_bestWord = function() {
 	return utils_Bests.data().bestWord;
 };
 utils_Bests.get_bestWordScore = function() {
-	if(utils_Bests.data().bestWordScore == null) {
-		return 0;
+	var tmp = utils_Bests.data().bestWordScore;
+	if(tmp != null) {
+		return tmp;
 	} else {
-		return utils_Bests.data().bestWordScore;
+		return 0;
 	}
 };
 utils_Bests.get_seenHowToPlay = function() {
 	return utils_Bests.data().seenHowToPlay == true;
 };
-utils_Bests.recordScore = function(score) {
-	if(score <= utils_Bests.get_bestScore()) {
+utils_Bests.get_bestStage = function() {
+	var tmp = utils_Bests.data().bestStage;
+	if(tmp != null) {
+		return tmp;
+	} else {
+		return 0;
+	}
+};
+utils_Bests.recordRun = function(stage,score) {
+	if(stage < utils_Bests.get_bestStage() || stage == utils_Bests.get_bestStage() && score <= utils_Bests.get_bestScore()) {
 		return false;
 	}
+	utils_Bests.data().bestStage = stage;
 	utils_Bests.data().bestScore = score;
 	utils_Bests.save.flush();
 	return true;
@@ -178182,13 +179063,22 @@ utils_Bests.markHowToPlaySeen = function() {
 };
 utils_Bests.summary = function() {
 	var parts = [];
-	if(utils_Bests.get_bestScore() > 0) {
-		parts.push("Best score " + utils_Bests.get_bestScore());
+	if(utils_Bests.get_bestStage() > 0) {
+		parts.push("Best run: stage " + utils_Bests.get_bestStage() + " (" + utils_Bests.get_bestScore() + ")");
 	}
 	if(utils_Bests.get_bestWord() != null) {
 		parts.push("Best word " + utils_Bests.get_bestWord().toUpperCase() + " (" + utils_Bests.get_bestWordScore() + ")");
 	}
 	return parts.join("   ");
+};
+var utils_Colors = function() { };
+$hxClasses["utils.Colors"] = utils_Colors;
+utils_Colors.__name__ = "utils.Colors";
+var utils_Fonts = function() { };
+$hxClasses["utils.Fonts"] = utils_Fonts;
+utils_Fonts.__name__ = "utils.Fonts";
+utils_Fonts.size = function(size) {
+	return (Math.max(1,Math.round(size / 16)) | 0) * 16;
 };
 var utils_GlobalState = function() {
 	this.controllerId = 0;
@@ -178207,12 +179097,76 @@ utils_GlobalState.prototype = $extend(flixel_FlxBasic.prototype,{
 	,emitter: null
 	,words: null
 	,letters: null
+	,run: null
+	,startRun: function() {
+		this.run = new utils_Run();
+		this.letters.bonus = this.run.letterBonus;
+		this.letters.lengthLevels = this.run.lengthLevels;
+	}
+	,endRun: function() {
+		this.run = null;
+		this.letters.bonus = new haxe_ds_StringMap();
+		this.letters.lengthLevels = new haxe_ds_IntMap();
+	}
 	,createEmitter: function() {
 		this.emitter = new csHxUtils_entities_CsEmitter();
 	}
 	,__class__: utils_GlobalState
 });
+var utils_Consumable = $hxEnums["utils.Consumable"] = { __ename__:"utils.Consumable",__constructs__:null
+	,Charm: {_hx_name:"Charm",_hx_index:0,__enum__:"utils.Consumable",toString:$estr}
+	,Midas: {_hx_name:"Midas",_hx_index:1,__enum__:"utils.Consumable",toString:$estr}
+	,Spare: {_hx_name:"Spare",_hx_index:2,__enum__:"utils.Consumable",toString:$estr}
+	,Reroll: {_hx_name:"Reroll",_hx_index:3,__enum__:"utils.Consumable",toString:$estr}
+	,Echo: {_hx_name:"Echo",_hx_index:4,__enum__:"utils.Consumable",toString:$estr}
+};
+utils_Consumable.__constructs__ = [utils_Consumable.Charm,utils_Consumable.Midas,utils_Consumable.Spare,utils_Consumable.Reroll,utils_Consumable.Echo];
+var utils_Items = function() { };
+$hxClasses["utils.Items"] = utils_Items;
+utils_Items.__name__ = "utils.Items";
+utils_Items.consumable = function(kind) {
+	var _g = 0;
+	var _g1 = utils_Items.CONSUMABLES;
+	while(_g < _g1.length) {
+		var c = _g1[_g];
+		++_g;
+		if(c.kind == kind) {
+			return c;
+		}
+	}
+	return null;
+};
+utils_Items.lengthPrice = function(level) {
+	return 8 + 4 * level;
+};
+utils_Items.consumableOffers = function(n,random) {
+	var left = utils_Items.CONSUMABLES.slice();
+	var _g = [];
+	var _g1 = 0;
+	var _g2 = n;
+	while(_g1 < _g2) {
+		var i = _g1++;
+		if(left.length > 0) {
+			_g.push(left.splice(random() * left.length | 0,1)[0]);
+		}
+	}
+	return _g;
+};
+utils_Items.letterOffers = function(random) {
+	var abc = "abcdefghijklmnopqrstuvwxyz";
+	var single = abc.charAt(random() * 26 | 0);
+	var group;
+	if(random() < 0.3) {
+		group = { letters : "aeiou", price : 12};
+	} else {
+		var start = random() * 23 | 0;
+		group = { letters : HxOverrides.substr(abc,start,4), price : 10};
+	}
+	return [{ letters : single, price : 4},group];
+};
 var utils_Letters = function(json) {
+	this.lengthLevels = new haxe_ds_IntMap();
+	this.bonus = new haxe_ds_StringMap();
 	this.data = new haxe_ds_StringMap();
 	this.alphabet = [];
 	var obj = JSON.parse(json);
@@ -178235,31 +179189,30 @@ var utils_Letters = function(json) {
 $hxClasses["utils.Letters"] = utils_Letters;
 utils_Letters.__name__ = "utils.Letters";
 utils_Letters.lengthMultiplier = function(n) {
-	if(n >= utils_Rules.SCORE_RAMP.length) {
-		return utils_Rules.SCORE_RAMP[utils_Rules.SCORE_RAMP.length - 1];
-	}
-	return utils_Rules.SCORE_RAMP[n];
+	return utils_Rules.SCORE_RAMP[utils_Letters.lengthKey(n)];
 };
-utils_Letters.lengthTable = function() {
-	var _g = [];
-	var _g1 = 3;
-	var _g2 = utils_Rules.SCORE_RAMP.length;
-	while(_g1 < _g2) {
-		var n = _g1++;
-		_g.push({ length : n, mult : utils_Letters.lengthMultiplier(n)});
+utils_Letters.lengthKey = function(n) {
+	if(n >= utils_Rules.SCORE_RAMP.length - 1) {
+		return utils_Rules.SCORE_RAMP.length - 1;
+	} else {
+		return n;
 	}
-	return _g;
+};
+utils_Letters.round2 = function(x) {
+	return Math.round(x * 100) / 100;
 };
 utils_Letters.prototype = {
 	alphabet: null
 	,data: null
+	,bonus: null
+	,lengthLevels: null
 	,points: function(ch) {
 		var d = this.data.h[ch];
 		if(d == null) {
 			return 0;
-		} else {
-			return d.points;
 		}
+		var b = this.bonus.h[ch];
+		return d.points + (b == null ? 0 : b);
 	}
 	,weights: function(vowelBoost) {
 		var _g = [];
@@ -178272,20 +179225,139 @@ utils_Letters.prototype = {
 		}
 		return _g;
 	}
-	,pointsOf: function(word) {
+	,lengthLevel: function(n) {
+		var this1 = this.lengthLevels;
+		var key = utils_Letters.lengthKey(n);
+		var l = this1.h[key];
+		if(l == null) {
+			return 0;
+		} else {
+			return l;
+		}
+	}
+	,multFor: function(n) {
+		return utils_Letters.round2(utils_Letters.lengthMultiplier(n) + this.lengthLevel(n) * 0.2);
+	}
+	,baseFor: function(n) {
+		if(n < 3) {
+			return 0;
+		} else {
+			return this.lengthLevel(n) * 5;
+		}
+	}
+	,pointsWith: function(word,mods) {
 		var sum = 0;
 		var _g = 0;
 		var _g1 = word.length;
 		while(_g < _g1) {
 			var i = _g++;
-			sum += this.points(word.charAt(i));
+			sum += this.points(word.charAt(i)) * (mods == null ? 1 : mods[i].letterMult);
 		}
 		return sum;
 	}
-	,score: function(word) {
-		return Math.floor(this.pointsOf(word) * utils_Letters.lengthMultiplier(word.length) + 0.5);
+	,scoreWith: function(word,mods,lengthBonus,extras) {
+		if(lengthBonus == null) {
+			lengthBonus = 0.0;
+		}
+		var n = word.length;
+		var lengthMult = utils_Letters.round2(this.multFor(n) + lengthBonus);
+		var wordMult = 1.0;
+		if(mods != null) {
+			var _g = 0;
+			while(_g < mods.length) {
+				var m = mods[_g];
+				++_g;
+				wordMult *= m.wordMult;
+			}
+		}
+		var parts = wordMult == 1 ? [] : [{ name : "word", mult : wordMult}];
+		if(extras != null) {
+			parts = parts.concat(extras);
+		}
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < parts.length) {
+			var p = parts[_g1];
+			++_g1;
+			_g.push({ name : p.name, mult : utils_Letters.round2(p.mult)});
+		}
+		parts = _g;
+		var total = (this.pointsWith(word,mods) + this.baseFor(n)) * lengthMult;
+		var _g = 0;
+		while(_g < parts.length) {
+			var p = parts[_g];
+			++_g;
+			total *= p.mult;
+		}
+		return { score : Math.floor(total + 0.5), lengthMult : lengthMult, parts : parts};
 	}
 	,__class__: utils_Letters
+};
+var utils_Relic = $hxEnums["utils.Relic"] = { __ename__:"utils.Relic",__constructs__:null
+	,LongHaul: {_hx_name:"LongHaul",_hx_index:0,__enum__:"utils.Relic",toString:$estr}
+	,ChainReaction: {_hx_name:"ChainReaction",_hx_index:1,__enum__:"utils.Relic",toString:$estr}
+	,Opener: {_hx_name:"Opener",_hx_index:2,__enum__:"utils.Relic",toString:$estr}
+	,Combo: {_hx_name:"Combo",_hx_index:3,__enum__:"utils.Relic",toString:$estr}
+	,DeepPockets: {_hx_name:"DeepPockets",_hx_index:4,__enum__:"utils.Relic",toString:$estr}
+	,Interest: {_hx_name:"Interest",_hx_index:5,__enum__:"utils.Relic",toString:$estr}
+	,SteadyHand: {_hx_name:"SteadyHand",_hx_index:6,__enum__:"utils.Relic",toString:$estr}
+	,VowelMovement: {_hx_name:"VowelMovement",_hx_index:7,__enum__:"utils.Relic",toString:$estr}
+	,LastWord: {_hx_name:"LastWord",_hx_index:8,__enum__:"utils.Relic",toString:$estr}
+	,HeavyBall: {_hx_name:"HeavyBall",_hx_index:9,__enum__:"utils.Relic",toString:$estr}
+};
+utils_Relic.__constructs__ = [utils_Relic.LongHaul,utils_Relic.ChainReaction,utils_Relic.Opener,utils_Relic.Combo,utils_Relic.DeepPockets,utils_Relic.Interest,utils_Relic.SteadyHand,utils_Relic.VowelMovement,utils_Relic.LastWord,utils_Relic.HeavyBall];
+var utils_Relics = function() { };
+$hxClasses["utils.Relics"] = utils_Relics;
+utils_Relics.__name__ = "utils.Relics";
+utils_Relics.info = function(kind) {
+	var _g = 0;
+	var _g1 = utils_Relics.ALL;
+	while(_g < _g1.length) {
+		var r = _g1[_g];
+		++_g;
+		if(r.kind == kind) {
+			return r;
+		}
+	}
+	return null;
+};
+utils_Relics.offer = function(owned,random) {
+	var _g = [];
+	var _g1 = 0;
+	var _g2 = utils_Relics.ALL;
+	while(_g1 < _g2.length) {
+		var r = _g2[_g1];
+		++_g1;
+		if(owned.indexOf(r.kind) < 0) {
+			_g.push(r);
+		}
+	}
+	var left = _g;
+	if(left.length == 0) {
+		return null;
+	} else {
+		return left[random() * left.length | 0];
+	}
+};
+utils_Relics.interest = function(coins) {
+	var c = coins / 10 | 0;
+	if(c > 5) {
+		return 5;
+	} else {
+		return c;
+	}
+};
+utils_Relics.comboMult = function(shotHits) {
+	var most = 0;
+	var _g = 0;
+	while(_g < shotHits.length) {
+		var h = shotHits[_g];
+		++_g;
+		if(h > most) {
+			most = h;
+		}
+	}
+	return 1 + 0.1 * most;
 };
 var utils_Rules = function() { };
 $hxClasses["utils.Rules"] = utils_Rules;
@@ -178295,6 +179367,200 @@ utils_Rules.shotSpeed = function() {
 };
 utils_Rules.gravity = function() {
 	return 3200.;
+};
+var utils_Upgrade = $hxEnums["utils.Upgrade"] = { __ename__:"utils.Upgrade",__constructs__:null
+	,MorePegs: {_hx_name:"MorePegs",_hx_index:0,__enum__:"utils.Upgrade",toString:$estr}
+	,ExtraShot: {_hx_name:"ExtraShot",_hx_index:1,__enum__:"utils.Upgrade",toString:$estr}
+	,ExtraRound: {_hx_name:"ExtraRound",_hx_index:2,__enum__:"utils.Upgrade",toString:$estr}
+};
+utils_Upgrade.__constructs__ = [utils_Upgrade.MorePegs,utils_Upgrade.ExtraShot,utils_Upgrade.ExtraRound];
+var utils_Run = function() {
+	var _g = new haxe_ds_EnumValueMap();
+	_g.set(utils_Upgrade.MorePegs,0);
+	_g.set(utils_Upgrade.ExtraShot,0);
+	_g.set(utils_Upgrade.ExtraRound,0);
+	this.bought = _g;
+	this.total = 0;
+	this.relics = [];
+	this.slots = 2;
+	this.consumables = [];
+	this.lengthLevels = new haxe_ds_IntMap();
+	this.letterBonus = new haxe_ds_StringMap();
+	this.pool = [];
+	this.rounds = 5;
+	this.shots = 2;
+	this.pegs = 24;
+	this.coins = 0;
+	this.stage = 1;
+};
+$hxClasses["utils.Run"] = utils_Run;
+utils_Run.__name__ = "utils.Run";
+utils_Run.targetFor = function(stage) {
+	if(stage <= utils_Run.TARGETS.length) {
+		return utils_Run.TARGETS[stage - 1];
+	}
+	var t = utils_Run.TARGETS[utils_Run.TARGETS.length - 1];
+	var _g = 0;
+	var _g1 = stage - utils_Run.TARGETS.length;
+	while(_g < _g1) {
+		var i = _g++;
+		t *= 2.0 + 0.2 * i;
+	}
+	return Math.round(t / 10) * 10;
+};
+utils_Run.wordCoins = function(word) {
+	if(word.length > 5) {
+		return word.length - 5;
+	} else {
+		return 0;
+	}
+};
+utils_Run.overCoins = function(score,target) {
+	if(score <= target) {
+		return 0;
+	}
+	var c = (score - target) * 10 / target | 0;
+	if(c > 10) {
+		return 10;
+	} else {
+		return c;
+	}
+};
+utils_Run.leftoverBonus = function(points) {
+	return points / 2 | 0;
+};
+utils_Run.prototype = {
+	stage: null
+	,coins: null
+	,pegs: null
+	,shots: null
+	,rounds: null
+	,pool: null
+	,letterBonus: null
+	,lengthLevels: null
+	,consumables: null
+	,slots: null
+	,relics: null
+	,total: null
+	,bought: null
+	,get_endless: function() {
+		return this.stage > utils_Run.TARGETS.length;
+	}
+	,target: function() {
+		return utils_Run.targetFor(this.stage);
+	}
+	,nextStage: function(stageScore) {
+		this.total += stageScore;
+		this.stage++;
+	}
+	,price: function(u) {
+		var n = this.bought.get(u);
+		switch(u._hx_index) {
+		case 0:
+			if(this.pegs >= 48) {
+				return -1;
+			} else {
+				return 6 + 4 * n;
+			}
+			break;
+		case 1:
+			return 15 * (n + 1);
+		case 2:
+			return 20 * (n + 1);
+		}
+	}
+	,buySpecial: function(s) {
+		if(this.coins < s.price) {
+			return false;
+		}
+		this.coins -= s.price;
+		this.pool.push(s.kind);
+		return true;
+	}
+	,buyLetters: function(o) {
+		if(this.coins < o.price) {
+			return false;
+		}
+		this.coins -= o.price;
+		var _g = 0;
+		var _g1 = o.letters.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var ch = o.letters.charAt(i);
+			var this1 = this.letterBonus;
+			var value = Object.prototype.hasOwnProperty.call(this.letterBonus.h,ch) ? this.letterBonus.h[ch] : 0;
+			this1.h[ch] = value + 1;
+		}
+		return true;
+	}
+	,lengthLevel: function(key) {
+		if(this.lengthLevels.h.hasOwnProperty(key)) {
+			return this.lengthLevels.h[key];
+		} else {
+			return 0;
+		}
+	}
+	,buyLength: function(key) {
+		var p = utils_Items.lengthPrice(this.lengthLevel(key));
+		if(this.coins < p) {
+			return false;
+		}
+		this.coins -= p;
+		var this1 = this.lengthLevels;
+		var value = this.lengthLevel(key) + 1;
+		this1.h[key] = value;
+		return true;
+	}
+	,has: function(r) {
+		return this.relics.indexOf(r) >= 0;
+	}
+	,buyRelic: function(r) {
+		if(this.coins < r.price || this.has(r.kind)) {
+			return false;
+		}
+		this.coins -= r.price;
+		this.relics.push(r.kind);
+		switch(r.kind._hx_index) {
+		case 4:
+			this.slots++;
+			break;
+		case 7:
+			this.buyLetters({ letters : "aeiou", price : 0});
+			break;
+		default:
+		}
+		return true;
+	}
+	,buyConsumable: function(c) {
+		if(this.coins < c.price || this.consumables.length >= this.slots) {
+			return false;
+		}
+		this.coins -= c.price;
+		this.consumables.push(c.kind);
+		return true;
+	}
+	,buy: function(u) {
+		var p = this.price(u);
+		if(p < 0 || this.coins < p) {
+			return false;
+		}
+		this.coins -= p;
+		this.bought.set(u,this.bought.get(u) + 1);
+		switch(u._hx_index) {
+		case 0:
+			this.pegs += 4;
+			break;
+		case 1:
+			this.shots++;
+			break;
+		case 2:
+			this.rounds++;
+			break;
+		}
+		return true;
+	}
+	,__class__: utils_Run
+	,__properties__: {get_endless:"get_endless"}
 };
 var utils_Sfx = function() { };
 $hxClasses["utils.Sfx"] = utils_Sfx;
@@ -178307,6 +179573,111 @@ utils_Sfx.play = function(name,volume) {
 };
 utils_Sfx.peg = function(n) {
 	utils_Sfx.play("peg" + (n < 12 ? n : 11),0.7);
+};
+var utils_PegKind = $hxEnums["utils.PegKind"] = { __ename__:"utils.PegKind",__constructs__:null
+	,Normal: {_hx_name:"Normal",_hx_index:0,__enum__:"utils.PegKind",toString:$estr}
+	,LetterMult: ($_=function(times) { return {_hx_index:1,times:times,__enum__:"utils.PegKind",toString:$estr}; },$_._hx_name="LetterMult",$_.__params__ = ["times"],$_)
+	,WordMult: ($_=function(times) { return {_hx_index:2,times:times,__enum__:"utils.PegKind",toString:$estr}; },$_._hx_name="WordMult",$_.__params__ = ["times"],$_)
+	,Gold: {_hx_name:"Gold",_hx_index:3,__enum__:"utils.PegKind",toString:$estr}
+	,ExtraBall: {_hx_name:"ExtraBall",_hx_index:4,__enum__:"utils.PegKind",toString:$estr}
+	,Bomb: {_hx_name:"Bomb",_hx_index:5,__enum__:"utils.PegKind",toString:$estr}
+	,Bumper: {_hx_name:"Bumper",_hx_index:6,__enum__:"utils.PegKind",toString:$estr}
+	,Split: {_hx_name:"Split",_hx_index:7,__enum__:"utils.PegKind",toString:$estr}
+};
+utils_PegKind.__constructs__ = [utils_PegKind.Normal,utils_PegKind.LetterMult,utils_PegKind.WordMult,utils_PegKind.Gold,utils_PegKind.ExtraBall,utils_PegKind.Bomb,utils_PegKind.Bumper,utils_PegKind.Split];
+var utils_Specials = function() { };
+$hxClasses["utils.Specials"] = utils_Specials;
+utils_Specials.__name__ = "utils.Specials";
+utils_Specials.color = function(kind) {
+	switch(kind._hx_index) {
+	case 0:
+		return -863086;
+	case 1:
+		var _g = kind.times;
+		return -8734465;
+	case 2:
+		var _g = kind.times;
+		return -34148;
+	case 3:
+		return -14306;
+	case 4:
+		return -7610246;
+	case 5:
+		return -32704;
+	case 6:
+		return -6642504;
+	case 7:
+		return -2068256;
+	}
+};
+utils_Specials.tag = function(kind) {
+	switch(kind._hx_index) {
+	case 1:
+		var n = kind.times;
+		return "" + n + "L";
+	case 2:
+		var n = kind.times;
+		return "" + n + "W";
+	case 3:
+		return "$";
+	case 4:
+		return "+1";
+	case 5:
+		return "*";
+	case 7:
+		return "2B";
+	default:
+		return "";
+	}
+};
+utils_Specials.mods = function(kind) {
+	switch(kind._hx_index) {
+	case 1:
+		var n = kind.times;
+		return { letterMult : n, wordMult : 1, gold : false};
+	case 2:
+		var n = kind.times;
+		return { letterMult : 1, wordMult : n, gold : false};
+	case 3:
+		return { letterMult : 1, wordMult : 1, gold : true};
+	default:
+		return { letterMult : 1, wordMult : 1, gold : false};
+	}
+};
+utils_Specials.goldCoins = function(goldTiles,score) {
+	if(goldTiles == 0) {
+		return 0;
+	}
+	var each = Math.round(score / 5);
+	return goldTiles * (each < 1 ? 1 : each);
+};
+utils_Specials.offers = function(n,random) {
+	var left = utils_Specials.ALL.slice();
+	var out = [];
+	while(out.length < n && left.length > 0) {
+		var total = 0.0;
+		var _g = 0;
+		while(_g < left.length) {
+			var s = left[_g];
+			++_g;
+			total += s.weight;
+		}
+		var r = random() * total;
+		var pick = left[left.length - 1];
+		var _g1 = 0;
+		while(_g1 < left.length) {
+			var s1 = left[_g1];
+			++_g1;
+			r -= s1.weight;
+			if(r < 0) {
+				pick = s1;
+				break;
+			}
+		}
+		HxOverrides.remove(left,pick);
+		out.push(pick);
+	}
+	return out;
 };
 var words_WordList = function(words) {
 	this.words = words;
@@ -178330,19 +179701,22 @@ words_WordList.fromText = function(text) {
 	return new words_WordList(words_WordList.decode(text));
 };
 words_WordList.decode = function(text) {
-	var lines = text.split("\n");
-	var head = StringTools.trim(lines[0]);
+	var nl = text.indexOf("\n");
+	var head = StringTools.trim(nl < 0 ? text : HxOverrides.substr(text,0,nl));
 	if(!StringTools.startsWith(head,"#letter-plinko-words 1 ")) {
 		throw haxe_Exception.thrown("words.txt: unknown header \"" + head + "\"");
 	}
 	var expected = Std.parseInt(HxOverrides.substr(head,"#letter-plinko-words 1 ".length,null));
 	var out = [];
 	var prev = "";
-	var _g = 1;
-	var _g1 = lines.length;
-	while(_g < _g1) {
-		var i = _g++;
-		var line = lines[i];
+	var pos = nl < 0 ? text.length : nl + 1;
+	while(pos < text.length) {
+		var end = text.indexOf("\n",pos);
+		if(end < 0) {
+			end = text.length;
+		}
+		var line = text.substring(pos,end);
+		pos = end + 1;
 		if(line.length > 0 && line.charCodeAt(line.length - 1) == 13) {
 			line = HxOverrides.substr(line,0,line.length - 1);
 		}
@@ -261694,18 +263068,15 @@ zpp_$nape_ZPP_$ID._CbType = 0;
 zpp_$nape_ZPP_$ID._CbSet = 0;
 zpp_$nape_ZPP_$ID._Listener = 0;
 entities_Ball.CB_TYPE = new nape_callbacks_CbType();
+entities_Ball.radius = 7.0;
 flixel_ui_FlxButton.NORMAL = 0;
 flixel_ui_FlxButton.HIGHLIGHT = 1;
 flixel_ui_FlxButton.PRESSED = 2;
 flixel_ui_FlxButton.DISABLED = 3;
+flixel_text_FlxText.VERTICAL_GUTTER = 4;
 entities_LengthLadder.GAP = 8.0;
 entities_LengthLadder.BOX_H = 58.0;
 entities_LengthLadder.C_BOX = -14012356;
-entities_LengthLadder.C_LIT = -24512;
-entities_LengthLadder.C_TEXT_DIM = -4669232;
-entities_LengthLadder.C_TEXT_LIT = -15066598;
-entities_LetterTile.NORMAL = -863086;
-entities_LetterTile.SELECTED = -24512;
 entities_LetterTile.SPENT = -11906976;
 entities_Peg.CB_TYPE = new nape_callbacks_CbType();
 entities_Rack.PER_ROW = 12;
@@ -262971,7 +264342,6 @@ flixel_system_frontEnds_FlxAssetType.FONT = "font";
 flixel_system_frontEnds_FlxAssetType.IMAGE = "image";
 flixel_system_frontEnds_FlxAssetType.SOUND = "sound";
 flixel_system_frontEnds_FlxAssetType.TEXT = "text";
-flixel_text_FlxText.VERTICAL_GUTTER = 4;
 flixel_text_FlxInputText.GUTTER = 2;
 flixel_text_FlxInputText.DELIMITERS = ["\n",".","!","?",","," ",";",":","(",")","-","_","/"];
 flixel_text_FlxTextAlign.LEFT = "left";
@@ -265479,18 +266849,52 @@ states_PlayState.BOARD_X = 18.0;
 states_PlayState.BOARD_Y = 96.0;
 states_PlayState.BOARD_W = 504.0;
 states_PlayState.BOARD_H = 594.0;
+states_PlayState.BUTTONS_Y = 832.;
 states_PlayState.CANNON_X = 270.;
 states_PlayState.CANNON_Y = 119.;
-states_PlayState.C_DIM = -4669232;
+states_PlayState.ITEM_STEP = 52.0;
+states_ShopState.MARGIN = 30.0;
+states_ShopState.CARD_H = 60.0;
+states_ShopState.SHELF = 120.0;
+states_ShopState.LEVEL_COLOR = -6303544;
+states_ShopState.ITEM_COLOR = -4678432;
+states_ShopState.RELIC_COLOR = -2052000;
+states_ShopState.GAP = 12.0;
 states_subStates_HowToPlaySubState.MARGIN = 30.0;
-states_subStates_WordSubState.C_OK = -7610246;
-states_subStates_WordSubState.C_BAD = -2061446;
 states_subStates_WordSubState.LIST_MAX = 7;
-utils_Rules.TARGET = 200;
+utils_Colors.BG = -15460836;
+utils_Colors.BUTTON = -12959150;
+utils_Colors.DIM = -4669232;
+utils_Colors.GOOD = -7610246;
+utils_Colors.BAD = -2061446;
+utils_Colors.TILE = -863086;
+utils_Colors.HIGHLIGHT = -24512;
+utils_Colors.INK = -15066598;
+utils_Fonts.UI = "assets/fonts/PixelType-HearthGrand.ttf";
+utils_Fonts.LETTER = "assets/fonts/PixelType-HearthBold-Custom.ttf";
+utils_Fonts.LETTER_SIZE = 16;
+utils_Fonts.NATIVE = 16;
+utils_Items.CONSUMABLE_SLOTS = 2;
+utils_Items.CONSUMABLES = [{ kind : utils_Consumable.Charm, name : "CHARM", tag : "2L", about : "3 random pegs turn double letter.", price : 5},{ kind : utils_Consumable.Midas, name : "MIDAS", tag : "$", about : "3 random pegs turn gold.", price : 5},{ kind : utils_Consumable.Spare, name : "SPARE BALL", tag : "+1", about : "One more shot this round.", price : 6},{ kind : utils_Consumable.Reroll, name : "REROLL", tag : "RR", about : "New letters for every peg left.", price : 3},{ kind : utils_Consumable.Echo, name : "ECHO", tag : "x2", about : "Your next word this round scores x2.", price : 6}];
+utils_Items.SINGLE_LETTER_PRICE = 4;
+utils_Items.GROUP_PRICE = 10;
+utils_Items.VOWELS_PRICE = 12;
+utils_Letters.LEVEL_BASE = 5;
+utils_Letters.LEVEL_MULT = 0.2;
+utils_Relics.LONG_HAUL_FROM = 7;
+utils_Relics.LONG_HAUL_MULT = 1.0;
+utils_Relics.CHAIN_EVERY = 5;
+utils_Relics.OPENER_MULT = 1.5;
+utils_Relics.COMBO_PER_PEG = 0.1;
+utils_Relics.INTEREST_PER = 10;
+utils_Relics.INTEREST_MAX = 5;
+utils_Relics.LAST_WORD_MULT = 2.0;
+utils_Relics.HEAVY_RADIUS = 10.0;
+utils_Relics.HEAVY_GRAVITY = 1.3;
+utils_Relics.ALL = [{ kind : utils_Relic.LongHaul, name : "LONG HAUL", about : "" + 7 + "+ letter words get +1 length mult.", price : 30},{ kind : utils_Relic.ChainReaction, name : "CHAIN REACTION", about : "Every " + 5 + "th peg hit in one shot becomes a double letter.", price : 30},{ kind : utils_Relic.Opener, name : "OPENER", about : "Your first word each round scores x1.5.", price : 25},{ kind : utils_Relic.Combo, name : "COMBO", about : "Words score +0.1 mult for each peg hit in the shot their letters came from.", price : 40},{ kind : utils_Relic.DeepPockets, name : "DEEP POCKETS", about : "Hold one more item.", price : 20},{ kind : utils_Relic.Interest, name : "INTEREST", about : "At the end of each stage, 1 coin per " + 10 + " you hold (up to " + 5 + ").", price : 25},{ kind : utils_Relic.SteadyHand, name : "STEADY HAND", about : "The aim guide shows one more bounce.", price : 25},{ kind : utils_Relic.VowelMovement, name : "VOWEL MOVEMENT", about : "Vowels are worth 1 more point.", price : 30},{ kind : utils_Relic.LastWord, name : "LAST WORD", about : "A word that empties your rack scores x2.", price : 30},{ kind : utils_Relic.HeavyBall, name : "HEAVY BALL", about : "A bigger ball that hits more pegs, but falls faster.", price : 25}];
 utils_Rules.ROUNDS = 5;
 utils_Rules.SHOTS_PER_ROUND = 2;
 utils_Rules.MIN_WORD_LENGTH = 3;
-utils_Rules.PEG_COUNT = 48;
 utils_Rules.PEG_RADIUS = 10.0;
 utils_Rules.PEG_SPACING = 48.0;
 utils_Rules.VOWEL_BOOST = 1.1;
@@ -265505,7 +266909,22 @@ utils_Rules.NUDGE = 0.0005;
 utils_Rules.NUDGE_DELAY = 0.35;
 utils_Rules.NUDGE_REPEAT = 0.05;
 utils_Rules.MAX_AIM = 1.4;
+utils_Run.TARGETS = [50,80,125,200,300];
+utils_Run.ENDLESS_MULT = 2.0;
+utils_Run.ENDLESS_STEP = 0.2;
+utils_Run.START_PEGS = 24;
+utils_Run.MAX_PEGS = 48;
+utils_Run.PEGS_PER_UPGRADE = 4;
+utils_Run.COINS_STAGE = 8;
+utils_Run.COINS_CLEAN_RACK = 20;
+utils_Run.LONG_WORD_FROM = 5;
+utils_Run.COINS_OVER_MAX = 10;
 utils_Sfx.PEG_NOTES = 12;
+utils_Specials.GOLD_DIVISOR = 5;
+utils_Specials.BOMB_RADIUS = 80.0;
+utils_Specials.BUMPER_RADIUS = 16.0;
+utils_Specials.BUMPER_BOUNCE = 1.15;
+utils_Specials.ALL = [{ kind : utils_PegKind.LetterMult(2), name : "DOUBLE LETTER", about : "Its letter's points count x2.", price : 6, weight : 10},{ kind : utils_PegKind.LetterMult(3), name : "TRIPLE LETTER", about : "Its letter's points count x3.", price : 10, weight : 6},{ kind : utils_PegKind.LetterMult(4), name : "QUAD LETTER", about : "Its letter's points count x4.", price : 15, weight : 3},{ kind : utils_PegKind.WordMult(1.5), name : "WORD x1.5", about : "A word using its letter scores x1.5.", price : 8, weight : 8},{ kind : utils_PegKind.WordMult(2), name : "DOUBLE WORD", about : "A word using its letter scores x2.", price : 12, weight : 5},{ kind : utils_PegKind.WordMult(2.5), name : "WORD x2.5", about : "A word using its letter scores x2.5.", price : 16, weight : 3},{ kind : utils_PegKind.WordMult(3), name : "TRIPLE WORD", about : "A word using its letter scores x3.", price : 22, weight : 2},{ kind : utils_PegKind.Gold, name : "GOLD", about : "Use its letter in a word to earn coins (word score / " + 5 + ").", price : 8, weight : 7},{ kind : utils_PegKind.ExtraBall, name : "EXTRA BALL", about : "Hit it for one more shot this round.", price : 20, weight : 1.5},{ kind : utils_PegKind.Bomb, name : "BOMB", about : "Also collects the pegs around it.", price : 12, weight : 5},{ kind : utils_PegKind.Bumper, name : "BUMPER", about : "No letter. A big, extra-bouncy peg to steer with.", price : 5, weight : 5},{ kind : utils_PegKind.Split, name : "MULTIBALL", about : "Hit it to split off a second ball.", price : 14, weight : 4}];
 words_WordList.ASSET_PATH = "assets/data/words.txt";
 words_WordList.HEADER = "#letter-plinko-words 1 ";
 zpp_$nape_ZPP_$Const.FMAX = 1e100;
