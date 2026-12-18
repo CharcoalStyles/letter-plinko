@@ -5158,68 +5158,7 @@ csHxUtils_ExtendedLerp.clerp = function(stops,t) {
 	color |= (Alpha1 > 255 ? 255 : Alpha1 < 0 ? 0 : Alpha1) << 24;
 	return color;
 };
-var flixel_util_IFlxPool = function() { };
-$hxClasses["flixel.util.IFlxPool"] = flixel_util_IFlxPool;
-flixel_util_IFlxPool.__name__ = "flixel.util.IFlxPool";
-flixel_util_IFlxPool.__isInterface__ = true;
-flixel_util_IFlxPool.prototype = {
-	preAllocate: null
-	,clear: null
-	,__class__: flixel_util_IFlxPool
-};
-var flixel_util_FlxPool = function(constructor) {
-	this._count = 0;
-	this._pool = [];
-	this._constructor = constructor;
-};
-$hxClasses["flixel.util.FlxPool"] = flixel_util_FlxPool;
-flixel_util_FlxPool.__name__ = "flixel.util.FlxPool";
-flixel_util_FlxPool.__interfaces__ = [flixel_util_IFlxPool];
-flixel_util_FlxPool.prototype = {
-	_pool: null
-	,_constructor: null
-	,_count: null
-	,get: function() {
-		var obj = this._count == 0 ? this._constructor() : this._pool[--this._count];
-		return obj;
-	}
-	,put: function(obj) {
-		if(obj != null) {
-			var i = this._pool.indexOf(obj);
-			if(i == -1 || i >= this._count) {
-				this.putHelper(obj);
-			}
-		}
-	}
-	,putUnsafe: function(obj) {
-		if(obj != null) {
-			this.putHelper(obj);
-		}
-	}
-	,putHelper: function(obj) {
-		obj.destroy();
-		this._pool[this._count++] = obj;
-	}
-	,preAllocate: function(numObjects) {
-		while(numObjects-- > 0) this._pool[this._count++] = this._constructor();
-	}
-	,clear: function() {
-		this._count = 0;
-		var oldPool = this._pool;
-		this._pool = [];
-		return oldPool;
-	}
-	,get_length: function() {
-		return this._count;
-	}
-	,__class__: flixel_util_FlxPool
-	,__properties__: {get_length:"get_length"}
-};
 var csHxUtils_entities_CsEmitter = function() {
-	flixel_util_FlxPool.call(this,function() {
-		return new csHxUtils_entities_CsParticle();
-	});
-	this.preAllocate(500);
 	this.activeMembers = new flixel_group_FlxTypedGroup();
 };
 $hxClasses["csHxUtils.entities.CsEmitter"] = csHxUtils_entities_CsEmitter;
@@ -5385,41 +5324,37 @@ csHxUtils_entities_CsEmitter.burstEmit = function(color,radiiMax,overwriteProps)
 	return props;
 };
 csHxUtils_entities_CsEmitter.joinProps = function(props,overrideProps) {
-	if(overrideProps.accelerationExtended != null) {
-		props.accelerationExtended = overrideProps.accelerationExtended;
-	}
-	if(overrideProps.angularVelocityExtended != null) {
-		props.angularVelocityExtended = overrideProps.angularVelocityExtended;
-	}
-	if(overrideProps.velocityExtended != null) {
-		props.velocityExtended = overrideProps.velocityExtended;
-	}
-	if(overrideProps.scaleExtended != null) {
-		props.scaleExtended = overrideProps.scaleExtended;
-	}
-	if(overrideProps.colourExtended != null) {
-		props.colourExtended = overrideProps.colourExtended;
-	}
-	if(overrideProps.alphaExtended != null) {
-		props.alphaExtended = overrideProps.alphaExtended;
-	}
-	if(overrideProps.lifespan != null) {
-		props.lifespan = overrideProps.lifespan;
+	var _g = 0;
+	var _g1 = Reflect.fields(overrideProps);
+	while(_g < _g1.length) {
+		var f = _g1[_g];
+		++_g;
+		var v = Reflect.field(overrideProps,f);
+		if(v != null) {
+			props[f] = v;
+		}
 	}
 	return props;
 };
-csHxUtils_entities_CsEmitter.__super__ = flixel_util_FlxPool;
-csHxUtils_entities_CsEmitter.prototype = $extend(flixel_util_FlxPool.prototype,{
+csHxUtils_entities_CsEmitter.prototype = {
 	activeMembers: null
 	,emit: function(x,y) {
-		var particle = this.get();
-		this.activeMembers.add(particle);
+		var particle = this.activeMembers.recycle(csHxUtils_entities_CsParticle,function() {
+			return new csHxUtils_entities_CsParticle();
+		});
 		particle.reset(x,y);
-		particle.revive();
 		return particle;
 	}
+	,burst: function(x,y,count,states) {
+		var _g = 0;
+		var _g1 = count;
+		while(_g < _g1) {
+			var _ = _g++;
+			this.emit(x,y).setEffectStates(states());
+		}
+	}
 	,__class__: csHxUtils_entities_CsEmitter
-});
+};
 var flixel_util_IFlxDestroyable = function() { };
 $hxClasses["flixel.util.IFlxDestroyable"] = flixel_util_IFlxDestroyable;
 flixel_util_IFlxDestroyable.__name__ = "flixel.util.IFlxDestroyable";
@@ -9886,6 +9821,170 @@ flixel_effects_particles_FlxParticle.prototype = $extend(flixel_FlxSprite.protot
 	}
 	,__class__: flixel_effects_particles_FlxParticle
 });
+var flixel_tweens_FlxEase = function() { };
+$hxClasses["flixel.tweens.FlxEase"] = flixel_tweens_FlxEase;
+flixel_tweens_FlxEase.__name__ = "flixel.tweens.FlxEase";
+flixel_tweens_FlxEase.linear = function(t) {
+	return t;
+};
+flixel_tweens_FlxEase.quadIn = function(t) {
+	return t * t;
+};
+flixel_tweens_FlxEase.quadOut = function(t) {
+	return -t * (t - 2);
+};
+flixel_tweens_FlxEase.quadInOut = function(t) {
+	if(t <= .5) {
+		return t * t * 2;
+	} else {
+		return 1 - --t * t * 2;
+	}
+};
+flixel_tweens_FlxEase.cubeIn = function(t) {
+	return t * t * t;
+};
+flixel_tweens_FlxEase.cubeOut = function(t) {
+	return 1 + --t * t * t;
+};
+flixel_tweens_FlxEase.cubeInOut = function(t) {
+	if(t <= .5) {
+		return t * t * t * 4;
+	} else {
+		return 1 + --t * t * t * 4;
+	}
+};
+flixel_tweens_FlxEase.quartIn = function(t) {
+	return t * t * t * t;
+};
+flixel_tweens_FlxEase.quartOut = function(t) {
+	return 1 - --t * t * t * t;
+};
+flixel_tweens_FlxEase.quartInOut = function(t) {
+	if(t <= .5) {
+		return t * t * t * t * 8;
+	} else {
+		t = t * 2 - 2;
+		return (1 - t * t * t * t) / 2 + .5;
+	}
+};
+flixel_tweens_FlxEase.quintIn = function(t) {
+	return t * t * t * t * t;
+};
+flixel_tweens_FlxEase.quintOut = function(t) {
+	return --t * t * t * t * t + 1;
+};
+flixel_tweens_FlxEase.quintInOut = function(t) {
+	if((t *= 2) < 1) {
+		return t * t * t * t * t / 2;
+	} else {
+		return ((t -= 2) * t * t * t * t + 2) / 2;
+	}
+};
+flixel_tweens_FlxEase.smoothStepIn = function(t) {
+	var t1 = t / 2;
+	return 2 * (t1 * t1 * (t1 * -2 + 3));
+};
+flixel_tweens_FlxEase.smoothStepOut = function(t) {
+	var t1 = t / 2 + 0.5;
+	return 2 * (t1 * t1 * (t1 * -2 + 3)) - 1;
+};
+flixel_tweens_FlxEase.smoothStepInOut = function(t) {
+	return t * t * (t * -2 + 3);
+};
+flixel_tweens_FlxEase.smootherStepIn = function(t) {
+	var t1 = t / 2;
+	return 2 * (t1 * t1 * t1 * (t1 * (t1 * 6 - 15) + 10));
+};
+flixel_tweens_FlxEase.smootherStepOut = function(t) {
+	var t1 = t / 2 + 0.5;
+	return 2 * (t1 * t1 * t1 * (t1 * (t1 * 6 - 15) + 10)) - 1;
+};
+flixel_tweens_FlxEase.smootherStepInOut = function(t) {
+	return t * t * t * (t * (t * 6 - 15) + 10);
+};
+flixel_tweens_FlxEase.sineIn = function(t) {
+	return -Math.cos(flixel_tweens_FlxEase.PI2 * t) + 1;
+};
+flixel_tweens_FlxEase.sineOut = function(t) {
+	return Math.sin(flixel_tweens_FlxEase.PI2 * t);
+};
+flixel_tweens_FlxEase.sineInOut = function(t) {
+	return -Math.cos(Math.PI * t) / 2 + .5;
+};
+flixel_tweens_FlxEase.bounceIn = function(t) {
+	return 1 - flixel_tweens_FlxEase.bounceOut(1 - t);
+};
+flixel_tweens_FlxEase.bounceOut = function(t) {
+	if(t < flixel_tweens_FlxEase.B1) {
+		return 7.5625 * t * t;
+	}
+	if(t < flixel_tweens_FlxEase.B2) {
+		return 7.5625 * (t - flixel_tweens_FlxEase.B3) * (t - flixel_tweens_FlxEase.B3) + .75;
+	}
+	if(t < flixel_tweens_FlxEase.B4) {
+		return 7.5625 * (t - flixel_tweens_FlxEase.B5) * (t - flixel_tweens_FlxEase.B5) + .9375;
+	}
+	return 7.5625 * (t - flixel_tweens_FlxEase.B6) * (t - flixel_tweens_FlxEase.B6) + .984375;
+};
+flixel_tweens_FlxEase.bounceInOut = function(t) {
+	if(t < 0.5) {
+		return (1 - flixel_tweens_FlxEase.bounceOut(1 - 2 * t)) / 2;
+	} else {
+		return (1 + flixel_tweens_FlxEase.bounceOut(2 * t - 1)) / 2;
+	}
+};
+flixel_tweens_FlxEase.circIn = function(t) {
+	return -(Math.sqrt(1 - t * t) - 1);
+};
+flixel_tweens_FlxEase.circOut = function(t) {
+	return Math.sqrt(1 - (t - 1) * (t - 1));
+};
+flixel_tweens_FlxEase.circInOut = function(t) {
+	if(t <= .5) {
+		return (Math.sqrt(1 - t * t * 4) - 1) / -2;
+	} else {
+		return (Math.sqrt(1 - (t * 2 - 2) * (t * 2 - 2)) + 1) / 2;
+	}
+};
+flixel_tweens_FlxEase.expoIn = function(t) {
+	return Math.pow(2,10 * (t - 1));
+};
+flixel_tweens_FlxEase.expoOut = function(t) {
+	return -Math.pow(2,-10 * t) + 1;
+};
+flixel_tweens_FlxEase.expoInOut = function(t) {
+	if(t < .5) {
+		return Math.pow(2,10 * (t * 2 - 1)) / 2;
+	} else {
+		return (-Math.pow(2,-10 * (t * 2 - 1)) + 2) / 2;
+	}
+};
+flixel_tweens_FlxEase.backIn = function(t) {
+	return t * t * (2.70158 * t - 1.70158);
+};
+flixel_tweens_FlxEase.backOut = function(t) {
+	return 1 - --t * t * (-2.70158 * t - 1.70158);
+};
+flixel_tweens_FlxEase.backInOut = function(t) {
+	t *= 2;
+	if(t < 1) {
+		return t * t * (2.70158 * t - 1.70158) / 2;
+	}
+	--t;
+	return (1 - --t * t * (-2.70158 * t - 1.70158)) / 2 + .5;
+};
+flixel_tweens_FlxEase.elasticIn = function(t) {
+	return -(flixel_tweens_FlxEase.ELASTIC_AMPLITUDE * Math.pow(2,10 * --t) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / (2 * Math.PI) * Math.asin(1 / flixel_tweens_FlxEase.ELASTIC_AMPLITUDE)) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD));
+};
+flixel_tweens_FlxEase.elasticOut = function(t) {
+	return flixel_tweens_FlxEase.ELASTIC_AMPLITUDE * Math.pow(2,-10 * t) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / (2 * Math.PI) * Math.asin(1 / flixel_tweens_FlxEase.ELASTIC_AMPLITUDE)) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD) + 1;
+};
+flixel_tweens_FlxEase.elasticInOut = function(t) {
+	if(t < 0.5) {
+		return -0.5 * (Math.pow(2,10 * (t -= 0.5)) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / 4) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD));
+	}
+	return Math.pow(2,-10 * (t -= 0.5)) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / 4) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD) * 0.5 + 1;
+};
 var csHxUtils_entities_CsParticle = function() {
 	this.currentEffectState = 0;
 	this.effectStates = [];
@@ -9939,10 +10038,10 @@ csHxUtils_entities_CsParticle.prototype = $extend(flixel_effects_particles_FlxPa
 			this.set_alpha(csHxUtils_ExtendedLerp.flerp(this.alphaExtended,this.age / this.lifespan));
 		}
 		if(this.scaleExtended != null) {
-			this.scale = csHxUtils_ExtendedLerp.fPlerp(this.scaleExtended,this.age / this.lifespan,this.scale);
+			csHxUtils_ExtendedLerp.fPlerp(this.scaleExtended,this.age / this.lifespan,this.scale);
 		}
 		if(this.accelerationExtended != null) {
-			this.acceleration = csHxUtils_ExtendedLerp.fPlerp(this.accelerationExtended,this.percent);
+			csHxUtils_ExtendedLerp.fPlerp(this.accelerationExtended,this.percent,this.acceleration);
 		}
 		if(this.angularVelocityExtended != null) {
 			this.angularVelocity = csHxUtils_ExtendedLerp.flerp(this.angularVelocityExtended,this.percent);
@@ -9951,14 +10050,10 @@ csHxUtils_entities_CsParticle.prototype = $extend(flixel_effects_particles_FlxPa
 			this.set_color(csHxUtils_ExtendedLerp.clerp(this.colourExtended,this.percent));
 		}
 		if(this.velocityExtended != null) {
-			this.velocity = csHxUtils_ExtendedLerp.fPlerp(this.velocityExtended,this.percent);
+			csHxUtils_ExtendedLerp.fPlerp(this.velocityExtended,this.percent,this.velocity);
 		}
 		if(this.target != null) {
-			var easeName = "linear";
-			if(this.target.easeName != null) {
-				easeName = this.target.easeName;
-			}
-			var easeed = this.getEase(easeName,this.percent);
+			var easeed = this.getEase(this.target.easeName,this.percent);
 			var a = this.target.origin.x;
 			this.set_x(a + easeed * (this.target.target.x - a));
 			var a = this.target.origin.y;
@@ -10002,6 +10097,13 @@ csHxUtils_entities_CsParticle.prototype = $extend(flixel_effects_particles_FlxPa
 	}
 	,reset: function(X,Y) {
 		flixel_effects_particles_FlxParticle.prototype.reset.call(this,X,Y);
+		this.set_alpha(1);
+		this.set_color(-1);
+		this.scale.set(1,1);
+		this.set_angle(0);
+		this.acceleration.set(0,0);
+		this.effectStates = [];
+		this.currentEffectState = 0;
 		this.resetProps();
 	}
 	,resetProps: function() {
@@ -10016,118 +10118,17 @@ csHxUtils_entities_CsParticle.prototype = $extend(flixel_effects_particles_FlxPa
 		this.velocityExtended = null;
 		this.scaleExtended = null;
 		this.angularVelocityExtended = null;
+		this.accelerationExtended = null;
+		this.onComplete = null;
+		this.customUpdate = null;
 		this.target = null;
 	}
 	,getEase: function(ease,t) {
-		switch(ease) {
-		case "backIn":
-			return t * t * (2.70158 * t - 1.70158);
-		case "backInOut":
-			return flixel_tweens_FlxEase.backInOut(t);
-		case "backOut":
-			var t1 = t;
-			return 1 - --t1 * t1 * (-2.70158 * t1 - 1.70158);
-		case "bounceIn":
-			return flixel_tweens_FlxEase.bounceIn(t);
-		case "bounceInOut":
-			return flixel_tweens_FlxEase.bounceInOut(t);
-		case "bounceOut":
-			return flixel_tweens_FlxEase.bounceOut(t);
-		case "circIn":
-			return -(Math.sqrt(1 - t * t) - 1);
-		case "circInOut":
-			return flixel_tweens_FlxEase.circInOut(t);
-		case "circOut":
-			return Math.sqrt(1 - (t - 1) * (t - 1));
-		case "cubeIn":
-			return t * t * t;
-		case "cubeInOut":
-			var t1 = t;
-			if(t1 <= .5) {
-				return t1 * t1 * t1 * 4;
-			} else {
-				return 1 + --t1 * t1 * t1 * 4;
-			}
-			break;
-		case "cubeOut":
-			var t1 = t;
-			return 1 + --t1 * t1 * t1;
-		case "elasticIn":
-			var t1 = t;
-			return -(flixel_tweens_FlxEase.ELASTIC_AMPLITUDE * Math.pow(2,10 * --t1) * Math.sin((t1 - flixel_tweens_FlxEase.ELASTIC_PERIOD / (2 * Math.PI) * Math.asin(1 / flixel_tweens_FlxEase.ELASTIC_AMPLITUDE)) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD));
-		case "elasticInOut":
-			return flixel_tweens_FlxEase.elasticInOut(t);
-		case "elasticOut":
-			return flixel_tweens_FlxEase.ELASTIC_AMPLITUDE * Math.pow(2,-10 * t) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / (2 * Math.PI) * Math.asin(1 / flixel_tweens_FlxEase.ELASTIC_AMPLITUDE)) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD) + 1;
-		case "expoIn":
-			return Math.pow(2,10 * (t - 1));
-		case "expoInOut":
-			return flixel_tweens_FlxEase.expoInOut(t);
-		case "expoOut":
-			return -Math.pow(2,-10 * t) + 1;
-		case "quadIn":
-			return t * t;
-		case "quadInOut":
-			var t1 = t;
-			if(t1 <= .5) {
-				return t1 * t1 * 2;
-			} else {
-				return 1 - --t1 * t1 * 2;
-			}
-			break;
-		case "quadOut":
-			return -t * (t - 2);
-		case "quartIn":
-			return t * t * t * t;
-		case "quartInOut":
-			var t1 = t;
-			if(t1 <= .5) {
-				return t1 * t1 * t1 * t1 * 8;
-			} else {
-				t1 = t1 * 2 - 2;
-				return (1 - t1 * t1 * t1 * t1) / 2 + .5;
-			}
-			break;
-		case "quartOut":
-			var t1 = t;
-			return 1 - --t1 * t1 * t1 * t1;
-		case "quintIn":
-			return t * t * t * t * t;
-		case "quintInOut":
-			var t1 = t;
-			if((t1 *= 2) < 1) {
-				return t1 * t1 * t1 * t1 * t1 / 2;
-			} else {
-				return ((t1 -= 2) * t1 * t1 * t1 * t1 + 2) / 2;
-			}
-			break;
-		case "quintOut":
-			var t1 = t;
-			return --t1 * t1 * t1 * t1 * t1 + 1;
-		case "sineIn":
-			return -Math.cos(flixel_tweens_FlxEase.PI2 * t) + 1;
-		case "sineInOut":
-			return -Math.cos(Math.PI * t) / 2 + .5;
-		case "sineOut":
-			return Math.sin(flixel_tweens_FlxEase.PI2 * t);
-		case "smoothStepIn":
-			var t1 = t / 2;
-			return 2 * (t1 * t1 * (t1 * -2 + 3));
-		case "smoothStepInOut":
-			return t * t * (t * -2 + 3);
-		case "smoothStepOut":
-			var t1 = t / 2 + 0.5;
-			return 2 * (t1 * t1 * (t1 * -2 + 3)) - 1;
-		case "smootherStepIn":
-			var t1 = t / 2;
-			return 2 * (t1 * t1 * t1 * (t1 * (t1 * 6 - 15) + 10));
-		case "smootherStepInOut":
-			return t * t * t * (t * (t * 6 - 15) + 10);
-		case "smootherStepOut":
-			var t1 = t / 2 + 0.5;
-			return 2 * (t1 * t1 * t1 * (t1 * (t1 * 6 - 15) + 10)) - 1;
-		default:
+		var f = ease == null ? null : csHxUtils_entities_CsParticle.eases.h[ease];
+		if(f == null) {
 			return t;
+		} else {
+			return f(t);
 		}
 	}
 	,__class__: csHxUtils_entities_CsParticle
@@ -11644,6 +11645,9 @@ csHxUtils_entities_SplitText.prototype = $extend(flixel_group_FlxTypedGroup.prot
 	,__properties__: $extend(flixel_group_FlxTypedGroup.prototype.__properties__,{set_borderStyle:"set_borderStyle",set_borderQuality:"set_borderQuality",set_borderSize:"set_borderSize",set_borderColor:"set_borderColor",set_alpha:"set_alpha",set_color:"set_color",get_rect:"get_rect",set_y:"set_y",set_x:"set_x"})
 });
 var entities_AimGuide = function(floorY) {
+	this.flow = 0.0;
+	this.still = 0.0;
+	this.path = [];
 	this.dots = new flixel_group_FlxTypedGroup();
 	this.bounces = 2;
 	flixel_group_FlxTypedGroup.call(this);
@@ -11655,6 +11659,7 @@ var entities_AimGuide = function(floorY) {
 	flixel_util_FlxSpriteUtil.drawCircle(this.endMarker,r,r,r,-9448449);
 	this.endMarker.set_alpha(0.5);
 	this.add(this.endMarker);
+	this.endMarker.kill();
 };
 $hxClasses["entities.AimGuide"] = entities_AimGuide;
 entities_AimGuide.__name__ = "entities.AimGuide";
@@ -11664,6 +11669,23 @@ entities_AimGuide.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 	,dots: null
 	,endMarker: null
 	,floorY: null
+	,path: null
+	,still: null
+	,flow: null
+	,update: function(elapsed) {
+		flixel_group_FlxTypedGroup.prototype.update.call(this,elapsed);
+		if(!this.endMarker.alive || this.path.length < 4) {
+			return;
+		}
+		this.still += elapsed;
+		if(this.still < 0.3) {
+			return;
+		}
+		var ramp = Math.min(1,(this.still - 0.3) / 1.0);
+		var speed = 0.33 * ramp * ramp;
+		this.flow = (this.flow + speed * elapsed / flixel_FlxG.elapsed) % 3;
+		this.placeDots();
+	}
 	,show: function(x,y,angle) {
 		this.hide();
 		var _this = flixel_addons_nape_FlxNapeSpace.space;
@@ -11760,6 +11782,24 @@ entities_AimGuide.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			}
 		}
 		var tmp = ball.zpp_inner.space == null;
+		if(ball.zpp_inner.wrap_pos == null) {
+			ball.zpp_inner.setupPosition();
+		}
+		var _this = ball.zpp_inner.wrap_pos;
+		var _this1 = _this.zpp_inner;
+		if(_this1._validate != null) {
+			_this1._validate();
+		}
+		var tmp = _this.zpp_inner.x;
+		if(ball.zpp_inner.wrap_pos == null) {
+			ball.zpp_inner.setupPosition();
+		}
+		var _this = ball.zpp_inner.wrap_pos;
+		var _this1 = _this.zpp_inner;
+		if(_this1._validate != null) {
+			_this1._validate();
+		}
+		this.path = [tmp,_this.zpp_inner.y];
 		var steps = 0;
 		while(true) {
 			var tmp;
@@ -11781,27 +11821,29 @@ entities_AimGuide.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			}
 			space.step(flixel_FlxG.elapsed,flixel_addons_nape_FlxNapeSpace.velocityIterations,flixel_addons_nape_FlxNapeSpace.positionIterations);
 			++steps;
-			if(steps % 3 == 0) {
-				if(ball.zpp_inner.wrap_pos == null) {
-					ball.zpp_inner.setupPosition();
-				}
-				var _this2 = ball.zpp_inner.wrap_pos;
-				var _this3 = _this2.zpp_inner;
-				if(_this3._validate != null) {
-					_this3._validate();
-				}
-				var tmp1 = _this2.zpp_inner.x;
-				if(ball.zpp_inner.wrap_pos == null) {
-					ball.zpp_inner.setupPosition();
-				}
-				var _this4 = ball.zpp_inner.wrap_pos;
-				var _this5 = _this4.zpp_inner;
-				if(_this5._validate != null) {
-					_this5._validate();
-				}
-				this.dot(tmp1,_this4.zpp_inner.y);
+			var tmp1 = this.path;
+			if(ball.zpp_inner.wrap_pos == null) {
+				ball.zpp_inner.setupPosition();
 			}
+			var _this2 = ball.zpp_inner.wrap_pos;
+			var _this3 = _this2.zpp_inner;
+			if(_this3._validate != null) {
+				_this3._validate();
+			}
+			tmp1.push(_this2.zpp_inner.x);
+			var tmp2 = this.path;
+			if(ball.zpp_inner.wrap_pos == null) {
+				ball.zpp_inner.setupPosition();
+			}
+			var _this4 = ball.zpp_inner.wrap_pos;
+			var _this5 = _this4.zpp_inner;
+			if(_this5._validate != null) {
+				_this5._validate();
+			}
+			tmp2.push(_this4.zpp_inner.y);
 		}
+		space.clear();
+		this.placeDots();
 		this.endMarker.revive();
 		var tmp = this.endMarker;
 		if(ball.zpp_inner.wrap_pos == null) {
@@ -11822,11 +11864,23 @@ entities_AimGuide.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 			_this1._validate();
 		}
 		tmp.setPosition(tmp1,_this.zpp_inner.y - this.endMarker.get_height() / 2);
-		space.clear();
 	}
 	,hide: function() {
 		this.dots.killMembers();
 		this.endMarker.kill();
+		this.still = 0;
+		this.flow = 0;
+	}
+	,placeDots: function() {
+		this.dots.killMembers();
+		var last = this.path.length / 2 - 1;
+		var t = 3 + this.flow;
+		while(t < last) {
+			var i = t | 0;
+			var f = t - i;
+			this.dot(this.path[i * 2] + (this.path[i * 2 + 2] - this.path[i * 2]) * f,this.path[i * 2 + 1] + (this.path[i * 2 + 3] - this.path[i * 2 + 1]) * f);
+			t += 3;
+		}
 	}
 	,dot: function(x,y) {
 		var d = this.dots.recycle(flixel_FlxSprite,function() {
@@ -15452,8 +15506,8 @@ entities_Ball.makeBody = function(x,y,angle) {
 		b1.zpp_inner.setupVelocity();
 	}
 	var _this = b1.zpp_inner.wrap_vel;
-	var x = Math.sin(angle) * 1200.;
-	var y = Math.cos(angle) * 1200.;
+	var x = Math.sin(angle) * 1080.;
+	var y = Math.cos(angle) * 1080.;
 	var tmp;
 	var _this1 = _this.zpp_inner;
 	if(_this1._validate != null) {
@@ -18401,6 +18455,103 @@ entities_Peg.prototype = $extend(flixel_addons_nape_FlxNapeSprite.prototype,{
 	}
 	,__class__: entities_Peg
 });
+var entities_PegInfo = function(boardX,boardY,boardW,boardH) {
+	flixel_group_FlxTypedSpriteGroup.call(this);
+	this.bx = boardX;
+	this.by = boardY;
+	this.bw = boardW;
+	this.bh = boardH;
+	this.add(this.bg = new flixel_FlxSprite());
+	this.add(this.title = new entities_Label(0,0,198.,"",20));
+	this.add(this.about = new entities_Label(0,0,198.,"",16,-4669232));
+	this.kill();
+};
+$hxClasses["entities.PegInfo"] = entities_PegInfo;
+entities_PegInfo.__name__ = "entities.PegInfo";
+entities_PegInfo.__super__ = flixel_group_FlxTypedSpriteGroup;
+entities_PegInfo.prototype = $extend(flixel_group_FlxTypedSpriteGroup.prototype,{
+	bg: null
+	,tile: null
+	,title: null
+	,about: null
+	,bx: null
+	,by: null
+	,bw: null
+	,bh: null
+	,showFor: function(peg,letters) {
+		flixel_tweens_FlxTween.cancelTweensOf(this);
+		if(this.tile != null) {
+			this.remove(this.tile,true);
+			this.tile.destroy();
+		}
+		var info = utils_Specials.info(peg.kind);
+		var pts = peg.letter == "" ? 0 : letters.points(peg.letter);
+		this.tile = new flixel_FlxSprite();
+		entities_LetterTile.drawTile(this.tile,peg.letter,pts,15.0,peg.kind,false);
+		if(peg.letter == "") {
+			this.title.set_text(info.name);
+		} else {
+			this.title.set_text("Letter " + peg.letter.toUpperCase() + "   " + pts + " pt" + (pts == 1 ? "" : "s"));
+			if(info != null) {
+				var fh = this.title;
+				fh.set_text(fh.text + ("\n" + info.name));
+			}
+		}
+		this.about.set_text(info == null ? "A plain letter peg." : info.about);
+		if(peg.spent) {
+			var fh = this.about;
+			fh.set_text(fh.text + " Already collected.");
+		}
+		var textH = this.title.get_height() + 6 + this.about.get_height();
+		var h = Math.max(60.,textH) + 28.;
+		this.bg.makeGraphic(300,h | 0,0,true);
+		flixel_util_FlxSpriteUtil.drawRoundRect(this.bg,1,1,298.,h - 2,16,16,-265934026,{ thickness : 2, color : utils_Specials.color(peg.kind)});
+		var _this = peg.body;
+		if(_this.zpp_inner.wrap_pos == null) {
+			_this.zpp_inner.setupPosition();
+		}
+		var _this1 = _this.zpp_inner.wrap_pos;
+		var _this = _this1.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var px = _this1.zpp_inner.x;
+		var _this = peg.body;
+		if(_this.zpp_inner.wrap_pos == null) {
+			_this.zpp_inner.setupPosition();
+		}
+		var _this1 = _this.zpp_inner.wrap_pos;
+		var _this = _this1.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var py = _this1.zpp_inner.y;
+		var x = px + 24;
+		if(x + 300.0 > this.bx + this.bw) {
+			x = px - 24 - 300.0;
+		}
+		x = Math.max(this.bx + 4,Math.min(x,this.bx + this.bw - 300.0 - 4));
+		var y = py - h / 2;
+		y = Math.max(this.by + 4,Math.min(y,this.by + this.bh - h - 4));
+		this.revive();
+		this.add(this.tile);
+		this.bg.setPosition(x,y);
+		this.tile.scale.set(2,2);
+		this.tile.setPosition(x + 14.0 + 30. - 15.0,y + h / 2 - 15.0);
+		this.title.setPosition(x + 28. + 60.,y + h / 2 - textH / 2);
+		this.about.setPosition(this.title.x,this.title.y + this.title.get_height() + 6);
+		this.set_alpha(0);
+		flixel_tweens_FlxTween.tween(this,{ alpha : 1},0.12);
+	}
+	,close: function() {
+		if(!this.alive) {
+			return;
+		}
+		flixel_tweens_FlxTween.cancelTweensOf(this);
+		this.kill();
+	}
+	,__class__: entities_PegInfo
+});
 var entities_Rack = function(x,y,letters) {
 	this.selected = [];
 	this.tiles = [];
@@ -18577,6 +18728,63 @@ flixel_util_IFlxPooled.prototype = {
 	put: null
 	,putWeak: null
 	,__class__: flixel_util_IFlxPooled
+};
+var flixel_util_IFlxPool = function() { };
+$hxClasses["flixel.util.IFlxPool"] = flixel_util_IFlxPool;
+flixel_util_IFlxPool.__name__ = "flixel.util.IFlxPool";
+flixel_util_IFlxPool.__isInterface__ = true;
+flixel_util_IFlxPool.prototype = {
+	preAllocate: null
+	,clear: null
+	,__class__: flixel_util_IFlxPool
+};
+var flixel_util_FlxPool = function(constructor) {
+	this._count = 0;
+	this._pool = [];
+	this._constructor = constructor;
+};
+$hxClasses["flixel.util.FlxPool"] = flixel_util_FlxPool;
+flixel_util_FlxPool.__name__ = "flixel.util.FlxPool";
+flixel_util_FlxPool.__interfaces__ = [flixel_util_IFlxPool];
+flixel_util_FlxPool.prototype = {
+	_pool: null
+	,_constructor: null
+	,_count: null
+	,get: function() {
+		var obj = this._count == 0 ? this._constructor() : this._pool[--this._count];
+		return obj;
+	}
+	,put: function(obj) {
+		if(obj != null) {
+			var i = this._pool.indexOf(obj);
+			if(i == -1 || i >= this._count) {
+				this.putHelper(obj);
+			}
+		}
+	}
+	,putUnsafe: function(obj) {
+		if(obj != null) {
+			this.putHelper(obj);
+		}
+	}
+	,putHelper: function(obj) {
+		obj.destroy();
+		this._pool[this._count++] = obj;
+	}
+	,preAllocate: function(numObjects) {
+		while(numObjects-- > 0) this._pool[this._count++] = this._constructor();
+	}
+	,clear: function() {
+		this._count = 0;
+		var oldPool = this._pool;
+		this._pool = [];
+		return oldPool;
+	}
+	,get_length: function() {
+		return this._count;
+	}
+	,__class__: flixel_util_FlxPool
+	,__properties__: {get_length:"get_length"}
 };
 var flixel_math_FlxBasePoint = function(x,y) {
 	if(y == null) {
@@ -64414,170 +64622,6 @@ flixel_tile_FlxTileblock.prototype = $extend(flixel_FlxSprite.prototype,{
 	}
 	,__class__: flixel_tile_FlxTileblock
 });
-var flixel_tweens_FlxEase = function() { };
-$hxClasses["flixel.tweens.FlxEase"] = flixel_tweens_FlxEase;
-flixel_tweens_FlxEase.__name__ = "flixel.tweens.FlxEase";
-flixel_tweens_FlxEase.linear = function(t) {
-	return t;
-};
-flixel_tweens_FlxEase.quadIn = function(t) {
-	return t * t;
-};
-flixel_tweens_FlxEase.quadOut = function(t) {
-	return -t * (t - 2);
-};
-flixel_tweens_FlxEase.quadInOut = function(t) {
-	if(t <= .5) {
-		return t * t * 2;
-	} else {
-		return 1 - --t * t * 2;
-	}
-};
-flixel_tweens_FlxEase.cubeIn = function(t) {
-	return t * t * t;
-};
-flixel_tweens_FlxEase.cubeOut = function(t) {
-	return 1 + --t * t * t;
-};
-flixel_tweens_FlxEase.cubeInOut = function(t) {
-	if(t <= .5) {
-		return t * t * t * 4;
-	} else {
-		return 1 + --t * t * t * 4;
-	}
-};
-flixel_tweens_FlxEase.quartIn = function(t) {
-	return t * t * t * t;
-};
-flixel_tweens_FlxEase.quartOut = function(t) {
-	return 1 - --t * t * t * t;
-};
-flixel_tweens_FlxEase.quartInOut = function(t) {
-	if(t <= .5) {
-		return t * t * t * t * 8;
-	} else {
-		t = t * 2 - 2;
-		return (1 - t * t * t * t) / 2 + .5;
-	}
-};
-flixel_tweens_FlxEase.quintIn = function(t) {
-	return t * t * t * t * t;
-};
-flixel_tweens_FlxEase.quintOut = function(t) {
-	return --t * t * t * t * t + 1;
-};
-flixel_tweens_FlxEase.quintInOut = function(t) {
-	if((t *= 2) < 1) {
-		return t * t * t * t * t / 2;
-	} else {
-		return ((t -= 2) * t * t * t * t + 2) / 2;
-	}
-};
-flixel_tweens_FlxEase.smoothStepIn = function(t) {
-	var t1 = t / 2;
-	return 2 * (t1 * t1 * (t1 * -2 + 3));
-};
-flixel_tweens_FlxEase.smoothStepOut = function(t) {
-	var t1 = t / 2 + 0.5;
-	return 2 * (t1 * t1 * (t1 * -2 + 3)) - 1;
-};
-flixel_tweens_FlxEase.smoothStepInOut = function(t) {
-	return t * t * (t * -2 + 3);
-};
-flixel_tweens_FlxEase.smootherStepIn = function(t) {
-	var t1 = t / 2;
-	return 2 * (t1 * t1 * t1 * (t1 * (t1 * 6 - 15) + 10));
-};
-flixel_tweens_FlxEase.smootherStepOut = function(t) {
-	var t1 = t / 2 + 0.5;
-	return 2 * (t1 * t1 * t1 * (t1 * (t1 * 6 - 15) + 10)) - 1;
-};
-flixel_tweens_FlxEase.smootherStepInOut = function(t) {
-	return t * t * t * (t * (t * 6 - 15) + 10);
-};
-flixel_tweens_FlxEase.sineIn = function(t) {
-	return -Math.cos(flixel_tweens_FlxEase.PI2 * t) + 1;
-};
-flixel_tweens_FlxEase.sineOut = function(t) {
-	return Math.sin(flixel_tweens_FlxEase.PI2 * t);
-};
-flixel_tweens_FlxEase.sineInOut = function(t) {
-	return -Math.cos(Math.PI * t) / 2 + .5;
-};
-flixel_tweens_FlxEase.bounceIn = function(t) {
-	return 1 - flixel_tweens_FlxEase.bounceOut(1 - t);
-};
-flixel_tweens_FlxEase.bounceOut = function(t) {
-	if(t < flixel_tweens_FlxEase.B1) {
-		return 7.5625 * t * t;
-	}
-	if(t < flixel_tweens_FlxEase.B2) {
-		return 7.5625 * (t - flixel_tweens_FlxEase.B3) * (t - flixel_tweens_FlxEase.B3) + .75;
-	}
-	if(t < flixel_tweens_FlxEase.B4) {
-		return 7.5625 * (t - flixel_tweens_FlxEase.B5) * (t - flixel_tweens_FlxEase.B5) + .9375;
-	}
-	return 7.5625 * (t - flixel_tweens_FlxEase.B6) * (t - flixel_tweens_FlxEase.B6) + .984375;
-};
-flixel_tweens_FlxEase.bounceInOut = function(t) {
-	if(t < 0.5) {
-		return (1 - flixel_tweens_FlxEase.bounceOut(1 - 2 * t)) / 2;
-	} else {
-		return (1 + flixel_tweens_FlxEase.bounceOut(2 * t - 1)) / 2;
-	}
-};
-flixel_tweens_FlxEase.circIn = function(t) {
-	return -(Math.sqrt(1 - t * t) - 1);
-};
-flixel_tweens_FlxEase.circOut = function(t) {
-	return Math.sqrt(1 - (t - 1) * (t - 1));
-};
-flixel_tweens_FlxEase.circInOut = function(t) {
-	if(t <= .5) {
-		return (Math.sqrt(1 - t * t * 4) - 1) / -2;
-	} else {
-		return (Math.sqrt(1 - (t * 2 - 2) * (t * 2 - 2)) + 1) / 2;
-	}
-};
-flixel_tweens_FlxEase.expoIn = function(t) {
-	return Math.pow(2,10 * (t - 1));
-};
-flixel_tweens_FlxEase.expoOut = function(t) {
-	return -Math.pow(2,-10 * t) + 1;
-};
-flixel_tweens_FlxEase.expoInOut = function(t) {
-	if(t < .5) {
-		return Math.pow(2,10 * (t * 2 - 1)) / 2;
-	} else {
-		return (-Math.pow(2,-10 * (t * 2 - 1)) + 2) / 2;
-	}
-};
-flixel_tweens_FlxEase.backIn = function(t) {
-	return t * t * (2.70158 * t - 1.70158);
-};
-flixel_tweens_FlxEase.backOut = function(t) {
-	return 1 - --t * t * (-2.70158 * t - 1.70158);
-};
-flixel_tweens_FlxEase.backInOut = function(t) {
-	t *= 2;
-	if(t < 1) {
-		return t * t * (2.70158 * t - 1.70158) / 2;
-	}
-	--t;
-	return (1 - --t * t * (-2.70158 * t - 1.70158)) / 2 + .5;
-};
-flixel_tweens_FlxEase.elasticIn = function(t) {
-	return -(flixel_tweens_FlxEase.ELASTIC_AMPLITUDE * Math.pow(2,10 * --t) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / (2 * Math.PI) * Math.asin(1 / flixel_tweens_FlxEase.ELASTIC_AMPLITUDE)) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD));
-};
-flixel_tweens_FlxEase.elasticOut = function(t) {
-	return flixel_tweens_FlxEase.ELASTIC_AMPLITUDE * Math.pow(2,-10 * t) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / (2 * Math.PI) * Math.asin(1 / flixel_tweens_FlxEase.ELASTIC_AMPLITUDE)) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD) + 1;
-};
-flixel_tweens_FlxEase.elasticInOut = function(t) {
-	if(t < 0.5) {
-		return -0.5 * (Math.pow(2,10 * (t -= 0.5)) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / 4) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD));
-	}
-	return Math.pow(2,-10 * (t -= 0.5)) * Math.sin((t - flixel_tweens_FlxEase.ELASTIC_PERIOD / 4) * (2 * Math.PI) / flixel_tweens_FlxEase.ELASTIC_PERIOD) * 0.5 + 1;
-};
 var flixel_tweens_FlxTween = function(Options,manager) {
 	this._waitingForRestart = false;
 	this._running = false;
@@ -94699,7 +94743,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 758502;
+	this.version = 134040;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -177088,7 +177132,11 @@ var states_PlayState = function() {
 	this.flightTime = 0.0;
 	this.nudgeHeld = 0.0;
 	this.guideAim = NaN;
-	this.dragging = false;
+	this.swipeX = 0.0;
+	this.touchY = 0.0;
+	this.touchX = 0.0;
+	this.swiping = false;
+	this.touching = false;
 	this.aim = 0.0;
 	this.shotsLeft = 0;
 	this.round = 1;
@@ -177127,6 +177175,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,splits: null
 	,cannon: null
 	,aimGuide: null
+	,pegInfo: null
 	,rack: null
 	,trail: null
 	,rings: null
@@ -177144,10 +177193,15 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,round: null
 	,shotsLeft: null
 	,aim: null
-	,dragging: null
+	,touching: null
+	,swiping: null
+	,touchX: null
+	,touchY: null
+	,swipeX: null
 	,guideAim: null
 	,nudgeHeld: null
 	,flightTime: null
+	,emitter: null
 	,create: function() {
 		var _gthis = this;
 		flixel_FlxState.prototype.create.call(this);
@@ -177166,7 +177220,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			_this.zpp_inner.getgravity();
 		}
 		var _this1 = _this.zpp_inner.wrap_gravity;
-		var y = 3200. * (this.run.has(utils_Relic.HeavyBall) ? 1.3 : 1);
+		var y = 2592. * (this.run.has(utils_Relic.HeavyBall) ? 1.3 : 1);
 		var tmp;
 		var _this = _this1.zpp_inner;
 		if(_this._validate != null) {
@@ -177189,7 +177243,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 				_this._invalidate(_this);
 			}
 		}
-		entities_Ball.radius = this.run.has(utils_Relic.HeavyBall) ? 10.0 : 7.0;
+		entities_Ball.radius = this.run.has(utils_Relic.HeavyBall) ? 10.0 : 6.0;
 		var _this = flixel_addons_nape_FlxNapeSpace.space.zpp_inner.wrap_listeners;
 		if(zpp_$nape_util_ZPP_$Flags.CbEvent_BEGIN == null) {
 			zpp_$nape_util_ZPP_$Flags.internal = true;
@@ -177229,12 +177283,15 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.trail.set_visible(false);
 		this.add(this.balls = new flixel_group_FlxTypedGroup());
 		this.balls.add(this.ball);
+		this.emitter = new csHxUtils_entities_CsEmitter();
+		this.add(this.emitter.activeMembers);
 		var rackY = 704.;
 		this.add(this.rack = new entities_Rack(20.,rackY + 1,this.letters));
 		this.add(this.hud = new entities_Label(18.0,6,340.,"",18));
 		this.add(this.pauseButton = new entities_BigButton(474.,8,48,40,"II",$bind(this,this.openPause),20));
 		this.add(this.itemButtons = new flixel_group_FlxTypedGroup());
 		this.add(this.status = new entities_Label(18.0,52,504.0,"",16,-4669232));
+		this.add(this.pegInfo = new entities_PegInfo(18.0,96.0,504.0,594.0));
 		var row = entities_BigButton.row(18.0,832.,504.0,[{ text : "<", size : 34},{ text : "FIRE", onClick : $bind(this,this.fire)},{ text : ">", size : 34},{ text : "DONE", onClick : $bind(this,this.startWords)}]);
 		var _g = 0;
 		while(_g < row.length) {
@@ -177531,11 +177588,13 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.refreshItems();
 		if(s != states_Play_$State.Aim) {
 			this.aimGuide.hide();
+			this.pegInfo.close();
+			this.touching = this.swiping = false;
 		}
 		var tmp;
 		switch(s._hx_index) {
 		case 0:
-			tmp = "Drag to aim, nudge with < >, then FIRE.";
+			tmp = "Swipe to aim, nudge with < >, FIRE. Tap a peg for info.";
 			break;
 		case 2:
 			tmp = this.status.text;
@@ -177570,7 +177629,6 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 	}
 	,updateAim: function(elapsed) {
-		var tmp;
 		if(flixel_FlxG.mouse._leftButton.current == 2) {
 			var x = 18.0;
 			var y = 96.0;
@@ -177619,22 +177677,34 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			var _this1 = _this;
 			var xPos = flixel_FlxG.mouse.x;
 			var yPos = flixel_FlxG.mouse.y;
-			tmp = xPos >= _this1.x && xPos <= _this1.x + _this1.width && yPos >= _this1.y && yPos <= _this1.y + _this1.height;
-		} else {
-			tmp = false;
+			if(xPos >= _this1.x && xPos <= _this1.x + _this1.width && yPos >= _this1.y && yPos <= _this1.y + _this1.height) {
+				this.touching = true;
+				this.swiping = false;
+				this.touchX = flixel_FlxG.mouse.x;
+				this.touchY = flixel_FlxG.mouse.y;
+			} else {
+				this.pegInfo.close();
+			}
 		}
-		if(tmp) {
-			this.dragging = true;
-		}
-		var _this = flixel_FlxG.mouse._leftButton;
-		if(!(_this.current == 1 || _this.current == 2)) {
-			this.dragging = false;
-		}
-		if(this.dragging) {
-			var dy = Math.max(10,flixel_FlxG.mouse.y - 119.);
-			var a = Math.atan2(flixel_FlxG.mouse.x - 270.,dy);
-			var lowerBound = a < -1.4 ? -1.4 : a;
-			this.aim = lowerBound > 1.4 ? 1.4 : lowerBound;
+		if(this.touching) {
+			if(!this.swiping && Math.abs(flixel_FlxG.mouse.x - this.touchX) + Math.abs(flixel_FlxG.mouse.y - this.touchY) > 12.0) {
+				this.swiping = true;
+				this.swipeX = this.touchX;
+				this.pegInfo.close();
+			}
+			if(this.swiping) {
+				var a = this.aim + (flixel_FlxG.mouse.x - this.swipeX) * 0.003;
+				var lowerBound = a < -1.4 ? -1.4 : a;
+				this.aim = lowerBound > 1.4 ? 1.4 : lowerBound;
+				this.swipeX = flixel_FlxG.mouse.x;
+			}
+			var _this = flixel_FlxG.mouse._leftButton;
+			if(!(_this.current == 1 || _this.current == 2)) {
+				if(!this.swiping) {
+					this.tapPeg(this.touchX,this.touchY);
+				}
+				this.touching = this.swiping = false;
+			}
 		}
 		var held;
 		var _this = this.leftButton.input;
@@ -177649,7 +177719,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			this.nudgeHeld += elapsed;
 			var ticks = states_PlayState.repeats(this.nudgeHeld) - states_PlayState.repeats(before);
 			if(ticks > 0) {
-				var a = this.aim + held * 0.0005 * ticks;
+				var a = this.aim + held * 0.0002 * ticks;
 				var lowerBound = a < -1.4 ? -1.4 : a;
 				this.aim = lowerBound > 1.4 ? 1.4 : lowerBound;
 			}
@@ -177675,6 +177745,170 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			this.aimGuide.show(270.,119.,this.aim);
 		}
 		this.cannon.set_angle(-this.aim * 180 / Math.PI);
+	}
+	,tapPeg: function(x,y) {
+		var best = null;
+		var bestD = 26.;
+		var _g__groupMembers = this.pegs.members;
+		var _g__filter = null;
+		var _g__cursor = 0;
+		var _g__length = _g__groupMembers.length;
+		while(true) {
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			if(!(_g__cursor < _g__length)) {
+				break;
+			}
+			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
+			var p = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
+			if(p == null || !p.alive || p.body == null) {
+				continue;
+			}
+			var _this = p.body;
+			if(_this.zpp_inner.wrap_pos == null) {
+				_this.zpp_inner.setupPosition();
+			}
+			var a = _this.zpp_inner.wrap_pos;
+			var x1 = x;
+			var y1 = y;
+			if(y1 == null) {
+				y1 = 0;
+			}
+			if(x1 == null) {
+				x1 = 0;
+			}
+			var x2 = x1;
+			var y2 = y1;
+			var weak = true;
+			if(weak == null) {
+				weak = false;
+			}
+			if(y2 == null) {
+				y2 = 0;
+			}
+			if(x2 == null) {
+				x2 = 0;
+			}
+			var ret;
+			if(zpp_$nape_util_ZPP_$PubPool.poolVec2 == null) {
+				ret = new nape_geom_Vec2();
+			} else {
+				ret = zpp_$nape_util_ZPP_$PubPool.poolVec2;
+				zpp_$nape_util_ZPP_$PubPool.poolVec2 = ret.zpp_pool;
+				ret.zpp_pool = null;
+			}
+			if(ret.zpp_inner == null) {
+				var ret1;
+				if(zpp_$nape_geom_ZPP_$Vec2.zpp_pool == null) {
+					ret1 = new zpp_$nape_geom_ZPP_$Vec2();
+				} else {
+					ret1 = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
+					zpp_$nape_geom_ZPP_$Vec2.zpp_pool = ret1.next;
+					ret1.next = null;
+				}
+				ret1.weak = false;
+				ret1._immutable = false;
+				ret1.x = x2;
+				ret1.y = y2;
+				ret.zpp_inner = ret1;
+				ret.zpp_inner.outer = ret;
+			} else {
+				var d;
+				var _this1 = ret.zpp_inner;
+				if(_this1._validate != null) {
+					_this1._validate();
+				}
+				if(ret.zpp_inner.x == x2) {
+					var _this2 = ret.zpp_inner;
+					if(_this2._validate != null) {
+						_this2._validate();
+					}
+					d = ret.zpp_inner.y == y2;
+				} else {
+					d = false;
+				}
+				if(!d) {
+					ret.zpp_inner.x = x2;
+					ret.zpp_inner.y = y2;
+					var _this3 = ret.zpp_inner;
+					if(_this3._invalidate != null) {
+						_this3._invalidate(_this3);
+					}
+				}
+			}
+			ret.zpp_inner.weak = weak;
+			var b = ret;
+			var _this4 = a.zpp_inner;
+			if(_this4._validate != null) {
+				_this4._validate();
+			}
+			var ax = a.zpp_inner.x;
+			var _this5 = a.zpp_inner;
+			if(_this5._validate != null) {
+				_this5._validate();
+			}
+			var ay = a.zpp_inner.y;
+			var _this6 = b.zpp_inner;
+			if(_this6._validate != null) {
+				_this6._validate();
+			}
+			var bx = b.zpp_inner.x;
+			var _this7 = b.zpp_inner;
+			if(_this7._validate != null) {
+				_this7._validate();
+			}
+			var dx = 0.0;
+			var dy = 0.0;
+			dx = ax - bx;
+			dy = ay - b.zpp_inner.y;
+			var ret2 = Math.sqrt(dx * dx + dy * dy);
+			if(a.zpp_inner.weak) {
+				var inner = a.zpp_inner;
+				a.zpp_inner.outer = null;
+				a.zpp_inner = null;
+				var o = a;
+				o.zpp_pool = zpp_$nape_util_ZPP_$PubPool.poolVec2;
+				zpp_$nape_util_ZPP_$PubPool.poolVec2 = o;
+				var o1 = inner;
+				if(o1.outer != null) {
+					o1.outer.zpp_inner = null;
+					o1.outer = null;
+				}
+				o1._isimmutable = null;
+				o1._validate = null;
+				o1._invalidate = null;
+				o1.next = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
+				zpp_$nape_geom_ZPP_$Vec2.zpp_pool = o1;
+			}
+			if(b.zpp_inner.weak) {
+				var inner1 = b.zpp_inner;
+				b.zpp_inner.outer = null;
+				b.zpp_inner = null;
+				var o2 = b;
+				o2.zpp_pool = zpp_$nape_util_ZPP_$PubPool.poolVec2;
+				zpp_$nape_util_ZPP_$PubPool.poolVec2 = o2;
+				var o3 = inner1;
+				if(o3.outer != null) {
+					o3.outer.zpp_inner = null;
+					o3.outer = null;
+				}
+				o3._isimmutable = null;
+				o3._validate = null;
+				o3._invalidate = null;
+				o3.next = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
+				zpp_$nape_geom_ZPP_$Vec2.zpp_pool = o3;
+			}
+			var d1 = ret2 - (p.kind == utils_PegKind.Bumper ? 6. : 0);
+			if(d1 < bestD) {
+				best = p;
+				bestD = d1;
+			}
+		}
+		if(best == null) {
+			this.pegInfo.close();
+		} else {
+			utils_Sfx.play("tap",0.4);
+			this.pegInfo.showFor(best,this.letters);
+		}
 	}
 	,refreshItems: function() {
 		var _gthis = this;
@@ -177784,7 +178018,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,nudge: function(dir) {
 		this.nudgeHeld = 0;
 		if(this.currentState == states_Play_$State.Aim) {
-			var a = this.aim + dir * 0.0005;
+			var a = this.aim + dir * 0.0002;
 			var lowerBound = a < -1.4 ? -1.4 : a;
 			this.aim = lowerBound > 1.4 ? 1.4 : lowerBound;
 		}
@@ -177793,6 +178027,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		if(this.currentState != states_Play_$State.Aim) {
 			return;
 		}
+		this.pegInfo.close();
 		this.removeSpentPegs(true);
 		this.ball.fire(270.,119.,this.aim);
 		this.trail.resetTrail();
@@ -177832,7 +178067,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		this.rack.push(peg.letter,kind,shot);
 		utils_Sfx.peg(hits - 1);
-		flixel_FlxG.camera.shake(0.002,0.05);
+		flixel_FlxG.camera.shake(0.002 + hits * 0.001,0.05);
 		this.popPeg(peg);
 		switch(peg.kind._hx_index) {
 		case 4:
@@ -177953,11 +178188,60 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			if(Chance == null) {
 				Chance = 50;
 			}
-			tmp.push({ x : tmp1, y : _this1.zpp_inner.y - 10.0 - entities_Ball.radius - 2, vx : (flixel_FlxG.random.float(0,100) < Chance ? 1 : -1) * flixel_FlxG.random.float(150,300) * 2.0, vy : -flixel_FlxG.random.float(150,300) * 2.0});
+			tmp.push({ x : tmp1, y : _this1.zpp_inner.y - 10.0 - entities_Ball.radius - 2, vx : (flixel_FlxG.random.float(0,100) < Chance ? 1 : -1) * flixel_FlxG.random.float(150,300) * 1.8, vy : -flixel_FlxG.random.float(150,300) * 1.8});
 			this.status.set_text("Multiball!");
 			break;
 		default:
 		}
+		this.pegEmitParticles(peg);
+	}
+	,pegEmitParticles: function(peg) {
+		var burstRad = peg.kind == utils_PegKind.Normal ? 400 : 700;
+		var liveSpanAdd = peg.kind == utils_PegKind.Normal ? 0 : 0.15;
+		var scaleAdd = peg.kind == utils_PegKind.Normal ? 0 : 0.2;
+		this.emitter.burst(peg.x + peg.get_width() / 2,peg.y + peg.get_height() / 2,20,function() {
+			return [csHxUtils_entities_CsEmitter.burstEmit(utils_Specials.color(peg.kind),burstRad,{ lifespan : function() {
+				return flixel_FlxG.random.float(0.1 + liveSpanAdd,0.3 + liveSpanAdd);
+			}, scaleExtended : function() {
+				var x = 0.4 + scaleAdd;
+				var y = 0.4 + scaleAdd;
+				if(y == null) {
+					y = 0;
+				}
+				if(x == null) {
+					x = 0;
+				}
+				var x1 = x;
+				var y1 = y;
+				if(y1 == null) {
+					y1 = 0;
+				}
+				if(x1 == null) {
+					x1 = 0;
+				}
+				var point = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
+				point._inPool = false;
+				var x = 0.1;
+				var y = 0.1;
+				if(y == null) {
+					y = 0;
+				}
+				if(x == null) {
+					x = 0;
+				}
+				var x1 = x;
+				var y1 = y;
+				if(y1 == null) {
+					y1 = 0;
+				}
+				if(x1 == null) {
+					x1 = 0;
+				}
+				var point1 = flixel_math_FlxBasePoint.pool.get().set(x1,y1);
+				point1._inPool = false;
+				return [{ t : 0, value : point},{ t : 1, value : point1}];
+			}})];
+		});
 	}
 	,popPeg: function(peg) {
 		peg.scale.set(1.5,1.5);
@@ -178543,8 +178827,8 @@ states_subStates_HowToPlaySubState.prototype = $extend(flixel_FlxSubState.protot
 		var w = flixel_FlxG.width - 60.;
 		var y = 40.0;
 		y = this.text(y,"HOW TO PLAY",30,-1,"center") + 16;
-		y = this.text(y,"1. Drag on the board to aim. Fine-tune with < and >, then press FIRE.",18) + 10;
-		y = this.text(y,"Every peg the ball touches gives you its letter. You get " + 2 + " shots a round.",18) + 10;
+		y = this.text(y,"1. Swipe left or right on the board to turn the cannon (lift and swipe again to turn further). Fine-tune with < and >, then press FIRE. Tap a peg to see its letter and what it does.",18) + 10;
+		y = this.text(y,"Every peg the ball touches gives you its letter. You get " + 3 + " shots a round.",18) + 10;
 		y = this.text(y,"2. Spell words with your letters, in any order. Tap letters, then SUBMIT. Make as many words as you like.",18) + 10;
 		y = this.text(y,"SHUFFLE mixes your letters up to help you spot words. FINISH ends the round.",18) + 26;
 		y = this.text(y,"SCORING",26,-1,"center") + 12;
@@ -178556,7 +178840,7 @@ states_subStates_HowToPlaySubState.prototype = $extend(flixel_FlxSubState.protot
 		var quiz = Math.floor(22 * utils_Letters.lengthMultiplier(4) + 0.5);
 		y = this.text(y,"QUIZ = (10 + 1 + 1 + 10) x" + utils_Letters.lengthMultiplier(4) + " = " + quiz,20,-7610246,"center") + 10;
 		y = this.text(y,"Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.",18) + 26;
-		y = this.text(y,"Each stage has a target score to reach in " + 5 + " rounds. Clear it to earn coins and spend them in the shop. Clear " + utils_Run.TARGETS.length + " stages to finish the run, then keep going in endless mode.",18,-1,"center") + 30;
+		y = this.text(y,"Each stage has a target score to reach in " + 3 + " rounds. Clear it to earn coins and spend them in the shop. Clear " + utils_Run.TARGETS.length + " stages to finish the run, then keep going in endless mode.",18,-1,"center") + 30;
 		this.text(flixel_FlxG.height - 70,"Tap to continue",18,-4669232,"center");
 	}
 	,text: function(y,s,size,color,align) {
@@ -179363,10 +179647,10 @@ var utils_Rules = function() { };
 $hxClasses["utils.Rules"] = utils_Rules;
 utils_Rules.__name__ = "utils.Rules";
 utils_Rules.shotSpeed = function() {
-	return 1200.;
+	return 1080.;
 };
 utils_Rules.gravity = function() {
-	return 3200.;
+	return 2592.;
 };
 var utils_Upgrade = $hxEnums["utils.Upgrade"] = { __ename__:"utils.Upgrade",__constructs__:null
 	,MorePegs: {_hx_name:"MorePegs",_hx_index:0,__enum__:"utils.Upgrade",toString:$estr}
@@ -179387,8 +179671,8 @@ var utils_Run = function() {
 	this.lengthLevels = new haxe_ds_IntMap();
 	this.letterBonus = new haxe_ds_StringMap();
 	this.pool = [];
-	this.rounds = 5;
-	this.shots = 2;
+	this.rounds = 3;
+	this.shots = 3;
 	this.pegs = 24;
 	this.coins = 0;
 	this.stage = 1;
@@ -179588,6 +179872,18 @@ utils_PegKind.__constructs__ = [utils_PegKind.Normal,utils_PegKind.LetterMult,ut
 var utils_Specials = function() { };
 $hxClasses["utils.Specials"] = utils_Specials;
 utils_Specials.__name__ = "utils.Specials";
+utils_Specials.info = function(kind) {
+	var _g = 0;
+	var _g1 = utils_Specials.ALL;
+	while(_g < _g1.length) {
+		var s = _g1[_g];
+		++_g;
+		if(Type.enumEq(s.kind,kind)) {
+			return s;
+		}
+	}
+	return null;
+};
 utils_Specials.color = function(kind) {
 	switch(kind._hx_index) {
 	case 0:
@@ -263049,6 +263345,58 @@ openfl_geom_Matrix.__pool = new lime_utils_ObjectPool(function() {
 openfl_geom_Matrix.__matrix3 = lime_math_Matrix3._new();
 flixel_FlxSprite.defaultAntialiasing = false;
 flixel_FlxSprite.drawComplexMatrix = new flixel_math_FlxMatrix();
+flixel_tweens_FlxEase.PI2 = Math.PI / 2;
+flixel_tweens_FlxEase.EL = 2 * Math.PI / .45;
+flixel_tweens_FlxEase.B1 = 0.363636363636363646;
+flixel_tweens_FlxEase.B2 = 0.727272727272727293;
+flixel_tweens_FlxEase.B3 = 0.545454545454545414;
+flixel_tweens_FlxEase.B4 = 0.909090909090909061;
+flixel_tweens_FlxEase.B5 = 0.818181818181818232;
+flixel_tweens_FlxEase.B6 = 0.954545454545454586;
+flixel_tweens_FlxEase.ELASTIC_AMPLITUDE = 1;
+flixel_tweens_FlxEase.ELASTIC_PERIOD = 0.4;
+csHxUtils_entities_CsParticle.eases = (function($this) {
+	var $r;
+	var _g = new haxe_ds_StringMap();
+	_g.h["backIn"] = flixel_tweens_FlxEase.backIn;
+	_g.h["backInOut"] = flixel_tweens_FlxEase.backInOut;
+	_g.h["backOut"] = flixel_tweens_FlxEase.backOut;
+	_g.h["bounceIn"] = flixel_tweens_FlxEase.bounceIn;
+	_g.h["bounceInOut"] = flixel_tweens_FlxEase.bounceInOut;
+	_g.h["bounceOut"] = flixel_tweens_FlxEase.bounceOut;
+	_g.h["circIn"] = flixel_tweens_FlxEase.circIn;
+	_g.h["circInOut"] = flixel_tweens_FlxEase.circInOut;
+	_g.h["circOut"] = flixel_tweens_FlxEase.circOut;
+	_g.h["cubeIn"] = flixel_tweens_FlxEase.cubeIn;
+	_g.h["cubeInOut"] = flixel_tweens_FlxEase.cubeInOut;
+	_g.h["cubeOut"] = flixel_tweens_FlxEase.cubeOut;
+	_g.h["elasticIn"] = flixel_tweens_FlxEase.elasticIn;
+	_g.h["elasticInOut"] = flixel_tweens_FlxEase.elasticInOut;
+	_g.h["elasticOut"] = flixel_tweens_FlxEase.elasticOut;
+	_g.h["expoIn"] = flixel_tweens_FlxEase.expoIn;
+	_g.h["expoInOut"] = flixel_tweens_FlxEase.expoInOut;
+	_g.h["expoOut"] = flixel_tweens_FlxEase.expoOut;
+	_g.h["quadIn"] = flixel_tweens_FlxEase.quadIn;
+	_g.h["quadInOut"] = flixel_tweens_FlxEase.quadInOut;
+	_g.h["quadOut"] = flixel_tweens_FlxEase.quadOut;
+	_g.h["quartIn"] = flixel_tweens_FlxEase.quartIn;
+	_g.h["quartInOut"] = flixel_tweens_FlxEase.quartInOut;
+	_g.h["quartOut"] = flixel_tweens_FlxEase.quartOut;
+	_g.h["quintIn"] = flixel_tweens_FlxEase.quintIn;
+	_g.h["quintInOut"] = flixel_tweens_FlxEase.quintInOut;
+	_g.h["quintOut"] = flixel_tweens_FlxEase.quintOut;
+	_g.h["sineIn"] = flixel_tweens_FlxEase.sineIn;
+	_g.h["sineInOut"] = flixel_tweens_FlxEase.sineInOut;
+	_g.h["sineOut"] = flixel_tweens_FlxEase.sineOut;
+	_g.h["smoothStepIn"] = flixel_tweens_FlxEase.smoothStepIn;
+	_g.h["smoothStepInOut"] = flixel_tweens_FlxEase.smoothStepInOut;
+	_g.h["smoothStepOut"] = flixel_tweens_FlxEase.smoothStepOut;
+	_g.h["smootherStepIn"] = flixel_tweens_FlxEase.smootherStepIn;
+	_g.h["smootherStepInOut"] = flixel_tweens_FlxEase.smootherStepInOut;
+	_g.h["smootherStepOut"] = flixel_tweens_FlxEase.smootherStepOut;
+	$r = _g;
+	return $r;
+}(this));
 var csHxUtils_entities_CsMenuPage_defaultAnimOptions = { unselectedColour : -14671840, selectedColour : -10461088, borderColour : -1};
 csHxUtils_entities_SplitText.defaultOptions = { size : 48, perCharBuffer : 4};
 entities_AimGuide.COLOR = -9448449;
@@ -263068,7 +263416,7 @@ zpp_$nape_ZPP_$ID._CbType = 0;
 zpp_$nape_ZPP_$ID._CbSet = 0;
 zpp_$nape_ZPP_$ID._Listener = 0;
 entities_Ball.CB_TYPE = new nape_callbacks_CbType();
-entities_Ball.radius = 7.0;
+entities_Ball.radius = 6.0;
 flixel_ui_FlxButton.NORMAL = 0;
 flixel_ui_FlxButton.HIGHLIGHT = 1;
 flixel_ui_FlxButton.PRESSED = 2;
@@ -263079,6 +263427,11 @@ entities_LengthLadder.BOX_H = 58.0;
 entities_LengthLadder.C_BOX = -14012356;
 entities_LetterTile.SPENT = -11906976;
 entities_Peg.CB_TYPE = new nape_callbacks_CbType();
+entities_PegInfo.W = 300.0;
+entities_PegInfo.PAD = 14.0;
+entities_PegInfo.TILE_DRAW_R = 15.0;
+entities_PegInfo.TILE_ZOOM = 2;
+entities_PegInfo.TILE_R = 30.;
 entities_Rack.PER_ROW = 12;
 entities_Rack.RADIUS = 19.0;
 entities_Rack.STEP_X = 42.0;
@@ -264350,16 +264703,6 @@ flixel_text_FlxTextAlign.RIGHT = "right";
 flixel_text_FlxTextAlign.JUSTIFY = "justify";
 flixel_tile_FlxBaseTilemap.offsetAutoTile = [0,0,0,0,2,2,0,3,0,0,0,0,0,0,0,0,11,11,0,0,13,13,0,14,0,0,0,0,18,18,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,51,0,0,53,53,0,54,0,0,0,0,0,0,0,0,62,62,0,0,64,64,0,65,0,0,0,0,69,69,0,70,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,86,86,0,0,88,88,0,89,0,0,0,0,93,93,0,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,159,0,0,0,162,0,163,0,0,0,0,0,0,0,0,0,172,0,0,0,175,0,176,0,0,0,0,0,181,0,182,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,199,0,0,0,202,0,203,0,0,0,0,0,208,0,209];
 flixel_tile_FlxBaseTilemap.diagonalPathfinder = new flixel_path_FlxDiagonalPathfinder();
-flixel_tweens_FlxEase.PI2 = Math.PI / 2;
-flixel_tweens_FlxEase.EL = 2 * Math.PI / .45;
-flixel_tweens_FlxEase.B1 = 0.363636363636363646;
-flixel_tweens_FlxEase.B2 = 0.727272727272727293;
-flixel_tweens_FlxEase.B3 = 0.545454545454545414;
-flixel_tweens_FlxEase.B4 = 0.909090909090909061;
-flixel_tweens_FlxEase.B5 = 0.818181818181818232;
-flixel_tweens_FlxEase.B6 = 0.954545454545454586;
-flixel_tweens_FlxEase.ELASTIC_AMPLITUDE = 1;
-flixel_tweens_FlxEase.ELASTIC_PERIOD = 0.4;
 flixel_ui_FlxButtonState.NORMAL = 0;
 flixel_ui_FlxButtonState.HIGHLIGHT = 1;
 flixel_ui_FlxButtonState.PRESSED = 2;
@@ -266892,20 +267235,25 @@ utils_Relics.LAST_WORD_MULT = 2.0;
 utils_Relics.HEAVY_RADIUS = 10.0;
 utils_Relics.HEAVY_GRAVITY = 1.3;
 utils_Relics.ALL = [{ kind : utils_Relic.LongHaul, name : "LONG HAUL", about : "" + 7 + "+ letter words get +1 length mult.", price : 30},{ kind : utils_Relic.ChainReaction, name : "CHAIN REACTION", about : "Every " + 5 + "th peg hit in one shot becomes a double letter.", price : 30},{ kind : utils_Relic.Opener, name : "OPENER", about : "Your first word each round scores x1.5.", price : 25},{ kind : utils_Relic.Combo, name : "COMBO", about : "Words score +0.1 mult for each peg hit in the shot their letters came from.", price : 40},{ kind : utils_Relic.DeepPockets, name : "DEEP POCKETS", about : "Hold one more item.", price : 20},{ kind : utils_Relic.Interest, name : "INTEREST", about : "At the end of each stage, 1 coin per " + 10 + " you hold (up to " + 5 + ").", price : 25},{ kind : utils_Relic.SteadyHand, name : "STEADY HAND", about : "The aim guide shows one more bounce.", price : 25},{ kind : utils_Relic.VowelMovement, name : "VOWEL MOVEMENT", about : "Vowels are worth 1 more point.", price : 30},{ kind : utils_Relic.LastWord, name : "LAST WORD", about : "A word that empties your rack scores x2.", price : 30},{ kind : utils_Relic.HeavyBall, name : "HEAVY BALL", about : "A bigger ball that hits more pegs, but falls faster.", price : 25}];
-utils_Rules.ROUNDS = 5;
-utils_Rules.SHOTS_PER_ROUND = 2;
+utils_Rules.ROUNDS = 3;
+utils_Rules.SHOTS_PER_ROUND = 3;
 utils_Rules.MIN_WORD_LENGTH = 3;
 utils_Rules.PEG_RADIUS = 10.0;
 utils_Rules.PEG_SPACING = 48.0;
 utils_Rules.VOWEL_BOOST = 1.1;
-utils_Rules.BALL_RADIUS = 7.0;
+utils_Rules.BALL_RADIUS = 6.0;
 utils_Rules.SHOT_SPEED = 600.0;
 utils_Rules.GRAVITY = 800.0;
 utils_Rules.BOUNCINESS = 0.7;
 utils_Rules.SCORE_RAMP = [0,0,0,1,1.2,1.6,2.5,3.5,5];
-utils_Rules.TIME_SCALE = 2.0;
+utils_Rules.TIME_SCALE = 1.8;
 utils_Rules.PREVIEW_BOUNCES = 2;
-utils_Rules.NUDGE = 0.0005;
+utils_Rules.GUIDE_DELAY = 0.3;
+utils_Rules.GUIDE_SPEED = 0.33;
+utils_Rules.GUIDE_RAMP = 1.0;
+utils_Rules.SWIPE_AIM = 0.003;
+utils_Rules.TAP_SLOP = 12.0;
+utils_Rules.NUDGE = 0.0002;
 utils_Rules.NUDGE_DELAY = 0.35;
 utils_Rules.NUDGE_REPEAT = 0.05;
 utils_Rules.MAX_AIM = 1.4;
