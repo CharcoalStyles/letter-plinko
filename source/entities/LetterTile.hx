@@ -1,10 +1,12 @@
 package entities;
 
+import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.util.FlxSpriteUtil;
 import flixel.tweens.FlxTween;
+import openfl.events.KeyboardEvent;
 import openfl.geom.Rectangle;
 import utils.Colors;
 import utils.Fonts;
@@ -29,6 +31,16 @@ class LetterTile extends FlxSprite
 	/** Which shot of the round collected it (for the Combo relic). */
 	public var shot = 0;
 
+	/** TEST: the badges are sprites of their own that drift about. B cycles how they're drawn. */
+	static var mode = 0;
+
+	static var hooked = false;
+	static final MODES = ["smooth: float position + antialiasing", "float position, no smoothing", "snapped to whole pixels"];
+
+	var pointsBadge:FlxSprite;
+	var tagBadge:FlxSprite;
+	var seed = Math.random() * 6.28;
+
 	/** Its colour when not selected. */
 	public var baseColor(default, null):FlxColor;
 
@@ -38,8 +50,69 @@ class LetterTile extends FlxSprite
 		this.letter = letter;
 		this.kind = kind;
 		mods = Specials.mods(kind);
-		drawTile(this, letter, points, radius, kind);
+		drawTile(this, letter, points, radius, kind, true, false);
 		baseColor = color;
+		pointsBadge = makeBadge(Std.string(points));
+		var tag = radius >= 15 ? Specials.tag(kind) : "";
+		if (tag != "")
+			tagBadge = makeBadge(tag);
+		if (!hooked)
+		{
+			hooked = true;
+			FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, e ->
+			{
+				if (e.keyCode == 66)
+					cycleMode();
+			});
+		}
+	}
+
+	static function cycleMode()
+	{
+		mode = (mode + 1) % MODES.length;
+		var toast = new Label(270, 52, 252, MODES[mode], 16, Colors.GOOD, RIGHT);
+		FlxG.state.add(toast);
+		FlxTween.tween(toast, {alpha: 0}, 0.5, {startDelay: 1.5, onComplete: _ -> toast.destroy()});
+	}
+
+	/** A badge as a sprite of its own, tinted by the tile it belongs to. */
+	static function makeBadge(text:String):FlxSprite
+	{
+		var t = ink(text, Fonts.BADGE, Fonts.BADGE_SIZE);
+		var digit = ink("0", Fonts.BADGE, Fonts.BADGE_SIZE);
+		var h = Std.int(digit.box.height) + 4;
+		var w = Std.int(Math.max(h, t.box.width + 4));
+		t.text.destroy();
+		digit.text.destroy();
+		var b = new FlxSprite();
+		b.makeGraphic(w + 2, h + 2, FlxColor.TRANSPARENT, true);
+		stampBadge(b, text, 1, 1, false);
+		return b;
+	}
+
+	override public function draw()
+	{
+		super.draw();
+		var t = haxe.Timer.stamp();
+		place(pointsBadge, width + 2 - pointsBadge.frameWidth, height + 2 - pointsBadge.frameHeight, t, 0);
+		if (tagBadge != null)
+			place(tagBadge, 0, -6, t, 2.1);
+	}
+
+	/** Draws a badge where it sits on the tile, plus a slow drift of a few pixels. */
+	function place(b:FlxSprite, ox:Float, oy:Float, t:Float, phase:Float)
+	{
+		var cx = x + width / 2, cy = y + height / 2;
+		var dx = Math.sin(t * 0.6 + seed + phase) * 3, dy = Math.cos(t * 0.45 + seed * 1.7 + phase) * 3;
+		var bx = ox + b.frameWidth / 2 - width / 2, by = oy + b.frameHeight / 2 - height / 2;
+		b.scale.set(scale.x, scale.y);
+		b.setPosition(cx + bx * scale.x + dx - b.frameWidth / 2, cy + by * scale.y + dy - b.frameHeight / 2);
+		b.color = color;
+		b.alpha = alpha;
+		b.cameras = cameras;
+		b.antialiasing = mode == 0;
+		b.pixelPerfectRender = mode == 2;
+		b.draw();
 	}
 
 	/**
@@ -47,7 +120,7 @@ class LetterTile extends FlxSprite
 	 * is the tile's centre. An empty `letter` draws a plain disc. `corners` adds the points and
 	 * the kind's tag in little badges; pegs leave them off so the letter is all there is.
 	 */
-	public static function drawTile(sprite:FlxSprite, letter:String, points:Int, radius:Float, kind:PegKind, corners = true)
+	public static function drawTile(sprite:FlxSprite, letter:String, points:Int, radius:Float, kind:PegKind, corners = true, stampBadges = true)
 	{
 		var d = Math.ceil(radius * 2);
 		// tiles with badges get room round the disc for them to hang over its edge; the hitbox stays the disc
@@ -62,7 +135,7 @@ class LetterTile extends FlxSprite
 			return;
 
 		stampLetter(sprite, letter.toUpperCase(), room + (corners ? radius - 1 : radius), room + (corners ? radius - 1 : radius));
-		if (!corners)
+		if (!corners || !stampBadges)
 			return;
 		stampBadge(sprite, Std.string(points), room + d + 1, room + d + 1, true);
 		var tag = radius >= 15 ? Specials.tag(kind) : "";
@@ -119,6 +192,9 @@ class LetterTile extends FlxSprite
 	{
 		FlxTween.cancelTweensOf(this);
 		FlxTween.cancelTweensOf(scale);
+		pointsBadge.destroy();
+		if (tagBadge != null)
+			tagBadge.destroy();
 		super.destroy();
 	}
 }
