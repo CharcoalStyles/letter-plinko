@@ -3644,6 +3644,7 @@ var Main = function() {
 	this.addChild(new flixel_FlxGame(540,960,flixel_util_typeLimit_InitialState.fromMaker(function() {
 		return new states_FlxCstyLogo(new states_MainMenuState());
 	})));
+	utils_Sfx.init();
 };
 $hxClasses["Main"] = Main;
 Main.__name__ = "Main";
@@ -3879,7 +3880,7 @@ ManifestResources.init = function(config) {
 	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$nokiafc22_$ttf);
 	openfl_text_Font.registerFont(_$_$ASSET_$_$OPENFL_$_$flixel_$fonts_$monsterrat_$ttf);
 	var bundle;
-	var data = "{\"name\":null,\"assets\":\"aoy4:sizei29676y4:typey4:FONTy9:classNamey47:__ASSET__assets_fonts_pixeltype_hearthgrand_ttfy2:idy42:assets%2Ffonts%2FPixelType-HearthGrand.ttfy7:preloadtgoR0i20916R1R2R3y53:__ASSET__assets_fonts_pixeltype_hearthbold_custom_ttfR5y48:assets%2Ffonts%2FPixelType-HearthBold-Custom.ttfR7tgoy4:pathy36:assets%2Fsounds%2Fsounds-go-here.txtR0zR1y4:TEXTR5R11R7tgoR0i15478R1y5:SOUNDR5y26:assets%2Fsounds%2Fpeg2.wavy9:pathGroupaR14hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg5.wavR15aR16hR7tgoR0i7982R1R13R5y26:assets%2Fsounds%2Ffire.wavR15aR17hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg0.wavR15aR18hR7tgoR0i9746R1R13R5y29:assets%2Fsounds%2Finvalid.wavR15aR19hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg8.wavR15aR20hR7tgoR0i15478R1R13R5y27:assets%2Fsounds%2Fpeg10.wavR15aR21hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg6.wavR15aR22hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg4.wavR15aR23hR7tgoR0i2248R1R13R5y28:assets%2Fsounds%2Fbutton.wavR15aR24hR7tgoR0i32678R1R13R5y26:assets%2Fsounds%2Fword.wavR15aR25hR7tgoR0i3130R1R13R5y27:assets%2Fsounds%2Funtap.wavR15aR26hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg7.wavR15aR27hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg1.wavR15aR28hR7tgoR0i9082R1R13R5y29:assets%2Fsounds%2Fshuffle.wavR15aR29hR7tgoR0i54286R1R13R5y27:assets%2Fsounds%2Fround.wavR15aR30hR7tgoR0i15478R1R13R5y27:assets%2Fsounds%2Fpeg11.wavR15aR31hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg9.wavR15aR32hR7tgoR0i3130R1R13R5y25:assets%2Fsounds%2Ftap.wavR15aR33hR7tgoR0i15478R1R13R5y26:assets%2Fsounds%2Fpeg3.wavR15aR34hR7tgoR10y33:assets%2Fdata%2Fwords-LICENSE.txtR0i12312R1R12R5R35R7tgoR10y28:assets%2Fdata%2Fletters.jsonR0i890R1R12R5R36R7tgoR10y25:assets%2Fdata%2Fwords.txtR0i1192464R1R12R5R37R7tgoR10y36:assets%2Fmusic%2Fmusic-goes-here.txtR0zR1R12R5R38R7tgoR10y26:assets%2Fimages%2Fcsty.pngR0i271R1y5:IMAGER5R39R7tgoR10y36:assets%2Fimages%2Fimages-go-here.txtR0zR1R12R5R41R7tgoR0i8220R1y5:MUSICR5y26:flixel%2Fsounds%2Fbeep.mp3R15aR43y26:flixel%2Fsounds%2Fbeep.ogghR7tgoR0i39706R1R42R5y28:flixel%2Fsounds%2Fflixel.mp3R15aR45y28:flixel%2Fsounds%2Fflixel.ogghR7tgoR0i6840R1R13R5R44R15aR43R44hgoR0i33629R1R13R5R46R15aR45R46hgoR0i15744R1R2R3y35:__ASSET__flixel_fonts_nokiafc22_ttfR5y30:flixel%2Ffonts%2Fnokiafc22.ttfR7tgoR0i29724R1R2R3y36:__ASSET__flixel_fonts_monsterrat_ttfR5y31:flixel%2Ffonts%2Fmonsterrat.ttfR7tgoR10y33:flixel%2Fimages%2Fui%2Fbutton.pngR0i222R1R40R5R51R7tgoR10y36:flixel%2Fimages%2Flogo%2Fdefault.pngR0i484R1R40R5R52R7tgoR10y42:flixel%2Fimages%2Ftransitions%2Fsquare.pngR0i209R1R40R5R53R7tgoR10y53:flixel%2Fimages%2Ftransitions%2Fdiagonal_gradient.pngR0i730R1R40R5R54R7tgoR10y43:flixel%2Fimages%2Ftransitions%2Fdiamond.pngR0i236R1R40R5R55R7tgoR10y42:flixel%2Fimages%2Ftransitions%2Fcircle.pngR0i299R1R40R5R56R7tgh\",\"rootPath\":null,\"version\":2,\"libraryArgs\":[],\"libraryType\":null}";
+	var data = "{\"name\":null,\"assets\":\"aoy4:sizei29676y4:typey4:FONTy9:classNamey47:__ASSET__assets_fonts_pixeltype_hearthgrand_ttfy2:idy42:assets%2Ffonts%2FPixelType-HearthGrand.ttfy7:preloadtgoR0i20916R1R2R3y53:__ASSET__assets_fonts_pixeltype_hearthbold_custom_ttfR5y48:assets%2Ffonts%2FPixelType-HearthBold-Custom.ttfR7tgoy4:pathy36:assets%2Fsounds%2Fsounds-go-here.txtR0zR1y4:TEXTR5R11R7tgoR10y33:assets%2Fdata%2Fwords-LICENSE.txtR0i12312R1R12R5R13R7tgoR10y28:assets%2Fdata%2Fletters.jsonR0i890R1R12R5R14R7tgoR10y25:assets%2Fdata%2Fwords.txtR0i1192464R1R12R5R15R7tgoR10y36:assets%2Fmusic%2Fmusic-goes-here.txtR0zR1R12R5R16R7tgoR10y26:assets%2Fimages%2Fcsty.pngR0i271R1y5:IMAGER5R17R7tgoR10y36:assets%2Fimages%2Fimages-go-here.txtR0zR1R12R5R19R7tgoR0i8220R1y5:MUSICR5y26:flixel%2Fsounds%2Fbeep.mp3y9:pathGroupaR21y26:flixel%2Fsounds%2Fbeep.ogghR7tgoR0i39706R1R20R5y28:flixel%2Fsounds%2Fflixel.mp3R22aR24y28:flixel%2Fsounds%2Fflixel.ogghR7tgoR0i6840R1y5:SOUNDR5R23R22aR21R23hgoR0i33629R1R26R5R25R22aR24R25hgoR0i15744R1R2R3y35:__ASSET__flixel_fonts_nokiafc22_ttfR5y30:flixel%2Ffonts%2Fnokiafc22.ttfR7tgoR0i29724R1R2R3y36:__ASSET__flixel_fonts_monsterrat_ttfR5y31:flixel%2Ffonts%2Fmonsterrat.ttfR7tgoR10y33:flixel%2Fimages%2Fui%2Fbutton.pngR0i222R1R18R5R31R7tgoR10y36:flixel%2Fimages%2Flogo%2Fdefault.pngR0i484R1R18R5R32R7tgoR10y42:flixel%2Fimages%2Ftransitions%2Fsquare.pngR0i209R1R18R5R33R7tgoR10y53:flixel%2Fimages%2Ftransitions%2Fdiagonal_gradient.pngR0i730R1R18R5R34R7tgoR10y43:flixel%2Fimages%2Ftransitions%2Fdiamond.pngR0i236R1R18R5R35R7tgoR10y42:flixel%2Fimages%2Ftransitions%2Fcircle.pngR0i299R1R18R5R36R7tgh\",\"rootPath\":null,\"version\":2,\"libraryArgs\":[],\"libraryType\":null}";
 	var manifest = lime_utils_AssetManifest.parse(data,ManifestResources.rootPath);
 	var library = lime_utils_AssetLibrary.fromManifest(manifest);
 	lime_utils_Assets.registerLibrary("default",library);
@@ -50485,6 +50486,12 @@ haxe_io_Bytes.prototype = {
 		}
 		this.data.setFloat32(pos,v,true);
 	}
+	,getUInt16: function(pos) {
+		if(this.data == null) {
+			this.data = new DataView(this.b.buffer,this.b.byteOffset,this.b.byteLength);
+		}
+		return this.data.getUint16(pos,true);
+	}
 	,setUInt16: function(pos,v) {
 		if(this.data == null) {
 			this.data = new DataView(this.b.buffer,this.b.byteOffset,this.b.byteLength);
@@ -74047,6 +74054,24 @@ haxe_io_Encoding.__constructs__ = [haxe_io_Encoding.UTF8,haxe_io_Encoding.RawNat
 var haxe_crypto_Base64 = function() { };
 $hxClasses["haxe.crypto.Base64"] = haxe_crypto_Base64;
 haxe_crypto_Base64.__name__ = "haxe.crypto.Base64";
+haxe_crypto_Base64.encode = function(bytes,complement) {
+	if(complement == null) {
+		complement = true;
+	}
+	var str = new haxe_crypto_BaseCode(haxe_crypto_Base64.BYTES).encodeBytes(bytes).toString();
+	if(complement) {
+		switch(bytes.length % 3) {
+		case 1:
+			str += "==";
+			break;
+		case 2:
+			str += "=";
+			break;
+		default:
+		}
+	}
+	return str;
+};
 haxe_crypto_Base64.decode = function(str,complement) {
 	if(complement == null) {
 		complement = true;
@@ -74072,6 +74097,30 @@ haxe_crypto_BaseCode.prototype = {
 	base: null
 	,nbits: null
 	,tbl: null
+	,encodeBytes: function(b) {
+		var nbits = this.nbits;
+		var base = this.base;
+		var size = b.length * 8 / nbits | 0;
+		var out = new haxe_io_Bytes(new ArrayBuffer(size + (b.length * 8 % nbits == 0 ? 0 : 1)));
+		var buf = 0;
+		var curbits = 0;
+		var mask = (1 << nbits) - 1;
+		var pin = 0;
+		var pout = 0;
+		while(pout < size) {
+			while(curbits < nbits) {
+				curbits += 8;
+				buf <<= 8;
+				buf |= b.b[pin++];
+			}
+			curbits -= nbits;
+			out.b[pout++] = base.b[buf >> curbits & mask];
+		}
+		if(curbits > 0) {
+			out.b[pout++] = base.b[buf << nbits - curbits & mask];
+		}
+		return out;
+	}
 	,initTable: function() {
 		var tbl = [];
 		var _g = 0;
@@ -94823,7 +94872,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 475586;
+	this.version = 652516;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -176998,6 +177047,917 @@ openfl_utils__$internal_format_amf3_AMF3Writer.prototype = {
 	}
 	,__class__: openfl_utils__$internal_format_amf3_AMF3Writer
 };
+var sfxr_PegTone = function() { };
+$hxClasses["sfxr.PegTone"] = sfxr_PegTone;
+sfxr_PegTone.__name__ = "sfxr.PegTone";
+sfxr_PegTone.noteHz = function(n) {
+	var semis = sfxr_PegTone.SCALE[n % sfxr_PegTone.SCALE.length] + 12 * (n / sfxr_PegTone.SCALE.length | 0);
+	return 261.6256 * Math.pow(2,semis / 12);
+};
+sfxr_PegTone.frequencyParam = function(hz) {
+	return Math.sqrt(100 / (352800 / hz) - 0.001);
+};
+sfxr_PegTone.playedHz = function(p) {
+	return 352800 / (100 / (p * p + 0.001) | 0);
+};
+sfxr_PegTone.base = function(n) {
+	return sfxr_PegTone.tone(sfxr_PegTone.noteHz(n));
+};
+sfxr_PegTone.tone = function(hz) {
+	return new sfxr_Parameters(1,0.7,0.01,0.1,0.35,0.2,sfxr_PegTone.frequencyParam(hz),null,null,null,null,null,null,null,0.75,null,null,null,null,0.8,null,null,0.05,null);
+};
+sfxr_PegTone.variant = function(n,v,rand) {
+	if(v == 0) {
+		return sfxr_PegTone.base(n);
+	} else {
+		return sfxr_PegTone.nudgeTone(sfxr_PegTone.base(n),rand);
+	}
+};
+sfxr_PegTone.nudgeTone = function(p,rand) {
+	p.square_duty = Math.min(1,Math.max(0,p.square_duty + (rand() * 2 - 1) * 0.1));
+	p.sustain_time = Math.min(1,Math.max(0,p.sustain_time + (rand() * 2 - 1) * 0.07));
+	p.sustain_punch = Math.min(1,Math.max(0,p.sustain_punch + (rand() * 2 - 1) * 0.15));
+	p.decay_time = Math.min(1,Math.max(0,p.decay_time + (rand() * 2 - 1) * 0.08));
+	p.lp_filter_cutoff = Math.min(1,Math.max(0,p.lp_filter_cutoff + (rand() * 2 - 1) * 0.05));
+	return p;
+};
+var sfxr_SfxBank = function() { };
+$hxClasses["sfxr.SfxBank"] = sfxr_SfxBank;
+sfxr_SfxBank.__name__ = "sfxr.SfxBank";
+sfxr_SfxBank.layers = function(name,v,rand) {
+	var jitter = function(p,pitch) {
+		if(v == 0) {
+			return p;
+		}
+		sfxr_PegTone.nudgeTone(p,rand);
+		p.start_frequency = Math.max(0,p.start_frequency + (rand() * 2 - 1) * pitch);
+		return p;
+	};
+	var note = function(at,n,decay) {
+		var p = sfxr_PegTone.tone(sfxr_PegTone.noteHz(n));
+		p.decay_time = decay;
+		return { at : at, params : v == 0 ? p : sfxr_PegTone.nudgeTone(p,rand)};
+	};
+	var hz = sfxr_PegTone.frequencyParam;
+	switch(name) {
+	case "button":
+		return [{ at : 0, params : jitter(new sfxr_Parameters(2,0.55,null,0.02,0.2,0.11,hz(660),null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.05,null),0.004)}];
+	case "fire":
+		return [{ at : 0, params : jitter(new sfxr_Parameters(2,0.9,null,0.05,0.5,0.35,hz(180),null,-0.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null),0.01)},{ at : 0, params : jitter(new sfxr_Parameters(3,0.35,null,0.01,null,0.12,0.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.2,null),0.05)}];
+	case "invalid":
+		return [{ at : 0, params : jitter(new sfxr_Parameters(0,0.55,null,0.1,null,0.3,hz(110),null,-0.05,null,null,null,null,null,null,null,null,null,null,0.5,null,null,null,null),0.003)},{ at : 0, params : jitter(new sfxr_Parameters(2,0.6,null,0.1,null,0.3,hz(104),null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null),0.003)}];
+	case "round":
+		return [note(0,5,0.3),note(0.11,7,0.3),note(0.22,8,0.3),note(0.33,10,0.5),note(0.33,12,0.5)];
+	case "shuffle":
+		var _g = [];
+		_g.push({ at : 0., params : jitter(new sfxr_Parameters(3,0.7,null,0.01,null,0.09,0.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,null),0.06)});
+		_g.push({ at : 0.035, params : jitter(new sfxr_Parameters(3,0.7,null,0.01,null,0.09,0.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,null),0.06)});
+		_g.push({ at : 0.07, params : jitter(new sfxr_Parameters(3,0.7,null,0.01,null,0.09,0.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,null),0.06)});
+		_g.push({ at : 0.10500000000000001, params : jitter(new sfxr_Parameters(3,0.7,null,0.01,null,0.09,0.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,null),0.06)});
+		_g.push({ at : 0.14, params : jitter(new sfxr_Parameters(3,0.7,null,0.01,null,0.09,0.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,null),0.06)});
+		_g.push({ at : 0.175000000000000017, params : jitter(new sfxr_Parameters(3,0.7,null,0.01,null,0.09,0.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.3,null),0.06)});
+		return _g;
+	case "tap":
+		return [{ at : 0, params : jitter(new sfxr_Parameters(0,0.92,null,0.02,0.3,0.12,hz(1318.5),null,null,null,null,null,null,null,0.5,null,null,null,null,0.85,null,null,0.1,null),0.004)}];
+	case "untap":
+		return [{ at : 0, params : jitter(new sfxr_Parameters(0,0.88,null,0.02,0.3,0.12,hz(880),null,-0.12,null,null,null,null,null,0.5,null,null,null,null,0.85,null,null,0.1,null),0.004)}];
+	case "word":
+		return [note(0,7,0.3),note(0.07,8,0.3),note(0.14,10,0.4)];
+	default:
+		throw haxe_Exception.thrown("No sound called " + name);
+	}
+};
+sfxr_SfxBank.render = function(synth,layers) {
+	var mix = [];
+	var _g = 0;
+	while(_g < layers.length) {
+		var layer = layers[_g];
+		++_g;
+		var pcm = synth.generate(layer.params);
+		var start = layer.at * 44100 | 0;
+		var _g1 = 0;
+		var _g2 = pcm.length >> 1;
+		while(_g1 < _g2) {
+			var i = _g1++;
+			var s = pcm.getUInt16(i * 2);
+			var x = (s >= 32768 ? s - 65536 : s) / 32767;
+			while(mix.length <= start + i) mix.push(0);
+			mix[start + i] += x;
+		}
+	}
+	var peak = 0.0;
+	var _g = 0;
+	while(_g < mix.length) {
+		var x = mix[_g];
+		++_g;
+		peak = Math.max(peak,Math.abs(x));
+	}
+	var gain = peak > 0.8 ? 0.8 / peak : 1.0;
+	var out = new haxe_io_Bytes(new ArrayBuffer(mix.length * 2));
+	var _g = 0;
+	var _g1 = mix.length;
+	while(_g < _g1) {
+		var i = _g++;
+		out.setUInt16(i * 2,(mix[i] * gain * 32767 | 0) & 65535);
+	}
+	return out;
+};
+var sfxr_Synth = function() {
+};
+$hxClasses["sfxr.Synth"] = sfxr_Synth;
+sfxr_Synth.__name__ = "sfxr.Synth";
+sfxr_Synth.prototype = {
+	parameters: null
+	,generate: function(preset) {
+		this.parameters = preset;
+		this.reset(true);
+		var wave_data = new sfxr_WaveData();
+		this.synthesize(wave_data);
+		return wave_data.get_bytes();
+	}
+	,master_volume: null
+	,wave_type: null
+	,envelope_volume: null
+	,envelope_stage: null
+	,envelope_time: null
+	,envelope_length: null
+	,envelope_length_0: null
+	,envelope_length_1: null
+	,envelope_length_2: null
+	,envelope_full_length: null
+	,sustain_punch: null
+	,phase: null
+	,pos: null
+	,period: null
+	,max_period: null
+	,slide: null
+	,delta_slide: null
+	,min_frequency: null
+	,vibrato_phase: null
+	,vibrato_speed: null
+	,vibrato_amplitude: null
+	,change_amount: null
+	,change_time: null
+	,change_limit: null
+	,square_duty: null
+	,duty_sweep: null
+	,repeat_time: null
+	,repeat_limit: null
+	,phaser_enabled: null
+	,phaser_offset: null
+	,phaser_delta_offset: null
+	,phaser_offset_int: null
+	,phaser_pos: null
+	,phaser_buffer: null
+	,filters: null
+	,lp_filter_pos: null
+	,lp_filter_pos_previous: null
+	,lp_filter_delta_pos: null
+	,lp_filter_cutoff: null
+	,lp_filter_cutoff_delta: null
+	,lp_filter_damping: null
+	,lp_filter_enabled: null
+	,hp_filter_pos: null
+	,hp_filter_cutoff: null
+	,hp_filter_cutoff_delta: null
+	,noise_buffer: null
+	,super_sample: null
+	,sample_count: null
+	,buffer_sample: null
+	,samples: null
+	,reset: function(total_reset) {
+		var p = this.parameters;
+		this.period = 100.0 / (p.start_frequency * p.start_frequency + 0.001);
+		this.max_period = 100.0 / (p.min_frequency * p.min_frequency + 0.001);
+		this.slide = 1.0 - p.slide * p.slide * p.slide * 0.01;
+		this.delta_slide = -p.delta_slide * p.delta_slide * p.delta_slide * 0.000001;
+		if(p.wave_type == 0) {
+			this.square_duty = 0.5 - p.square_duty * 0.5;
+			this.duty_sweep = -p.duty_sweep * 0.00005;
+		}
+		if(p.change_amount > 0.0) {
+			this.change_amount = 1.0 - p.change_amount * p.change_amount * 0.9;
+		} else {
+			this.change_amount = 1.0 + p.change_amount * p.change_amount * 10.0;
+		}
+		this.change_time = 0;
+		if(p.change_speed == 1.0) {
+			this.change_limit = 0;
+		} else {
+			this.change_limit = (1.0 - p.change_speed) * (1.0 - p.change_speed) * 20000 + 32 | 0;
+		}
+		if(total_reset) {
+			this.master_volume = p.master_volume * p.master_volume;
+			this.wave_type = p.wave_type;
+			if(p.sustain_time < 0.01) {
+				p.sustain_time = 0.01;
+			}
+			var totalTime = p.attack_time + p.sustain_time + p.decay_time;
+			if(totalTime < 0.18) {
+				var multiplier = 0.18 / totalTime;
+				p.attack_time *= multiplier;
+				p.sustain_time *= multiplier;
+				p.decay_time *= multiplier;
+			}
+			this.sustain_punch = p.sustain_punch;
+			this.phase = 0;
+			this.min_frequency = p.min_frequency;
+			this.filters = p.lp_filter_cutoff != 1.0 || p.hp_filter_cutoff != 0.0;
+			this.lp_filter_pos = 0.0;
+			this.lp_filter_delta_pos = 0.0;
+			this.lp_filter_cutoff = p.lp_filter_cutoff * p.lp_filter_cutoff * p.lp_filter_cutoff * 0.1;
+			this.lp_filter_cutoff_delta = 1.0 + p.lp_filter_cutoff_sweep * 0.0001;
+			this.lp_filter_damping = 5.0 / (1.0 + p.lp_filter_resonance * p.lp_filter_resonance * 20.0) * (0.01 + this.lp_filter_cutoff);
+			if(this.lp_filter_damping > 0.8) {
+				this.lp_filter_damping = 0.8;
+			}
+			this.lp_filter_damping = 1.0 - this.lp_filter_damping;
+			this.lp_filter_enabled = p.lp_filter_cutoff != 1.0;
+			this.hp_filter_pos = 0.0;
+			this.hp_filter_cutoff = p.hp_filter_cutoff * p.hp_filter_cutoff * 0.1;
+			this.hp_filter_cutoff_delta = 1.0 + p.hp_filter_cutoff_sweep * 0.0003;
+			this.vibrato_phase = 0.0;
+			this.vibrato_speed = p.vibrato_speed * p.vibrato_speed * 0.01;
+			this.vibrato_amplitude = p.vibrato_depth * 0.5;
+			this.envelope_volume = 0.0;
+			this.envelope_stage = 0;
+			this.envelope_time = 0;
+			this.envelope_length_0 = p.attack_time * p.attack_time * 100000.0;
+			this.envelope_length_1 = p.sustain_time * p.sustain_time * 100000.0;
+			this.envelope_length_2 = p.decay_time * p.decay_time * 100000.0 + 10;
+			this.envelope_length = this.envelope_length_0;
+			this.envelope_full_length = this.envelope_length_0 + this.envelope_length_1 + this.envelope_length_2;
+			this.phaser_enabled = p.phaser_offset != 0.0 || p.phaser_sweep != 0.0;
+			this.phaser_offset = p.phaser_offset * p.phaser_offset * 1020.0;
+			if(p.phaser_offset < 0.0) {
+				this.phaser_offset = -this.phaser_offset;
+			}
+			this.phaser_delta_offset = p.phaser_sweep * p.phaser_sweep * p.phaser_sweep * 0.2;
+			this.phaser_pos = 0;
+			this.phaser_buffer = [];
+			var _g = 0;
+			while(_g < 1024) {
+				var i = _g++;
+				this.phaser_buffer.push(0.0);
+			}
+			this.noise_buffer = [];
+			var _g = 0;
+			while(_g < 32) {
+				var i = _g++;
+				this.noise_buffer.push(Math.random() * 2.0 - 1.0);
+			}
+			this.repeat_time = 0;
+			if(p.repeat_speed == 0.0) {
+				this.repeat_limit = 0;
+			} else {
+				this.repeat_limit = ((1.0 - p.repeat_speed) * (1.0 - p.repeat_speed) * 20000 | 0) + 32;
+			}
+		}
+	}
+	,synthesize: function(data) {
+		var finished = false;
+		this.sample_count = 0;
+		this.buffer_sample = 0.0;
+		this.samples = [];
+		while(!finished) {
+			if(this.repeat_limit != 0) {
+				if(++this.repeat_time >= this.repeat_limit) {
+					this.repeat_time = 0;
+					this.reset(false);
+				}
+			}
+			if(this.change_limit != 0) {
+				if(++this.change_time >= this.change_limit) {
+					this.change_limit = 0;
+					this.period *= this.change_amount;
+				}
+			}
+			this.slide += this.delta_slide;
+			this.period *= this.slide;
+			if(this.period > this.max_period) {
+				this.period = this.max_period;
+				if(this.min_frequency > 0.0) {
+					finished = true;
+				}
+			}
+			var period_temp = this.period;
+			if(this.vibrato_amplitude > 0.0) {
+				this.vibrato_phase += this.vibrato_speed;
+				period_temp = this.period * (1.0 + Math.sin(this.vibrato_phase) * this.vibrato_amplitude);
+			}
+			period_temp = period_temp | 0;
+			if(period_temp < 8) {
+				period_temp = 8;
+			}
+			if(this.wave_type == 0) {
+				this.square_duty += this.duty_sweep;
+				if(this.square_duty < 0.0) {
+					this.square_duty = 0.0;
+				} else if(this.square_duty > 0.5) {
+					this.square_duty = 0.5;
+				}
+			}
+			if(++this.envelope_time > this.envelope_length) {
+				this.envelope_time = 0;
+				switch(++this.envelope_stage) {
+				case 1:
+					this.envelope_length = this.envelope_length_1;
+					break;
+				case 2:
+					this.envelope_length = this.envelope_length_2;
+					break;
+				}
+			}
+			switch(this.envelope_stage) {
+			case 0:
+				this.envelope_volume = this.envelope_time / this.envelope_length_0;
+				break;
+			case 1:
+				this.envelope_volume = 1.0 + (1.0 - this.envelope_time / this.envelope_length_1) * 2.0 * this.sustain_punch;
+				break;
+			case 2:
+				this.envelope_volume = 1.0 - this.envelope_time / this.envelope_length_2;
+				break;
+			case 3:
+				this.envelope_volume = 0.0;
+				finished = true;
+				break;
+			}
+			if(this.phaser_enabled) {
+				this.phaser_offset += this.phaser_delta_offset;
+				this.phaser_offset_int = this.phaser_offset | 0;
+				if(this.phaser_offset_int < 0) {
+					this.phaser_offset_int = -this.phaser_offset_int;
+				} else if(this.phaser_offset_int > 1023) {
+					this.phaser_offset_int = 1023;
+				}
+			}
+			if(this.filters && this.hp_filter_cutoff_delta != 0.0) {
+				this.hp_filter_cutoff *= this.hp_filter_cutoff_delta;
+				if(this.hp_filter_cutoff < 0.00001) {
+					this.hp_filter_cutoff = 0.00001;
+				} else if(this.hp_filter_cutoff > 0.1) {
+					this.hp_filter_cutoff = 0.1;
+				}
+			}
+			this.super_sample = 0.0;
+			var _g = 0;
+			while(_g < 8) {
+				var j = _g++;
+				var sample = 0.0;
+				this.phase++;
+				if(this.phase >= period_temp) {
+					this.phase -= period_temp | 0;
+					if(this.wave_type == 3) {
+						var _g1 = 0;
+						while(_g1 < 32) {
+							var n = _g1++;
+							this.noise_buffer[n] = Math.random() * 2.0 - 1.0;
+						}
+					}
+				}
+				switch(this.wave_type) {
+				case 0:
+					sample = this.phase / period_temp < this.square_duty ? 0.5 : -0.5;
+					break;
+				case 1:
+					sample = 1.0 - this.phase / period_temp * 2.0;
+					break;
+				case 2:
+					this.pos = this.phase / period_temp;
+					this.pos = this.pos > 0.5 ? (this.pos - 1.0) * 6.28318531 : this.pos * 6.28318531;
+					sample = this.pos < 0 ? 1.27323954 * this.pos + .405284735 * this.pos * this.pos : 1.27323954 * this.pos - 0.405284735 * this.pos * this.pos;
+					sample = sample < 0 ? .225 * (sample * -sample - sample) + sample : .225 * (sample * sample - sample) + sample;
+					break;
+				case 3:
+					sample = this.noise_buffer[this.phase * 32 / (period_temp | 0) | 0];
+					break;
+				}
+				if(this.filters) {
+					this.lp_filter_pos_previous = this.lp_filter_pos;
+					this.lp_filter_cutoff *= this.lp_filter_cutoff_delta;
+					if(this.lp_filter_cutoff < 0.0) {
+						this.lp_filter_cutoff = 0.0;
+					} else if(this.lp_filter_cutoff > 0.1) {
+						this.lp_filter_cutoff = 0.1;
+					}
+					if(this.lp_filter_enabled) {
+						this.lp_filter_delta_pos += (sample - this.lp_filter_pos) * this.lp_filter_cutoff;
+						this.lp_filter_delta_pos *= this.lp_filter_damping;
+					} else {
+						this.lp_filter_pos = sample;
+						this.lp_filter_delta_pos = 0.0;
+					}
+					this.lp_filter_pos += this.lp_filter_delta_pos;
+					this.hp_filter_pos += this.lp_filter_pos - this.lp_filter_pos_previous;
+					this.hp_filter_pos *= 1.0 - this.hp_filter_cutoff;
+					sample = this.hp_filter_pos;
+				}
+				if(this.phaser_enabled) {
+					this.phaser_buffer[this.phaser_pos & 1023] = sample;
+					sample += this.phaser_buffer[this.phaser_pos - this.phaser_offset_int + 1024 & 1023];
+					this.phaser_pos = this.phaser_pos + 1 & 1023;
+				}
+				this.super_sample += sample;
+			}
+			this.super_sample = this.master_volume * this.envelope_volume * this.super_sample / 8.0;
+			if(this.super_sample > 1.0) {
+				this.super_sample = 1.0;
+			} else if(this.super_sample < -1.0) {
+				this.super_sample = -1.0;
+			}
+			data.write_sample(this.super_sample);
+		}
+	}
+	,__class__: sfxr_Synth
+};
+var sfxr_Parameters = function(wave_type,master_volume,attack_time,sustain_time,sustain_punch,decay_time,start_frequency,min_frequency,slide,delta_slide,vibrato_depth,vibrato_speed,change_amount,change_speed,square_duty,duty_sweep,repeat_speed,phaser_offset,phaser_sweep,lp_filter_cutoff,lp_filter_cutoff_sweep,lp_filter_resonance,hp_filter_cutoff,hp_filter_cutoff_sweep) {
+	this.hp_filter_cutoff_sweep = 0.0;
+	this.hp_filter_cutoff = 0.0;
+	this.lp_filter_resonance = 0.0;
+	this.lp_filter_cutoff_sweep = 0.0;
+	this.lp_filter_cutoff = 1.0;
+	this.phaser_sweep = 0.0;
+	this.phaser_offset = 0.0;
+	this.repeat_speed = 0.0;
+	this.duty_sweep = 0.0;
+	this.square_duty = 0.0;
+	this.change_speed = 0.0;
+	this.change_amount = 0.0;
+	this.vibrato_speed = 0.0;
+	this.vibrato_depth = 0.0;
+	this.delta_slide = 0.0;
+	this.slide = 0.0;
+	this.min_frequency = 0.0;
+	this.start_frequency = 0.3;
+	this.decay_time = 0.4;
+	this.sustain_punch = 0.0;
+	this.sustain_time = 0.3;
+	this.attack_time = 0.0;
+	this.master_volume = 0.8;
+	this.wave_type = 0;
+	if(wave_type != null) {
+		this.wave_type = wave_type;
+	}
+	if(master_volume != null) {
+		this.master_volume = master_volume;
+	}
+	if(attack_time != null) {
+		this.attack_time = attack_time;
+	}
+	if(sustain_time != null) {
+		this.sustain_time = sustain_time;
+	}
+	if(sustain_punch != null) {
+		this.sustain_punch = sustain_punch;
+	}
+	if(decay_time != null) {
+		this.decay_time = decay_time;
+	}
+	if(start_frequency != null) {
+		this.start_frequency = start_frequency;
+	}
+	if(min_frequency != null) {
+		this.min_frequency = min_frequency;
+	}
+	if(slide != null) {
+		this.slide = slide;
+	}
+	if(delta_slide != null) {
+		this.delta_slide = delta_slide;
+	}
+	if(vibrato_depth != null) {
+		this.vibrato_depth = vibrato_depth;
+	}
+	if(vibrato_speed != null) {
+		this.vibrato_speed = vibrato_speed;
+	}
+	if(change_amount != null) {
+		this.change_amount = change_amount;
+	}
+	if(change_speed != null) {
+		this.change_speed = change_speed;
+	}
+	if(square_duty != null) {
+		this.square_duty = square_duty;
+	}
+	if(duty_sweep != null) {
+		this.duty_sweep = duty_sweep;
+	}
+	if(repeat_speed != null) {
+		this.repeat_speed = repeat_speed;
+	}
+	if(phaser_offset != null) {
+		this.phaser_offset = phaser_offset;
+	}
+	if(phaser_sweep != null) {
+		this.phaser_sweep = phaser_sweep;
+	}
+	if(lp_filter_cutoff != null) {
+		this.lp_filter_cutoff = lp_filter_cutoff;
+	}
+	if(lp_filter_cutoff_sweep != null) {
+		this.lp_filter_cutoff_sweep = lp_filter_cutoff_sweep;
+	}
+	if(lp_filter_resonance != null) {
+		this.lp_filter_resonance = lp_filter_resonance;
+	}
+	if(hp_filter_cutoff != null) {
+		this.hp_filter_cutoff = hp_filter_cutoff;
+	}
+	if(hp_filter_cutoff_sweep != null) {
+		this.hp_filter_cutoff_sweep = hp_filter_cutoff_sweep;
+	}
+};
+$hxClasses["sfxr.Parameters"] = sfxr_Parameters;
+sfxr_Parameters.__name__ = "sfxr.Parameters";
+sfxr_Parameters.prototype = {
+	wave_type: null
+	,master_volume: null
+	,attack_time: null
+	,sustain_time: null
+	,sustain_punch: null
+	,decay_time: null
+	,start_frequency: null
+	,min_frequency: null
+	,slide: null
+	,delta_slide: null
+	,vibrato_depth: null
+	,vibrato_speed: null
+	,change_amount: null
+	,change_speed: null
+	,square_duty: null
+	,duty_sweep: null
+	,repeat_speed: null
+	,phaser_offset: null
+	,phaser_sweep: null
+	,lp_filter_cutoff: null
+	,lp_filter_cutoff_sweep: null
+	,lp_filter_resonance: null
+	,hp_filter_cutoff: null
+	,hp_filter_cutoff_sweep: null
+	,__class__: sfxr_Parameters
+};
+var sfxr_Configure = function() { };
+$hxClasses["sfxr.Configure"] = sfxr_Configure;
+sfxr_Configure.__name__ = "sfxr.Configure";
+sfxr_Configure._seed = null;
+sfxr_Configure.pickup_coin = function() {
+	var _g = 0.4 + sfxr_Configure.random() * 0.5;
+	var _g1 = sfxr_Configure.random() * 0.1;
+	var _g2 = 0.1 + sfxr_Configure.random() * 0.4;
+	var preset = new sfxr_Parameters(null,null,null,_g1,0.3 + sfxr_Configure.random() * 0.3,_g2,_g,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null);
+	if(sfxr_Configure.random() < 0.5) {
+		preset.change_speed = 0.5 + sfxr_Configure.random() * 0.2;
+		preset.change_amount = 0.2 + sfxr_Configure.random() * 0.4;
+	}
+	return preset;
+};
+sfxr_Configure.laser_shoot = function() {
+	var _g = sfxr_Configure.random() * 3 | 0;
+	var _g1 = 0.5 + sfxr_Configure.random() * 0.5;
+	var _g2 = -0.15 - sfxr_Configure.random() * 0.2;
+	var preset = new sfxr_Parameters(_g,null,null,0.1 + sfxr_Configure.random() * 0.2,null,sfxr_Configure.random() * 0.4,_g1,null,_g2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null);
+	preset.min_frequency = preset.start_frequency - 0.2 - sfxr_Configure.random() * 0.6;
+	if(preset.wave_type == 2 && sfxr_Configure.random() < 0.5) {
+		preset.wave_type = sfxr_Configure.random() * 2 | 0;
+	}
+	if(preset.min_frequency < 0.2) {
+		preset.min_frequency = 0.2;
+	}
+	if(sfxr_Configure.random() < 0.33) {
+		preset.start_frequency = 0.3 + sfxr_Configure.random() * 0.6;
+		preset.min_frequency = sfxr_Configure.random() * 0.1;
+		preset.slide = -0.35 - sfxr_Configure.random() * 0.3;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.square_duty = sfxr_Configure.random() * 0.5;
+		preset.duty_sweep = sfxr_Configure.random() * 0.2;
+	} else {
+		preset.square_duty = 0.4 + sfxr_Configure.random() * 0.5;
+		preset.duty_sweep = -sfxr_Configure.random() * 0.7;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.sustain_punch = sfxr_Configure.random() * 0.3;
+	}
+	if(sfxr_Configure.random() < 0.33) {
+		preset.phaser_offset = sfxr_Configure.random() * 0.2;
+		preset.phaser_sweep = -sfxr_Configure.random() * 0.2;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.hp_filter_cutoff = sfxr_Configure.random() * 0.3;
+	}
+	return preset;
+};
+sfxr_Configure.explosion = function() {
+	var _g = 0.1 + sfxr_Configure.random() * 0.3;
+	var _g1 = sfxr_Configure.random() * 0.5;
+	var preset = new sfxr_Parameters(3,null,null,_g,0.2 + sfxr_Configure.random() * 0.6,_g1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null);
+	if(sfxr_Configure.random() < 0.5) {
+		preset.start_frequency = 0.1 + sfxr_Configure.random() * 0.4;
+		preset.slide = -0.1 + sfxr_Configure.random() * 0.4;
+	} else {
+		preset.start_frequency = 0.2 + sfxr_Configure.random() * 0.7;
+		preset.slide = -0.2 - sfxr_Configure.random() * 0.2;
+	}
+	preset.start_frequency *= preset.start_frequency;
+	if(sfxr_Configure.random() < 0.2) {
+		preset.slide = 0.0;
+	}
+	if(sfxr_Configure.random() < 0.33) {
+		preset.repeat_speed = 0.3 + sfxr_Configure.random() * 0.5;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.phaser_offset = -0.3 + sfxr_Configure.random() * 0.9;
+		preset.phaser_sweep = -sfxr_Configure.random() * 0.3;
+	}
+	if(sfxr_Configure.random() < 0.33) {
+		preset.change_speed = 0.6 + sfxr_Configure.random() * 0.3;
+		preset.change_amount = 0.8 - sfxr_Configure.random() * 1.6;
+	}
+	return preset;
+};
+sfxr_Configure.power_up = function() {
+	var preset = new sfxr_Parameters(null,null,null,sfxr_Configure.random() * 0.4,null,0.1 + sfxr_Configure.random() * 0.4,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null);
+	if(sfxr_Configure.random() < 0.5) {
+		preset.wave_type = 1;
+	} else {
+		preset.square_duty = sfxr_Configure.random() * 0.6;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.start_frequency = 0.2 + sfxr_Configure.random() * 0.3;
+		preset.slide = 0.1 + sfxr_Configure.random() * 0.4;
+		preset.repeat_speed = 0.4 + sfxr_Configure.random() * 0.4;
+	} else {
+		preset.start_frequency = 0.2 + sfxr_Configure.random() * 0.3;
+		preset.slide = 0.05 + sfxr_Configure.random() * 0.2;
+		if(sfxr_Configure.random() < 0.5) {
+			preset.vibrato_depth = sfxr_Configure.random() * 0.7;
+			preset.vibrato_speed = sfxr_Configure.random() * 0.6;
+		}
+	}
+	return preset;
+};
+sfxr_Configure.hit_hurt = function() {
+	var _g = sfxr_Configure.random() * 3 | 0;
+	var _g1 = 0.2 + sfxr_Configure.random() * 0.6;
+	var _g2 = -0.3 - sfxr_Configure.random() * 0.4;
+	var preset = new sfxr_Parameters(_g,null,null,sfxr_Configure.random() * 0.1,null,0.1 + sfxr_Configure.random() * 0.2,_g1,null,_g2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null);
+	if(preset.wave_type == 2) {
+		preset.wave_type = 3;
+	} else if(preset.wave_type == 0) {
+		preset.square_duty = sfxr_Configure.random() * 0.6;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.hp_filter_cutoff = sfxr_Configure.random() * 0.3;
+	}
+	return preset;
+};
+sfxr_Configure.jump = function() {
+	var _g = sfxr_Configure.random() * 0.6;
+	var _g1 = 0.3 + sfxr_Configure.random() * 0.3;
+	var _g2 = 0.1 + sfxr_Configure.random() * 0.2;
+	var preset = new sfxr_Parameters(0,null,null,0.1 + sfxr_Configure.random() * 0.3,null,0.1 + sfxr_Configure.random() * 0.2,_g1,null,_g2,null,null,null,null,null,_g,null,null,null,null,null,null,null,null,null);
+	if(sfxr_Configure.random() < 0.5) {
+		preset.hp_filter_cutoff = sfxr_Configure.random() * 0.3;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		preset.lp_filter_cutoff = 1.0 - sfxr_Configure.random() * 0.6;
+	}
+	return preset;
+};
+sfxr_Configure.blip_select = function() {
+	var _g = sfxr_Configure.random() * 2 | 0;
+	var _g1 = 0.2 + sfxr_Configure.random() * 0.4;
+	var preset = new sfxr_Parameters(_g,null,null,0.1 + sfxr_Configure.random() * 0.1,null,sfxr_Configure.random() * 0.2,_g1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.1,null);
+	if(preset.wave_type == 0) {
+		preset.square_duty = sfxr_Configure.random() * 0.6;
+	}
+	return preset;
+};
+sfxr_Configure.seed = function(seed) {
+	if(sfxr_Configure._seed == null) {
+		return Math.floor(Math.random() * sfxr_Configure.MAX_INT);
+	} else {
+		return sfxr_Configure._seed;
+	}
+};
+sfxr_Configure.randint = function() {
+	return (1103515245.0 * sfxr_Configure.seed(sfxr_Configure._seed) + 12345) % sfxr_Configure.MAX_INT | 0;
+};
+sfxr_Configure.random = function() {
+	return sfxr_Configure.randint() / sfxr_Configure.MAX_INT;
+};
+sfxr_Configure.mutate = function(parameters,mutation) {
+	if(mutation == null) {
+		mutation = 0.05;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.start_frequency += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.min_frequency += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.slide += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.delta_slide += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.square_duty += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.duty_sweep += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.vibrato_depth += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.vibrato_speed += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.attack_time += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.sustain_time += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.decay_time += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.sustain_punch += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.lp_filter_cutoff += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.lp_filter_cutoff_sweep += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.lp_filter_resonance += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.hp_filter_cutoff += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.hp_filter_cutoff_sweep += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.phaser_offset += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.phaser_sweep += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.repeat_speed += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.change_speed += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+	if(sfxr_Configure.random() < 0.5) {
+		parameters.change_amount += sfxr_Configure.random() * mutation * 2 - mutation;
+	}
+};
+sfxr_Configure.randomize = function(parameters) {
+	parameters.wave_type = sfxr_Configure.random() * 4 | 0;
+	parameters.attack_time = Math.pow(sfxr_Configure.random() * 2 - 1,4);
+	parameters.sustain_time = Math.pow(sfxr_Configure.random() * 2 - 1,2);
+	parameters.sustain_punch = Math.pow(sfxr_Configure.random() * 0.8,2);
+	parameters.decay_time = sfxr_Configure.random();
+	parameters.start_frequency = sfxr_Configure.random() < 0.5 ? Math.pow(sfxr_Configure.random() * 2 - 1,2) : Math.pow(sfxr_Configure.random() * 0.5,3) + 0.5;
+	parameters.min_frequency = 0.0;
+	parameters.slide = Math.pow(sfxr_Configure.random() * 2 - 1,5);
+	parameters.delta_slide = Math.pow(sfxr_Configure.random() * 2 - 1,3);
+	parameters.vibrato_depth = Math.pow(sfxr_Configure.random() * 2 - 1,3);
+	parameters.vibrato_speed = sfxr_Configure.random() * 2 - 1;
+	parameters.change_amount = sfxr_Configure.random() * 2 - 1;
+	parameters.change_speed = sfxr_Configure.random() * 2 - 1;
+	parameters.square_duty = sfxr_Configure.random() * 2 - 1;
+	parameters.duty_sweep = Math.pow(sfxr_Configure.random() * 2 - 1,3);
+	parameters.repeat_speed = sfxr_Configure.random() * 2 - 1;
+	parameters.phaser_offset = Math.pow(sfxr_Configure.random() * 2 - 1,3);
+	parameters.phaser_sweep = Math.pow(sfxr_Configure.random() * 2 - 1,3);
+	parameters.lp_filter_cutoff = 1 - Math.pow(sfxr_Configure.random(),3);
+	parameters.lp_filter_cutoff_sweep = Math.pow(sfxr_Configure.random() * 2 - 1,3);
+	parameters.lp_filter_resonance = sfxr_Configure.random() * 2 - 1;
+	parameters.hp_filter_cutoff = Math.pow(sfxr_Configure.random(),5);
+	parameters.hp_filter_cutoff_sweep = Math.pow(sfxr_Configure.random() * 2 - 1,5);
+	if(parameters.attack_time + parameters.sustain_time + parameters.decay_time < 0.2) {
+		parameters.sustain_time = 0.2 + sfxr_Configure.random() * 0.3;
+		parameters.decay_time = 0.2 + sfxr_Configure.random() * 0.3;
+	}
+	if(parameters.start_frequency > 0.7 && parameters.slide > 0.2 || parameters.start_frequency < 0.2 && parameters.slide < -0.05) {
+		parameters.slide = -parameters.slide;
+	}
+	if(parameters.lp_filter_cutoff < 0.1 && parameters.lp_filter_cutoff_sweep < -0.05) {
+		parameters.lp_filter_cutoff_sweep = -parameters.lp_filter_cutoff_sweep;
+	}
+};
+sfxr_Configure.from_string = function(s) {
+	var values = s.split(",");
+	if(values.length != 24) {
+		return new sfxr_Parameters(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null);
+	}
+	var float = function(x) {
+		var f = parseFloat(x);
+		if(isNaN(f)) {
+			return 0;
+		} else {
+			return f;
+		}
+	};
+	var v = Std.parseInt(values[0]);
+	var _g = float(values[1]);
+	var _g1 = float(values[2]);
+	var _g2 = float(values[3]);
+	var _g3 = float(values[4]);
+	var _g4 = float(values[5]);
+	var _g5 = float(values[6]);
+	var _g6 = float(values[7]);
+	var _g7 = float(values[8]);
+	var _g8 = float(values[9]);
+	var _g9 = float(values[10]);
+	var _g10 = float(values[11]);
+	var _g11 = float(values[12]);
+	var _g12 = float(values[13]);
+	var _g13 = float(values[14]);
+	var _g14 = float(values[15]);
+	var _g15 = float(values[16]);
+	var _g16 = float(values[17]);
+	var _g17 = float(values[18]);
+	var _g18 = float(values[19]);
+	var _g19 = float(values[20]);
+	var _g20 = float(values[21]);
+	var _g21 = float(values[22]);
+	return new sfxr_Parameters(v == null ? 0 : v,float(values[23]),_g,_g1,_g2,_g3,_g4,_g5,_g6,_g7,_g8,_g9,_g10,_g11,_g12,_g13,_g14,_g15,_g16,_g17,_g18,_g19,_g20,_g21);
+};
+sfxr_Configure.to_string = function(preset) {
+	var values = [preset.attack_time,preset.sustain_time,preset.sustain_punch,preset.decay_time,preset.start_frequency,preset.min_frequency,preset.slide,preset.delta_slide,preset.vibrato_depth,preset.vibrato_speed,preset.change_amount,preset.change_speed,preset.square_duty,preset.duty_sweep,preset.repeat_speed,preset.phaser_offset,preset.phaser_sweep,preset.lp_filter_cutoff,preset.lp_filter_cutoff_sweep,preset.lp_filter_resonance,preset.hp_filter_cutoff,preset.hp_filter_cutoff_sweep,preset.master_volume];
+	var strings = [preset.wave_type + ""];
+	var result = new Array(values.length);
+	var _g = 0;
+	var _g1 = values.length;
+	while(_g < _g1) {
+		var i = _g++;
+		var f = values[i];
+		result[i] = f + "" == "0" ? "" : f + "";
+	}
+	var strings1 = strings.concat(result);
+	return strings1.join(",");
+};
+var sfxr_WaveData = function() {
+	this.out = new haxe_io_BytesBuffer();
+};
+$hxClasses["sfxr.WaveData"] = sfxr_WaveData;
+sfxr_WaveData.__name__ = "sfxr.WaveData";
+sfxr_WaveData.prototype = {
+	out: null
+	,get_bytes: function() {
+		return this.out.getBytes();
+	}
+	,write_sample: function(sample) {
+		var value = 32767.0 * sample | 0;
+		this.out.addByte(value & 255);
+		this.out.addByte(value >> 8 & 255);
+	}
+	,__class__: sfxr_WaveData
+	,__properties__: {get_bytes:"get_bytes"}
+};
+var sfxr_SynthSound = function() { };
+$hxClasses["sfxr.SynthSound"] = sfxr_SynthSound;
+sfxr_SynthSound.__name__ = "sfxr.SynthSound";
+sfxr_SynthSound.make = function(pcm) {
+	var promise = new lime_app_Promise();
+	var howl = new Howl({ src : ["data:audio/wav;base64," + haxe_crypto_Base64.encode(sfxr_SynthSound.wav(pcm))], format : ["wav"], preload : true});
+	var buffer = new lime_media_AudioBuffer();
+	buffer.set_src(howl);
+	howl.on("load",function() {
+		promise.complete(openfl_media_Sound.fromAudioBuffer(buffer));
+	});
+	howl.on("loaderror",function(_,msg) {
+		promise.error(msg);
+	});
+	return promise.future;
+};
+sfxr_SynthSound.wav = function(pcm) {
+	var o = new haxe_io_BytesOutput();
+	o.set_bigEndian(false);
+	o.writeString("RIFF");
+	o.writeInt32(36 + pcm.length);
+	o.writeString("WAVEfmt ");
+	o.writeInt32(16);
+	o.writeUInt16(1);
+	o.writeUInt16(1);
+	o.writeInt32(44100);
+	o.writeInt32(88200);
+	o.writeUInt16(2);
+	o.writeUInt16(16);
+	o.writeString("data");
+	o.writeInt32(pcm.length);
+	o.write(pcm);
+	return o.getBytes();
+};
 var states_FlxCstyLogo = function(nextState) {
 	this.logoFinished = false;
 	this.timer = 0.1;
@@ -179926,14 +180886,90 @@ utils_Run.prototype = {
 var utils_Sfx = function() { };
 $hxClasses["utils.Sfx"] = utils_Sfx;
 utils_Sfx.__name__ = "utils.Sfx";
+utils_Sfx.synth = null;
+utils_Sfx.init = function() {
+	if(utils_Sfx.synth != null) {
+		return;
+	}
+	utils_Sfx.synth = new sfxr_Synth();
+	var rand = function() {
+		return flixel_FlxG.random.float();
+	};
+	var variants = Math.max(6,6) | 0;
+	var _g = 0;
+	var _g1 = variants;
+	while(_g < _g1) {
+		var v = [_g++];
+		if(v[0] < 6) {
+			var _g2 = 0;
+			var _g3 = sfxr_SfxBank.NAMES;
+			while(_g2 < _g3.length) {
+				var name = [_g3[_g2]];
+				++_g2;
+				utils_Sfx.queue.push({ name : name[0], make : (function(name,v) {
+					return function(s) {
+						return sfxr_SfxBank.render(s,sfxr_SfxBank.layers(name[0],v[0],rand));
+					};
+				})(name,v)});
+			}
+		}
+		if(v[0] < 6) {
+			var _g4 = 0;
+			while(_g4 < 16) {
+				var n = [_g4++];
+				utils_Sfx.queue.push({ name : "peg" + n[0], make : (function(n,v) {
+					return function(s) {
+						return s.generate(sfxr_PegTone.variant(n[0],v[0],rand));
+					};
+				})(n,v)});
+			}
+		}
+	}
+	flixel_FlxG.signals.preUpdate.add(utils_Sfx.makeSome);
+};
+utils_Sfx.makeSome = function() {
+	var job = utils_Sfx.queue.shift();
+	if(job == null) {
+		flixel_FlxG.signals.preUpdate.remove(utils_Sfx.makeSome);
+		return;
+	}
+	sfxr_SynthSound.make(job.make(utils_Sfx.synth)).onComplete(function(sound) {
+		if(!Object.prototype.hasOwnProperty.call(utils_Sfx.takes.h,job.name)) {
+			var v = [];
+			utils_Sfx.takes.h[job.name] = v;
+		}
+		utils_Sfx.takes.h[job.name].push(sound);
+	}).onError(function(e) {
+		var _this = flixel_FlxG.log;
+		_this.advanced("Sound " + job.name + " failed: " + e,_this.styles.warning,true,{ fileName : "source/utils/Sfx.hx", lineNumber : 63, className : "utils.Sfx", methodName : "makeSome"});
+	});
+	var job1 = utils_Sfx.queue.shift();
+	if(job1 == null) {
+		flixel_FlxG.signals.preUpdate.remove(utils_Sfx.makeSome);
+		return;
+	}
+	sfxr_SynthSound.make(job1.make(utils_Sfx.synth)).onComplete(function(sound) {
+		if(!Object.prototype.hasOwnProperty.call(utils_Sfx.takes.h,job1.name)) {
+			var v = [];
+			utils_Sfx.takes.h[job1.name] = v;
+		}
+		utils_Sfx.takes.h[job1.name].push(sound);
+	}).onError(function(e) {
+		var _this = flixel_FlxG.log;
+		_this.advanced("Sound " + job1.name + " failed: " + e,_this.styles.warning,true,{ fileName : "source/utils/Sfx.hx", lineNumber : 63, className : "utils.Sfx", methodName : "makeSome"});
+	});
+};
 utils_Sfx.play = function(name,volume) {
 	if(volume == null) {
 		volume = 1.0;
 	}
-	flixel_FlxG.sound.play("assets/sounds/" + name + ".wav",volume);
+	var ready = utils_Sfx.takes.h[name];
+	if(ready != null && ready.length > 0) {
+		flixel_FlxG.sound.play(flixel_FlxG.random.getObject(ready),volume);
+	}
 };
 utils_Sfx.peg = function(n) {
-	utils_Sfx.play("peg" + (n < 12 ? n : 11),0.7);
+	utils_Sfx.play("peg" + (n < 16 ? n : 15),0.7);
 };
 var utils_PegKind = $hxEnums["utils.PegKind"] = { __ename__:"utils.PegKind",__constructs__:null
 	,Normal: {_hx_name:"Normal",_hx_index:0,__enum__:"utils.PegKind",toString:$estr}
@@ -267263,6 +268299,15 @@ openfl_utils__$internal_TouchData.__pool = new lime_utils_ObjectPool(function() 
 	data.reset();
 });
 openfl_utils__$internal_format_amf3_AMF3Array.__meta__ = { fields : { extra : { optional : null}}};
+sfxr_PegTone.NOTES = 16;
+sfxr_PegTone.VARIANTS = 6;
+sfxr_PegTone.SCALE = [0,2,4,7,9];
+sfxr_PegTone.C4 = 261.6256;
+sfxr_PegTone.OSC_RATE = 352800;
+sfxr_SfxBank.VARIANTS = 6;
+sfxr_SfxBank.NAMES = ["button","tap","untap","word","invalid","shuffle","fire","round"];
+sfxr_Configure.MAX_INT = 2147483647;
+sfxr_SynthSound.SAMPLE_RATE = 44100;
 states_PlayState.BOARD_X = 18.0;
 states_PlayState.BOARD_Y = 72.0;
 states_PlayState.BOARD_W = 504.0;
@@ -267344,7 +268389,9 @@ utils_Run.COINS_STAGE = 8;
 utils_Run.COINS_CLEAN_RACK = 20;
 utils_Run.LONG_WORD_FROM = 5;
 utils_Run.COINS_OVER_MAX = 10;
-utils_Sfx.PEG_NOTES = 12;
+utils_Sfx.MAKE_PER_FRAME = 2;
+utils_Sfx.takes = new haxe_ds_StringMap();
+utils_Sfx.queue = [];
 utils_Specials.GOLD_DIVISOR = 5;
 utils_Specials.BOMB_RADIUS = 80.0;
 utils_Specials.BUMPER_RADIUS = 16.0;
