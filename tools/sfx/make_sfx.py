@@ -21,12 +21,7 @@ def mix(*parts):
         for i, x in enumerate(p):
             s[o + i] += x
     return s
-# pegs: marimba-ish, C major pentatonic rising
-scale = [0, 2, 4, 7, 9]
-for i in range(12):
-    semis = scale[i % 5] + 12 * (i // 5)
-    f = 523.25 * 2 ** (semis / 12)
-    write(f"peg{i}", tone(f, 0.35, d=0.09, harm=((1, 1.0), (4, 0.2), (2, 0.15)), vol=0.6))
+# The rising peg notes are synthesized in game with sfxr (source/sfxr/PegTone.hx).
 # fire: falling sine thump plus a little noise
 n = int(0.18 * SR)
 write("fire", [0.9 * env(i / SR, 0.002, 0.05) * math.sin(2 * math.pi * (180 - 400 * i / SR) * i / SR) + 0.15 * env(i / SR, 0.001, 0.01) * random.uniform(-1, 1) for i in range(n)])

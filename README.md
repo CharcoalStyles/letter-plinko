@@ -8,7 +8,7 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 - Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go.
 - Spell words from the letters you hit, in any order. Several words a round; shuffle as often as you like.
 - The word you're building shows its score worked out live: letter points added up, times the length bonus.
-- Sound effects (made by `tools/sfx/make_sfx.py`), a How to Play screen on the first game, and saved best score and best word.
+- Sound effects (made by `tools/sfx/make_sfx.py`; the rising peg notes are synthesized with sfxr when the game starts), a How to Play screen on the first game, and saved best score and best word.
 
 ## How to play
 
@@ -30,7 +30,7 @@ A normal HaxeFlixel project: states, substates and entities, with Nape (through 
 - `source/utils/Relics.hx`: the ten relics (passive, run-long). The shop offers one a visit. Scoring relics are applied in `WordSubState.scoreSelected`, the rest where they act (`PlayState`, `ShopState`, `Run.buyRelic`).
 - `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).
 - `source/utils/Letters.hx` and `assets/data/letters.json`: letter points, pick weights and word scoring.
-- `source/utils/Sfx.hx`: sound effects. `source/utils/Bests.hx`: best score, best word and the first-launch flag, in an `FlxSave`.
+- `source/utils/Sfx.hx`: sound effects. `source/sfxr/`: sfxr (vendored from [jobf/sfxr-hx](https://github.com/jobf/sfxr-hx)), the peg-note settings in `PegTone.hx` (16 notes of C major pentatonic, C4 to C7, 6 variants each), and `SynthSound.hx`, which turns synthesized samples into a `Sound` on HTML5 and native. `source/utils/Bests.hx`: best score, best word and the first-launch flag, in an `FlxSave`.
 - `source/utils/GlobalState.hx`: a Flixel plugin that loads the dictionary and letters once.
 - `source/words/WordList.hx`: the dictionary loader.
 - `docs/seed.md`: the design brief. `tools/plinko/`: the original JS prototype and its balancing bots, kept for reference.
