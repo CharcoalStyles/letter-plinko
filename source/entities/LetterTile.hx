@@ -145,7 +145,7 @@ class LetterTile extends FlxSprite
 
 	/**
 	 * Draws a pill holding `text` (a circle when it's short) in a corner of `sprite`: the
-	 * tile's colour with a dark rim and dark text. `x`, `y` is the pill's bottom right if
+	 * tile's colour with dark text. `x`, `y` is the pill's bottom right if
 	 * `bottomRight`, else its top left.
 	 */
 	static function stampBadge(sprite:FlxSprite, text:String, x:Int, y:Int, bottomRight:Bool)
@@ -156,8 +156,6 @@ class LetterTile extends FlxSprite
 		var w = Std.int(Math.max(h, t.box.width + 4));
 		var left = bottomRight ? x - w : x;
 		var top = bottomRight ? y - h : y;
-		// a dark rim keeps the pill, which is the tile's own colour, apart from the tile
-		FlxSpriteUtil.drawRoundRect(sprite, left - 1, top - 1, w + 2, h + 2, h + 2, h + 2, Colors.INK);
 		FlxSpriteUtil.drawRoundRect(sprite, left, top, w, h, h, h, FlxColor.WHITE);
 		sprite.stamp(t.text, Std.int(Math.round(left + w / 2 - t.box.x - t.box.width / 2)), Std.int(Math.round(top + h / 2 - digit.box.y - digit.box.height / 2)));
 		t.text.destroy();
