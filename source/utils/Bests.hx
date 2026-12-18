@@ -20,7 +20,7 @@ class Bests
 	public static var bestScore(get, never):Int;
 
 	static function get_bestScore():Int
-		return data().bestScore == null ? 0 : data().bestScore;
+		return data().bestScore ?? 0;
 
 	public static var bestWord(get, never):Null<String>;
 
@@ -30,18 +30,28 @@ class Bests
 	public static var bestWordScore(get, never):Int;
 
 	static function get_bestWordScore():Int
-		return data().bestWordScore == null ? 0 : data().bestWordScore;
+		return data().bestWordScore ?? 0;
 
 	public static var seenHowToPlay(get, never):Bool;
 
 	static function get_seenHowToPlay():Bool
 		return data().seenHowToPlay == true;
 
-	/** Records a finished game's score. True if it is a new best. */
-	public static function recordScore(score:Int):Bool
+	/** Furthest stage reached in a run. */
+	public static var bestStage(get, never):Int;
+
+	static function get_bestStage():Int
+		return data().bestStage ?? 0;
+
+	/**
+	 * Records a finished run: the stage it ended on and its total score. True if it is a new
+	 * best (further, or as far with a higher score).
+	 */
+	public static function recordRun(stage:Int, score:Int):Bool
 	{
-		if (score <= bestScore)
+		if (stage < bestStage || (stage == bestStage && score <= bestScore))
 			return false;
+		data().bestStage = stage;
 		data().bestScore = score;
 		save.flush();
 		return true;
@@ -68,8 +78,8 @@ class Bests
 	public static function summary():String
 	{
 		var parts = [];
-		if (bestScore > 0)
-			parts.push('Best score $bestScore');
+		if (bestStage > 0)
+			parts.push('Best run: stage $bestStage ($bestScore)');
 		if (bestWord != null)
 			parts.push('Best word ${bestWord.toUpperCase()} ($bestWordScore)');
 		return parts.join("   ");

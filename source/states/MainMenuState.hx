@@ -2,17 +2,17 @@ package states;
 
 import csHxUtils.entities.CsMenu;
 import csHxUtils.entities.SplitText;
+import entities.Label;
 import flixel.FlxG;
 import flixel.FlxState;
 import flixel.text.FlxText;
-import flixel.util.FlxColor;
 import states.subStates.HowToPlaySubState;
 import utils.Bests;
+import utils.Colors;
 import utils.GlobalState;
 
 class MainMenuState extends FlxState
 {
-	var gameName:String = "Letter Plinko";
 	var globalState:GlobalState;
 
 	override public function create()
@@ -23,6 +23,7 @@ class MainMenuState extends FlxState
 			globalState = FlxG.plugins.addPlugin(new GlobalState());
 
 		FlxG.mouse.visible = true;
+		globalState.endRun();
 
 		var text = generateTitle();
 		add(text);
@@ -36,75 +37,36 @@ class MainMenuState extends FlxState
 			gamepadId: 0
 		});
 		var mainPage = menu.createPage("Main");
-		var settingsPage = menu.createPage("Settings");
-
 		mainPage.addItem("Start Game", () ->
 		{
+			// phones are always fullscreen: native builds by Project.xml, browsers from this tap
+			// (browsers only allow it from a user gesture; iPhone Safari ignores it)
+			#if html5
+			if (FlxG.onMobile)
+				FlxG.fullscreen = true;
+			#end
+			globalState.startRun();
 			FlxG.switchState(() -> new PlayState());
 		});
-
 		mainPage.addItem("How to Play", () -> openSubState(new HowToPlaySubState()));
-
-		mainPage.addItem("Settings", () ->
-		{
-			menu.openPage("Settings");
-		});
-
-		#if !html5
-		mainPage.addItem("Quit", () ->
-		{
-			Sys.exit(0);
-		});
+		if (!FlxG.onMobile)
+			mainPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
+		#if desktop
+		mainPage.addItem("Quit", () -> Sys.exit(0));
 		#end
-
-		settingsPage.addItem("Back", () ->
-		{
-			menu.openPage("Main");
-		});
-		settingsPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
-
 		mainPage.show(true);
-		settingsPage.hide(true);
 
 		add(menu);
 
-		var bests = new FlxText(0, FlxG.height - 120, FlxG.width, Bests.summary(), 18);
-		bests.alignment = CENTER;
-		bests.color = 0xffb8c0d0;
-		add(bests);
+		add(new Label(0, FlxG.height - 120, FlxG.width, Bests.summary(), 18, Colors.DIM, CENTER));
 
 		globalState.createEmitter();
 		add(globalState.emitter.activeMembers);
 	}
 
-	function generateText(text:String, targetColour:FlxColor, onClick:(text:SplitText) -> Void)
-	{
-		var text = new SplitText(0, 0, text);
-		text.color = 0xff000000;
-		text.borderColor = 0xffffffff;
-		text.borderQuality = 4;
-		text.borderSize = 4;
-		text.borderStyle = OUTLINE;
-		text.onMouseIn = () ->
-		{
-			text.animateWave(36, 0.075, 0.6, true);
-			text.animateColour(targetColour, 0.075, 0.6);
-		}
-		text.onMouseOut = () ->
-		{
-			text.stopAnimation();
-		}
-		text.onClick = () ->
-		{
-			onClick(text);
-		};
-
-		return text;
-	}
-
 	function generateTitle()
 	{
-		var text = new SplitText(0, 0, gameName, SplitText.naiieveScaleDefaultOptions(1.1));
+		var text = new SplitText(0, 0, "Letter Plinko", SplitText.naiieveScaleDefaultOptions(1.1));
 		text.color = 0xff000000;
 		text.borderColor = 0xffffffff;
 		text.borderQuality = 4;

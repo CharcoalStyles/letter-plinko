@@ -3,14 +3,12 @@ package utils;
 /** Tuning knobs for a game of Ricochet. Distances are in screen pixels. */
 class Rules
 {
-	/** Points needed to win. */
-	public static inline var TARGET = 200;
-
+	/** Rounds per stage and shots per round at the start of a run (the shop can add more). */
 	public static inline var ROUNDS = 5;
+
 	public static inline var SHOTS_PER_ROUND = 2;
 	public static inline var MIN_WORD_LENGTH = 3;
 
-	public static inline var PEG_COUNT = 48;
 	public static inline var PEG_RADIUS = 10.0;
 	public static inline var PEG_SPACING = 48.0;
 

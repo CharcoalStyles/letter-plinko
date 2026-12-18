@@ -1,11 +1,13 @@
 package states.subStates;
 
+import entities.Label;
 import entities.LengthLadder;
 import flixel.FlxG;
 import flixel.FlxSubState;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import utils.Bests;
+import utils.Colors;
 import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
@@ -38,24 +40,22 @@ class HowToPlaySubState extends FlxSubState
 
 		y = text(y, "SCORING", 26, FlxColor.WHITE, CENTER) + 12;
 		y = text(y, "Add up the letter points (the small number on each tile), then multiply by the length bonus for the number of letters:", 18) + 12;
-		var ladder = new LengthLadder(MARGIN, y, w);
+		var ladder = new LengthLadder(MARGIN, y, w, FlxG.plugins.get(GlobalState).letters);
 		ladder.highlight(4);
 		add(ladder);
 		y += 58 + 14;
-		var quiz = FlxG.plugins.get(GlobalState).letters.score("quiz");
-		y = text(y, 'QUIZ = (10 + 1 + 1 + 10) x${Letters.lengthMultiplier(4)} = $quiz', 20, 0xff8be07a, CENTER) + 10;
+		var quiz = Math.floor(22 * Letters.lengthMultiplier(4) + 0.5);
+		y = text(y, 'QUIZ = (10 + 1 + 1 + 10) x${Letters.lengthMultiplier(4)} = $quiz', 20, Colors.GOOD, CENTER) + 10;
 		y = text(y, "Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.", 18) + 26;
 
-		y = text(y, 'Reach ${Rules.TARGET} points in ${Rules.ROUNDS} rounds to win.', 20, FlxColor.WHITE, CENTER) + 30;
-		text(FlxG.height - 70, "Tap to continue", 18, 0xffb8c0d0, CENTER);
+		y = text(y, 'Each stage has a target score to reach in ${Rules.ROUNDS} rounds. Clear it to earn coins and spend them in the shop. Clear ${utils.Run.TARGETS.length} stages to finish the run, then keep going in endless mode.', 18, FlxColor.WHITE, CENTER) + 30;
+		text(FlxG.height - 70, "Tap to continue", 18, Colors.DIM, CENTER);
 	}
 
 	/** Adds a wrapped line of text and returns the y below it. */
 	function text(y:Float, s:String, size:Int, color:FlxColor = 0xffd8dde8, align:FlxTextAlign = LEFT):Float
 	{
-		var t = new FlxText(MARGIN, y, FlxG.width - MARGIN * 2, s, size);
-		t.color = color;
-		t.alignment = align;
+		var t = new Label(MARGIN, y, FlxG.width - MARGIN * 2, s, size, color, align);
 		add(t);
 		return y + t.height;
 	}

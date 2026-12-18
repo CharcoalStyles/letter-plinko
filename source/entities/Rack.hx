@@ -4,7 +4,9 @@ import flixel.FlxG;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
+import utils.Colors;
 import utils.Letters;
+import utils.Specials;
 
 /**
  * The letters collected this round, under the board. In the word phase, tap tiles in any
@@ -36,16 +38,21 @@ class Rack extends FlxTypedGroup<LetterTile>
 	}
 
 	/** The rack's letters, in order. */
-	function text():String
+	public function text():String
 		return [for (t in tiles) t.letter].join("");
+
+	/** What the selected tiles do to the word's score, in tap order. */
+	public function selectedMods():Array<TileMods>
+		return [for (t in selected) t.mods];
 
 	/** The selected letters as a word, in tap order. */
 	public function selectedWord():String
 		return [for (t in selected) t.letter].join("");
 
-	public function push(letter:String)
+	public function push(letter:String, kind:PegKind, shot:Int)
 	{
-		var t = new LetterTile(letter, letters.points(letter), RADIUS);
+		var t = new LetterTile(letter, letters.points(letter), RADIUS, kind);
+		t.shot = shot;
 		var p = slot(tiles.length);
 		t.setPosition(p.x, p.y);
 		t.scale.set(0.2, 0.2);
@@ -67,11 +74,11 @@ class Rack extends FlxTypedGroup<LetterTile>
 	public function toggle(t:LetterTile)
 	{
 		if (selected.remove(t))
-			t.color = LetterTile.NORMAL;
+			t.color = t.baseColor;
 		else
 		{
 			selected.push(t);
-			t.color = LetterTile.SELECTED;
+			t.color = Colors.HIGHLIGHT;
 		}
 		FlxTween.cancelTweensOf(t.scale);
 		t.scale.set(1.2, 1.2);
@@ -81,7 +88,7 @@ class Rack extends FlxTypedGroup<LetterTile>
 	public function clearSelection()
 	{
 		for (t in selected)
-			t.color = LetterTile.NORMAL;
+			t.color = t.baseColor;
 		selected = [];
 	}
 
@@ -113,11 +120,7 @@ class Rack extends FlxTypedGroup<LetterTile>
 	override public function clear()
 	{
 		for (t in members)
-		{
-			FlxTween.cancelTweensOf(t);
-			FlxTween.cancelTweensOf(t.scale);
 			t.destroy();
-		}
 		super.clear();
 		tiles = [];
 		selected = [];

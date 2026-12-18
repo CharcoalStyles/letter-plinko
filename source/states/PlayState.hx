@@ -3,6 +3,7 @@ package states;
 import entities.AimGuide;
 import entities.Ball;
 import entities.BigButton;
+import entities.Label;
 import entities.LetterTile;
 import entities.Peg;
 import entities.Rack;
@@ -13,7 +14,6 @@ import flixel.addons.effects.FlxTrail;
 import flixel.addons.nape.FlxNapeSpace;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.math.FlxMath;
-import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
 import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
@@ -33,10 +33,15 @@ import states.subStates.HowToPlaySubState;
 import states.subStates.PauseState;
 import states.subStates.WordSubState;
 import utils.Bests;
+import utils.Colors;
 import utils.GlobalState;
+import utils.Items;
 import utils.Letters;
+import utils.Relics;
 import utils.Rules;
+import utils.Run;
 import utils.Sfx;
+import utils.Specials;
 
 enum Play_State
 {
@@ -48,6 +53,9 @@ enum Play_State
 
 	/** Word phase: the board is locked and `WordSubState` is open. */
 	Words;
+
+	/** The new round's pegs are popping in; aiming is locked until they've all landed. */
+	Dealing;
 }
 
 /**
@@ -62,18 +70,33 @@ class PlayState extends FlxState
 	public static inline var BOARD_W = 504.0;
 	public static inline var BOARD_H = 594.0;
 
+	/** The row of four buttons under the rack. */
+	public static inline var BUTTONS_Y = BOARD_Y + BOARD_H + 142;
+
 	static inline var CANNON_X = BOARD_X + BOARD_W / 2;
 	static inline var CANNON_Y = BOARD_Y + 23.0;
 
-	public static inline var C_DIM:FlxColor = 0xffb8c0d0;
-
 	var globalState:GlobalState;
 	var letters:Letters;
+	var run:Run;
 
 	var currentState:Play_State;
 
 	var pegs:FlxTypedGroup<Peg>;
+
+	/** The main ball. Split pegs add more to `balls`; a shot ends when every ball is gone. */
 	var ball:Ball;
+
+	var balls:FlxTypedGroup<Ball>;
+
+	/** Split pegs hit during the physics step; their balls are launched in `update`. */
+	var splits:Array<{
+		x:Float,
+		y:Float,
+		vx:Float,
+		vy:Float
+	}> = [];
+
 	var cannon:FlxSprite;
 	var aimGuide:AimGuide;
 
@@ -84,8 +107,8 @@ class PlayState extends FlxState
 	/** Expanding rings that pop out of pegs when they're hit. */
 	var rings:FlxTypedGroup<FlxSprite>;
 
-	/** Pegs hit so far this shot, for the rising peg notes. */
-	var hitsThisShot = 0;
+	/** Pegs hit by each shot this round (the last is the shot in the air), for the Combo relic, Chain Reaction and the rising peg notes. */
+	public var shotHits(default, null):Array<Int> = [];
 
 	var hud:FlxText;
 
@@ -97,6 +120,14 @@ class PlayState extends FlxState
 	var doneButton:BigButton;
 
 	public var pauseButton(default, null):BigButton;
+
+	/** Consumable buttons, left of the pause button. */
+	var itemButtons:FlxTypedGroup<BigButton>;
+
+	static inline var ITEM_STEP = 52.0;
+
+	/** An Echo was used: the next word this round scores double. */
+	public var echo = false;
 
 	var score = 0;
 	var round = 1;
@@ -110,22 +141,24 @@ class PlayState extends FlxState
 	var nudgeHeld = 0.0;
 
 	var flightTime = 0.0;
-	var stuckTimer = 0.0;
-	var stuckFrom = FlxPoint.get();
 
 	override public function create()
 	{
 		super.create();
-		bgColor = 0xff14161c;
+		bgColor = Colors.BG;
 		FlxG.mouse.visible = true;
 		globalState = FlxG.plugins.get(GlobalState);
 		letters = globalState.letters;
+		if (globalState.run == null)
+			globalState.startRun();
+		run = globalState.run;
 
 		// FlxNapeSpace.init() adds a new stepping plugin every time it's called, and each one
 		// steps the same space. Drop the last game's so there is only ever one.
 		FlxG.plugins.removeAllByType(FlxNapeSpace);
 		FlxNapeSpace.init();
-		FlxNapeSpace.space.gravity.setxy(0, Rules.gravity());
+		FlxNapeSpace.space.gravity.setxy(0, Rules.gravity() * (run.has(HeavyBall) ? Relics.HEAVY_GRAVITY : 1));
+		Ball.radius = run.has(HeavyBall) ? Relics.HEAVY_RADIUS : Rules.BALL_RADIUS;
 		FlxNapeSpace.space.listeners.add(new InteractionListener(CbEvent.BEGIN, InteractionType.COLLISION, Ball.CB_TYPE, Peg.CB_TYPE, onPegHit));
 		createWalls();
 
@@ -136,10 +169,12 @@ class PlayState extends FlxState
 		add(pegs = new FlxTypedGroup<Peg>());
 		add(rings = new FlxTypedGroup<FlxSprite>());
 		add(aimGuide = new AimGuide(BOARD_Y + BOARD_H));
+		if (run.has(SteadyHand))
+			aimGuide.bounces++;
 
 		cannon = new FlxSprite();
 		cannon.makeGraphic(34, 34, FlxColor.TRANSPARENT, true);
-		FlxSpriteUtil.drawCircle(cannon, 17, 17, 17, 0xff3a4252);
+		FlxSpriteUtil.drawCircle(cannon, 17, 17, 17, Colors.BUTTON);
 		FlxSpriteUtil.drawRect(cannon, 13, 17, 8, 17, 0xff8a93a6);
 		cannon.setPosition(CANNON_X - 17, CANNON_Y - 17);
 		add(cannon);
@@ -147,23 +182,29 @@ class PlayState extends FlxState
 		ball = new Ball();
 		add(trail = new FlxTrail(ball, null, 10, 2, 0.35, 0.035));
 		trail.visible = false;
-		add(ball);
+		add(balls = new FlxTypedGroup<Ball>());
+		balls.add(ball);
 
 		var rackY = BOARD_Y + BOARD_H + 14;
 		add(rack = new Rack(BOARD_X + 2, rackY + 1, letters));
 
-		hud = new FlxText(BOARD_X, 14, BOARD_W - 60, "", 22);
-		add(hud);
+		add(hud = new Label(BOARD_X, 6, BOARD_W - 60 - Items.CONSUMABLE_SLOTS * ITEM_STEP, "", 18));
 		add(pauseButton = new BigButton(BOARD_X + BOARD_W - 48, 8, 48, 40, "II", openPause, 20));
-		status = new FlxText(BOARD_X, 52, BOARD_W, "", 16);
-		status.color = C_DIM;
-		add(status);
+		add(itemButtons = new FlxTypedGroup<BigButton>());
+		add(status = new Label(BOARD_X, 52, BOARD_W, "", 16, Colors.DIM));
 
-		var w = (BOARD_W - 12 * 3) / 4, h = 64.0, y = rackY + 128;
-		add(leftButton = new BigButton(BOARD_X, y, w, h, "<", null, 34));
-		add(fireButton = new BigButton(BOARD_X + (w + 12), y, w, h, "FIRE", fire));
-		add(rightButton = new BigButton(BOARD_X + (w + 12) * 2, y, w, h, ">", null, 34));
-		add(doneButton = new BigButton(BOARD_X + (w + 12) * 3, y, w, h, "DONE", startWords));
+		var row = BigButton.row(BOARD_X, BUTTONS_Y, BOARD_W, [
+			{text: "<", size: 34},
+			{text: "FIRE", onClick: fire},
+			{text: ">", size: 34},
+			{text: "DONE", onClick: startWords}
+		]);
+		for (b in row)
+			add(b);
+		leftButton = row[0];
+		fireButton = row[1];
+		rightButton = row[2];
+		doneButton = row[3];
 		leftButton.onDown.callback = () -> nudge(-1);
 		rightButton.onDown.callback = () -> nudge(1);
 
@@ -190,9 +231,11 @@ class PlayState extends FlxState
 		pegs.clear();
 		rack.clear();
 
-		var weights = letters.weights(Rules.VOWEL_BOOST);
+		// the special pegs bought in the shop come first, so they always make it on
+		var kinds = run.pool.copy();
+		FlxG.random.shuffle(kinds);
 		var tries = 0;
-		while (pegs.length < Rules.PEG_COUNT && tries++ < 4000)
+		while (pegs.length < run.pegs && tries++ < 4000)
 		{
 			var x = FlxG.random.float(BOARD_X + 36, BOARD_X + BOARD_W - 36);
 			var y = FlxG.random.float(BOARD_Y + 108, BOARD_Y + BOARD_H - 99);
@@ -202,12 +245,46 @@ class PlayState extends FlxState
 					crowded = true;
 			if (crowded)
 				continue;
-			var ch = letters.alphabet[FlxG.random.weightedPick(weights)];
-			pegs.add(new Peg(x, y, ch, letters.points(ch), Rules.PEG_RADIUS, Rules.BOUNCINESS));
+			var kind = pegs.length < kinds.length ? kinds[pegs.length] : Normal;
+			if (kind == Bumper)
+				pegs.add(new Peg(x, y, "", 0, Specials.BUMPER_RADIUS, Specials.BUMPER_BOUNCE, kind));
+			else
+			{
+				var ch = randomLetter();
+				pegs.add(new Peg(x, y, ch, letters.points(ch), Rules.PEG_RADIUS, Rules.BOUNCINESS, kind));
+			}
 		}
 
-		shotsLeft = Rules.SHOTS_PER_ROUND;
-		setState(Aim);
+		shotsLeft = run.shots;
+		echo = false;
+		shotHits = [];
+		dealPegs();
+	}
+
+	/** A letter for a peg, picked by letter weight with vowels boosted. */
+	function randomLetter():String
+		return letters.alphabet[FlxG.random.weightedPick(letters.weights(Rules.VOWEL_BOOST))];
+
+	/** Pops the new pegs in one after another, then hands over to the player. */
+	function dealPegs()
+	{
+		if (pegs.length == 0)
+		{
+			setState(Aim);
+			return;
+		}
+		setState(Dealing);
+		var last = pegs.length - 1;
+		for (i in 0...pegs.length)
+		{
+			var peg = pegs.members[i];
+			peg.scale.set(0, 0);
+			FlxTween.tween(peg.scale, {x: 1, y: 1}, 0.2, {
+				ease: FlxEase.backOut,
+				startDelay: i * 0.01,
+				onComplete: i == last ? _ -> setState(Aim) : null
+			});
+		}
 	}
 
 	function setState(s:Play_State)
@@ -219,12 +296,13 @@ class PlayState extends FlxState
 		for (b in [leftButton, fireButton, rightButton])
 			b.enabled = s == Aim;
 		doneButton.enabled = s == Aim && rack.tiles.length >= Rules.MIN_WORD_LENGTH;
+		refreshItems();
 		if (s != Aim)
 			aimGuide.hide();
 		status.text = switch (s)
 		{
 			case Aim: "Drag to aim, nudge with < >, then FIRE.";
-			case Flying: "";
+			case Flying | Dealing: "";
 			case Words: status.text;
 		}
 		updateHud();
@@ -232,7 +310,8 @@ class PlayState extends FlxState
 
 	function updateHud()
 	{
-		hud.text = 'Score $score/${Rules.TARGET}  Round $round/${Rules.ROUNDS}  Shots $shotsLeft';
+		var stage = run.endless ? 'Endless stage ${run.stage}' : 'Stage ${run.stage}/${Run.TARGETS.length}';
+		hud.text = '$stage   Score $score/${run.target()}\nRound $round/${run.rounds}   Shots $shotsLeft   Coins ${run.coins}';
 	}
 
 	override public function update(elapsed:Float)
@@ -245,13 +324,43 @@ class PlayState extends FlxState
 			return;
 		}
 
+		#if debug
+		// debug builds: T tops the stage score up to the target, C adds 50 coins (for testing the shop)
+		if (FlxG.keys.justPressed.T)
+		{
+			score = Std.int(Math.max(score, run.target()));
+			updateHud();
+		}
+		// R gives every relic (Heavy Ball and Steady Hand take effect next stage)
+		if (FlxG.keys.justPressed.R)
+		{
+			run.coins += 1000;
+			for (r in Relics.ALL)
+				run.buyRelic(r);
+			updateHud();
+			refreshItems();
+		}
+		// P puts one of every special peg in the pool and re-deals the board
+		if (FlxG.keys.justPressed.P && currentState == Aim)
+		{
+			for (sp in Specials.ALL)
+				run.pool.push(sp.kind);
+			startRound();
+		}
+		if (FlxG.keys.justPressed.C)
+		{
+			run.coins += 50;
+			updateHud();
+		}
+		#end
+
 		switch (currentState)
 		{
 			case Aim:
 				updateAim(elapsed);
 			case Flying:
 				updateFlight(elapsed);
-			case Words:
+			case Words | Dealing:
 		}
 	}
 
@@ -294,6 +403,68 @@ class PlayState extends FlxState
 		cannon.angle = -aim * 180 / Math.PI;
 	}
 
+	/** One button per consumable held, usable while aiming. */
+	function refreshItems()
+	{
+		for (b in itemButtons)
+			b.destroy();
+		itemButtons.clear();
+		for (i in 0...run.consumables.length)
+		{
+			var c = run.consumables[i];
+			var info = Items.consumable(c);
+			var b = new BigButton(pauseButton.x - (run.consumables.length - i) * ITEM_STEP, 8, ITEM_STEP - 6, 40, info.tag, () -> useItem(i), 16);
+			b.makeGraphic(Std.int(ITEM_STEP - 6), 40, 0xff6a4fa0);
+			b.enabled = currentState == Aim;
+			itemButtons.add(b);
+		}
+	}
+
+	/** Use the `i`th consumable held. */
+	function useItem(i:Int)
+	{
+		if (currentState != Aim || i >= run.consumables.length)
+			return;
+		var c = run.consumables.splice(i, 1)[0];
+		var info = Items.consumable(c);
+		switch (c)
+		{
+			case Charm:
+				convertPegs(LetterMult(2));
+			case Midas:
+				convertPegs(Gold);
+			case Spare:
+				shotsLeft++;
+			case Reroll:
+				for (p in pegs)
+					if (p != null && !p.spent && p.kind != Bumper)
+					{
+						var ch = randomLetter();
+						p.redraw(ch, letters.points(ch), p.kind);
+						popPeg(p);
+					}
+			case Echo:
+				echo = true;
+		}
+		Sfx.play("word", 0.6);
+		status.text = '${info.name}: ${info.about}';
+		guideAim = Math.NaN;
+		updateHud();
+		refreshItems();
+	}
+
+	/** Turn up to 3 random plain pegs into `kind`. */
+	function convertPegs(kind:PegKind)
+	{
+		var plain = [for (p in pegs) if (p != null && !p.spent && p.kind == Normal) p];
+		FlxG.random.shuffle(plain);
+		for (p in plain.slice(0, 3))
+		{
+			p.redraw(p.letter, letters.points(p.letter), kind);
+			popPeg(p);
+		}
+	}
+
 	/** Nudges a held button has made after `t` seconds (not counting the first tap). */
 	static function repeats(t:Float):Int
 	{
@@ -318,26 +489,69 @@ class PlayState extends FlxState
 		ball.fire(CANNON_X, CANNON_Y, aim);
 		trail.resetTrail();
 		trail.visible = true;
-		hitsThisShot = 0;
+		shotHits.push(0);
 		Sfx.play("fire", 0.6);
 		cannon.scale.set(1.25, 1.25);
 		FlxTween.tween(cannon.scale, {x: 1, y: 1}, 0.2, {ease: FlxEase.quadOut});
-		flightTime = stuckTimer = 0;
-		stuckFrom.set(CANNON_X, CANNON_Y);
+		flightTime = 0;
+		splits = [];
 		setState(Flying);
 	}
 
 	function onPegHit(cb:InteractionCallback)
 	{
 		var peg:Peg = cb.int2.castBody.userData.peg;
-		if (peg.spent)
+		if (peg.kind == Bumper)
+		{
+			Sfx.play("tap", 0.5);
+			popPeg(peg);
 			return;
+		}
+		if (!peg.spent)
+			collect(peg);
+	}
+
+	/** Mark a peg as hit, put its letter on the rack, and do what its kind does. */
+	function collect(peg:Peg)
+	{
 		peg.spent = true;
 		peg.color = LetterTile.SPENT;
-		rack.push(peg.letter);
-		Sfx.peg(hitsThisShot++);
+		var shot = shotHits.length - 1;
+		var hits = ++shotHits[shot];
+		// Chain Reaction: every 5th peg of a shot becomes a double letter
+		var kind = peg.kind;
+		if (run.has(ChainReaction) && kind == Normal && hits % Relics.CHAIN_EVERY == 0)
+			kind = LetterMult(2);
+		rack.push(peg.letter, kind, shot);
+		Sfx.peg(hits - 1);
 		FlxG.camera.shake(0.002, 0.05);
 		popPeg(peg);
+		switch (peg.kind)
+		{
+			case ExtraBall:
+				shotsLeft++;
+				status.text = "Extra ball!";
+				updateHud();
+			case Split:
+				// can't add bodies mid-step, so launch it in update
+				splits.push({
+					x: peg.body.position.x,
+					y: peg.body.position.y - Rules.PEG_RADIUS - Ball.radius - 2,
+					vx: FlxG.random.sign() * FlxG.random.float(150, 300) * Rules.TIME_SCALE,
+					vy: -FlxG.random.float(150, 300) * Rules.TIME_SCALE
+				});
+				status.text = "Multiball!";
+			case Bomb:
+				// collect everything in range (bombs in range go off too)
+				FlxG.camera.shake(0.008, 0.15);
+				for (p in pegs.members.copy())
+					if (p != null
+						&& !p.spent
+						&& p.kind != Bumper
+						&& Vec2.distance(p.body.position, peg.body.position) <= Specials.BOMB_RADIUS)
+						collect(p);
+			default:
+		}
 	}
 
 	/** A hit peg bumps up in size and throws out a ring. */
@@ -350,7 +564,7 @@ class PlayState extends FlxState
 		{
 			var r = new FlxSprite();
 			r.makeGraphic(48, 48, FlxColor.TRANSPARENT, true);
-			FlxSpriteUtil.drawCircle(r, 24, 24, 21, FlxColor.TRANSPARENT, {thickness: 3, color: LetterTile.NORMAL});
+			FlxSpriteUtil.drawCircle(r, 24, 24, 21, FlxColor.TRANSPARENT, {thickness: 3, color: Colors.TILE});
 			return r;
 		});
 		ring.setPosition(peg.body.position.x - 24, peg.body.position.y - 24);
@@ -361,25 +575,49 @@ class PlayState extends FlxState
 
 	function updateFlight(elapsed:Float)
 	{
-		var at = ball.body.position;
 		flightTime += elapsed;
-		stuckTimer += elapsed;
-		// kick the ball if it has balanced on a peg
-		if (stuckTimer > 1)
+		for (sp in splits)
 		{
-			if (FlxMath.distanceToPoint(ball, stuckFrom) < 6)
-				ball.body.velocity.setxy(ball.body.velocity.x + FlxG.random.sign() * 90, ball.body.velocity.y - 60);
-			stuckFrom.set(at.x, at.y);
-			stuckTimer = 0;
+			var b = balls.recycle(Ball, () -> new Ball());
+			b.launch(sp.x, sp.y, sp.vx, sp.vy);
 		}
-		if (at.y > BOARD_Y + BOARD_H + Rules.BALL_RADIUS || at.y < BOARD_Y - 200 || flightTime > 25)
+		splits = [];
+
+		var flying = 0;
+		for (b in balls)
+		{
+			if (b == null || !b.alive || b.body == null)
+				continue;
+			var at = b.body.position;
+			// kick a ball if it has balanced on a peg
+			b.stuckTimer += elapsed;
+			if (b.stuckTimer > 1)
+			{
+				if (Math.abs(at.x - b.stuckX) + Math.abs(at.y - b.stuckY) < 6)
+					b.body.velocity.setxy(b.body.velocity.x + FlxG.random.sign() * 90, b.body.velocity.y - 60);
+				b.stuckX = at.x;
+				b.stuckY = at.y;
+				b.stuckTimer = 0;
+			}
+			if (at.y > BOARD_Y + BOARD_H + Ball.radius || at.y < BOARD_Y - 200 || flightTime > 25)
+			{
+				if (b == ball)
+					trail.visible = false;
+				b.kill();
+			}
+			else
+				flying++;
+		}
+		if (flying == 0)
 			endShot();
 	}
 
 	/** The ball has left the board: clear the touched pegs and go on to the next shot or the word phase. */
 	function endShot()
 	{
-		ball.kill();
+		for (b in balls)
+			if (b.alive)
+				b.kill();
 		trail.visible = false;
 		removeSpentPegs(false);
 		shotsLeft--;
@@ -414,33 +652,47 @@ class PlayState extends FlxState
 		if (currentState == Words || (currentState == Aim && rack.tiles.length < Rules.MIN_WORD_LENGTH))
 			return;
 		setState(Words);
+		// clear the board, so the word screen and the next deal start from an empty one
+		for (p in pegs)
+			p.spent = true;
+		removeSpentPegs(false);
 		var words = new WordSubState(this, round);
 		words.closeCallback = nextRound;
 		openSubState(words);
 	}
 
-	/** Adds a finished round's total to the score. Returns the line the round summary shows. */
-	public function scoreRound(total:Int):String
+	/** Adds a finished round's total and coins. Returns the line the round summary shows. */
+	public function scoreRound(total:Int, coins:Int):String
 	{
 		score += total;
+		run.coins += coins;
 		updateHud();
-		var gameOver = score >= Rules.TARGET || round >= Rules.ROUNDS;
-		var best = gameOver && Bests.recordScore(score) ? " New best score!" : "";
-		if (score >= Rules.TARGET)
-			return 'You win with $score!$best Tap to play again.';
-		if (round >= Rules.ROUNDS)
-			return 'Out of rounds at $score/${Rules.TARGET}.$best Tap to try again.';
-		return 'Score $score/${Rules.TARGET}. Tap to start round ${round + 1}.';
+		if (round < run.rounds)
+			return 'Score $score/${run.target()}. Tap to start round ${round + 1}.';
+		if (score >= run.target())
+			return 'Stage ${run.stage} cleared with $score/${run.target()}! Tap for the shop.';
+		var best = Bests.recordRun(run.stage, run.total + score) ? " New best run!" : "";
+		return 'Out of rounds at $score/${run.target()}. The run ends at stage ${run.stage}.$best Tap to go back to the menu.';
 	}
 
 	function nextRound()
 	{
-		if (score >= Rules.TARGET || round >= Rules.ROUNDS)
-			FlxG.resetState();
-		else
+		if (round < run.rounds)
 		{
 			round++;
 			startRound();
+		}
+		else if (score >= run.target())
+		{
+			var target = run.target();
+			var cleared = run.stage;
+			run.nextStage(score);
+			FlxG.switchState(() -> new ShopState(cleared, score, target));
+		}
+		else
+		{
+			globalState.endRun();
+			FlxG.switchState(() -> new MainMenuState());
 		}
 	}
 
@@ -453,11 +705,5 @@ class PlayState extends FlxState
 		var pause = new PauseState(globalState.controllerId);
 		pause.closeCallback = () -> physics.active = true;
 		openSubState(pause);
-	}
-
-	override public function destroy()
-	{
-		stuckFrom.put();
-		super.destroy();
 	}
 }

@@ -30,7 +30,8 @@ class PauseState extends FlxSubState
 		mainPage.addLabel(" ");
 		mainPage.addItem("Resume", close);
 		mainPage.addItem("How to Play", () -> openSubState(new HowToPlaySubState()));
-		mainPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
+		if (!FlxG.onMobile)
+			mainPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
 		mainPage.addItem("Quit", () ->
 		{
 			FlxG.switchState(() -> new MainMenuState());

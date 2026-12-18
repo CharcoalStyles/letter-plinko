@@ -26,6 +26,9 @@ class AimGuide extends FlxGroup
 
 	static inline var MAX_STEPS = 1200;
 
+	/** Peg hits shown before the guide stops. */
+	public var bounces = Rules.PREVIEW_BOUNCES;
+
 	var dots = new FlxTypedGroup<FlxSprite>();
 	var endMarker:FlxSprite;
 
@@ -37,7 +40,7 @@ class AimGuide extends FlxGroup
 		super();
 		this.floorY = floorY;
 		add(dots);
-		var r = Rules.BALL_RADIUS;
+		var r = Ball.radius;
 		endMarker = new FlxSprite();
 		endMarker.makeGraphic(Math.ceil(r * 2), Math.ceil(r * 2), FlxColor.TRANSPARENT, true);
 		FlxSpriteUtil.drawCircle(endMarker, r, r, r, COLOR);
@@ -58,7 +61,7 @@ class AimGuide extends FlxGroup
 		ball.space = space;
 
 		var steps = 0;
-		while (hits <= Rules.PREVIEW_BOUNCES && steps < MAX_STEPS && ball.position.y < floorY)
+		while (hits <= bounces && steps < MAX_STEPS && ball.position.y < floorY)
 		{
 			space.step(FlxG.elapsed, FlxNapeSpace.velocityIterations, FlxNapeSpace.positionIterations);
 			steps++;

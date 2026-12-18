@@ -3,7 +3,7 @@ package words;
 import haxe.ds.StringMap;
 
 /**
-	The game dictionary: about 69k common English words (US, UK and AU spellings),
+	The game dictionary: about 250k English words (US, UK and AU spellings, SCOWL level 80),
 	3+ letters, lowercase a-z, slurs and crude words removed.
 
 	Built from SCOWL by `tools/dict/build.py`; see `docs/dictionary.md` for the source,
@@ -57,16 +57,23 @@ class WordList
 
 	public static function decode(text:String):Array<String>
 	{
-		var lines = text.split("\n");
-		var head = StringTools.trim(lines[0]);
+		// Walk the lines by hand: split() on the whole 1 MB file overflows the stack on some
+		// targets (Haxe's eval, which the unit tests run on).
+		var nl = text.indexOf("\n");
+		var head = StringTools.trim(nl < 0 ? text : text.substr(0, nl));
 		if (!StringTools.startsWith(head, HEADER))
 			throw 'words.txt: unknown header "$head"';
 		var expected = Std.parseInt(head.substr(HEADER.length));
 		var out = new Array<String>();
 		var prev = "";
-		for (i in 1...lines.length)
+		var pos = nl < 0 ? text.length : nl + 1;
+		while (pos < text.length)
 		{
-			var line = lines[i];
+			var end = text.indexOf("\n", pos);
+			if (end < 0)
+				end = text.length;
+			var line = text.substring(pos, end);
+			pos = end + 1;
 			if (line.length > 0 && StringTools.fastCodeAt(line, line.length - 1) == "\r".code)
 				line = line.substr(0, line.length - 1);
 			if (line.length == 0)
