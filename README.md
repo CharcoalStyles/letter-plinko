@@ -56,7 +56,7 @@ haxelib run lime build android -debug   # needs the Android SDK, NDK r21e and JD
 
 ### Fonts
 
-The game uses two PixelType fonts (JustaDev101), Hearth Grand for text and a lightly edited Hearth Bold for the letters on pegs and tiles. The licence lets you embed them in a build but not redistribute the TTFs, so `assets/fonts/*.ttf` is git-ignored. Put `PixelType-HearthGrand.ttf` and `PixelType-HearthBold-Custom.ttf` there to build locally. CI writes them from the repository secrets `FONT_HEARTH_GRAND_B64` and `FONT_HEARTH_BOLD_CUSTOM_B64` (`base64 -w0 file.ttf`) with `tools/add-fonts.sh`. Without them a build still works, in Flixel's default font. The font is only registered if the file exists at build time.
+The game uses two PixelType fonts (JustaDev101), Hearth Grand for text and a lightly edited Hearth Bold for the letters on pegs and tiles. The licence lets you embed them in a build but not redistribute the TTFs, so `assets/fonts/*.ttf` is git-ignored. Put `PixelType-HearthGrand.ttf` and `PixelType-HearthBold-Custom.ttf` there to build locally. CI writes them from the repository secrets `FONT_HEARTH_GRAND_B64` and `FONT_HEARTH_BOLD_CUSTOM_B64` (`base64 -w0 file.ttf`) with `tools/add-fonts.sh`. The small numbers on tiles use the Hearth Bold again, at its native 8 px. Without the two secrets a build still works, in Flixel's default font. The font is only registered if the file exists at build time.
 
 ### Before pushing: play it in a browser
 

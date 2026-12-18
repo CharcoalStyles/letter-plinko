@@ -111,7 +111,7 @@ class WordSubState extends FlxSubState
 		shuffleButton = row[1];
 		submitButton = row[2];
 
-		setStatus("Tap letters in any order, then SUBMIT.");
+		setStatus("");
 		refresh();
 	}
 

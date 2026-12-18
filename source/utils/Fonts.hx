@@ -10,6 +10,11 @@ class Fonts
 
 	public static inline var LETTER_SIZE = 16;
 
+	/** The small numbers on tiles: the letter font at 1x, which has 7 px capitals. */
+	public static inline var BADGE = LETTER;
+
+	public static inline var BADGE_SIZE = 8;
+
 	/** What the font is drawn at 1:1. */
 	static inline var NATIVE = 16;
 
