@@ -1,5 +1,6 @@
 package states;
 
+import csHxUtils.entities.CsEmitter;
 import entities.AimGuide;
 import entities.Ball;
 import entities.BigButton;
@@ -15,6 +16,7 @@ import flixel.addons.effects.FlxTrail;
 import flixel.addons.nape.FlxNapeSpace;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.math.FlxMath;
+import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
 import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
@@ -91,12 +93,13 @@ class PlayState extends FlxState
 	var balls:FlxTypedGroup<Ball>;
 
 	/** Split pegs hit during the physics step; their balls are launched in `update`. */
-	var splits:Array<{
-		x:Float,
-		y:Float,
-		vx:Float,
-		vy:Float
-	}> = [];
+	var splits:Array<
+		{
+			x:Float,
+			y:Float,
+			vx:Float,
+			vy:Float
+		}> = [];
 
 	var cannon:FlxSprite;
 	var aimGuide:AimGuide;
@@ -155,6 +158,8 @@ class PlayState extends FlxState
 
 	var flightTime = 0.0;
 
+	var emitter:CsEmitter;
+
 	override public function create()
 	{
 		super.create();
@@ -197,6 +202,9 @@ class PlayState extends FlxState
 		trail.visible = false;
 		add(balls = new FlxTypedGroup<Ball>());
 		balls.add(ball);
+
+		emitter = new CsEmitter();
+		add(emitter.activeMembers); // once, in your state
 
 		var rackY = BOARD_Y + BOARD_H + 14;
 		add(rack = new Rack(BOARD_X + 2, rackY + 1, letters));
@@ -592,7 +600,7 @@ class PlayState extends FlxState
 			kind = LetterMult(2);
 		rack.push(peg.letter, kind, shot);
 		Sfx.peg(hits - 1);
-		FlxG.camera.shake(0.002, 0.05);
+		FlxG.camera.shake(0.002 + hits * 0.001, 0.05);
 		popPeg(peg);
 		switch (peg.kind)
 		{
@@ -620,6 +628,24 @@ class PlayState extends FlxState
 						collect(p);
 			default:
 		}
+		pegEmitParticles(peg);
+	}
+
+	function pegEmitParticles(peg:Peg)
+	{
+		var burstRad = peg.kind == PegKind.Normal ? 400 : 700;
+		var liveSpanAdd = peg.kind == PegKind.Normal ? 0 : 0.15;
+		var scaleAdd = peg.kind == PegKind.Normal ? 0 : 0.2;
+
+		emitter.burst(peg.x + peg.width / 2, peg.y + peg.height / 2, 20, () -> [
+			CsEmitter.burstEmit(Specials.color(peg.kind), burstRad, {
+				lifespan: () -> FlxG.random.float(0.1 + liveSpanAdd, 0.3 + liveSpanAdd),
+				scaleExtended: () -> [
+					{t: 0, value: FlxPoint.get(0.4 + scaleAdd, 0.4 + scaleAdd)},
+					{t: 1, value: FlxPoint.get(0.1, 0.1)}
+				]
+			})
+		]);
 	}
 
 	/** A hit peg bumps up in size and throws out a ring. */
