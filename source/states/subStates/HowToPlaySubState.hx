@@ -33,7 +33,7 @@ class HowToPlaySubState extends FlxSubState
 		var y = 40.0;
 
 		y = text(y, "HOW TO PLAY", 30, FlxColor.WHITE, CENTER) + 16;
-		y = text(y, "1. Drag on the board to aim. Fine-tune with < and >, then press FIRE.", 18) + 10;
+		y = text(y, "1. Swipe left or right on the board to turn the cannon (lift and swipe again to turn further). Fine-tune with < and >, then press FIRE. Tap a peg to see its letter and what it does.", 18) + 10;
 		y = text(y, 'Every peg the ball touches gives you its letter. You get ${Rules.SHOTS_PER_ROUND} shots a round.', 18) + 10;
 		y = text(y, "2. Spell words with your letters, in any order. Tap letters, then SUBMIT. Make as many words as you like.", 18) + 10;
 		y = text(y, "SHUFFLE mixes your letters up to help you spot words. FINISH ends the round.", 18) + 26;

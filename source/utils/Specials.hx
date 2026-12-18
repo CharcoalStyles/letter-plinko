@@ -77,6 +77,15 @@ class Specials
 		{kind: Split, name: "MULTIBALL", about: "Hit it to split off a second ball.", price: 14, weight: 4},
 	];
 
+	/** The shop entry for a special kind, or null for a plain peg. */
+	public static function info(kind:PegKind):Null<SpecialInfo>
+	{
+		for (s in ALL)
+			if (Type.enumEq(s.kind, kind))
+				return s;
+		return null;
+	}
+
 	/** Tile colours, by kind. */
 	public static function color(kind:PegKind):Int
 	{

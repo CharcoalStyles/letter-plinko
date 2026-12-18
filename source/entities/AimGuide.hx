@@ -16,12 +16,16 @@ import utils.Rules;
  * The dotted ghost path. It copies the board's static bodies into a scratch Nape space and
  * flies a ball through it with the same step size as `FlxNapeSpace`, so the dots are exactly
  * where the real shot will go, up to `Rules.PREVIEW_BOUNCES` peg hits.
+ *
+ * While the aim is changing the dots sit still. Once it has stayed put for `Rules.GUIDE_DELAY`
+ * seconds, the dots start flowing along the path, easing up to `Rules.GUIDE_SPEED` times the
+ * real shot's speed over `Rules.GUIDE_RAMP` seconds.
  */
 class AimGuide extends FlxGroup
 {
 	static inline var COLOR:FlxColor = 0xff6fd3ff;
 
-	/** Put a dot every this many physics steps. */
+	/** A dot every this many physics steps. */
 	static inline var DOT_EVERY = 3;
 
 	static inline var MAX_STEPS = 1200;
@@ -35,6 +39,15 @@ class AimGuide extends FlxGroup
 	/** Below this the ball has left the board. */
 	var floorY:Float;
 
+	/** The simulated ball's position after each physics step, as x, y pairs. */
+	var path:Array<Float> = [];
+
+	/** Seconds since the path last changed. */
+	var still = 0.0;
+
+	/** How far the dots have flowed along the path, in physics steps (wraps at `DOT_EVERY`). */
+	var flow = 0.0;
+
 	public function new(floorY:Float)
 	{
 		super();
@@ -46,6 +59,23 @@ class AimGuide extends FlxGroup
 		FlxSpriteUtil.drawCircle(endMarker, r, r, r, COLOR);
 		endMarker.alpha = 0.5;
 		add(endMarker);
+		endMarker.kill();
+	}
+
+	override public function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if (!endMarker.alive || path.length < 4)
+			return;
+		still += elapsed;
+		if (still < Rules.GUIDE_DELAY)
+			return;
+		// ease in from stopped to full flow speed
+		var ramp = Math.min(1, (still - Rules.GUIDE_DELAY) / Rules.GUIDE_RAMP);
+		var speed = Rules.GUIDE_SPEED * ramp * ramp;
+		// the real ball moves one physics step per FlxG.elapsed
+		flow = (flow + speed * elapsed / FlxG.elapsed) % DOT_EVERY;
+		placeDots();
 	}
 
 	public function show(x:Float, y:Float, angle:Float)
@@ -60,23 +90,42 @@ class AimGuide extends FlxGroup
 		var ball = Ball.makeBody(x, y, angle);
 		ball.space = space;
 
+		path = [ball.position.x, ball.position.y];
 		var steps = 0;
 		while (hits <= bounces && steps < MAX_STEPS && ball.position.y < floorY)
 		{
 			space.step(FlxG.elapsed, FlxNapeSpace.velocityIterations, FlxNapeSpace.positionIterations);
 			steps++;
-			if (steps % DOT_EVERY == 0)
-				dot(ball.position.x, ball.position.y);
+			path.push(ball.position.x);
+			path.push(ball.position.y);
 		}
+		space.clear();
+		placeDots();
 		endMarker.revive();
 		endMarker.setPosition(ball.position.x - endMarker.width / 2, ball.position.y - endMarker.height / 2);
-		space.clear();
 	}
 
 	public function hide()
 	{
 		dots.killMembers();
 		endMarker.kill();
+		still = 0;
+		flow = 0;
+	}
+
+	/** One dot every `DOT_EVERY` steps along the path, shifted `flow` steps on. */
+	function placeDots()
+	{
+		dots.killMembers();
+		var last = path.length / 2 - 1;
+		var t = DOT_EVERY + flow;
+		while (t < last)
+		{
+			var i = Std.int(t);
+			var f = t - i;
+			dot(path[i * 2] + (path[i * 2 + 2] - path[i * 2]) * f, path[i * 2 + 1] + (path[i * 2 + 3] - path[i * 2 + 1]) * f);
+			t += DOT_EVERY;
+		}
 	}
 
 	function dot(x:Float, y:Float)

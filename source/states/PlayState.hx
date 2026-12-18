@@ -1,11 +1,13 @@
 package states;
 
+import csHxUtils.entities.CsEmitter;
 import entities.AimGuide;
 import entities.Ball;
 import entities.BigButton;
 import entities.Label;
 import entities.LetterTile;
 import entities.Peg;
+import entities.PegInfo;
 import entities.Rack;
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -14,6 +16,7 @@ import flixel.addons.effects.FlxTrail;
 import flixel.addons.nape.FlxNapeSpace;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.math.FlxMath;
+import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
 import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
@@ -45,7 +48,7 @@ import utils.Specials;
 
 enum Play_State
 {
-	/** Collect phase: drag or nudge to aim, then FIRE. */
+	/** Collect phase: swipe or nudge to aim, tap pegs for info, then FIRE. */
 	Aim;
 
 	/** Collect phase: the ball is in the air. */
@@ -90,15 +93,19 @@ class PlayState extends FlxState
 	var balls:FlxTypedGroup<Ball>;
 
 	/** Split pegs hit during the physics step; their balls are launched in `update`. */
-	var splits:Array<{
-		x:Float,
-		y:Float,
-		vx:Float,
-		vy:Float
-	}> = [];
+	var splits:Array<
+		{
+			x:Float,
+			y:Float,
+			vx:Float,
+			vy:Float
+		}> = [];
 
 	var cannon:FlxSprite;
 	var aimGuide:AimGuide;
+
+	/** What a tapped peg is and does. */
+	var pegInfo:PegInfo;
 
 	public var rack(default, null):Rack;
 
@@ -136,11 +143,22 @@ class PlayState extends FlxState
 	/** Cannon angle in radians: 0 is straight down, positive is to the right. */
 	var aim = 0.0;
 
-	var dragging = false;
+	/** A touch that started on the board: where it went down, and whether it has moved far enough to be a swipe. */
+	var touching = false;
+
+	var swiping = false;
+	var touchX = 0.0;
+	var touchY = 0.0;
+
+	/** The x the last swipe movement was measured from. */
+	var swipeX = 0.0;
+
 	var guideAim = Math.NaN;
 	var nudgeHeld = 0.0;
 
 	var flightTime = 0.0;
+
+	var emitter:CsEmitter;
 
 	override public function create()
 	{
@@ -185,6 +203,9 @@ class PlayState extends FlxState
 		add(balls = new FlxTypedGroup<Ball>());
 		balls.add(ball);
 
+		emitter = new CsEmitter();
+		add(emitter.activeMembers); // once, in your state
+
 		var rackY = BOARD_Y + BOARD_H + 14;
 		add(rack = new Rack(BOARD_X + 2, rackY + 1, letters));
 
@@ -192,6 +213,7 @@ class PlayState extends FlxState
 		add(pauseButton = new BigButton(BOARD_X + BOARD_W - 48, 8, 48, 40, "II", openPause, 20));
 		add(itemButtons = new FlxTypedGroup<BigButton>());
 		add(status = new Label(BOARD_X, 52, BOARD_W, "", 16, Colors.DIM));
+		add(pegInfo = new PegInfo(BOARD_X, BOARD_Y, BOARD_W, BOARD_H));
 
 		var row = BigButton.row(BOARD_X, BUTTONS_Y, BOARD_W, [
 			{text: "<", size: 34},
@@ -298,10 +320,14 @@ class PlayState extends FlxState
 		doneButton.enabled = s == Aim && rack.tiles.length >= Rules.MIN_WORD_LENGTH;
 		refreshItems();
 		if (s != Aim)
+		{
 			aimGuide.hide();
+			pegInfo.close();
+			touching = swiping = false;
+		}
 		status.text = switch (s)
 		{
-			case Aim: "Drag to aim, nudge with < >, then FIRE.";
+			case Aim: "Swipe to aim, nudge with < >, FIRE. Tap a peg for info.";
 			case Flying | Dealing: "";
 			case Words: status.text;
 		}
@@ -366,15 +392,39 @@ class PlayState extends FlxState
 
 	function updateAim(elapsed:Float)
 	{
-		// dragging on the board only aims; FIRE shoots
-		if (FlxG.mouse.justPressed && FlxRect.weak(BOARD_X, BOARD_Y, BOARD_W, BOARD_H).containsXY(FlxG.mouse.x, FlxG.mouse.y))
-			dragging = true;
-		if (!FlxG.mouse.pressed)
-			dragging = false;
-		if (dragging)
+		// swiping left and right on the board turns the cannon (lift and swipe again to go
+		// further); a tap shows what a peg is. FIRE shoots.
+		if (FlxG.mouse.justPressed)
 		{
-			var dy = Math.max(10, FlxG.mouse.y - CANNON_Y);
-			aim = clampAim(Math.atan2(FlxG.mouse.x - CANNON_X, dy));
+			if (FlxRect.weak(BOARD_X, BOARD_Y, BOARD_W, BOARD_H).containsXY(FlxG.mouse.x, FlxG.mouse.y))
+			{
+				touching = true;
+				swiping = false;
+				touchX = FlxG.mouse.x;
+				touchY = FlxG.mouse.y;
+			}
+			else
+				pegInfo.close();
+		}
+		if (touching)
+		{
+			if (!swiping && Math.abs(FlxG.mouse.x - touchX) + Math.abs(FlxG.mouse.y - touchY) > Rules.TAP_SLOP)
+			{
+				swiping = true;
+				swipeX = touchX;
+				pegInfo.close();
+			}
+			if (swiping)
+			{
+				aim = clampAim(aim + (FlxG.mouse.x - swipeX) * Rules.SWIPE_AIM);
+				swipeX = FlxG.mouse.x;
+			}
+			if (!FlxG.mouse.pressed)
+			{
+				if (!swiping)
+					tapPeg(touchX, touchY);
+				touching = swiping = false;
+			}
 		}
 
 		// hold a nudge button to keep nudging
@@ -401,6 +451,31 @@ class PlayState extends FlxState
 			aimGuide.show(CANNON_X, CANNON_Y, aim);
 		}
 		cannon.angle = -aim * 180 / Math.PI;
+	}
+
+	/** Shows the info box for the peg at (x, y), or closes it if there's none there. */
+	function tapPeg(x:Float, y:Float)
+	{
+		var best:Peg = null;
+		var bestD = Rules.PEG_RADIUS + 16.0;
+		for (p in pegs)
+		{
+			if (p == null || !p.alive || p.body == null)
+				continue;
+			var d = Vec2.distance(p.body.position, Vec2.weak(x, y)) - (p.kind == Bumper ? Specials.BUMPER_RADIUS - Rules.PEG_RADIUS : 0);
+			if (d < bestD)
+			{
+				best = p;
+				bestD = d;
+			}
+		}
+		if (best == null)
+			pegInfo.close();
+		else
+		{
+			Sfx.play("tap", 0.4);
+			pegInfo.showFor(best, letters);
+		}
 	}
 
 	/** One button per consumable held, usable while aiming. */
@@ -485,6 +560,7 @@ class PlayState extends FlxState
 	{
 		if (currentState != Aim)
 			return;
+		pegInfo.close();
 		removeSpentPegs(true);
 		ball.fire(CANNON_X, CANNON_Y, aim);
 		trail.resetTrail();
@@ -524,7 +600,7 @@ class PlayState extends FlxState
 			kind = LetterMult(2);
 		rack.push(peg.letter, kind, shot);
 		Sfx.peg(hits - 1);
-		FlxG.camera.shake(0.002, 0.05);
+		FlxG.camera.shake(0.002 + hits * 0.001, 0.05);
 		popPeg(peg);
 		switch (peg.kind)
 		{
@@ -552,6 +628,24 @@ class PlayState extends FlxState
 						collect(p);
 			default:
 		}
+		pegEmitParticles(peg);
+	}
+
+	function pegEmitParticles(peg:Peg)
+	{
+		var burstRad = peg.kind == PegKind.Normal ? 400 : 700;
+		var liveSpanAdd = peg.kind == PegKind.Normal ? 0 : 0.15;
+		var scaleAdd = peg.kind == PegKind.Normal ? 0 : 0.2;
+
+		emitter.burst(peg.x + peg.width / 2, peg.y + peg.height / 2, 20, () -> [
+			CsEmitter.burstEmit(Specials.color(peg.kind), burstRad, {
+				lifespan: () -> FlxG.random.float(0.1 + liveSpanAdd, 0.3 + liveSpanAdd),
+				scaleExtended: () -> [
+					{t: 0, value: FlxPoint.get(0.4 + scaleAdd, 0.4 + scaleAdd)},
+					{t: 1, value: FlxPoint.get(0.1, 0.1)}
+				]
+			})
+		]);
 	}
 
 	/** A hit peg bumps up in size and throws out a ring. */
