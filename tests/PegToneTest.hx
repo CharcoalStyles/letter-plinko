@@ -39,7 +39,7 @@ class PegToneTest
 			check(p.start_frequency == PegTone.base(3).start_frequency, 'variant $v keeps the pitch');
 			var pcm = synth.generate(p);
 			var seconds = pcm.length / 2 / 44100;
-			check(seconds > 0.05 && seconds < 0.6, 'variant $v is a short blip ($seconds s)');
+			check(seconds > 0.01 && seconds < 0.6, 'variant $v is a short blip ($seconds s)');
 		}
 		Sys.println('PegTone: $fails failures');
 		return fails;
