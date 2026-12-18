@@ -15,6 +15,9 @@ class LetterTile extends FlxSprite
 {
 	public static inline var SPENT:FlxColor = 0xff4a5060;
 
+	/** Transparent pixels round a tile's disc, for its badges to hang over the edge. */
+	static inline var BADGE_ROOM = 8;
+
 	public var letter(default, null):String;
 
 	/** The peg it came from. */
@@ -47,20 +50,24 @@ class LetterTile extends FlxSprite
 	public static function drawTile(sprite:FlxSprite, letter:String, points:Int, radius:Float, kind:PegKind, corners = true)
 	{
 		var d = Math.ceil(radius * 2);
-		sprite.makeGraphic(d, d, FlxColor.TRANSPARENT, true);
-		FlxSpriteUtil.drawCircle(sprite, radius, radius, radius, FlxColor.WHITE);
+		// tiles with badges get room round the disc for them to hang over its edge; the hitbox stays the disc
+		var room = corners ? BADGE_ROOM : 0;
+		var size = d + 2 * room;
+		sprite.makeGraphic(size, size, FlxColor.TRANSPARENT, true);
+		sprite.width = sprite.height = d;
+		sprite.offset.set(room, room);
+		FlxSpriteUtil.drawCircle(sprite, room + radius, room + radius, radius, FlxColor.WHITE);
 		sprite.color = Specials.color(kind);
 		if (letter == "")
 			return;
 
-		var tag = corners && radius >= 15 ? Specials.tag(kind) : "";
-		// with badges about, the letter makes room: up and left of the points, below the tag
-		stampLetter(sprite, letter.toUpperCase(), corners ? radius - 1 : radius, corners ? (tag == "" ? radius - 1 : radius + 1) : radius);
+		stampLetter(sprite, letter.toUpperCase(), room + (corners ? radius - 1 : radius), room + (corners ? radius - 1 : radius));
 		if (!corners)
 			return;
-		stampBadge(sprite, Std.string(points), d - 1, d - 1, true);
+		stampBadge(sprite, Std.string(points), room + d + 1, room + d + 1, true);
+		var tag = radius >= 15 ? Specials.tag(kind) : "";
 		if (tag != "")
-			stampBadge(sprite, tag, 1, 1, false);
+			stampBadge(sprite, tag, room - 1, room - 7, false);
 	}
 
 	/**

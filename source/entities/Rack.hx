@@ -17,7 +17,7 @@ class Rack extends FlxTypedGroup<LetterTile>
 	static inline var PER_ROW = 12;
 	static inline var RADIUS = 19.0;
 	static inline var STEP_X = 42.0;
-	static inline var STEP_Y = 44.0;
+	static inline var STEP_Y = 48.0;
 
 	var x:Float;
 	var y:Float;
