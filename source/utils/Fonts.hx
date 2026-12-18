@@ -10,6 +10,9 @@ class Fonts
 
 	public static inline var LETTER_SIZE = 16;
 
+	/** The letter font at 1x, for the small numbers on tiles. */
+	public static inline var BADGE_SIZE = 8;
+
 	/** What the font is drawn at 1:1. */
 	static inline var NATIVE = 16;
 

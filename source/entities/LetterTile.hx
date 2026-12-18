@@ -42,7 +42,7 @@ class LetterTile extends FlxSprite
 	/**
 	 * Draws a tile onto any sprite (pegs use this too), tinted for its kind. The sprite's centre
 	 * is the tile's centre. An empty `letter` draws a plain disc. `corners` adds the points and
-	 * the kind's tag; pegs leave them off so the letter is all there is.
+	 * the kind's tag in little badges; pegs leave them off so the letter is all there is.
 	 */
 	public static function drawTile(sprite:FlxSprite, letter:String, points:Int, radius:Float, kind:PegKind, corners = true)
 	{
@@ -56,20 +56,29 @@ class LetterTile extends FlxSprite
 		stampLetter(sprite, letter.toUpperCase(), radius);
 		if (!corners)
 			return;
-		var small = Std.int(Math.max(8, radius * 0.45));
-		stampText(sprite, Std.string(points), small, Std.int(radius * 1.05), radius * 1.15);
+		stampBadge(sprite, Std.string(points), d - 1, d - 1, true);
 		var tag = Specials.tag(kind);
 		if (tag != "" && radius >= 15)
-			stampText(sprite, tag, small, Std.int(radius * 0.05), 0);
+			stampBadge(sprite, tag, 1, 1, false);
 	}
 
-	/** Draws small `text` onto `sprite` in dark ink, its top left at (x, y). */
-	static function stampText(sprite:FlxSprite, text:String, size:Int, x:Int, y:Float)
+	/**
+	 * Draws a dark pill holding `text` (a circle when it's short) in a corner of `sprite`:
+	 * `x`, `y` is the pill's bottom right if `bottomRight`, else its top left. The text is white,
+	 * so it takes the tile's tint.
+	 */
+	static function stampBadge(sprite:FlxSprite, text:String, x:Int, y:Int, bottomRight:Bool)
 	{
-		var t = new FlxText(0, 0, 0, text);
-		t.setFormat(null, size, Colors.INK, CENTER);
-		sprite.stamp(t, x, Std.int(y));
-		t.destroy();
+		var t = ink(text, Fonts.BADGE_SIZE, FlxColor.WHITE);
+		var digit = ink("0", Fonts.BADGE_SIZE, FlxColor.WHITE);
+		var h = Std.int(digit.box.height) + 6;
+		var w = Std.int(Math.max(h, t.box.width + 6));
+		var left = bottomRight ? x - w : x;
+		var top = bottomRight ? y - h : y;
+		FlxSpriteUtil.drawRoundRect(sprite, left, top, w, h, h, h, Colors.INK);
+		sprite.stamp(t.text, Std.int(Math.round(left + w / 2 - t.box.x - t.box.width / 2)), Std.int(Math.round(top + h / 2 - digit.box.y - digit.box.height / 2)));
+		t.text.destroy();
+		digit.text.destroy();
 	}
 
 	/**
@@ -79,18 +88,18 @@ class LetterTile extends FlxSprite
 	 */
 	static function stampLetter(sprite:FlxSprite, letter:String, centre:Float)
 	{
-		var t = ink(letter);
-		var h = ink("H");
+		var t = ink(letter, Fonts.LETTER_SIZE);
+		var h = ink("H", Fonts.LETTER_SIZE);
 		sprite.stamp(t.text, Std.int(Math.round(centre - t.box.x - t.box.width / 2)), Std.int(Math.round(centre - h.box.y - h.box.height / 2)));
 		t.text.destroy();
 		h.text.destroy();
 	}
 
-	/** A letter's text sprite, and where its pixels are inside it. */
-	static function ink(letter:String):{text:FlxText, box:Rectangle}
+	/** `text` in the letter font as a sprite, and where its pixels are inside it. */
+	static function ink(text:String, size:Int, color:FlxColor = Colors.INK):{text:FlxText, box:Rectangle}
 	{
-		var t = new FlxText(0, 0, 0, letter);
-		t.setFormat(Fonts.LETTER, Fonts.LETTER_SIZE, Colors.INK, LEFT);
+		var t = new FlxText(0, 0, 0, text);
+		t.setFormat(Fonts.LETTER, size, color, LEFT);
 		t.drawFrame();
 		return {text: t, box: t.pixels.getColorBoundsRect(0xff000000, 0x00000000, false)};
 	}
