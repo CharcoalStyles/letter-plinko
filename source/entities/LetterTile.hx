@@ -53,13 +53,13 @@ class LetterTile extends FlxSprite
 		if (letter == "")
 			return;
 
-		stampLetter(sprite, letter.toUpperCase(), radius);
+		stampLetter(sprite, letter.toUpperCase(), corners ? radius - 1 : radius);
 		if (!corners)
 			return;
-		stampBadge(sprite, Std.string(points), d - 1, d - 1, true);
+		stampBadge(sprite, Std.string(points), d - 1, d - 1, true, Fonts.BADGE_SIZE);
 		var tag = Specials.tag(kind);
 		if (tag != "" && radius >= 15)
-			stampBadge(sprite, tag, 1, 1, false);
+			stampBadge(sprite, tag, 1, 1, false, Fonts.BADGE_SIZE_1X);
 	}
 
 	/**
@@ -67,12 +67,13 @@ class LetterTile extends FlxSprite
 	 * `x`, `y` is the pill's bottom right if `bottomRight`, else its top left. The text is white,
 	 * so it takes the tile's tint.
 	 */
-	static function stampBadge(sprite:FlxSprite, text:String, x:Int, y:Int, bottomRight:Bool)
+	static function stampBadge(sprite:FlxSprite, text:String, x:Int, y:Int, bottomRight:Bool, size:Int)
 	{
-		var t = ink(text, Fonts.BADGE, Fonts.BADGE_SIZE, FlxColor.WHITE);
-		var digit = ink("0", Fonts.BADGE, Fonts.BADGE_SIZE, FlxColor.WHITE);
-		var h = Std.int(digit.box.height) + 6;
-		var w = Std.int(Math.max(h, t.box.width + 6));
+		var t = ink(text, Fonts.BADGE, size, FlxColor.WHITE);
+		var digit = ink("0", Fonts.BADGE, size, FlxColor.WHITE);
+		var pad = size > Fonts.BADGE_SIZE_1X ? 2 : 3;
+		var h = Std.int(digit.box.height) + 2 * pad;
+		var w = Std.int(Math.max(h, t.box.width + 2 * pad));
 		var left = bottomRight ? x - w : x;
 		var top = bottomRight ? y - h : y;
 		FlxSpriteUtil.drawRoundRect(sprite, left, top, w, h, h, h, Colors.INK);

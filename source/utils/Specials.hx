@@ -102,7 +102,7 @@ class Specials
 		}
 	}
 
-	/** The short tag drawn on a special peg and its tile, or "" for none. */
+	/** The short tag on a tile in the rack, for kinds that change its word's score, or "" for none. */
 	public static function tag(kind:PegKind):String
 	{
 		return switch (kind)
@@ -110,9 +110,6 @@ class Specials
 			case LetterMult(n): '${n}L';
 			case WordMult(n): '${n}W';
 			case Gold: "$";
-			case ExtraBall: "+1";
-			case Bomb: "*";
-			case Split: "2B";
 			default: "";
 		}
 	}
