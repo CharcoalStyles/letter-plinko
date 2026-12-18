@@ -13,7 +13,7 @@ import sfxr.SynthSound;
 class Sfx
 {
 	/** How many peg sounds to synthesize per frame while the game starts, so it doesn't stall. */
-	static inline var MAKE_PER_FRAME = 4;
+	static inline var MAKE_PER_FRAME = 2;
 
 	/** `pegs[note]` holds the variants of that note that are ready so far. */
 	static var pegs:Array<Array<Sound>> = [for (_ in 0...PegTone.NOTES) []];
