@@ -13,9 +13,7 @@ class Fonts
 	/** Micro 5 (SIL OFL, so it's in the repo), 5 px capitals, for the small numbers on tiles. */
 	public static inline var BADGE = "assets/fonts/Micro5-Regular.ttf";
 
-	/** Micro 5 at 1x, and at 2x (what tiles use). */
-	public static inline var BADGE_SIZE_1X = 11;
-
+	/** Micro 5 at 2x (its native size is 11). */
 	public static inline var BADGE_SIZE = 22;
 
 	/** What the font is drawn at 1:1. */
