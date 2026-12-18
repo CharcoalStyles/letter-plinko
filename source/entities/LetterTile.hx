@@ -69,8 +69,8 @@ class LetterTile extends FlxSprite
 	 */
 	static function stampBadge(sprite:FlxSprite, text:String, x:Int, y:Int, bottomRight:Bool)
 	{
-		var t = ink(text, Fonts.BADGE_SIZE, FlxColor.WHITE);
-		var digit = ink("0", Fonts.BADGE_SIZE, FlxColor.WHITE);
+		var t = ink(text, Fonts.BADGE, Fonts.BADGE_SIZE, FlxColor.WHITE);
+		var digit = ink("0", Fonts.BADGE, Fonts.BADGE_SIZE, FlxColor.WHITE);
 		var h = Std.int(digit.box.height) + 6;
 		var w = Std.int(Math.max(h, t.box.width + 6));
 		var left = bottomRight ? x - w : x;
@@ -88,18 +88,18 @@ class LetterTile extends FlxSprite
 	 */
 	static function stampLetter(sprite:FlxSprite, letter:String, centre:Float)
 	{
-		var t = ink(letter, Fonts.LETTER_SIZE);
-		var h = ink("H", Fonts.LETTER_SIZE);
+		var t = ink(letter, Fonts.LETTER, Fonts.LETTER_SIZE);
+		var h = ink("H", Fonts.LETTER, Fonts.LETTER_SIZE);
 		sprite.stamp(t.text, Std.int(Math.round(centre - t.box.x - t.box.width / 2)), Std.int(Math.round(centre - h.box.y - h.box.height / 2)));
 		t.text.destroy();
 		h.text.destroy();
 	}
 
-	/** `text` in the letter font as a sprite, and where its pixels are inside it. */
-	static function ink(text:String, size:Int, color:FlxColor = Colors.INK):{text:FlxText, box:Rectangle}
+	/** `text` as a sprite, and where its pixels are inside it. */
+	static function ink(text:String, font:String, size:Int, color:FlxColor = Colors.INK):{text:FlxText, box:Rectangle}
 	{
 		var t = new FlxText(0, 0, 0, text);
-		t.setFormat(Fonts.LETTER, size, color, LEFT);
+		t.setFormat(font, size, color, LEFT);
 		t.drawFrame();
 		return {text: t, box: t.pixels.getColorBoundsRect(0xff000000, 0x00000000, false)};
 	}

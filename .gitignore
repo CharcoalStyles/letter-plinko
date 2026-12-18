@@ -3,3 +3,5 @@ __pycache__/
 
 # The PixelType fonts are licensed: embedding them in a build is fine, redistributing the TTFs is not (see README, "Fonts")
 assets/fonts/*.ttf
+# Micro 5 is SIL OFL, so it is committed (with its licence)
+!assets/fonts/Micro5-Regular.ttf
