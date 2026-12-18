@@ -18332,54 +18332,103 @@ entities_LengthLadder.prototype = $extend(flixel_group_FlxTypedSpriteGroup.proto
 	,__class__: entities_LengthLadder
 });
 var entities_LetterTile = function(letter,points,radius,kind) {
+	this.seed = Math.random() * 6.28;
 	this.shot = 0;
 	flixel_FlxSprite.call(this);
 	this.letter = letter;
 	this.kind = kind;
 	this.mods = utils_Specials.mods(kind);
-	entities_LetterTile.drawTile(this,letter,points,radius,kind);
+	entities_LetterTile.drawTile(this,letter,points,radius,kind,true,false);
 	this.baseColor = this.color;
+	this.pointsBadge = entities_LetterTile.makeBadge(points == null ? "null" : "" + points);
+	var tag = radius >= 15 ? utils_Specials.tag(kind) : "";
+	if(tag != "") {
+		this.tagBadge = entities_LetterTile.makeBadge(tag);
+	}
+	if(!entities_LetterTile.hooked) {
+		entities_LetterTile.hooked = true;
+		openfl_Lib.get_current().stage.addEventListener("keyDown",function(e) {
+			if(e.keyCode == 66) {
+				entities_LetterTile.cycleMode();
+			}
+		});
+	}
 };
 $hxClasses["entities.LetterTile"] = entities_LetterTile;
 entities_LetterTile.__name__ = "entities.LetterTile";
-entities_LetterTile.drawTile = function(sprite,letter,points,radius,kind,corners) {
+entities_LetterTile.cycleMode = function() {
+	entities_LetterTile.mode = (entities_LetterTile.mode + 1) % entities_LetterTile.MODES.length;
+	var toast = new entities_Label(270,52,252,entities_LetterTile.MODES[entities_LetterTile.mode],16,-7610246,"right");
+	flixel_FlxG.game._state.add(toast);
+	flixel_tweens_FlxTween.tween(toast,{ alpha : 0},0.5,{ startDelay : 1.5, onComplete : function(_) {
+		toast.destroy();
+	}});
+};
+entities_LetterTile.makeBadge = function(text) {
+	var t = entities_LetterTile.ink(text,"assets/fonts/PixelType-HearthBold-Custom.ttf",8);
+	var digit = entities_LetterTile.ink("0","assets/fonts/PixelType-HearthBold-Custom.ttf",8);
+	var h = (digit.box.height | 0) + 4;
+	var w = Math.max(h,t.box.width + 4) | 0;
+	t.text.destroy();
+	digit.text.destroy();
+	var b = new flixel_FlxSprite();
+	b.makeGraphic(w + 2,h + 2,0,true);
+	entities_LetterTile.stampBadge(b,text,1,1,false);
+	return b;
+};
+entities_LetterTile.drawTile = function(sprite,letter,points,radius,kind,corners,stampBadges) {
+	if(stampBadges == null) {
+		stampBadges = true;
+	}
 	if(corners == null) {
 		corners = true;
 	}
 	var d = Math.ceil(radius * 2);
-	sprite.makeGraphic(d,d,0,true);
-	flixel_util_FlxSpriteUtil.drawCircle(sprite,radius,radius,radius,-1);
+	var room = corners ? 8 : 0;
+	var size = d + 2 * room;
+	sprite.makeGraphic(size,size,0,true);
+	sprite.set_width(sprite.set_height(d));
+	sprite.offset.set(room,room);
+	flixel_util_FlxSpriteUtil.drawCircle(sprite,room + radius,room + radius,radius,-1);
 	sprite.set_color(utils_Specials.color(kind));
 	if(letter == "") {
 		return;
 	}
-	entities_LetterTile.stampLetter(sprite,letter.toUpperCase(),radius);
-	if(!corners) {
+	entities_LetterTile.stampLetter(sprite,letter.toUpperCase(),room + (corners ? radius - 1 : radius),room + (corners ? radius - 1 : radius));
+	if(!corners || !stampBadges) {
 		return;
 	}
-	var small = Math.max(8,radius * 0.45) | 0;
-	entities_LetterTile.stampText(sprite,points == null ? "null" : "" + points,small,radius * 1.05 | 0,radius * 1.15);
-	var tag = utils_Specials.tag(kind);
-	if(tag != "" && radius >= 15) {
-		entities_LetterTile.stampText(sprite,tag,small,radius * 0.05 | 0,0);
+	entities_LetterTile.stampBadge(sprite,points == null ? "null" : "" + points,room + d + 1,room + d + 1,true);
+	var tag = radius >= 15 ? utils_Specials.tag(kind) : "";
+	if(tag != "") {
+		entities_LetterTile.stampBadge(sprite,tag,room + 1,room - 5,false);
 	}
 };
-entities_LetterTile.stampText = function(sprite,text,size,x,y) {
-	var t = new flixel_text_FlxText(0,0,0,text);
-	t.setFormat(null,size,-15066598,"center");
-	sprite.stamp(t,x,y | 0);
-	t.destroy();
+entities_LetterTile.stampBadge = function(sprite,text,x,y,bottomRight) {
+	var t = entities_LetterTile.ink(text,"assets/fonts/PixelType-HearthBold-Custom.ttf",8);
+	var digit = entities_LetterTile.ink("0","assets/fonts/PixelType-HearthBold-Custom.ttf",8);
+	var h = (digit.box.height | 0) + 4;
+	var w = Math.max(h,t.box.width + 4) | 0;
+	var left = bottomRight ? x - w : x;
+	var top = bottomRight ? y - h : y;
+	flixel_util_FlxSpriteUtil.drawRoundRect(sprite,left,top,w,h,h,h,-1);
+	sprite.stamp(t.text,Math.round(left + w / 2 - t.box.x - t.box.width / 2) | 0,Math.round(top + h / 2 - digit.box.y - digit.box.height / 2) | 0);
+	t.text.destroy();
+	digit.text.destroy();
 };
-entities_LetterTile.stampLetter = function(sprite,letter,centre) {
-	var t = entities_LetterTile.ink(letter);
-	var h = entities_LetterTile.ink("H");
-	sprite.stamp(t.text,Math.round(centre - t.box.x - t.box.width / 2) | 0,Math.round(centre - h.box.y - h.box.height / 2) | 0);
+entities_LetterTile.stampLetter = function(sprite,letter,centreX,centreY) {
+	var t = entities_LetterTile.ink(letter,"assets/fonts/PixelType-HearthBold-Custom.ttf",16);
+	var h = entities_LetterTile.ink("H","assets/fonts/PixelType-HearthBold-Custom.ttf",16);
+	sprite.stamp(t.text,Math.round(centreX - t.box.x - t.box.width / 2) | 0,Math.round(centreY - h.box.y - h.box.height / 2) | 0);
 	t.text.destroy();
 	h.text.destroy();
 };
-entities_LetterTile.ink = function(letter) {
-	var t = new flixel_text_FlxText(0,0,0,letter);
-	t.setFormat("assets/fonts/PixelType-HearthBold-Custom.ttf",16,-15066598,"left");
+entities_LetterTile.ink = function(text,font,size,color) {
+	if(color == null) {
+		color = -15066598;
+	}
+	var t = new flixel_text_FlxText(0,0,0,text);
+	t.setFormat(font,size,color,"left");
 	t.drawFrame();
 	return { text : t, box : t.get_pixels().getColorBoundsRect(-16777216,0,false)};
 };
@@ -18389,10 +18438,41 @@ entities_LetterTile.prototype = $extend(flixel_FlxSprite.prototype,{
 	,kind: null
 	,mods: null
 	,shot: null
+	,pointsBadge: null
+	,tagBadge: null
+	,seed: null
 	,baseColor: null
+	,draw: function() {
+		flixel_FlxSprite.prototype.draw.call(this);
+		var t = new Date().getTime() / 1000;
+		this.place(this.pointsBadge,this.get_width() + 2 - this.pointsBadge.frameWidth,this.get_height() + 2 - this.pointsBadge.frameHeight,t,0);
+		if(this.tagBadge != null) {
+			this.place(this.tagBadge,0,-6,t,2.1);
+		}
+	}
+	,place: function(b,ox,oy,t,phase) {
+		var cx = this.x + this.get_width() / 2;
+		var cy = this.y + this.get_height() / 2;
+		var dx = Math.sin(t * 0.6 + this.seed + phase) * 3;
+		var dy = Math.cos(t * 0.45 + this.seed * 1.7 + phase) * 3;
+		var bx = ox + b.frameWidth / 2 - this.get_width() / 2;
+		var by = oy + b.frameHeight / 2 - this.get_height() / 2;
+		b.scale.set(this.scale.x,this.scale.y);
+		b.setPosition(cx + bx * this.scale.x + dx - b.frameWidth / 2,cy + by * this.scale.y + dy - b.frameHeight / 2);
+		b.set_color(this.color);
+		b.set_alpha(this.alpha);
+		b.set_cameras(this.get_cameras());
+		b.set_antialiasing(entities_LetterTile.mode == 0);
+		b.set_pixelPerfectRender(entities_LetterTile.mode == 2);
+		b.draw();
+	}
 	,destroy: function() {
 		flixel_tweens_FlxTween.cancelTweensOf(this);
 		flixel_tweens_FlxTween.cancelTweensOf(this.scale);
+		this.pointsBadge.destroy();
+		if(this.tagBadge != null) {
+			this.tagBadge.destroy();
+		}
 		flixel_FlxSprite.prototype.destroy.call(this);
 	}
 	,__class__: entities_LetterTile
@@ -18692,7 +18772,7 @@ entities_Rack.prototype = $extend(flixel_group_FlxTypedGroup.prototype,{
 		}
 	}
 	,slot: function(i) {
-		return { x : this.x + i % 12 * 42.0, y : this.y + (i / 12 | 0) * 44.0};
+		return { x : this.x + i % 12 * 42.0, y : this.y + (i / 12 | 0) * 48.0};
 	}
 	,__class__: entities_Rack
 });
@@ -94743,7 +94823,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 134040;
+	this.version = 475586;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -177263,12 +177343,12 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			_this.unshift(obj1);
 		}
 		this.createWalls();
-		var board = new flixel_FlxSprite(18.0,96.0);
+		var board = new flixel_FlxSprite(18.0,72.0);
 		board.makeGraphic(504,594,-14802389);
 		this.add(board);
 		this.add(this.pegs = new flixel_group_FlxTypedGroup());
 		this.add(this.rings = new flixel_group_FlxTypedGroup());
-		this.add(this.aimGuide = new entities_AimGuide(690.));
+		this.add(this.aimGuide = new entities_AimGuide(666.));
 		if(this.run.has(utils_Relic.SteadyHand)) {
 			this.aimGuide.bounces++;
 		}
@@ -177276,7 +177356,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.cannon.makeGraphic(34,34,0,true);
 		flixel_util_FlxSpriteUtil.drawCircle(this.cannon,17,17,17,-12959150);
 		flixel_util_FlxSpriteUtil.drawRect(this.cannon,13,17,8,17,-7695450);
-		this.cannon.setPosition(253.,102.);
+		this.cannon.setPosition(253.,78.);
 		this.add(this.cannon);
 		this.ball = new entities_Ball();
 		this.add(this.trail = new flixel_addons_effects_FlxTrail(this.ball,null,10,2,0.35,0.035));
@@ -177285,14 +177365,14 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.balls.add(this.ball);
 		this.emitter = new csHxUtils_entities_CsEmitter();
 		this.add(this.emitter.activeMembers);
-		var rackY = 704.;
+		var rackY = 680.;
 		this.add(this.rack = new entities_Rack(20.,rackY + 1,this.letters));
 		this.add(this.hud = new entities_Label(18.0,6,340.,"",18));
 		this.add(this.pauseButton = new entities_BigButton(474.,8,48,40,"II",$bind(this,this.openPause),20));
 		this.add(this.itemButtons = new flixel_group_FlxTypedGroup());
 		this.add(this.status = new entities_Label(18.0,52,504.0,"",16,-4669232));
-		this.add(this.pegInfo = new entities_PegInfo(18.0,96.0,504.0,594.0));
-		var row = entities_BigButton.row(18.0,832.,504.0,[{ text : "<", size : 34},{ text : "FIRE", onClick : $bind(this,this.fire)},{ text : ">", size : 34},{ text : "DONE", onClick : $bind(this,this.startWords)}]);
+		this.add(this.pegInfo = new entities_PegInfo(18.0,72.0,504.0,594.0));
+		var row = entities_BigButton.row(18.0,832.0,504.0,[{ text : "<", size : 34},{ text : "FIRE", onClick : $bind(this,this.fire)},{ text : ">", size : 34},{ text : "DONE", onClick : $bind(this,this.startWords)}]);
 		var _g = 0;
 		while(_g < row.length) {
 			var b = row[_g];
@@ -177323,14 +177403,14 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		var walls = new nape_phys_Body(zpp_$nape_util_ZPP_$Flags.BodyType_STATIC);
 		var material = new nape_phys_Material(0.7,0,0,1,0);
 		var _this = walls.zpp_inner.wrap_shapes;
-		var obj = new nape_shape_Polygon(nape_shape_Polygon.rect(-32.,-904.,50,2594.),material);
+		var obj = new nape_shape_Polygon(nape_shape_Polygon.rect(-32.,-928.,50,2594.),material);
 		if(_this.zpp_inner.reverse_flag) {
 			_this.push(obj);
 		} else {
 			_this.unshift(obj);
 		}
 		var _this = walls.zpp_inner.wrap_shapes;
-		var obj = new nape_shape_Polygon(nape_shape_Polygon.rect(522.,-904.,50,2594.),material);
+		var obj = new nape_shape_Polygon(nape_shape_Polygon.rect(522.,-928.,50,2594.),material);
 		if(_this.zpp_inner.reverse_flag) {
 			_this.push(obj);
 		} else {
@@ -177377,7 +177457,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		var tries = 0;
 		while(this.pegs.length < this.run.pegs && tries++ < 4000) {
 			var x = flixel_FlxG.random.float(54.,486.);
-			var y = flixel_FlxG.random.float(204.,591.);
+			var y = flixel_FlxG.random.float(180.,567.);
 			var crowded = false;
 			var _g__groupMembers = this.pegs.members;
 			var _g__filter = null;
@@ -177593,13 +177673,10 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		var tmp;
 		switch(s._hx_index) {
-		case 0:
-			tmp = "Swipe to aim, nudge with < >, FIRE. Tap a peg for info.";
-			break;
 		case 2:
 			tmp = this.status.text;
 			break;
-		case 1:case 3:
+		case 0:case 1:case 3:
 			tmp = "";
 			break;
 		}
@@ -177631,7 +177708,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,updateAim: function(elapsed) {
 		if(flixel_FlxG.mouse._leftButton.current == 2) {
 			var x = 18.0;
-			var y = 96.0;
+			var y = 72.0;
 			var width = 504.0;
 			var height = 594.0;
 			if(height == null) {
@@ -177742,7 +177819,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		if(this.aim != this.guideAim) {
 			this.guideAim = this.aim;
-			this.aimGuide.show(270.,119.,this.aim);
+			this.aimGuide.show(270.,95.,this.aim);
 		}
 		this.cannon.set_angle(-this.aim * 180 / Math.PI);
 	}
@@ -178029,7 +178106,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		this.pegInfo.close();
 		this.removeSpentPegs(true);
-		this.ball.fire(270.,119.,this.aim);
+		this.ball.fire(270.,95.,this.aim);
 		this.trail.resetTrail();
 		this.trail.set_visible(true);
 		this.shotHits.push(0);
@@ -178393,12 +178470,12 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			if(_this16._validate != null) {
 				_this16._validate();
 			}
-			if(!(at.zpp_inner.y > 690. + entities_Ball.radius)) {
+			if(!(at.zpp_inner.y > 666. + entities_Ball.radius)) {
 				var _this17 = at.zpp_inner;
 				if(_this17._validate != null) {
 					_this17._validate();
 				}
-				tmp2 = at.zpp_inner.y < -104.;
+				tmp2 = at.zpp_inner.y < -128.;
 			} else {
 				tmp2 = true;
 			}
@@ -179023,7 +179100,7 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		this.globalState = flixel_FlxG.plugins.get(utils_GlobalState);
 		this.letters = this.globalState.letters;
 		var x = 18.0;
-		var y = 96.0;
+		var y = 72.0;
 		var w = 504.0;
 		var h = 594.0;
 		var dim = new flixel_FlxSprite(x,y).makeGraphic(w | 0,h | 0,-535817704);
@@ -179042,7 +179119,7 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		},20));
 		var p = this.play.pauseButton;
 		this.add(new entities_BigButton(p.x,p.y,p.get_width(),p.get_height(),"II",$bind(this,this.openPause),20));
-		var row = entities_BigButton.row(x,832.,w,[{ text : "CLEAR", onClick : $bind(this,this.clearWord)},{ text : "SHUFFLE", onClick : $bind(this,this.shuffle), size : 20},{ text : "SUBMIT", onClick : $bind(this,this.submit)},{ text : "FINISH", onClick : $bind(this,this.finish)}]);
+		var row = entities_BigButton.row(x,832.0,w,[{ text : "CLEAR", onClick : $bind(this,this.clearWord)},{ text : "SHUFFLE", onClick : $bind(this,this.shuffle), size : 20},{ text : "SUBMIT", onClick : $bind(this,this.submit)},{ text : "FINISH", onClick : $bind(this,this.finish)}]);
 		var _g = 0;
 		while(_g < row.length) {
 			var b = row[_g];
@@ -179052,7 +179129,7 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		this.clearButton = row[0];
 		this.shuffleButton = row[1];
 		this.submitButton = row[2];
-		this.setStatus("Tap letters in any order, then SUBMIT.");
+		this.setStatus("");
 		this.refresh();
 	}
 	,update: function(elapsed) {
@@ -179916,12 +179993,6 @@ utils_Specials.tag = function(kind) {
 		return "" + n + "W";
 	case 3:
 		return "$";
-	case 4:
-		return "+1";
-	case 5:
-		return "*";
-	case 7:
-		return "2B";
 	default:
 		return "";
 	}
@@ -263426,6 +263497,10 @@ entities_LengthLadder.GAP = 8.0;
 entities_LengthLadder.BOX_H = 58.0;
 entities_LengthLadder.C_BOX = -14012356;
 entities_LetterTile.SPENT = -11906976;
+entities_LetterTile.BADGE_ROOM = 8;
+entities_LetterTile.mode = 0;
+entities_LetterTile.hooked = false;
+entities_LetterTile.MODES = ["smooth: float position + antialiasing","float position, no smoothing","snapped to whole pixels"];
 entities_Peg.CB_TYPE = new nape_callbacks_CbType();
 entities_PegInfo.W = 300.0;
 entities_PegInfo.PAD = 14.0;
@@ -263435,7 +263510,7 @@ entities_PegInfo.TILE_R = 30.;
 entities_Rack.PER_ROW = 12;
 entities_Rack.RADIUS = 19.0;
 entities_Rack.STEP_X = 42.0;
-entities_Rack.STEP_Y = 44.0;
+entities_Rack.STEP_Y = 48.0;
 flixel_math_FlxBasePoint.pool = (function($this) {
 	var $r;
 	var x = 0;
@@ -267189,12 +267264,12 @@ openfl_utils__$internal_TouchData.__pool = new lime_utils_ObjectPool(function() 
 });
 openfl_utils__$internal_format_amf3_AMF3Array.__meta__ = { fields : { extra : { optional : null}}};
 states_PlayState.BOARD_X = 18.0;
-states_PlayState.BOARD_Y = 96.0;
+states_PlayState.BOARD_Y = 72.0;
 states_PlayState.BOARD_W = 504.0;
 states_PlayState.BOARD_H = 594.0;
-states_PlayState.BUTTONS_Y = 832.;
+states_PlayState.BUTTONS_Y = 832.0;
 states_PlayState.CANNON_X = 270.;
-states_PlayState.CANNON_Y = 119.;
+states_PlayState.CANNON_Y = 95.;
 states_PlayState.ITEM_STEP = 52.0;
 states_ShopState.MARGIN = 30.0;
 states_ShopState.CARD_H = 60.0;
@@ -267216,6 +267291,8 @@ utils_Colors.INK = -15066598;
 utils_Fonts.UI = "assets/fonts/PixelType-HearthGrand.ttf";
 utils_Fonts.LETTER = "assets/fonts/PixelType-HearthBold-Custom.ttf";
 utils_Fonts.LETTER_SIZE = 16;
+utils_Fonts.BADGE = "assets/fonts/PixelType-HearthBold-Custom.ttf";
+utils_Fonts.BADGE_SIZE = 8;
 utils_Fonts.NATIVE = 16;
 utils_Items.CONSUMABLE_SLOTS = 2;
 utils_Items.CONSUMABLES = [{ kind : utils_Consumable.Charm, name : "CHARM", tag : "2L", about : "3 random pegs turn double letter.", price : 5},{ kind : utils_Consumable.Midas, name : "MIDAS", tag : "$", about : "3 random pegs turn gold.", price : 5},{ kind : utils_Consumable.Spare, name : "SPARE BALL", tag : "+1", about : "One more shot this round.", price : 6},{ kind : utils_Consumable.Reroll, name : "REROLL", tag : "RR", about : "New letters for every peg left.", price : 3},{ kind : utils_Consumable.Echo, name : "ECHO", tag : "x2", about : "Your next word this round scores x2.", price : 6}];
