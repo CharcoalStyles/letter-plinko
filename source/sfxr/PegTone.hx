@@ -48,13 +48,13 @@ class PegTone
 	public static function base(n:Int):Parameters
 	{
 		return {
-			wave_type: 0,
-			square_duty: 0.35,
+			wave_type: 1,
+			square_duty: 0.75,
 			master_volume: 0.7,
-			attack_time: 0.0,
-			sustain_time: 0.07,
+			attack_time: 0.01,
+			sustain_time: 0.1,
 			sustain_punch: 0.35,
-			decay_time: 0.3,
+			decay_time: 0.2,
 			lp_filter_cutoff: 0.8,
 			hp_filter_cutoff: 0.05,
 			start_frequency: frequencyParam(noteHz(n)),
@@ -70,9 +70,9 @@ class PegTone
 		inline function nudge(x:Float, by:Float)
 			return Math.min(1, Math.max(0, x + (rand() * 2 - 1) * by));
 		p.square_duty = nudge(p.square_duty, 0.1);
-		p.sustain_time = nudge(p.sustain_time, 0.02);
-		p.sustain_punch = nudge(p.sustain_punch, 0.1);
-		p.decay_time = nudge(p.decay_time, 0.04);
+		p.sustain_time = nudge(p.sustain_time, 0.07);
+		p.sustain_punch = nudge(p.sustain_punch, 0.15);
+		p.decay_time = nudge(p.decay_time, 0.08);
 		p.lp_filter_cutoff = nudge(p.lp_filter_cutoff, 0.05);
 		return p;
 	}
