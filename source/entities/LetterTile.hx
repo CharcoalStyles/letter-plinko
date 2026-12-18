@@ -67,7 +67,7 @@ class LetterTile extends FlxSprite
 		stampBadge(sprite, Std.string(points), room + d + 1, room + d + 1, true);
 		var tag = radius >= 15 ? Specials.tag(kind) : "";
 		if (tag != "")
-			stampBadge(sprite, tag, room - 1, room - 7, false);
+			stampBadge(sprite, tag, room + 1, room - 5, false);
 	}
 
 	/**
