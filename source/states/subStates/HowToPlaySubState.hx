@@ -48,7 +48,7 @@ class HowToPlaySubState extends FlxSubState
 		y = text(y, 'QUIZ = (10 + 1 + 1 + 10) x${Letters.lengthMultiplier(4)} = $quiz', 20, Colors.GOOD, CENTER) + 10;
 		y = text(y, "Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.", 18) + 26;
 
-		y = text(y, 'Each stage has a target score to reach in ${Rules.ROUNDS} rounds. Clear it to earn coins and spend them in the shop. Clear ${utils.Run.TARGETS.length} stages to finish the run, then keep going in endless mode.', 18, FlxColor.WHITE, CENTER) + 30;
+		y = text(y, 'Each board has a target score to reach in ${Rules.ROUNDS} rounds. Clear it to pick an upgrade. Miss it and you lose a life. Every ${utils.Run.BOARDS}th board is a boss with a twist: beat it for a relic, lose and the run is over. Beat ${utils.Run.ACTS} bosses to win, then keep going in endless mode.', 18, FlxColor.WHITE, CENTER) + 30;
 		text(FlxG.height - 70, "Tap to continue", 18, Colors.DIM, CENTER);
 	}
 

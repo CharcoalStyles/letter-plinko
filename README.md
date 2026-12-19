@@ -4,7 +4,7 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Features
 
-- Runs of stages: reach each stage's target score in 5 rounds (50, 80, 125, 200, 300), earn coins, and spend them in the shop between stages. After stage 5 it's endless.
+- Roguelite runs: 5 acts of 4 boards. Reach each board's target in 3 rounds, then pick 1 of 3 upgrade cards. Miss a target and you lose a life (3 to start). Board 4 of each act is a boss with a rule change: beat it for a relic, lose and the run ends. After act 5 you can carry on into endless. Coins buy a lost life back, more cards in a pick, or a reroll. The run saves after every board.
 - Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go. Its dots start flowing along the path a quarter second after you stop aiming.
 - Spell words from the letters you hit, in any order. Several words a round; shuffle as often as you like.
 - The word you're building shows its score worked out live: letter points added up, times the length bonus.
@@ -20,18 +20,19 @@ A normal HaxeFlixel project: states, substates and entities, with Nape (through 
 
 - `source/states/PlayState.hx`: the game. A round starts in the collect phase: swipe left and right on the board to turn the cannon (relative, so lift and swipe again to go further), fine-tune with the < > buttons, press FIRE. Tapping a peg opens `PegInfo`, a box with its letter, points and what it does. The first touch of each peg adds its letter to the rack; touched pegs fade out and are destroyed after the shot. After the last shot (or DONE) it opens the word phase.
 - `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters in any order (the word is in tap order), SUBMIT, SHUFFLE, FINISH. Shows the score breakdown and the length bonus ladder.
-- `source/states/ShopState.hx`: between stages. Pays out the stage-clear coins, then sells three special pegs, letter and length level-ups, consumables, a relic (all different each visit) and board upgrades (+4 pegs, +1 shot, +1 round).
+- `source/states/PickState.hx`: after a board. Shows how it went and the coins it paid, then the pick: upgrade cards (FREEZE keeps one for the next pick) or relics after a boss, with coin buttons for +1 card, reroll and +1 life.
 - `source/states/subStates/RoundSummarySubState.hx`: the round's words and score.
 - `source/states/subStates/HowToPlaySubState.hx`: rules and scoring, shown on the first game and from the menus.
 - `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `PegInfo` (the tapped peg's info box), `Rack` (the collected letters, a `FlxTypedGroup` of `LetterTile`s), `LengthLadder` (the length bonus table) and `BigButton` (a finger-sized `FlxButton`).
-- `source/utils/Run.hx`: the run: stage targets (and the endless ramp), coins and their payouts, upgrades and prices. Plain Haxe, unit tested.
-- `source/utils/Specials.hx`: the special pegs (letter and word multipliers, gold, extra ball, bomb, bumper, multiball): names, prices, shop weights, colours and how their tiles score.
-- `source/utils/Items.hx`: consumables (used from buttons by the pause button while aiming) and the letter and length level-up offers. Level-ups are applied through `Letters.bonus` and `Letters.lengthLevels`.
-- `source/utils/Relics.hx`: the ten relics (passive, run-long). The shop offers one a visit. Scoring relics are applied in `WordSubState.scoreSelected`, the rest where they act (`PlayState`, `ShopState`, `Run.buyRelic`).
+- `source/utils/Run.hx`: the run: acts, boards, lives, targets (50 x 2.2 per act x 1.5 per board, the boss x1.3 on board 3), coins and prices, card levels and what they add up to, the pending pick, and saving to and loading from JSON. Plain Haxe, unit tested.
+- `source/utils/Cards.hx`: the upgrade cards (letters, vowels, word length rows, special pegs, more pegs), their levels and top levels, and how a pick's cards are drawn.
+- `source/utils/Bosses.hx`: the boss rules (board, word and letter rules) and their target changes. Board rules are applied in `PlayState.startRound`, word rules in `WordSubState`.
+- `source/utils/Specials.hx`: the special pegs (letter and word multipliers, gold, extra ball, bomb, bumper, multiball): names, colours and how their tiles score.
+- `source/utils/Relics.hx`: the twelve relics (passive, run-long), offered after each boss. Scoring relics are applied in `WordSubState.scoreSelected`, the rest where they act (`PlayState`, `Run`).
 - `source/utils/Rules.hx`: every tuning number (target score, rounds, shots, peg count, speeds, bounciness, nudge size).
 - `source/utils/Letters.hx` and `assets/data/letters.json`: letter points, pick weights and word scoring.
 - `source/utils/Sfx.hx`: sound effects. `source/sfxr/`: sfxr (vendored from [jobf/sfxr-hx](https://github.com/jobf/sfxr-hx)), the peg-note settings in `PegTone.hx` (16 notes of C major pentatonic, C4 to C7, 6 variants each), the other sounds' settings in `SfxBank.hx` (tap, untap, button, fire, invalid, shuffle, word, round), and `SynthSound.hx`, which turns synthesized samples into a `Sound` on HTML5 and native. `source/utils/Bests.hx`: best score, best word and the first-launch flag, in an `FlxSave`.
-- `source/utils/GlobalState.hx`: a Flixel plugin that loads the dictionary and letters once.
+- `source/utils/GlobalState.hx`: a Flixel plugin that loads the dictionary and letters once, and saves and loads the run.
 - `source/words/WordList.hx`: the dictionary loader.
 - `docs/seed.md`: the design brief. `tools/plinko/`: the original JS prototype and its balancing bots, kept for reference.
 
@@ -72,6 +73,6 @@ tools/playtest/c.sh errs               # any page errors so far (should be empty
 
 Screenshots go to `$SHOTS` (default `/tmp`).
 
-Debug builds have cheat keys for testing the run: T tops the stage score up to its target, C adds 50 coins, P puts one of every special peg in the pool and re-deals the board, R gives every relic (Heavy Ball and Steady Hand start next stage).
+Debug builds have cheat keys for testing the run: T tops the board score up to its target, C adds 50 coins, P puts one of every special peg in the pool and re-deals the board, R gives every relic (Heavy Ball, Steady Hand and Spare Ball start next board), B jumps to this act's boss with the next boss rule.
 
 CI (`.github/workflows/build.yml`) runs the unit tests and builds HTML5 and an Android debug APK on every push and pull request.

@@ -1,6 +1,6 @@
 package utils;
 
-/** Passive, run-long effects. Big, rare and pricey: the shop offers one per visit. */
+/** Passive, run-long effects. Beating a boss offers a pick of them. */
 enum Relic
 {
 	LongHaul;
@@ -13,6 +13,8 @@ enum Relic
 	VowelMovement;
 	LastWord;
 	HeavyBall;
+	SpareBall;
+	ExtraHeart;
 }
 
 typedef RelicInfo =
@@ -20,7 +22,6 @@ typedef RelicInfo =
 	var kind:Relic;
 	var name:String;
 	var about:String;
-	var price:Int;
 }
 
 /** The relics and their numbers. Plain Haxe, so the tests can use it without Flixel. */
@@ -36,18 +37,21 @@ class Relics
 	public static inline var LAST_WORD_MULT = 2.0;
 	public static inline var HEAVY_RADIUS = 10.0;
 	public static inline var HEAVY_GRAVITY = 1.3;
+	public static inline var EXTRA_HEART_LIVES = 4;
 
 	public static var ALL:Array<RelicInfo> = [
-		{kind: LongHaul, name: "LONG HAUL", about: '$LONG_HAUL_FROM+ letter words get +1 length mult.', price: 30},
-		{kind: ChainReaction, name: "CHAIN REACTION", about: 'Every ${CHAIN_EVERY}th peg hit in one shot becomes a double letter.', price: 30},
-		{kind: Opener, name: "OPENER", about: "Your first word each round scores x1.5.", price: 25},
-		{kind: Combo, name: "COMBO", about: "Words score +0.1 mult for each peg hit in the shot their letters came from.", price: 40},
-		{kind: DeepPockets, name: "DEEP POCKETS", about: "Hold one more item.", price: 20},
-		{kind: Interest, name: "INTEREST", about: 'At the end of each stage, 1 coin per $INTEREST_PER you hold (up to $INTEREST_MAX).', price: 25},
-		{kind: SteadyHand, name: "STEADY HAND", about: "The aim guide shows one more bounce.", price: 25},
-		{kind: VowelMovement, name: "VOWEL MOVEMENT", about: "Vowels are worth 1 more point.", price: 30},
-		{kind: LastWord, name: "LAST WORD", about: "A word that empties your rack scores x2.", price: 30},
-		{kind: HeavyBall, name: "HEAVY BALL", about: "A bigger ball that hits more pegs, but falls faster.", price: 25},
+		{kind: LongHaul, name: "LONG HAUL", about: '$LONG_HAUL_FROM+ letter words get +1 length mult.'},
+		{kind: ChainReaction, name: "CHAIN REACTION", about: 'Every ${CHAIN_EVERY}th peg hit in one shot becomes a double letter.'},
+		{kind: Opener, name: "OPENER", about: "Your first word each round scores x1.5."},
+		{kind: Combo, name: "COMBO", about: "Words score +0.1 mult for each peg hit in the shot their letters came from."},
+		{kind: DeepPockets, name: "DEEP POCKETS", about: "Every pick offers one more card."},
+		{kind: Interest, name: "INTEREST", about: 'At the end of each board, 1 coin per $INTEREST_PER you hold (up to $INTEREST_MAX).'},
+		{kind: SteadyHand, name: "STEADY HAND", about: "The aim guide shows one more bounce."},
+		{kind: VowelMovement, name: "VOWEL MOVEMENT", about: "Vowels are worth 1 more point."},
+		{kind: LastWord, name: "LAST WORD", about: "A word that empties your rack scores x2."},
+		{kind: HeavyBall, name: "HEAVY BALL", about: "A bigger ball that hits more pegs, but falls faster."},
+		{kind: SpareBall, name: "SPARE BALL", about: "One more shot every round."},
+		{kind: ExtraHeart, name: "EXTRA HEART", about: 'You can hold $EXTRA_HEART_LIVES lives instead of ${Run.START_LIVES}. Buy the extra one at a pick.'},
 	];
 
 	public static function info(kind:Relic):RelicInfo
@@ -58,11 +62,11 @@ class Relics
 		return null;
 	}
 
-	/** A relic the run doesn't have yet, or null if it has them all. */
-	public static function offer(owned:Array<Relic>, random:Void->Float):Null<RelicInfo>
+	/** Up to `n` relics the run doesn't have yet and that aren't in `exclude`, no repeats. */
+	public static function offers(owned:Array<Relic>, n:Int, exclude:Array<Relic>, random:Void->Float):Array<Relic>
 	{
-		var left = [for (r in ALL) if (owned.indexOf(r.kind) < 0) r];
-		return left.length == 0 ? null : left[Std.int(random() * left.length)];
+		var left = [for (r in ALL) if (owned.indexOf(r.kind) < 0 && exclude.indexOf(r.kind) < 0) r.kind];
+		return [for (i in 0...n) if (left.length > 0) left.splice(Std.int(random() * left.length), 1)[0]];
 	}
 
 	/** Interest paid on `coins` held. */

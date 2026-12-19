@@ -29,10 +29,6 @@ class SpecialsTest
 		// Long Haul adds to the length multiplier
 		check(letters.scoreWith("cat", null, 1).score == 10 && letters.scoreWith("cat", null, 1).lengthMult == 2, "length bonus");
 
-		var seq = [0.0, 0.0, 0.0];
-		var offers = Specials.offers(3, () -> seq.pop());
-		check(offers.length == 3 && offers[0] != offers[1] && offers[1] != offers[2], "three different offers");
-
 		Sys.println('Specials: $fails failures');
 		return fails;
 	}

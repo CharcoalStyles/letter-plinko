@@ -53,10 +53,13 @@ class Letters
 			data.set(ch, obj.get(ch));
 	}
 
+	/** A letter worth 0 points (the Dead Letter boss), or "". */
+	public var dead = "";
+
 	public function points(ch:String):Int
 	{
 		var d = data.get(ch);
-		if (d == null)
+		if (d == null || ch == dead)
 			return 0;
 		var b = bonus.get(ch);
 		return d.points + (b == null ? 0 : b);

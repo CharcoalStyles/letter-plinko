@@ -35,21 +35,17 @@ typedef TileMods =
 	var gold:Bool;
 }
 
-/** One special peg for sale. */
+/** What a special peg is called and does, for the peg info box. */
 typedef SpecialInfo =
 {
 	var kind:PegKind;
 	var name:String;
 	var about:String;
-	var price:Int;
-
-	/** Higher is offered more often. */
-	var weight:Float;
 }
 
 /**
- * The special pegs: what they're called, what they cost, how often the shop offers them, and
- * what their tiles do to a word's score. Plain Haxe, so the tests can use it without Flixel.
+ * The special pegs: what they're called and what their tiles do to a word's score. Pick cards
+ * (`Cards`) put them in the run's pool. Plain Haxe, so the tests can use it without Flixel.
  */
 class Specials
 {
@@ -63,21 +59,22 @@ class Specials
 	public static inline var BUMPER_BOUNCE = 1.15;
 
 	public static var ALL:Array<SpecialInfo> = [
-		{kind: LetterMult(2), name: "DOUBLE LETTER", about: "Its letter's points count x2.", price: 6, weight: 10},
-		{kind: LetterMult(3), name: "TRIPLE LETTER", about: "Its letter's points count x3.", price: 10, weight: 6},
-		{kind: LetterMult(4), name: "QUAD LETTER", about: "Its letter's points count x4.", price: 15, weight: 3},
-		{kind: WordMult(1.5), name: "WORD x1.5", about: "A word using its letter scores x1.5.", price: 8, weight: 8},
-		{kind: WordMult(2), name: "DOUBLE WORD", about: "A word using its letter scores x2.", price: 12, weight: 5},
-		{kind: WordMult(2.5), name: "WORD x2.5", about: "A word using its letter scores x2.5.", price: 16, weight: 3},
-		{kind: WordMult(3), name: "TRIPLE WORD", about: "A word using its letter scores x3.", price: 22, weight: 2},
-		{kind: Gold, name: "GOLD", about: 'Use its letter in a word to earn coins (word score / $GOLD_DIVISOR).', price: 8, weight: 7},
-		{kind: ExtraBall, name: "EXTRA BALL", about: "Hit it for one more shot this round.", price: 20, weight: 1.5},
-		{kind: Bomb, name: "BOMB", about: "Also collects the pegs around it.", price: 12, weight: 5},
-		{kind: Bumper, name: "BUMPER", about: "No letter. A big, extra-bouncy peg to steer with.", price: 5, weight: 5},
-		{kind: Split, name: "MULTIBALL", about: "Hit it to split off a second ball.", price: 14, weight: 4},
+		{kind: LetterMult(2), name: "DOUBLE LETTER", about: "Its letter's points count x2."},
+		{kind: LetterMult(3), name: "TRIPLE LETTER", about: "Its letter's points count x3."},
+		{kind: LetterMult(4), name: "QUAD LETTER", about: "Its letter's points count x4."},
+		{kind: WordMult(1.5), name: "WORD x1.5", about: "A word using its letter scores x1.5."},
+		{kind: WordMult(1.75), name: "WORD x1.75", about: "A word using its letter scores x1.75."},
+		{kind: WordMult(2), name: "DOUBLE WORD", about: "A word using its letter scores x2."},
+		{kind: WordMult(2.5), name: "WORD x2.5", about: "A word using its letter scores x2.5."},
+		{kind: WordMult(3), name: "TRIPLE WORD", about: "A word using its letter scores x3."},
+		{kind: Gold, name: "GOLD", about: 'Use its letter in a word to earn coins (word score / $GOLD_DIVISOR).'},
+		{kind: ExtraBall, name: "EXTRA BALL", about: "Hit it for one more shot this round."},
+		{kind: Bomb, name: "BOMB", about: "Also collects the pegs around it."},
+		{kind: Bumper, name: "BUMPER", about: "No letter. A big, extra-bouncy peg to steer with."},
+		{kind: Split, name: "MULTIBALL", about: "Hit it to split off a second ball."},
 	];
 
-	/** The shop entry for a special kind, or null for a plain peg. */
+	/** The info for a special kind, or null for a plain peg. */
 	public static function info(kind:PegKind):Null<SpecialInfo>
 	{
 		for (s in ALL)
@@ -132,32 +129,5 @@ class Specials
 			return 0;
 		var each = Math.round(score / GOLD_DIVISOR);
 		return goldTiles * (each < 1 ? 1 : each);
-	}
-
-	/** `n` shop offers picked by weight, no repeats. `random` returns a float in [0, 1). */
-	public static function offers(n:Int, random:Void->Float):Array<SpecialInfo>
-	{
-		var left = ALL.copy();
-		var out = [];
-		while (out.length < n && left.length > 0)
-		{
-			var total = 0.0;
-			for (s in left)
-				total += s.weight;
-			var r = random() * total;
-			var pick = left[left.length - 1];
-			for (s in left)
-			{
-				r -= s.weight;
-				if (r < 0)
-				{
-					pick = s;
-					break;
-				}
-			}
-			left.remove(pick);
-			out.push(pick);
-		}
-		return out;
 	}
 }
