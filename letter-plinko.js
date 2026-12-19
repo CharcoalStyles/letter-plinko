@@ -94872,7 +94872,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 652516;
+	this.version = 845635;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -178116,10 +178116,34 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 		text.set_y(96);
 		var menu = new csHxUtils_entities_CsMenu(flixel_FlxG.width / 2,flixel_FlxG.height / 2,"center",{ keyboard : true, mouse : true, gamepad : true, gamepadId : 0});
 		var mainPage = menu.createPage("Main");
-		mainPage.addItem("Start Game",function() {
-			if(flixel_FlxG.html5.onMobile) {
-				flixel_FlxG.set_fullscreen(true);
-			}
+		if(this.globalState.hasSave()) {
+			mainPage.addItem("Continue Run",function() {
+				_gthis.goFullscreen();
+				if(!_gthis.globalState.loadRun()) {
+					return;
+				}
+				var picking = _gthis.globalState.run.pick != null;
+				var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+					if(picking) {
+						return new states_PickState();
+					} else {
+						return new states_PlayState();
+					}
+				});
+				var stateOnCall = flixel_FlxG.game._state;
+				flixel_FlxG.game._state.startOutro(function() {
+					if(flixel_FlxG.game._state == stateOnCall) {
+						flixel_FlxG.game._nextState = nextState;
+					} else {
+						var _this = flixel_FlxG.log;
+						_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+					}
+				});
+			});
+		}
+		mainPage.addItem(this.globalState.hasSave() ? "New Run" : "Start Game",function() {
+			_gthis.goFullscreen();
+			_gthis.globalState.deleteSave();
 			_gthis.globalState.startRun();
 			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
 				return new states_PlayState();
@@ -178148,6 +178172,11 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 		this.globalState.createEmitter();
 		this.add(this.globalState.emitter.activeMembers);
 	}
+	,goFullscreen: function() {
+		if(flixel_FlxG.html5.onMobile) {
+			flixel_FlxG.set_fullscreen(true);
+		}
+	}
 	,generateTitle: function() {
 		var text = new csHxUtils_entities_SplitText(0,0,"Letter Plinko",csHxUtils_entities_SplitText.naiieveScaleDefaultOptions(1.1));
 		text.set_color(-16777216);
@@ -178160,6 +178189,469 @@ states_MainMenuState.prototype = $extend(flixel_FlxState.prototype,{
 		return text;
 	}
 	,__class__: states_MainMenuState
+});
+var states_PickState = function() {
+	this.done = false;
+	this.page = 0;
+	this.showUpgrades = false;
+	this.cardParts = [];
+	flixel_FlxState.call(this);
+};
+$hxClasses["states.PickState"] = states_PickState;
+states_PickState.__name__ = "states.PickState";
+states_PickState.bottom = function(t) {
+	return t.y + t.get_height();
+};
+states_PickState.__super__ = flixel_FlxState;
+states_PickState.prototype = $extend(flixel_FlxState.prototype,{
+	globalState: null
+	,run: null
+	,statusText: null
+	,cardsTop: null
+	,cardParts: null
+	,pickTab: null
+	,upgradesTab: null
+	,nextButton: null
+	,showUpgrades: null
+	,page: null
+	,extraButton: null
+	,rerollButton: null
+	,lifeButton: null
+	,done: null
+	,create: function() {
+		var _gthis = this;
+		flixel_FlxState.prototype.create.call(this);
+		this.set_bgColor(-15460836);
+		flixel_FlxG.mouse.set_visible(true);
+		this.globalState = flixel_FlxG.plugins.get(utils_GlobalState);
+		this.run = this.globalState.run;
+		var pick = this.run.pick;
+		var r = pick.result;
+		var y = 16.0;
+		var head = r.won ? "RUN COMPLETE!" : pick.relic ? "ACT " + r.act + " BOSS BEATEN" : r.cleared ? "ACT " + r.act + " BOARD " + r.board + " CLEARED" : "ACT " + r.act + " BOARD " + r.board + " LOST";
+		y = states_PickState.bottom(this.text(y,head,26,r.cleared ? -7610246 : -2061446)) + 2;
+		y = states_PickState.bottom(this.text(y,"Score " + r.score + " / " + r.target,18)) + 2;
+		var pay = [];
+		if(r.clearCoins > 0) {
+			pay.push("+" + r.clearCoins + " for clearing");
+		}
+		if(r.overCoins > 0) {
+			pay.push("+" + r.overCoins + " for going over");
+		}
+		if(r.interest > 0) {
+			pay.push("+" + r.interest + " interest");
+		}
+		if(r.lostLife) {
+			pay.push("-1 life");
+		}
+		if(pay.length > 0) {
+			y = states_PickState.bottom(this.text(y,pay.join("   "),16,-863086)) + 2;
+		}
+		if(r.won) {
+			y = states_PickState.bottom(this.text(y,"You beat all " + 5 + " bosses! Pick a relic to keep going in endless, or end the run here.",16,-7610246)) + 2;
+		}
+		this.statusText = this.text(y + 4,"",22,-863086);
+		y = states_PickState.bottom(this.statusText) + 8;
+		var act = (this.run.get_endless() ? "endless act " : "act ") + this.run.act;
+		var next = this.run.get_isBoss() ? "Next: " + act + " BOSS, target " + this.run.target() : "Next: " + act + " board " + this.run.board + ", target " + this.run.target();
+		y = states_PickState.bottom(this.text(y,next,16,-4669232)) + 2;
+		var b = utils_Bosses.info(this.run.boss);
+		y = states_PickState.bottom(this.text(y,"This act's boss: " + b.name + ". " + utils_Bosses.about(this.run.boss,this.run.bossLetter),16,-4669232)) + 14;
+		var tw = (flixel_FlxG.width - 48. - 10.0) / 2;
+		this.add(this.pickTab = new entities_BigButton(24.0,y,tw,44,pick.relic ? "PICK A RELIC" : "PICK",function() {
+			_gthis.setTab(false);
+		},18));
+		this.add(this.upgradesTab = new entities_BigButton(24.0 + tw + 10.0,y,tw,44,"",function() {
+			_gthis.setTab(true);
+		},18));
+		y += 56;
+		this.cardsTop = y;
+		var row = entities_BigButton.row(24.0,flixel_FlxG.height - 168,flixel_FlxG.width - 48.,[{ text : "", onClick : $bind(this,this.buyExtra), size : 16},{ text : "", onClick : $bind(this,this.reroll), size : 16},{ text : "", onClick : $bind(this,this.buyLife), size : 16}]);
+		this.extraButton = row[0];
+		this.rerollButton = row[1];
+		this.lifeButton = row[2];
+		var _g = 0;
+		while(_g < row.length) {
+			var bt = row[_g];
+			++_g;
+			this.add(bt);
+		}
+		if(r.won) {
+			this.add(new entities_BigButton(24.0,flixel_FlxG.height - 88,flixel_FlxG.width - 48.,64,"END RUN",$bind(this,this.endRun),24));
+		} else if(pick.offers.length == 0) {
+			this.add(new entities_BigButton(24.0,flixel_FlxG.height - 88,flixel_FlxG.width - 48.,64,"NOTHING LEFT: CONTINUE",$bind(this,this.skip),22));
+		} else if(!pick.relic) {
+			this.add(this.nextButton = new entities_BigButton(24.0,flixel_FlxG.height - 88,flixel_FlxG.width - 48.,64,"NEXT BOARD",$bind(this,this.nextBoard),24));
+		}
+		this.refresh();
+	}
+	,refresh: function() {
+		var _g = 0;
+		var _g1 = this.cardParts;
+		while(_g < _g1.length) {
+			var p = _g1[_g];
+			++_g;
+			this.remove(p,true);
+			p.destroy();
+		}
+		this.cardParts = [];
+		this.pickTab.makeGraphic(this.pickTab.get_width() | 0,44,this.showUpgrades ? -12959150 : -10853256);
+		this.upgradesTab.makeGraphic(this.upgradesTab.get_width() | 0,44,this.showUpgrades ? -10853256 : -12959150);
+		var _this = this.upgradesTab;
+		var Text1 = "YOUR UPGRADES (" + this.run.owned().length + ")";
+		if(_this.label == null) {
+			if(Text1 != null) {
+				_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
+				_this.label.setFormat(null,8,3355443,"center");
+				_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
+				_this.label.drawFrame(true);
+			}
+		} else {
+			_this.label.set_text(Text1);
+		}
+		if(this.showUpgrades) {
+			this.drawUpgrades();
+		} else {
+			this.drawPick();
+		}
+		this.refreshButtons();
+	}
+	,drawPick: function() {
+		var _gthis = this;
+		var pick = this.run.pick;
+		var y = this.cardsTop;
+		var extra = this.run.extraPickPrice();
+		var w = flixel_FlxG.width - 48. - (pick.relic ? 0 : 110.);
+		var _g = 0;
+		var _g1 = pick.offers;
+		while(_g < _g1.length) {
+			var id = [_g1[_g]];
+			++_g;
+			var name;
+			var about;
+			var color;
+			if(pick.relic) {
+				var info = utils_Relics.info(Type.createEnum(utils_Relic,id[0]));
+				name = info.name;
+				about = info.about;
+				color = -2052000;
+			} else {
+				var taken = this.run.pickTaken(id[0]);
+				var lv = this.run.level(id[0]) + (taken ? 0 : 1);
+				var max = utils_Cards.maxLevel(id[0]);
+				name = utils_Cards.$name(id[0]) + (lv > 1 ? "   LEVEL " + lv + "/" + max : max > 1 ? "   NEW (max " + max + ")" : "   NEW");
+				if(taken) {
+					name = "TAKEN: " + utils_Cards.$name(id[0]) + "   LEVEL " + lv + "/" + max;
+				} else if(extra >= 0) {
+					name += "   " + extra + " coins";
+				}
+				about = utils_Cards.about(id[0],lv);
+				var kind = utils_Cards.pegKind(id[0],lv);
+				color = lv > 1 ? -6303544 : kind != null ? utils_Specials.color(kind) : -2564632;
+			}
+			var card = new entities_BigButton(24.0,y,w,84.0,"",(function(id) {
+				return function() {
+					_gthis.take(id[0]);
+				};
+			})(id),16);
+			card.makeGraphic(w | 0,84,color);
+			this.part(card);
+			if(!pick.relic && (this.run.pickTaken(id[0]) || extra < 0 && this.run.pick.taken.length > 0 || extra >= 0 && this.run.coins < extra)) {
+				card.set_enabled(false);
+			}
+			this.part(new entities_Label(36.,y + 10,w - 24,name,18,-15066598));
+			this.part(new entities_Label(36.,y + 38,w - 24,about,15,-15066598));
+			if(!pick.relic && !this.run.pickTaken(id[0])) {
+				var frozen = pick.frozen == id[0];
+				var f = new entities_BigButton(24.0 + w + 10.0,y,100.0,84.0,frozen ? "FROZEN" : "FREEZE",(function(id) {
+					return function() {
+						_gthis.freeze(id[0]);
+					};
+				})(id),16);
+				if(frozen) {
+					f.makeGraphic(100,84,-8734465);
+					f.label.set_color(-15066598);
+				}
+				this.part(f);
+			}
+			y += 94.;
+		}
+		if(!pick.relic) {
+			var hint = pick.taken.length == 0 ? "Tap a card to take it. A frozen card comes back in your next pick." : extra >= 0 ? "Take another for " + extra + " coins, or NEXT BOARD." : "That's the most from one pick. NEXT BOARD when you're ready.";
+			this.part(new entities_Label(24.0,y,flixel_FlxG.width - 48.,hint,14,-4669232,"center"));
+		}
+	}
+	,drawUpgrades: function() {
+		var _gthis = this;
+		var ids = this.run.owned();
+		var pages = Math.max(1,Math.ceil(ids.length / 8)) | 0;
+		if(this.page >= pages) {
+			this.page = pages - 1;
+		}
+		var y = this.cardsTop;
+		var bw = 130.0;
+		var w = flixel_FlxG.width - 48.;
+		if(ids.length == 0) {
+			this.part(new entities_Label(24.0,y + 10,w,"No upgrades yet. Take some from the pick, then level them up here with coins.",16,-4669232,"center"));
+			y += 60;
+		}
+		var _g = 0;
+		var _g1 = ids.slice(this.page * 8,this.page * 8 + 8);
+		while(_g < _g1.length) {
+			var id = [_g1[_g]];
+			++_g;
+			var lv = this.run.level(id[0]);
+			var max = utils_Cards.maxLevel(id[0]);
+			var kind = utils_Cards.pegKind(id[0],lv);
+			var bg = new flixel_FlxSprite(24.0,y).makeGraphic(w - bw - 10.0 | 0,52,kind != null ? utils_Specials.color(kind) : -2564632);
+			this.part(bg);
+			this.part(new entities_Label(34.,y + 5,w - bw - 10.0 - 20,"" + utils_Cards.$name(id[0]) + "   LEVEL " + lv + "/" + max,16,-15066598));
+			var nextAbout = lv < max ? "Next: " + utils_Cards.about(id[0],lv + 1) : utils_Cards.about(id[0],lv);
+			this.part(new entities_Label(34.,y + 27,w - bw - 10.0 - 20,nextAbout,13,-15066598));
+			var p = this.run.levelPrice(id[0]);
+			var b = new entities_BigButton(24.0 + w - bw,y,bw,52.0,p < 0 ? "MAX" : "+1 LEVEL\n" + p + " coins",(function(id) {
+				return function() {
+					_gthis.levelUp(id[0]);
+				};
+			})(id),15);
+			b.set_enabled(p >= 0 && this.run.coins >= p);
+			this.part(b);
+			y += 58.;
+		}
+		if(pages > 1) {
+			var pw = 110.0;
+			var prev = new entities_BigButton(24.0,y + 2,pw,40,"< PREV",function() {
+				_gthis.turn(-1);
+			},16);
+			prev.set_enabled(this.page > 0);
+			this.part(prev);
+			var nextP = new entities_BigButton(24.0 + w - pw,y + 2,pw,40,"NEXT >",function() {
+				_gthis.turn(1);
+			},16);
+			nextP.set_enabled(this.page < pages - 1);
+			this.part(nextP);
+			this.part(new entities_Label(24.0 + pw,y + 12,w - pw * 2,"Page " + (this.page + 1) + "/" + pages,15,-4669232,"center"));
+			y += 48;
+		}
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.run.relics;
+		while(_g1 < _g2.length) {
+			var r = _g2[_g1];
+			++_g1;
+			_g.push(utils_Relics.info(r).name);
+		}
+		var relics = _g;
+		this.part(new entities_Label(24.0,y + 4,w,relics.length == 0 ? "Relics: none yet (beat a boss for one)." : "Relics: " + relics.join(", "),14,-4669232,"center"));
+	}
+	,refreshButtons: function() {
+		var pick = this.run.pick;
+		this.statusText.set_text("Coins " + this.run.coins + "   Lives " + this.run.lives + "/" + this.run.get_maxLives());
+		var ep = this.run.extraPrice();
+		var _this = this.extraButton;
+		var Text1 = ep < 0 ? "+1 CARD\n-" : "+1 CARD\n" + ep + " coins";
+		if(_this.label == null) {
+			if(Text1 != null) {
+				_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
+				_this.label.setFormat(null,8,3355443,"center");
+				_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
+				_this.label.drawFrame(true);
+			}
+		} else {
+			_this.label.set_text(Text1);
+		}
+		this.extraButton.set_enabled(ep >= 0 && this.run.coins >= ep);
+		var rp = this.run.rerollPrice();
+		var _this = this.rerollButton;
+		var Text1 = rp < 0 ? "REROLL\n-" : "REROLL\n" + rp + " coins";
+		if(_this.label == null) {
+			if(Text1 != null) {
+				_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
+				_this.label.setFormat(null,8,3355443,"center");
+				_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
+				_this.label.drawFrame(true);
+			}
+		} else {
+			_this.label.set_text(Text1);
+		}
+		this.rerollButton.set_enabled(rp >= 0 && this.run.coins >= rp && pick.offers.length > 0);
+		var _this = this.lifeButton;
+		var Text1 = this.run.lives >= this.run.get_maxLives() ? "+1 LIFE\nfull" : "+1 LIFE\n" + this.run.lifePrice() + " coins";
+		if(_this.label == null) {
+			if(Text1 != null) {
+				_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
+				_this.label.setFormat(null,8,3355443,"center");
+				_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
+				_this.label.drawFrame(true);
+			}
+		} else {
+			_this.label.set_text(Text1);
+		}
+		this.lifeButton.set_enabled(this.run.canBuyLife());
+		var bt = this.extraButton;
+		bt.centerLabel();
+		var bt = this.rerollButton;
+		bt.centerLabel();
+		var bt = this.lifeButton;
+		bt.centerLabel();
+		var bt = this.upgradesTab;
+		bt.centerLabel();
+		var bt = this.pickTab;
+		bt.centerLabel();
+		if(this.nextButton != null) {
+			this.nextButton.set_enabled(pick.taken.length > 0);
+		}
+	}
+	,setTab: function(upgrades) {
+		this.showUpgrades = upgrades;
+		this.refresh();
+	}
+	,turn: function(dir) {
+		this.page += dir;
+		this.refresh();
+	}
+	,levelUp: function(id) {
+		if(!this.done) {
+			this.spent(this.run.buyLevel(id));
+		}
+	}
+	,part: function(b) {
+		this.add(b);
+		this.cardParts.push(b);
+	}
+	,take: function(id) {
+		if(this.done) {
+			return;
+		}
+		var relic = this.run.pick.relic;
+		if(!this.run.take(id)) {
+			utils_Sfx.play("invalid",0.5);
+			return;
+		}
+		utils_Sfx.play("word",0.7);
+		this.globalState.saveRun();
+		if(relic) {
+			this.done = true;
+			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+				return new states_PlayState();
+			});
+			var stateOnCall = flixel_FlxG.game._state;
+			flixel_FlxG.game._state.startOutro(function() {
+				if(flixel_FlxG.game._state == stateOnCall) {
+					flixel_FlxG.game._nextState = nextState;
+				} else {
+					var _this = flixel_FlxG.log;
+					_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+				}
+			});
+		} else {
+			this.refresh();
+		}
+	}
+	,nextBoard: function() {
+		if(this.done || !this.run.finishPick()) {
+			return;
+		}
+		this.done = true;
+		this.globalState.saveRun();
+		var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+			return new states_PlayState();
+		});
+		var stateOnCall = flixel_FlxG.game._state;
+		flixel_FlxG.game._state.startOutro(function() {
+			if(flixel_FlxG.game._state == stateOnCall) {
+				flixel_FlxG.game._nextState = nextState;
+			} else {
+				var _this = flixel_FlxG.log;
+				_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+			}
+		});
+	}
+	,skip: function() {
+		if(this.done) {
+			return;
+		}
+		this.done = true;
+		this.run.skipPick();
+		this.globalState.saveRun();
+		var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+			return new states_PlayState();
+		});
+		var stateOnCall = flixel_FlxG.game._state;
+		flixel_FlxG.game._state.startOutro(function() {
+			if(flixel_FlxG.game._state == stateOnCall) {
+				flixel_FlxG.game._nextState = nextState;
+			} else {
+				var _this = flixel_FlxG.log;
+				_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+			}
+		});
+	}
+	,freeze: function(id) {
+		if(this.done) {
+			return;
+		}
+		this.run.toggleFreeze(id);
+		this.globalState.saveRun();
+		this.refresh();
+	}
+	,spent: function(ok) {
+		if(!ok) {
+			utils_Sfx.play("invalid",0.5);
+			return;
+		}
+		utils_Sfx.play("word",0.6);
+		this.globalState.saveRun();
+		this.refresh();
+	}
+	,buyExtra: function() {
+		if(!this.done) {
+			this.spent(this.run.buyExtra(function() {
+				return flixel_FlxG.random.float();
+			}));
+		}
+	}
+	,reroll: function() {
+		if(!this.done) {
+			this.spent(this.run.reroll(function() {
+				return flixel_FlxG.random.float();
+			}));
+		}
+	}
+	,buyLife: function() {
+		if(!this.done) {
+			this.spent(this.run.buyLife());
+		}
+	}
+	,endRun: function() {
+		if(this.done) {
+			return;
+		}
+		this.done = true;
+		this.globalState.deleteSave();
+		this.globalState.endRun();
+		var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+			return new states_MainMenuState();
+		});
+		var stateOnCall = flixel_FlxG.game._state;
+		flixel_FlxG.game._state.startOutro(function() {
+			if(flixel_FlxG.game._state == stateOnCall) {
+				flixel_FlxG.game._nextState = nextState;
+			} else {
+				var _this = flixel_FlxG.log;
+				_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+			}
+		});
+	}
+	,text: function(y,s,size,color) {
+		if(color == null) {
+			color = -1;
+		}
+		var t = new entities_Label(24.0,y,flixel_FlxG.width - 48.,s,size,color,"center");
+		this.add(t);
+		return t;
+	}
+	,__class__: states_PickState
 });
 var states_Play_$State = $hxEnums["states.Play_State"] = { __ename__:"states.Play_State",__constructs__:null
 	,Aim: {_hx_name:"Aim",_hx_index:0,__enum__:"states.Play_State",toString:$estr}
@@ -178181,7 +178673,8 @@ var states_PlayState = function() {
 	this.shotsLeft = 0;
 	this.round = 1;
 	this.score = 0;
-	this.echo = false;
+	this.bossRule = null;
+	this.boardWords = [];
 	this.shotHits = [];
 	this.splits = [];
 	flixel_FlxState.call(this);
@@ -178227,8 +178720,9 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 	,rightButton: null
 	,doneButton: null
 	,pauseButton: null
-	,itemButtons: null
-	,echo: null
+	,boardWords: null
+	,bossLabel: null
+	,bossRule: null
 	,score: null
 	,round: null
 	,shotsLeft: null
@@ -178253,6 +178747,8 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			this.globalState.startRun();
 		}
 		this.run = this.globalState.run;
+		this.bossRule = this.run.get_isBoss() ? this.run.boss : null;
+		this.letters.dead = this.bossRule == utils_BossRule.DeadLetter ? this.run.bossLetter : "";
 		flixel_FlxG.plugins.removeAllByType(flixel_addons_nape_FlxNapeSpace);
 		flixel_addons_nape_FlxNapeSpace.init();
 		var _this = flixel_addons_nape_FlxNapeSpace.space;
@@ -178302,15 +178798,38 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		} else {
 			_this.unshift(obj1);
 		}
+		if(this.bossRule == utils_BossRule.WonkyPegs) {
+			var _this = flixel_addons_nape_FlxNapeSpace.space.zpp_inner.wrap_listeners;
+			if(zpp_$nape_util_ZPP_$Flags.CbEvent_END == null) {
+				zpp_$nape_util_ZPP_$Flags.internal = true;
+				zpp_$nape_util_ZPP_$Flags.CbEvent_END = new nape_callbacks_CbEvent();
+				zpp_$nape_util_ZPP_$Flags.internal = false;
+			}
+			var obj = zpp_$nape_util_ZPP_$Flags.CbEvent_END;
+			if(zpp_$nape_util_ZPP_$Flags.InteractionType_COLLISION == null) {
+				zpp_$nape_util_ZPP_$Flags.internal = true;
+				zpp_$nape_util_ZPP_$Flags.InteractionType_COLLISION = new nape_callbacks_InteractionType();
+				zpp_$nape_util_ZPP_$Flags.internal = false;
+			}
+			var obj1 = new nape_callbacks_InteractionListener(obj,zpp_$nape_util_ZPP_$Flags.InteractionType_COLLISION,entities_Ball.CB_TYPE,entities_Peg.CB_TYPE,$bind(this,this.wobble));
+			if(_this.zpp_inner.reverse_flag) {
+				_this.push(obj1);
+			} else {
+				_this.unshift(obj1);
+			}
+		}
 		this.createWalls();
 		var board = new flixel_FlxSprite(18.0,72.0);
-		board.makeGraphic(504,594,-14802389);
+		board.makeGraphic(504,594,this.bossRule != null ? -13755354 : -14802389);
 		this.add(board);
 		this.add(this.pegs = new flixel_group_FlxTypedGroup());
 		this.add(this.rings = new flixel_group_FlxTypedGroup());
 		this.add(this.aimGuide = new entities_AimGuide(666.));
 		if(this.run.has(utils_Relic.SteadyHand)) {
 			this.aimGuide.bounces++;
+		}
+		if(this.bossRule == utils_BossRule.WonkyPegs) {
+			this.aimGuide.bounces = 0;
 		}
 		this.cannon = new flixel_FlxSprite();
 		this.cannon.makeGraphic(34,34,0,true);
@@ -178327,10 +178846,12 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.add(this.emitter.activeMembers);
 		var rackY = 680.;
 		this.add(this.rack = new entities_Rack(20.,rackY + 1,this.letters));
-		this.add(this.hud = new entities_Label(18.0,6,340.,"",18));
+		this.add(this.hud = new entities_Label(18.0,6,444.,"",18));
 		this.add(this.pauseButton = new entities_BigButton(474.,8,48,40,"II",$bind(this,this.openPause),20));
-		this.add(this.itemButtons = new flixel_group_FlxTypedGroup());
 		this.add(this.status = new entities_Label(18.0,52,504.0,"",16,-4669232));
+		if(this.bossRule != null) {
+			this.add(this.bossLabel = new entities_Label(30.,620.,480.,this.bossLine(),14,-2056008,"center"));
+		}
 		this.add(this.pegInfo = new entities_PegInfo(18.0,72.0,504.0,594.0));
 		var row = entities_BigButton.row(18.0,832.0,504.0,[{ text : "<", size : 34},{ text : "FIRE", onClick : $bind(this,this.fire)},{ text : ">", size : 34},{ text : "DONE", onClick : $bind(this,this.startWords)}]);
 		var _g = 0;
@@ -178352,6 +178873,15 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.startRound();
 		if(!utils_Bests.get_seenHowToPlay()) {
 			this.openSubState(new states_subStates_HowToPlaySubState());
+		} else if(this.bossRule != null) {
+			utils_Sfx.play("round",0.7);
+		}
+	}
+	,bossLine: function() {
+		if(this.bossRule == null) {
+			return "";
+		} else {
+			return "BOSS " + utils_Bosses.info(this.bossRule).name + ": " + utils_Bosses.about(this.bossRule,this.run.bossLetter);
 		}
 	}
 	,createWalls: function() {
@@ -178414,10 +178944,16 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.rack.clear();
 		var kinds = this.run.pool.slice();
 		flixel_FlxG.random.shuffle(kinds);
+		var radius = 10.0;
+		var spacing = this.bossRule == utils_BossRule.SplitBoard ? 38.4000000000000057 : 48.0;
+		var themed = 0;
 		var tries = 0;
 		while(this.pegs.length < this.run.pegs && tries++ < 4000) {
 			var x = flixel_FlxG.random.float(54.,486.);
 			var y = flixel_FlxG.random.float(180.,567.);
+			if(this.bossRule == utils_BossRule.SplitBoard && Math.abs(x - 270.) < 80.0) {
+				continue;
+			}
 			var crowded = false;
 			var _g__groupMembers = this.pegs.members;
 			var _g__filter = null;
@@ -178564,7 +179100,7 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 					o3.next = zpp_$nape_geom_ZPP_$Vec2.zpp_pool;
 					zpp_$nape_geom_ZPP_$Vec2.zpp_pool = o3;
 				}
-				if(ret2 <= 48.0) {
+				if(ret2 <= spacing) {
 					crowded = true;
 				}
 			}
@@ -178576,16 +179112,30 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 				this.pegs.add(new entities_Peg(x,y,"",0,16.0,1.15,kind));
 			} else {
 				var ch = this.randomLetter();
-				this.pegs.add(new entities_Peg(x,y,ch,this.letters.points(ch),10.0,0.7,kind));
+				if(this.bossRule == utils_BossRule.ThemeLetter && kind == utils_PegKind.Normal && themed < 3) {
+					ch = this.run.bossLetter;
+					++themed;
+				}
+				this.pegs.add(new entities_Peg(x,y,ch,this.letters.points(ch),radius,0.7,kind));
 			}
 		}
-		this.shotsLeft = this.run.shots;
-		this.echo = false;
+		this.shotsLeft = this.run.get_shots();
 		this.shotHits = [];
 		this.dealPegs();
 	}
 	,randomLetter: function() {
-		return this.letters.alphabet[flixel_FlxG.random.weightedPick(this.letters.weights(1.1))];
+		var w = this.letters.weights(this.bossRule == utils_BossRule.VowelDrought ? 0.5 : 1.1);
+		if(this.bossRule == utils_BossRule.HeavyLetters) {
+			var _g = 0;
+			var _g1 = this.letters.alphabet.length;
+			while(_g < _g1) {
+				var i = _g++;
+				if("zxj".indexOf(this.letters.alphabet[i]) >= 0) {
+					w[i] *= 6.0;
+				}
+			}
+		}
+		return this.letters.alphabet[flixel_FlxG.random.weightedPick(w)];
 	}
 	,dealPegs: function() {
 		var _gthis = this;
@@ -178625,7 +179175,9 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		var b = this.rightButton;
 		b.set_enabled(s == states_Play_$State.Aim);
 		this.doneButton.set_enabled(s == states_Play_$State.Aim && this.rack.tiles.length >= 3);
-		this.refreshItems();
+		if(this.bossLabel != null) {
+			this.bossLabel.set_visible(s != states_Play_$State.Words);
+		}
 		if(s != states_Play_$State.Aim) {
 			this.aimGuide.hide();
 			this.pegInfo.close();
@@ -178644,8 +179196,8 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.updateHud();
 	}
 	,updateHud: function() {
-		var stage = this.run.get_endless() ? "Endless stage " + this.run.stage : "Stage " + this.run.stage + "/" + utils_Run.TARGETS.length;
-		this.hud.set_text("" + stage + "   Score " + this.score + "/" + this.run.target() + "\nRound " + this.round + "/" + this.run.rounds + "   Shots " + this.shotsLeft + "   Coins " + this.run.coins);
+		var where = (this.run.get_endless() ? "Endless act " + this.run.act : "Act " + this.run.act + "/" + 5) + (this.bossRule != null ? "  BOSS" : "  Board " + this.run.board);
+		this.hud.set_text("" + where + "   Score " + this.score + "/" + this.run.target() + "\nRound " + this.round + "/" + this.run.get_rounds() + "   Shots " + this.shotsLeft + "   Lives " + this.run.lives + "   Coins " + this.run.coins);
 	}
 	,update: function(elapsed) {
 		flixel_FlxState.prototype.update.call(this,elapsed);
@@ -178947,111 +179499,6 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 			this.pegInfo.showFor(best,this.letters);
 		}
 	}
-	,refreshItems: function() {
-		var _gthis = this;
-		var _g__groupMembers = this.itemButtons.members;
-		var _g__filter = null;
-		var _g__cursor = 0;
-		var _g__length = _g__groupMembers.length;
-		while(true) {
-			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-			if(!(_g__cursor < _g__length)) {
-				break;
-			}
-			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-			var b = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
-			b.destroy();
-		}
-		this.itemButtons.clear();
-		var _g = 0;
-		var _g1 = this.run.consumables.length;
-		while(_g < _g1) {
-			var i = [_g++];
-			var c = this.run.consumables[i[0]];
-			var info = utils_Items.consumable(c);
-			var b = new entities_BigButton(this.pauseButton.x - (this.run.consumables.length - i[0]) * 52.0,8,46.,40,info.tag,(function(i) {
-				return function() {
-					_gthis.useItem(i[0]);
-				};
-			})(i),16);
-			b.makeGraphic(46,40,-9810016);
-			b.set_enabled(this.currentState == states_Play_$State.Aim);
-			this.itemButtons.add(b);
-		}
-	}
-	,useItem: function(i) {
-		if(this.currentState != states_Play_$State.Aim || i >= this.run.consumables.length) {
-			return;
-		}
-		var c = this.run.consumables.splice(i,1)[0];
-		var info = utils_Items.consumable(c);
-		switch(c._hx_index) {
-		case 0:
-			this.convertPegs(utils_PegKind.LetterMult(2));
-			break;
-		case 1:
-			this.convertPegs(utils_PegKind.Gold);
-			break;
-		case 2:
-			this.shotsLeft++;
-			break;
-		case 3:
-			var _g__groupMembers = this.pegs.members;
-			var _g__filter = null;
-			var _g__cursor = 0;
-			var _g__length = _g__groupMembers.length;
-			while(true) {
-				while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-				if(!(_g__cursor < _g__length)) {
-					break;
-				}
-				while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-				var p = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
-				if(p != null && !p.spent && p.kind != utils_PegKind.Bumper) {
-					var ch = this.randomLetter();
-					p.redraw(ch,this.letters.points(ch),p.kind);
-					this.popPeg(p);
-				}
-			}
-			break;
-		case 4:
-			this.echo = true;
-			break;
-		}
-		utils_Sfx.play("word",0.6);
-		this.status.set_text("" + info.name + ": " + info.about);
-		this.guideAim = NaN;
-		this.updateHud();
-		this.refreshItems();
-	}
-	,convertPegs: function(kind) {
-		var _g = [];
-		var _g__groupMembers = this.pegs.members;
-		var _g__filter = null;
-		var _g__cursor = 0;
-		var _g__length = _g__groupMembers.length;
-		while(true) {
-			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-			if(!(_g__cursor < _g__length)) {
-				break;
-			}
-			while(_g__cursor < _g__length && (_g__groupMembers[_g__cursor] == null || _g__filter != null && !_g__filter(_g__groupMembers[_g__cursor]))) ++_g__cursor;
-			var p = _g__cursor < _g__length ? _g__groupMembers[_g__cursor++] : null;
-			if(p != null && !p.spent && p.kind == utils_PegKind.Normal) {
-				_g.push(p);
-			}
-		}
-		var plain = _g;
-		flixel_FlxG.random.shuffle(plain);
-		var _g = 0;
-		var _g1 = plain.slice(0,3);
-		while(_g < _g1.length) {
-			var p = _g1[_g];
-			++_g;
-			p.redraw(p.letter,this.letters.points(p.letter),kind);
-			this.popPeg(p);
-		}
-	}
 	,nudge: function(dir) {
 		this.nudgeHeld = 0;
 		if(this.currentState == states_Play_$State.Aim) {
@@ -179091,6 +179538,59 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		}
 		if(!peg.spent) {
 			this.collect(peg);
+		}
+	}
+	,wobble: function(cb) {
+		var _this = cb.zpp_inner.int1.outer_i;
+		var _this1 = _this.zpp_inner_i.ibody != null ? _this.zpp_inner_i.ibody.outer : null;
+		if(_this1.zpp_inner.wrap_vel == null) {
+			_this1.zpp_inner.setupVelocity();
+		}
+		var v = _this1.zpp_inner.wrap_vel;
+		var a = flixel_FlxG.random.float(-2.,2.0) * Math.PI / 180;
+		var c = Math.cos(a);
+		var sn = Math.sin(a);
+		var _this = v.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var x = v.zpp_inner.x * c;
+		var _this = v.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var x1 = x - v.zpp_inner.y * sn;
+		var _this = v.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var y = v.zpp_inner.x * sn;
+		var _this = v.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		var y1 = y + v.zpp_inner.y * c;
+		var tmp;
+		var _this = v.zpp_inner;
+		if(_this._validate != null) {
+			_this._validate();
+		}
+		if(v.zpp_inner.x == x1) {
+			var _this = v.zpp_inner;
+			if(_this._validate != null) {
+				_this._validate();
+			}
+			tmp = v.zpp_inner.y == y1;
+		} else {
+			tmp = false;
+		}
+		if(!tmp) {
+			v.zpp_inner.x = x1;
+			v.zpp_inner.y = y1;
+			var _this = v.zpp_inner;
+			if(_this._invalidate != null) {
+				_this._invalidate(_this);
+			}
 		}
 	}
 	,collect: function(peg) {
@@ -179550,40 +180050,54 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.score += total;
 		this.run.coins += coins;
 		this.updateHud();
-		if(this.round < this.run.rounds) {
+		if(this.round < this.run.get_rounds()) {
 			return "Score " + this.score + "/" + this.run.target() + ". Tap to start round " + (this.round + 1) + ".";
 		}
 		if(this.score >= this.run.target()) {
-			return "Stage " + this.run.stage + " cleared with " + this.score + "/" + this.run.target() + "! Tap for the shop.";
+			if(this.bossRule != null) {
+				return "Boss beaten with " + this.score + "/" + this.run.target() + "! Tap to pick a relic.";
+			} else {
+				return "Board cleared with " + this.score + "/" + this.run.target() + "! Tap to pick an upgrade.";
+			}
 		}
-		var best = utils_Bests.recordRun(this.run.stage,this.run.total + this.score) ? " New best run!" : "";
-		return "Out of rounds at " + this.score + "/" + this.run.target() + ". The run ends at stage " + this.run.stage + "." + best + " Tap to go back to the menu.";
+		if(this.bossRule == null && this.run.lives > 1) {
+			return "Out of rounds at " + this.score + "/" + this.run.target() + ". You lose a life. Tap to go on.";
+		}
+		var best = utils_Bests.recordRun(this.run.get_boardNumber(),this.run.total + this.score) ? " New best run!" : "";
+		return "Out of rounds at " + this.score + "/" + this.run.target() + ". " + (this.bossRule != null ? "The boss wins" : "That was your last life") + ": the run is over." + best + " Tap to go back to the menu.";
 	}
 	,nextRound: function() {
-		var _gthis = this;
-		if(this.round < this.run.rounds) {
+		if(this.round < this.run.get_rounds()) {
 			this.round++;
 			this.startRound();
-		} else if(this.score >= this.run.target()) {
-			var target = this.run.target();
-			var cleared = this.run.stage;
-			this.run.nextStage(this.score);
-			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
-				return new states_ShopState(cleared,_gthis.score,target);
-			});
-			var stateOnCall = flixel_FlxG.game._state;
-			flixel_FlxG.game._state.startOutro(function() {
-				if(flixel_FlxG.game._state == stateOnCall) {
-					flixel_FlxG.game._nextState = nextState;
-				} else {
-					var _this = flixel_FlxG.log;
-					_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
-				}
-			});
 		} else {
-			this.globalState.endRun();
+			this.letters.dead = "";
+			var result = this.run.finishBoard(this.score,function() {
+				return flixel_FlxG.random.float();
+			});
+			if(result.ended) {
+				this.globalState.deleteSave();
+				this.globalState.endRun();
+				var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
+					return new states_MainMenuState();
+				});
+				var stateOnCall = flixel_FlxG.game._state;
+				flixel_FlxG.game._state.startOutro(function() {
+					if(flixel_FlxG.game._state == stateOnCall) {
+						flixel_FlxG.game._nextState = nextState;
+					} else {
+						var _this = flixel_FlxG.log;
+						_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
+					}
+				});
+				return;
+			}
+			if(result.won) {
+				utils_Bests.recordRun(this.run.get_boardNumber() - 1,this.run.total);
+			}
+			this.globalState.saveRun();
 			var nextState1 = flixel_util_typeLimit_NextState.fromMaker(function() {
-				return new states_MainMenuState();
+				return new states_PickState();
 			});
 			var stateOnCall1 = flixel_FlxG.game._state;
 			flixel_FlxG.game._state.startOutro(function() {
@@ -179609,245 +180123,6 @@ states_PlayState.prototype = $extend(flixel_FlxState.prototype,{
 		this.openSubState(pause);
 	}
 	,__class__: states_PlayState
-});
-var states_ShopState = function(cleared,stageScore,target) {
-	this.cards = [];
-	flixel_FlxState.call(this);
-	this.cleared = cleared;
-	this.stageScore = stageScore;
-	this.target = target;
-};
-$hxClasses["states.ShopState"] = states_ShopState;
-states_ShopState.__name__ = "states.ShopState";
-states_ShopState.bottom = function(t) {
-	return t.y + t.get_height();
-};
-states_ShopState.__super__ = flixel_FlxState;
-states_ShopState.prototype = $extend(flixel_FlxState.prototype,{
-	run: null
-	,cleared: null
-	,stageScore: null
-	,target: null
-	,coinsText: null
-	,poolText: null
-	,itemsText: null
-	,relicsText: null
-	,cards: null
-	,create: function() {
-		var _gthis = this;
-		flixel_FlxState.prototype.create.call(this);
-		this.set_bgColor(-15460836);
-		flixel_FlxG.mouse.set_visible(true);
-		this.run = flixel_FlxG.plugins.get(utils_GlobalState).run;
-		var over = utils_Run.overCoins(this.stageScore,this.target);
-		var interest = this.run.has(utils_Relic.Interest) ? utils_Relics.interest(this.run.coins) : 0;
-		this.run.coins += 8 + over + interest;
-		var y = 16.0;
-		y = states_ShopState.bottom(this.text(y,"STAGE " + this.cleared + " CLEARED   " + this.stageScore + " / " + this.target,24)) + 2;
-		if(this.cleared == utils_Run.TARGETS.length) {
-			y = states_ShopState.bottom(this.text(y,"Run complete! It's endless from here.",16,-7610246)) + 2;
-		}
-		var pay = ["+" + 8 + " for clearing"];
-		if(over > 0) {
-			pay.push("+" + over + " for going over");
-		}
-		if(interest > 0) {
-			pay.push("+" + interest + " interest");
-		}
-		y = states_ShopState.bottom(this.text(y,pay.join("   "),16,-863086)) + 2;
-		this.coinsText = this.text(y,"",26,-863086);
-		y += 40;
-		var random = function() {
-			return flixel_FlxG.random.float();
-		};
-		this.poolText = this.text(y,"",18);
-		y = states_ShopState.bottom(this.poolText) + 4;
-		var offers = utils_Specials.offers(3,random);
-		var _g = 0;
-		var _g1 = offers.length;
-		while(_g < _g1) {
-			var i = _g++;
-			var o = [offers[i]];
-			this.addCard(i,y,o[0].name,o[0].about,(function(o) {
-				return function() {
-					return o[0].price;
-				};
-			})(o),(function(o) {
-				return function() {
-					return _gthis.run.buySpecial(o[0]);
-				};
-			})(o),true,utils_Specials.color(o[0].kind));
-		}
-		y += 120.0;
-		y = states_ShopState.bottom(this.text(y,"LETTER LEVEL-UPS",18)) + 4;
-		var lo = utils_Items.letterOffers(random);
-		var _g = 0;
-		var _g1 = lo.length;
-		while(_g < _g1) {
-			var i = _g++;
-			var o1 = [lo[i]];
-			var name = o1[0].letters == "aeiou" ? "VOWELS" : o1[0].letters.toUpperCase();
-			this.addCard(i,y,"" + name + " +1",o1[0].letters.length == 1 ? "Worth 1 more point all run." : "Each worth 1 more point all run.",(function(o) {
-				return function() {
-					return o[0].price;
-				};
-			})(o1),(function(o) {
-				return function() {
-					return _gthis.run.buyLetters(o[0]);
-				};
-			})(o1),true,-6303544);
-		}
-		var len = 3 + (random() * (utils_Rules.SCORE_RAMP.length - 3) | 0);
-		var last = len == utils_Rules.SCORE_RAMP.length - 1;
-		this.addCard(2,y,"" + len + (last ? "+" : "") + " LETTER\nWORDS","",function() {
-			return utils_Items.lengthPrice(_gthis.run.lengthLevel(len));
-		},function() {
-			return _gthis.run.buyLength(len);
-		},false,-6303544,function() {
-			return "+" + 5 + " points, +" + 0.2 + " mult (level " + _gthis.run.lengthLevel(len) + ")";
-		});
-		y += 120.0;
-		this.itemsText = this.text(y,"",18);
-		y = states_ShopState.bottom(this.itemsText) + 4;
-		var co = utils_Items.consumableOffers(3,random);
-		var _g = 0;
-		var _g1 = co.length;
-		while(_g < _g1) {
-			var i = _g++;
-			var c = [co[i]];
-			this.addCard(i,y,c[0].name,c[0].about,(function(c) {
-				return function() {
-					return c[0].price;
-				};
-			})(c),(function(c) {
-				return function() {
-					return _gthis.run.buyConsumable(c[0]);
-				};
-			})(c),true,-4678432);
-		}
-		y += 120.0;
-		this.relicsText = this.text(y,"",18);
-		y = states_ShopState.bottom(this.relicsText) + 4;
-		var relic = utils_Relics.offer(this.run.relics,random);
-		if(relic != null) {
-			this.addCard(0,y,relic.name,"",function() {
-				return relic.price;
-			},function() {
-				return _gthis.run.buyRelic(relic);
-			},true,-2052000,function() {
-				return relic.about;
-			},true);
-		} else {
-			this.text(y + 20,"You have every relic!",16,-4669232);
-		}
-		y += 96.;
-		y = states_ShopState.bottom(this.text(y,"UPGRADES",18)) + 4;
-		this.addCard(0,y,"+" + 4 + " PEGS","",function() {
-			return _gthis.run.price(utils_Upgrade.MorePegs);
-		},function() {
-			return _gthis.run.buy(utils_Upgrade.MorePegs);
-		},false,-12959150,function() {
-			return "Now " + _gthis.run.pegs + ", max " + 48;
-		});
-		this.addCard(1,y,"+1 SHOT","",function() {
-			return _gthis.run.price(utils_Upgrade.ExtraShot);
-		},function() {
-			return _gthis.run.buy(utils_Upgrade.ExtraShot);
-		},false,-12959150,function() {
-			return "Shots a round: " + _gthis.run.shots;
-		});
-		this.addCard(2,y,"+1 ROUND","",function() {
-			return _gthis.run.price(utils_Upgrade.ExtraRound);
-		},function() {
-			return _gthis.run.buy(utils_Upgrade.ExtraRound);
-		},false,-12959150,function() {
-			return "Rounds a stage: " + _gthis.run.rounds;
-		});
-		y += 120.0;
-		this.text(y,"Next: stage " + this.run.stage + ", target " + this.run.target(),18,-4669232);
-		this.add(new entities_BigButton(30.0,flixel_FlxG.height - 84,flixel_FlxG.width - 60.,64,"NEXT STAGE",function() {
-			var nextState = flixel_util_typeLimit_NextState.fromMaker(function() {
-				return new states_PlayState();
-			});
-			var stateOnCall = flixel_FlxG.game._state;
-			flixel_FlxG.game._state.startOutro(function() {
-				if(flixel_FlxG.game._state == stateOnCall) {
-					flixel_FlxG.game._nextState = nextState;
-				} else {
-					var _this = flixel_FlxG.log;
-					_this.advanced("`onOutroComplete` was called after the state was switched. This will be ignored",_this.styles.warning,true,{ fileName : "flixel/FlxG.hx", lineNumber : 387, className : "flixel.FlxG", methodName : "switchState"});
-				}
-			});
-		},26));
-		this.refresh();
-	}
-	,addCard: function(col,y,name,about,price,buy,once,color,describe,beside) {
-		if(beside == null) {
-			beside = false;
-		}
-		var _gthis = this;
-		var w = (flixel_FlxG.width - 60. - 24.) / 3;
-		var x = 30.0 + col * (w + 12.0);
-		var card = null;
-		var button = new entities_BigButton(x,y,w,60.0,"",function() {
-			if(card.sold || !buy()) {
-				utils_Sfx.play("invalid",0.5);
-				return;
-			}
-			utils_Sfx.play("word",0.6);
-			card.sold = once;
-			_gthis.refresh();
-		},15);
-		if(color != -12959150) {
-			button.makeGraphic(w | 0,60,color);
-		}
-		button.label.set_color(color == -12959150 ? -1 : -15066598);
-		this.add(button);
-		var t = beside ? new entities_Label(x + w + 12.0,y + 6,w * 2 + 12.0,about,15,-4669232) : new entities_Label(x,y + 60.0 + 3,w,about,12,-4669232,"center");
-		this.add(t);
-		card = { name : name, price : price, button : button, about : t, describe : describe, sold : false};
-		this.cards.push(card);
-	}
-	,refresh: function() {
-		this.coinsText.set_text("" + this.run.coins + " coins");
-		this.poolText.set_text("SPECIAL PEGS (" + this.run.pool.length + " in your pool)");
-		this.relicsText.set_text("RELIC (you have " + this.run.relics.length + ")");
-		this.itemsText.set_text("ITEMS (holding " + this.run.consumables.length + "/" + this.run.slots + ", use them while aiming)");
-		var _g = 0;
-		var _g1 = this.cards;
-		while(_g < _g1.length) {
-			var c = _g1[_g];
-			++_g;
-			var p = c.price();
-			var out = c.sold || p < 0;
-			var _this = c.button;
-			var Text1 = out ? "" + c.name + "\nSOLD" : "" + c.name + "\n" + p + " coins";
-			if(_this.label == null) {
-				if(Text1 != null) {
-					_this.set_label(new flixel_text_FlxText(_this.x + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].x,_this.y + _this.labelOffsets[flixel_ui_FlxButtonState.toInt(0)].y,80,Text1));
-					_this.label.setFormat(null,8,3355443,"center");
-					_this.label.set_alpha(_this.labelAlphas[flixel_ui_FlxButtonState.toInt(_this.status)]);
-					_this.label.drawFrame(true);
-				}
-			} else {
-				_this.label.set_text(Text1);
-			}
-			c.button.centerLabel();
-			c.button.set_enabled(!out && this.run.coins >= p);
-			if(c.describe != null) {
-				c.about.set_text(c.describe());
-			}
-		}
-	}
-	,text: function(y,s,size,color) {
-		if(color == null) {
-			color = -1;
-		}
-		var t = new entities_Label(30.0,y,flixel_FlxG.width - 60.,s,size,color,"center");
-		this.add(t);
-		return t;
-	}
-	,__class__: states_ShopState
 });
 var states_subStates_HowToPlaySubState = function() {
 	this.wait = 0.3;
@@ -179877,7 +180152,7 @@ states_subStates_HowToPlaySubState.prototype = $extend(flixel_FlxSubState.protot
 		var quiz = Math.floor(22 * utils_Letters.lengthMultiplier(4) + 0.5);
 		y = this.text(y,"QUIZ = (10 + 1 + 1 + 10) x" + utils_Letters.lengthMultiplier(4) + " = " + quiz,20,-7610246,"center") + 10;
 		y = this.text(y,"Longer words multiply more, so a long word of cheap letters can beat a short word of rare ones.",18) + 26;
-		y = this.text(y,"Each stage has a target score to reach in " + 3 + " rounds. Clear it to earn coins and spend them in the shop. Clear " + utils_Run.TARGETS.length + " stages to finish the run, then keep going in endless mode.",18,-1,"center") + 30;
+		y = this.text(y,"Each board has a target score to reach in " + 3 + " rounds. Clear it to pick an upgrade. Miss it and you lose a life. Every " + 4 + "th board is a boss with a twist: beat it for a relic, lose and the run is over. Beat " + 5 + " bosses to win, then keep going in endless mode.",18,-1,"center") + 30;
 		this.text(flixel_FlxG.height - 70,"Tap to continue",18,-4669232,"center");
 	}
 	,text: function(y,s,size,color,align) {
@@ -180112,6 +180387,13 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 	,openPause: function() {
 		this.openSubState(new states_subStates_PauseState(this.globalState.controllerId));
 	}
+	,wordsFull: function() {
+		if(this.play.bossRule == utils_BossRule.TwoWords) {
+			return this.roundWords.length >= 2;
+		} else {
+			return false;
+		}
+	}
 	,valid: function(word) {
 		if(word.length >= 3) {
 			return Object.prototype.hasOwnProperty.call(this.globalState.words.set.h,word.toLowerCase());
@@ -180126,9 +180408,14 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 			this.setStatus(word.length == 0 ? "Tap letters below to spell a word." : "" + word.toUpperCase() + " is not a word.");
 			return;
 		}
+		if(this.wordsFull()) {
+			utils_Sfx.play("invalid",0.5);
+			this.setStatus("Boss rule: only " + 2 + " words a round. Tap FINISH.");
+			return;
+		}
 		var mods = this.rack.selectedMods();
 		var score = this.scoreSelected(word).score;
-		this.play.echo = false;
+		this.play.boardWords.push(word);
 		var _g = [];
 		var _g1 = 0;
 		while(_g1 < mods.length) {
@@ -180181,8 +180468,8 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 			extras.push("Gold letters   +" + this.goldCoins + " coins");
 		}
 		if(this.rack.tiles.length == 0 && this.roundWords.length > 0) {
-			coins += 20;
-			extras.push("Every letter used!   +" + 20 + " coins");
+			coins += 5;
+			extras.push("Every letter used!   +" + 5 + " coins");
 		}
 		var summary = new states_subStates_RoundSummarySubState(this.round,this.roundWords,extras,total,this.play.scoreRound(total,coins));
 		summary.closeCallback = function() {
@@ -180215,7 +180502,7 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 		var _gthis = this;
 		var word = this.rack.selectedWord();
 		this.showBreakdown(word);
-		this.submitButton.set_enabled(this.valid(word));
+		this.submitButton.set_enabled(this.valid(word) && !this.wordsFull());
 		this.shuffleButton.set_enabled(this.rack.tiles.length > 1);
 		this.clearButton.set_enabled(word.length > 0);
 		var _g = [];
@@ -180290,8 +180577,11 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 	,scoreSelected: function(word) {
 		var run = this.globalState.run;
 		var extras = [];
-		if(this.play.echo) {
-			extras.push({ name : "echo", mult : 2.0});
+		if(this.play.bossRule != null) {
+			var b = utils_Bosses.wordMult(this.play.bossRule,run.bossLetter,word,this.play.boardWords);
+			if(b != 1) {
+				extras.push({ name : "boss", mult : b});
+			}
 		}
 		if(run.has(utils_Relic.Opener) && this.roundWords.length == 0) {
 			extras.push({ name : "opener", mult : 1.5});
@@ -180321,7 +180611,7 @@ states_subStates_WordSubState.prototype = $extend(flixel_FlxSubState.prototype,{
 var utils_Bests = function() { };
 $hxClasses["utils.Bests"] = utils_Bests;
 utils_Bests.__name__ = "utils.Bests";
-utils_Bests.__properties__ = {get_bestStage:"get_bestStage",get_seenHowToPlay:"get_seenHowToPlay",get_bestWordScore:"get_bestWordScore",get_bestWord:"get_bestWord",get_bestScore:"get_bestScore"};
+utils_Bests.__properties__ = {get_bestRunScore:"get_bestRunScore",get_bestBoard:"get_bestBoard",get_seenHowToPlay:"get_seenHowToPlay",get_bestWordScore:"get_bestWordScore",get_bestWord:"get_bestWord"};
 utils_Bests.save = null;
 utils_Bests.data = function() {
 	if(utils_Bests.save == null) {
@@ -180329,14 +180619,6 @@ utils_Bests.data = function() {
 		utils_Bests.save.bind("letter-plinko-bests");
 	}
 	return utils_Bests.save.data;
-};
-utils_Bests.get_bestScore = function() {
-	var tmp = utils_Bests.data().bestScore;
-	if(tmp != null) {
-		return tmp;
-	} else {
-		return 0;
-	}
 };
 utils_Bests.get_bestWord = function() {
 	return utils_Bests.data().bestWord;
@@ -180352,20 +180634,28 @@ utils_Bests.get_bestWordScore = function() {
 utils_Bests.get_seenHowToPlay = function() {
 	return utils_Bests.data().seenHowToPlay == true;
 };
-utils_Bests.get_bestStage = function() {
-	var tmp = utils_Bests.data().bestStage;
+utils_Bests.get_bestBoard = function() {
+	var tmp = utils_Bests.data().bestBoard;
 	if(tmp != null) {
 		return tmp;
 	} else {
 		return 0;
 	}
 };
-utils_Bests.recordRun = function(stage,score) {
-	if(stage < utils_Bests.get_bestStage() || stage == utils_Bests.get_bestStage() && score <= utils_Bests.get_bestScore()) {
+utils_Bests.get_bestRunScore = function() {
+	var tmp = utils_Bests.data().bestRunScore;
+	if(tmp != null) {
+		return tmp;
+	} else {
+		return 0;
+	}
+};
+utils_Bests.recordRun = function(board,score) {
+	if(board < utils_Bests.get_bestBoard() || board == utils_Bests.get_bestBoard() && score <= utils_Bests.get_bestRunScore()) {
 		return false;
 	}
-	utils_Bests.data().bestStage = stage;
-	utils_Bests.data().bestScore = score;
+	utils_Bests.data().bestBoard = board;
+	utils_Bests.data().bestRunScore = score;
 	utils_Bests.save.flush();
 	return true;
 };
@@ -180384,13 +180674,464 @@ utils_Bests.markHowToPlaySeen = function() {
 };
 utils_Bests.summary = function() {
 	var parts = [];
-	if(utils_Bests.get_bestStage() > 0) {
-		parts.push("Best run: stage " + utils_Bests.get_bestStage() + " (" + utils_Bests.get_bestScore() + ")");
+	if(utils_Bests.get_bestBoard() > 0) {
+		var act = ((utils_Bests.get_bestBoard() - 1) / 4 | 0) + 1;
+		var board = (utils_Bests.get_bestBoard() - 1) % 4 + 1;
+		parts.push("Best run: act " + act + " board " + board + " (" + utils_Bests.get_bestRunScore() + ")");
 	}
 	if(utils_Bests.get_bestWord() != null) {
 		parts.push("Best word " + utils_Bests.get_bestWord().toUpperCase() + " (" + utils_Bests.get_bestWordScore() + ")");
 	}
 	return parts.join("   ");
+};
+var utils_BossRule = $hxEnums["utils.BossRule"] = { __ename__:"utils.BossRule",__constructs__:null
+	,SplitBoard: {_hx_name:"SplitBoard",_hx_index:0,__enum__:"utils.BossRule",toString:$estr}
+	,ShortHanded: {_hx_name:"ShortHanded",_hx_index:1,__enum__:"utils.BossRule",toString:$estr}
+	,WonkyPegs: {_hx_name:"WonkyPegs",_hx_index:2,__enum__:"utils.BossRule",toString:$estr}
+	,TallOrder: {_hx_name:"TallOrder",_hx_index:3,__enum__:"utils.BossRule",toString:$estr}
+	,LongWords: {_hx_name:"LongWords",_hx_index:4,__enum__:"utils.BossRule",toString:$estr}
+	,ThemeLetter: {_hx_name:"ThemeLetter",_hx_index:5,__enum__:"utils.BossRule",toString:$estr}
+	,NoRepeats: {_hx_name:"NoRepeats",_hx_index:6,__enum__:"utils.BossRule",toString:$estr}
+	,TwoWords: {_hx_name:"TwoWords",_hx_index:7,__enum__:"utils.BossRule",toString:$estr}
+	,DeadLetter: {_hx_name:"DeadLetter",_hx_index:8,__enum__:"utils.BossRule",toString:$estr}
+	,VowelDrought: {_hx_name:"VowelDrought",_hx_index:9,__enum__:"utils.BossRule",toString:$estr}
+	,HeavyLetters: {_hx_name:"HeavyLetters",_hx_index:10,__enum__:"utils.BossRule",toString:$estr}
+};
+utils_BossRule.__constructs__ = [utils_BossRule.SplitBoard,utils_BossRule.ShortHanded,utils_BossRule.WonkyPegs,utils_BossRule.TallOrder,utils_BossRule.LongWords,utils_BossRule.ThemeLetter,utils_BossRule.NoRepeats,utils_BossRule.TwoWords,utils_BossRule.DeadLetter,utils_BossRule.VowelDrought,utils_BossRule.HeavyLetters];
+var utils_Bosses = function() { };
+$hxClasses["utils.Bosses"] = utils_Bosses;
+utils_Bosses.__name__ = "utils.Bosses";
+utils_Bosses.info = function(rule) {
+	var _g = 0;
+	var _g1 = utils_Bosses.ALL;
+	while(_g < _g1.length) {
+		var b = _g1[_g];
+		++_g;
+		if(b.rule == rule) {
+			return b;
+		}
+	}
+	return null;
+};
+utils_Bosses.about = function(rule,letter) {
+	return StringTools.replace(utils_Bosses.info(rule).about,"%",letter.toUpperCase());
+};
+utils_Bosses.pick = function(used,random) {
+	var _g = [];
+	var _g1 = 0;
+	var _g2 = utils_Bosses.ALL;
+	while(_g1 < _g2.length) {
+		var b = _g2[_g1];
+		++_g1;
+		if(used.indexOf(b.rule) < 0) {
+			_g.push(b.rule);
+		}
+	}
+	var left = _g;
+	if(left.length == 0) {
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = utils_Bosses.ALL;
+		while(_g1 < _g2.length) {
+			var b = _g2[_g1];
+			++_g1;
+			_g.push(b.rule);
+		}
+		left = _g;
+	}
+	return left[random() * left.length | 0];
+};
+utils_Bosses.letterFor = function(rule,random) {
+	switch(rule._hx_index) {
+	case 5:
+		return "rstlnd".charAt(random() * "rstlnd".length | 0);
+	case 8:
+		return "rstlndea".charAt(random() * "rstlndea".length | 0);
+	default:
+		return "";
+	}
+};
+utils_Bosses.wordMult = function(rule,letter,word,played) {
+	switch(rule._hx_index) {
+	case 4:
+		if(word.length < 5) {
+			return 0.5;
+		} else {
+			return 1;
+		}
+		break;
+	case 5:
+		if(word.indexOf(letter) < 0) {
+			return 0.5;
+		} else {
+			return 1;
+		}
+		break;
+	case 6:
+		if(played.indexOf(word) >= 0) {
+			return 0;
+		} else {
+			return 1;
+		}
+		break;
+	default:
+		return 1;
+	}
+};
+var utils_Cards = function() { };
+$hxClasses["utils.Cards"] = utils_Cards;
+utils_Cards.__name__ = "utils.Cards";
+utils_Cards.basePrice = function(id) {
+	if(id == "vowels" || id == "peg-bumper" || id.indexOf("letter-") == 0) {
+		return 6;
+	}
+	if(id == "peg-word" || id == "peg-letter" || id == "peg-extra") {
+		return 15;
+	}
+	return 10;
+};
+utils_Cards.maxLevel = function(id) {
+	if(id == "pegs") {
+		return 6;
+	}
+	var _g = 0;
+	var _g1 = utils_Cards.PEG_CARDS;
+	while(_g < _g1.length) {
+		var p = _g1[_g];
+		++_g;
+		if(p.id == id) {
+			return p.max;
+		}
+	}
+	return 3;
+};
+utils_Cards.weight = function(id) {
+	if(id == "pegs") {
+		return 5.0;
+	}
+	if(id == "vowels") {
+		return 4.0;
+	}
+	if(id.indexOf("letter-") == 0) {
+		return 8.0;
+	}
+	if(id.indexOf("length-") == 0) {
+		return 7.0;
+	}
+	var _g = 0;
+	var _g1 = utils_Cards.PEG_CARDS;
+	while(_g < _g1.length) {
+		var p = _g1[_g];
+		++_g;
+		if(p.id == id) {
+			return p.weight;
+		}
+	}
+	return 1;
+};
+utils_Cards.arg = function(id) {
+	return HxOverrides.substr(id,id.indexOf("-") + 1,null);
+};
+utils_Cards.nextLetter = function(ch) {
+	var code = (HxOverrides.cca(ch,0) - 97 + 1) % 26 + 97;
+	return String.fromCodePoint(code);
+};
+utils_Cards.pegKind = function(id,level) {
+	switch(id) {
+	case "peg-bomb":
+		return utils_PegKind.Bomb;
+	case "peg-bumper":
+		return utils_PegKind.Bumper;
+	case "peg-extra":
+		return utils_PegKind.ExtraBall;
+	case "peg-gold":
+		return utils_PegKind.Gold;
+	case "peg-letter":
+		return utils_PegKind.LetterMult(level + 1);
+	case "peg-split":
+		return utils_PegKind.Split;
+	case "peg-word":
+		return utils_PegKind.WordMult(utils_Cards.WORD_MULTS[level - 1]);
+	default:
+		return null;
+	}
+};
+utils_Cards.stacks = function(id) {
+	if(id != "peg-word" && id != "peg-letter") {
+		return utils_Cards.pegKind(id,1) != null;
+	} else {
+		return false;
+	}
+};
+utils_Cards.$name = function(id) {
+	if(id == "pegs") {
+		return "MORE PEGS";
+	}
+	if(id == "vowels") {
+		return "VOWELS";
+	}
+	if(id.indexOf("letter-") == 0) {
+		return "LETTER " + utils_Cards.arg(id).toUpperCase();
+	}
+	if(id.indexOf("length-") == 0) {
+		var n = Std.parseInt(utils_Cards.arg(id));
+		return "" + n + (n == utils_Rules.SCORE_RAMP.length - 1 ? "+" : "") + " LETTER WORDS";
+	}
+	var k = utils_Cards.pegKind(id,1);
+	if(k == null) {
+		return id.toUpperCase();
+	} else {
+		switch(k._hx_index) {
+		case 1:
+			var _g = k.times;
+			return "LETTER MULT PEG";
+		case 2:
+			var _g = k.times;
+			return "WORD MULT PEG";
+		case 3:
+			return "GOLD PEG";
+		case 4:
+			return "EXTRA BALL PEG";
+		case 5:
+			return "BOMB PEG";
+		case 6:
+			return "BUMPER";
+		case 7:
+			return "MULTIBALL PEG";
+		default:
+			return id.toUpperCase();
+		}
+	}
+};
+utils_Cards.about = function(id,level) {
+	if(id == "pegs") {
+		return "" + (24 + 4 * level) + " pegs on the board (from " + (24 + 4 * (level - 1)) + ").";
+	}
+	if(id == "vowels") {
+		return "Vowels are worth " + level + " more " + (level == 1 ? "point" : "points") + ".";
+	}
+	if(id.indexOf("letter-") == 0) {
+		var ch = utils_Cards.arg(id).toUpperCase();
+		var p = utils_Cards.LETTER_POINTS[level - 1];
+		if(level >= 3) {
+			return "" + ch + " and " + utils_Cards.nextLetter(utils_Cards.arg(id)).toUpperCase() + " are worth " + p + " more points.";
+		} else {
+			return "" + ch + " is worth " + p + " more points.";
+		}
+	}
+	if(id.indexOf("length-") == 0) {
+		return "+" + 5 * level + " points and +" + Math.round(0.2 * level * 10) / 10 + " length mult.";
+	}
+	var _g = utils_Cards.pegKind(id,level);
+	if(_g == null) {
+		return "";
+	} else {
+		switch(_g._hx_index) {
+		case 1:
+			var m = _g.times;
+			return "A peg whose letter counts x" + m + ".";
+		case 2:
+			var m = _g.times;
+			return "A peg whose word scores x" + m + ".";
+		case 3:
+			return "" + level + " gold " + (level == 1 ? "peg" : "pegs") + ": use the letter in a word for coins.";
+		case 4:
+			return "A peg that gives one more shot when hit.";
+		case 5:
+			return "" + level + " " + (level == 1 ? "bomb" : "bombs") + ": also collects the pegs around it.";
+		case 6:
+			return "" + level + " " + (level == 1 ? "bumper" : "bumpers") + ": big, bouncy, no letter.";
+		case 7:
+			return "" + level + " multiball " + (level == 1 ? "peg" : "pegs") + ": splits off a second ball.";
+		default:
+			return "";
+		}
+	}
+};
+utils_Cards.offers = function(levels,n,exclude,random) {
+	var out = [];
+	var taken = function(id) {
+		if(out.indexOf(id) < 0) {
+			return exclude.indexOf(id) >= 0;
+		} else {
+			return true;
+		}
+	};
+	var _g = [];
+	var h = levels.h;
+	var id_h = h;
+	var id_keys = Object.keys(h);
+	var id_length = id_keys.length;
+	var id_current = 0;
+	while(id_current < id_length) {
+		var id = id_keys[id_current++];
+		if((Object.prototype.hasOwnProperty.call(levels.h,id) ? levels.h[id] : 0) > 0 && (Object.prototype.hasOwnProperty.call(levels.h,id) ? levels.h[id] : 0) < utils_Cards.maxLevel(id) && !taken(id)) {
+			_g.push(id);
+		}
+	}
+	var ups = _g;
+	ups.sort(function(a,b) {
+		if(a < b) {
+			return -1;
+		} else {
+			return 1;
+		}
+	});
+	var newLetter = function() {
+		var _g = [];
+		_g.push("letter-" + String.fromCodePoint(97));
+		_g.push("letter-" + String.fromCodePoint(98));
+		_g.push("letter-" + String.fromCodePoint(99));
+		_g.push("letter-" + String.fromCodePoint(100));
+		_g.push("letter-" + String.fromCodePoint(101));
+		_g.push("letter-" + String.fromCodePoint(102));
+		_g.push("letter-" + String.fromCodePoint(103));
+		_g.push("letter-" + String.fromCodePoint(104));
+		_g.push("letter-" + String.fromCodePoint(105));
+		_g.push("letter-" + String.fromCodePoint(106));
+		_g.push("letter-" + String.fromCodePoint(107));
+		_g.push("letter-" + String.fromCodePoint(108));
+		_g.push("letter-" + String.fromCodePoint(109));
+		_g.push("letter-" + String.fromCodePoint(110));
+		_g.push("letter-" + String.fromCodePoint(111));
+		_g.push("letter-" + String.fromCodePoint(112));
+		_g.push("letter-" + String.fromCodePoint(113));
+		_g.push("letter-" + String.fromCodePoint(114));
+		_g.push("letter-" + String.fromCodePoint(115));
+		_g.push("letter-" + String.fromCodePoint(116));
+		_g.push("letter-" + String.fromCodePoint(117));
+		_g.push("letter-" + String.fromCodePoint(118));
+		_g.push("letter-" + String.fromCodePoint(119));
+		_g.push("letter-" + String.fromCodePoint(120));
+		_g.push("letter-" + String.fromCodePoint(121));
+		_g.push("letter-" + String.fromCodePoint(122));
+		var _g1 = [];
+		var _g2 = 0;
+		var _g3 = _g;
+		while(_g2 < _g3.length) {
+			var v = _g3[_g2];
+			++_g2;
+			if((Object.prototype.hasOwnProperty.call(levels.h,v) ? levels.h[v] : 0) == 0 && !taken(v)) {
+				_g1.push(v);
+			}
+		}
+		var left = _g1;
+		if(left.length == 0) {
+			return null;
+		} else {
+			return left[random() * left.length | 0];
+		}
+	};
+	var newLength = function() {
+		var _g = [];
+		var _g1 = 3;
+		var _g2 = utils_Rules.SCORE_RAMP.length;
+		while(_g1 < _g2) {
+			var i = _g1++;
+			_g.push("length-" + i);
+		}
+		var _g1 = [];
+		var _g2 = 0;
+		var _g3 = _g;
+		while(_g2 < _g3.length) {
+			var v = _g3[_g2];
+			++_g2;
+			if((Object.prototype.hasOwnProperty.call(levels.h,v) ? levels.h[v] : 0) == 0 && !taken(v)) {
+				_g1.push(v);
+			}
+		}
+		var left = _g1;
+		if(left.length == 0) {
+			return null;
+		} else {
+			return left[random() * left.length | 0];
+		}
+	};
+	var _g = [];
+	var _g1 = 0;
+	var _g2 = utils_Cards.PEG_CARDS;
+	while(_g1 < _g2.length) {
+		var p = _g2[_g1];
+		++_g1;
+		_g.push(p.id);
+	}
+	var singles = ["vowels","pegs"].concat(_g);
+	var guard = 0;
+	while(out.length < n && guard++ < 200) {
+		var pool = [];
+		var _g = 0;
+		while(_g < ups.length) {
+			var id = [ups[_g]];
+			++_g;
+			if(!taken(id[0])) {
+				pool.push({ w : utils_Cards.weight(id[0]), get : (function(id) {
+					return function() {
+						return id[0];
+					};
+				})(id)});
+			}
+		}
+		var _g1 = 0;
+		while(_g1 < singles.length) {
+			var id1 = [singles[_g1]];
+			++_g1;
+			if((Object.prototype.hasOwnProperty.call(levels.h,id1[0]) ? levels.h[id1[0]] : 0) == 0 && !taken(id1[0])) {
+				pool.push({ w : utils_Cards.weight(id1[0]), get : (function(id) {
+					return function() {
+						return id[0];
+					};
+				})(id1)});
+			}
+		}
+		pool.push({ w : 8.0, get : newLetter});
+		pool.push({ w : 7.0, get : newLength});
+		var total = 0.0;
+		var _g2 = 0;
+		while(_g2 < pool.length) {
+			var p = pool[_g2];
+			++_g2;
+			total += p.w;
+		}
+		var r = random() * total;
+		var pick = pool[pool.length - 1];
+		var _g3 = 0;
+		while(_g3 < pool.length) {
+			var p1 = pool[_g3];
+			++_g3;
+			r -= p1.w;
+			if(r < 0) {
+				pick = p1;
+				break;
+			}
+		}
+		var id2 = pick.get();
+		if(id2 != null && !taken(id2)) {
+			out.push(id2);
+		}
+	}
+	var hasUp = false;
+	var _g = 0;
+	while(_g < out.length) {
+		var id2 = out[_g];
+		++_g;
+		if((Object.prototype.hasOwnProperty.call(levels.h,id2) ? levels.h[id2] : 0) > 0) {
+			hasUp = true;
+		}
+	}
+	var _g = [];
+	var _g1 = 0;
+	while(_g1 < ups.length) {
+		var id2 = ups[_g1];
+		++_g1;
+		if(!taken(id2)) {
+			_g.push(id2);
+		}
+	}
+	var spare = _g;
+	if(!hasUp && ups.length >= 2 && spare.length > 0 && out.length > 0) {
+		out[out.length - 1] = spare[random() * spare.length | 0];
+	}
+	return out;
 };
 var utils_Colors = function() { };
 $hxClasses["utils.Colors"] = utils_Colors;
@@ -180419,73 +181160,63 @@ utils_GlobalState.prototype = $extend(flixel_FlxBasic.prototype,{
 	,words: null
 	,letters: null
 	,run: null
+	,save: null
 	,startRun: function() {
-		this.run = new utils_Run();
+		this.useRun(new utils_Run(function() {
+			return flixel_FlxG.random.float();
+		}));
+		this.saveRun();
+	}
+	,useRun: function(r) {
+		this.run = r;
 		this.letters.bonus = this.run.letterBonus;
 		this.letters.lengthLevels = this.run.lengthLevels;
+		this.letters.dead = "";
 	}
 	,endRun: function() {
 		this.run = null;
 		this.letters.bonus = new haxe_ds_StringMap();
 		this.letters.lengthLevels = new haxe_ds_IntMap();
+		this.letters.dead = "";
+	}
+	,runSave: function() {
+		if(this.save == null) {
+			this.save = new flixel_util_FlxSave();
+			this.save.bind("letter-plinko-run");
+		}
+		return this.save;
+	}
+	,saveRun: function() {
+		if(this.run == null) {
+			return;
+		}
+		this.runSave().data.run = this.run.save();
+		this.save.flush();
+	}
+	,hasSave: function() {
+		return this.runSave().data.run != null;
+	}
+	,loadRun: function() {
+		var s = this.runSave().data.run;
+		var r = s == null ? null : utils_Run.load(s);
+		if(r == null) {
+			this.deleteSave();
+			return false;
+		}
+		this.useRun(r);
+		return true;
+	}
+	,deleteSave: function() {
+		this.runSave().data.run = null;
+		this.save.flush();
 	}
 	,createEmitter: function() {
 		this.emitter = new csHxUtils_entities_CsEmitter();
 	}
 	,__class__: utils_GlobalState
 });
-var utils_Consumable = $hxEnums["utils.Consumable"] = { __ename__:"utils.Consumable",__constructs__:null
-	,Charm: {_hx_name:"Charm",_hx_index:0,__enum__:"utils.Consumable",toString:$estr}
-	,Midas: {_hx_name:"Midas",_hx_index:1,__enum__:"utils.Consumable",toString:$estr}
-	,Spare: {_hx_name:"Spare",_hx_index:2,__enum__:"utils.Consumable",toString:$estr}
-	,Reroll: {_hx_name:"Reroll",_hx_index:3,__enum__:"utils.Consumable",toString:$estr}
-	,Echo: {_hx_name:"Echo",_hx_index:4,__enum__:"utils.Consumable",toString:$estr}
-};
-utils_Consumable.__constructs__ = [utils_Consumable.Charm,utils_Consumable.Midas,utils_Consumable.Spare,utils_Consumable.Reroll,utils_Consumable.Echo];
-var utils_Items = function() { };
-$hxClasses["utils.Items"] = utils_Items;
-utils_Items.__name__ = "utils.Items";
-utils_Items.consumable = function(kind) {
-	var _g = 0;
-	var _g1 = utils_Items.CONSUMABLES;
-	while(_g < _g1.length) {
-		var c = _g1[_g];
-		++_g;
-		if(c.kind == kind) {
-			return c;
-		}
-	}
-	return null;
-};
-utils_Items.lengthPrice = function(level) {
-	return 8 + 4 * level;
-};
-utils_Items.consumableOffers = function(n,random) {
-	var left = utils_Items.CONSUMABLES.slice();
-	var _g = [];
-	var _g1 = 0;
-	var _g2 = n;
-	while(_g1 < _g2) {
-		var i = _g1++;
-		if(left.length > 0) {
-			_g.push(left.splice(random() * left.length | 0,1)[0]);
-		}
-	}
-	return _g;
-};
-utils_Items.letterOffers = function(random) {
-	var abc = "abcdefghijklmnopqrstuvwxyz";
-	var single = abc.charAt(random() * 26 | 0);
-	var group;
-	if(random() < 0.3) {
-		group = { letters : "aeiou", price : 12};
-	} else {
-		var start = random() * 23 | 0;
-		group = { letters : HxOverrides.substr(abc,start,4), price : 10};
-	}
-	return [{ letters : single, price : 4},group];
-};
 var utils_Letters = function(json) {
+	this.dead = "";
 	this.lengthLevels = new haxe_ds_IntMap();
 	this.bonus = new haxe_ds_StringMap();
 	this.data = new haxe_ds_StringMap();
@@ -180527,9 +181258,10 @@ utils_Letters.prototype = {
 	,data: null
 	,bonus: null
 	,lengthLevels: null
+	,dead: null
 	,points: function(ch) {
 		var d = this.data.h[ch];
-		if(d == null) {
+		if(d == null || ch == this.dead) {
 			return 0;
 		}
 		var b = this.bonus.h[ch];
@@ -180625,8 +181357,10 @@ var utils_Relic = $hxEnums["utils.Relic"] = { __ename__:"utils.Relic",__construc
 	,VowelMovement: {_hx_name:"VowelMovement",_hx_index:7,__enum__:"utils.Relic",toString:$estr}
 	,LastWord: {_hx_name:"LastWord",_hx_index:8,__enum__:"utils.Relic",toString:$estr}
 	,HeavyBall: {_hx_name:"HeavyBall",_hx_index:9,__enum__:"utils.Relic",toString:$estr}
+	,SpareBall: {_hx_name:"SpareBall",_hx_index:10,__enum__:"utils.Relic",toString:$estr}
+	,ExtraHeart: {_hx_name:"ExtraHeart",_hx_index:11,__enum__:"utils.Relic",toString:$estr}
 };
-utils_Relic.__constructs__ = [utils_Relic.LongHaul,utils_Relic.ChainReaction,utils_Relic.Opener,utils_Relic.Combo,utils_Relic.DeepPockets,utils_Relic.Interest,utils_Relic.SteadyHand,utils_Relic.VowelMovement,utils_Relic.LastWord,utils_Relic.HeavyBall];
+utils_Relic.__constructs__ = [utils_Relic.LongHaul,utils_Relic.ChainReaction,utils_Relic.Opener,utils_Relic.Combo,utils_Relic.DeepPockets,utils_Relic.Interest,utils_Relic.SteadyHand,utils_Relic.VowelMovement,utils_Relic.LastWord,utils_Relic.HeavyBall,utils_Relic.SpareBall,utils_Relic.ExtraHeart];
 var utils_Relics = function() { };
 $hxClasses["utils.Relics"] = utils_Relics;
 utils_Relics.__name__ = "utils.Relics";
@@ -180642,23 +181376,28 @@ utils_Relics.info = function(kind) {
 	}
 	return null;
 };
-utils_Relics.offer = function(owned,random) {
+utils_Relics.offers = function(owned,n,exclude,random) {
 	var _g = [];
 	var _g1 = 0;
 	var _g2 = utils_Relics.ALL;
 	while(_g1 < _g2.length) {
 		var r = _g2[_g1];
 		++_g1;
-		if(owned.indexOf(r.kind) < 0) {
-			_g.push(r);
+		if(owned.indexOf(r.kind) < 0 && exclude.indexOf(r.kind) < 0) {
+			_g.push(r.kind);
 		}
 	}
 	var left = _g;
-	if(left.length == 0) {
-		return null;
-	} else {
-		return left[random() * left.length | 0];
+	var _g = [];
+	var _g1 = 0;
+	var _g2 = n;
+	while(_g1 < _g2) {
+		var i = _g1++;
+		if(left.length > 0) {
+			_g.push(left.splice(random() * left.length | 0,1)[0]);
+		}
 	}
+	return _g;
 };
 utils_Relics.interest = function(coins) {
 	var c = coins / 10 | 0;
@@ -180689,45 +181428,37 @@ utils_Rules.shotSpeed = function() {
 utils_Rules.gravity = function() {
 	return 2592.;
 };
-var utils_Upgrade = $hxEnums["utils.Upgrade"] = { __ename__:"utils.Upgrade",__constructs__:null
-	,MorePegs: {_hx_name:"MorePegs",_hx_index:0,__enum__:"utils.Upgrade",toString:$estr}
-	,ExtraShot: {_hx_name:"ExtraShot",_hx_index:1,__enum__:"utils.Upgrade",toString:$estr}
-	,ExtraRound: {_hx_name:"ExtraRound",_hx_index:2,__enum__:"utils.Upgrade",toString:$estr}
-};
-utils_Upgrade.__constructs__ = [utils_Upgrade.MorePegs,utils_Upgrade.ExtraShot,utils_Upgrade.ExtraRound];
-var utils_Run = function() {
-	var _g = new haxe_ds_EnumValueMap();
-	_g.set(utils_Upgrade.MorePegs,0);
-	_g.set(utils_Upgrade.ExtraShot,0);
-	_g.set(utils_Upgrade.ExtraRound,0);
-	this.bought = _g;
-	this.total = 0;
-	this.relics = [];
-	this.slots = 2;
-	this.consumables = [];
+var utils_Run = function(random) {
+	this.pegs = 24;
+	this.pool = [];
 	this.lengthLevels = new haxe_ds_IntMap();
 	this.letterBonus = new haxe_ds_StringMap();
-	this.pool = [];
-	this.rounds = 3;
-	this.shots = 3;
-	this.pegs = 24;
+	this.won = false;
+	this.pick = null;
+	this.frozen = "";
+	this.purchases = 0;
+	this.livesBought = 0;
+	this.usedBosses = [];
+	this.bossLetter = "";
+	this.relics = [];
+	this.levels = new haxe_ds_StringMap();
+	this.total = 0;
 	this.coins = 0;
-	this.stage = 1;
+	this.lives = 3;
+	this.board = 1;
+	this.act = 1;
+	this.newBoss(random == null ? Math.random : random);
+	this.rebuild();
 };
 $hxClasses["utils.Run"] = utils_Run;
 utils_Run.__name__ = "utils.Run";
-utils_Run.targetFor = function(stage) {
-	if(stage <= utils_Run.TARGETS.length) {
-		return utils_Run.TARGETS[stage - 1];
+utils_Run.targetFor = function(act,board,rule) {
+	var b = board < 4 ? board : 3;
+	var t = 80 * Math.pow(2.5,act - 1) * Math.pow(1.5,b - 1);
+	if(board >= 4) {
+		t *= rule == null ? 1.5 : utils_Bosses.info(rule).targetMult;
 	}
-	var t = utils_Run.TARGETS[utils_Run.TARGETS.length - 1];
-	var _g = 0;
-	var _g1 = stage - utils_Run.TARGETS.length;
-	while(_g < _g1) {
-		var i = _g++;
-		t *= 2.0 + 0.2 * i;
-	}
-	return Math.round(t / 10) * 10;
+	return Math.round(t / 5) * 5;
 };
 utils_Run.wordCoins = function(word) {
 	if(word.length > 5) {
@@ -180741,8 +181472,8 @@ utils_Run.overCoins = function(score,target) {
 		return 0;
 	}
 	var c = (score - target) * 10 / target | 0;
-	if(c > 10) {
-		return 10;
+	if(c > 20) {
+		return 20;
 	} else {
 		return c;
 	}
@@ -180750,138 +181481,566 @@ utils_Run.overCoins = function(score,target) {
 utils_Run.leftoverBonus = function(points) {
 	return points / 2 | 0;
 };
+utils_Run.load = function(s) {
+	try {
+		var d = JSON.parse(s);
+		if(d.v != 1) {
+			return null;
+		}
+		var r = new utils_Run(function() {
+			return 0.0;
+		});
+		r.act = d.act;
+		r.board = d.board;
+		r.lives = d.lives;
+		r.coins = d.coins;
+		r.total = d.total;
+		var lv = d.levels;
+		var _g = 0;
+		while(_g < lv.length) {
+			var e = lv[_g];
+			++_g;
+			r.levels.h[e.id] = e.l;
+		}
+		var rs = d.relics;
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < rs.length) {
+			var n = rs[_g1];
+			++_g1;
+			_g.push(Type.createEnum(utils_Relic,n));
+		}
+		r.relics = _g;
+		r.boss = Type.createEnum(utils_BossRule,d.boss);
+		r.bossLetter = d.bossLetter;
+		var ub = d.usedBosses;
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < ub.length) {
+			var n = ub[_g1];
+			++_g1;
+			_g.push(Type.createEnum(utils_BossRule,n));
+		}
+		r.usedBosses = _g;
+		r.livesBought = d.livesBought;
+		var tmp = d.purchases;
+		r.purchases = tmp != null ? tmp : 0;
+		r.frozen = d.frozen;
+		r.pick = d.pick;
+		if(r.pick != null && r.pick.taken == null) {
+			r.pick.taken = [];
+		}
+		r.won = d.won == true;
+		r.rebuild();
+		return r;
+	} catch( _g ) {
+		haxe_NativeStackTrace.lastError = _g;
+		return null;
+	}
+};
 utils_Run.prototype = {
-	stage: null
+	act: null
+	,board: null
+	,lives: null
 	,coins: null
-	,pegs: null
-	,shots: null
-	,rounds: null
-	,pool: null
+	,total: null
+	,levels: null
+	,relics: null
+	,boss: null
+	,bossLetter: null
+	,usedBosses: null
+	,livesBought: null
+	,purchases: null
+	,frozen: null
+	,pick: null
+	,won: null
 	,letterBonus: null
 	,lengthLevels: null
-	,consumables: null
-	,slots: null
-	,relics: null
-	,total: null
-	,bought: null
+	,pool: null
+	,pegs: null
 	,get_endless: function() {
-		return this.stage > utils_Run.TARGETS.length;
+		return this.act > 5;
+	}
+	,get_isBoss: function() {
+		return this.board == 4;
+	}
+	,get_boardNumber: function() {
+		return (this.act - 1) * 4 + this.board;
+	}
+	,get_maxLives: function() {
+		if(this.has(utils_Relic.ExtraHeart)) {
+			return 4;
+		} else {
+			return 3;
+		}
+	}
+	,get_shots: function() {
+		return 3 + (this.has(utils_Relic.SpareBall) ? 1 : 0) - (this.get_isBoss() && this.boss == utils_BossRule.ShortHanded ? 1 : 0);
+	}
+	,get_rounds: function() {
+		return 3;
 	}
 	,target: function() {
-		return utils_Run.targetFor(this.stage);
-	}
-	,nextStage: function(stageScore) {
-		this.total += stageScore;
-		this.stage++;
-	}
-	,price: function(u) {
-		var n = this.bought.get(u);
-		switch(u._hx_index) {
-		case 0:
-			if(this.pegs >= 48) {
-				return -1;
-			} else {
-				return 6 + 4 * n;
-			}
-			break;
-		case 1:
-			return 15 * (n + 1);
-		case 2:
-			return 20 * (n + 1);
-		}
-	}
-	,buySpecial: function(s) {
-		if(this.coins < s.price) {
-			return false;
-		}
-		this.coins -= s.price;
-		this.pool.push(s.kind);
-		return true;
-	}
-	,buyLetters: function(o) {
-		if(this.coins < o.price) {
-			return false;
-		}
-		this.coins -= o.price;
-		var _g = 0;
-		var _g1 = o.letters.length;
-		while(_g < _g1) {
-			var i = _g++;
-			var ch = o.letters.charAt(i);
-			var this1 = this.letterBonus;
-			var value = Object.prototype.hasOwnProperty.call(this.letterBonus.h,ch) ? this.letterBonus.h[ch] : 0;
-			this1.h[ch] = value + 1;
-		}
-		return true;
-	}
-	,lengthLevel: function(key) {
-		if(this.lengthLevels.h.hasOwnProperty(key)) {
-			return this.lengthLevels.h[key];
-		} else {
-			return 0;
-		}
-	}
-	,buyLength: function(key) {
-		var p = utils_Items.lengthPrice(this.lengthLevel(key));
-		if(this.coins < p) {
-			return false;
-		}
-		this.coins -= p;
-		var this1 = this.lengthLevels;
-		var value = this.lengthLevel(key) + 1;
-		this1.h[key] = value;
-		return true;
+		return utils_Run.targetFor(this.act,this.board,this.boss);
 	}
 	,has: function(r) {
 		return this.relics.indexOf(r) >= 0;
 	}
-	,buyRelic: function(r) {
-		if(this.coins < r.price || this.has(r.kind)) {
+	,level: function(id) {
+		if(Object.prototype.hasOwnProperty.call(this.levels.h,id)) {
+			return this.levels.h[id];
+		} else {
+			return 0;
+		}
+	}
+	,newBoss: function(random) {
+		this.boss = utils_Bosses.pick(this.usedBosses,random);
+		this.usedBosses.push(this.boss);
+		this.bossLetter = utils_Bosses.letterFor(this.boss,random);
+	}
+	,rebuild: function() {
+		var _gthis = this;
+		this.letterBonus.h = Object.create(null);
+		this.lengthLevels.h = { };
+		this.pool = [];
+		this.pegs = 24;
+		var addPoints = function(ch,p) {
+			var this1 = _gthis.letterBonus;
+			var value = Object.prototype.hasOwnProperty.call(_gthis.letterBonus.h,ch) ? _gthis.letterBonus.h[ch] : 0;
+			this1.h[ch] = value + p;
+		};
+		var _g = [];
+		var h = this.levels.h;
+		var id_h = h;
+		var id_keys = Object.keys(h);
+		var id_length = id_keys.length;
+		var id_current = 0;
+		while(id_current < id_length) {
+			var id = id_keys[id_current++];
+			_g.push(id);
+		}
+		var ids = _g;
+		ids.sort(function(a,b) {
+			if(a < b) {
+				return -1;
+			} else {
+				return 1;
+			}
+		});
+		var _g = 0;
+		while(_g < ids.length) {
+			var id = ids[_g];
+			++_g;
+			var l = this.level(id);
+			if(l <= 0) {
+				continue;
+			}
+			if(id == "pegs") {
+				this.pegs = 24 + 4 * l;
+			} else if(id == "vowels") {
+				var _g1 = 0;
+				var _g2 = "aeiou".split("");
+				while(_g1 < _g2.length) {
+					var ch = _g2[_g1];
+					++_g1;
+					addPoints(ch,l);
+				}
+			} else if(id.indexOf("letter-") == 0) {
+				var ch1 = HxOverrides.substr(id,7,null);
+				var p = utils_Cards.LETTER_POINTS[l - 1];
+				addPoints(ch1,p);
+				if(l >= 3) {
+					addPoints(utils_Cards.nextLetter(ch1),p);
+				}
+			} else if(id.indexOf("length-") == 0) {
+				this.lengthLevels.h[Std.parseInt(HxOverrides.substr(id,7,null))] = l;
+			} else if(utils_Cards.stacks(id)) {
+				var _g3 = 0;
+				var _g4 = l;
+				while(_g3 < _g4) {
+					var i = _g3++;
+					this.pool.push(utils_Cards.pegKind(id,1));
+				}
+			} else if(utils_Cards.pegKind(id,l) != null) {
+				this.pool.push(utils_Cards.pegKind(id,l));
+			}
+		}
+		if(this.has(utils_Relic.VowelMovement)) {
+			var _g = 0;
+			var _g1 = "aeiou".split("");
+			while(_g < _g1.length) {
+				var ch = _g1[_g];
+				++_g;
+				addPoints(ch,1);
+			}
+		}
+		if(this.pegs > 48) {
+			this.pegs = 48;
+		}
+	}
+	,debugNextBoss: function() {
+		var i = utils_Bosses.ALL.indexOf(utils_Bosses.info(this.boss));
+		this.boss = utils_Bosses.ALL[(i + 1) % utils_Bosses.ALL.length].rule;
+		this.bossLetter = utils_Bosses.letterFor(this.boss,Math.random);
+		this.board = 4;
+		this.pick = null;
+	}
+	,finishBoard: function(score,random) {
+		if(random == null) {
+			random = Math.random;
+		}
+		var target = this.target();
+		var cleared = score >= target;
+		var r = this.act;
+		var r1 = this.board;
+		var r2 = utils_Run.overCoins(score,target);
+		var r3 = this.has(utils_Relic.Interest) ? utils_Relics.interest(this.coins) : 0;
+		var r4 = { act : r, board : r1, score : score, target : target, cleared : cleared, clearCoins : cleared ? 10 : 0, overCoins : r2, interest : r3, lostLife : false, ended : false, won : false};
+		this.total += score;
+		if(!cleared) {
+			if(this.get_isBoss()) {
+				r4.ended = true;
+			} else {
+				this.lives--;
+				r4.lostLife = true;
+				r4.ended = this.lives <= 0;
+			}
+		}
+		if(r4.ended) {
+			return r4;
+		}
+		this.coins += r4.clearCoins + r4.overCoins + r4.interest;
+		var bossBeaten = this.get_isBoss();
+		if(bossBeaten && this.act == 5) {
+			this.won = r4.won = true;
+		}
+		if(bossBeaten) {
+			this.act++;
+			this.board = 1;
+			this.newBoss(random);
+		} else {
+			this.board++;
+		}
+		this.pick = { relic : bossBeaten, offers : [], frozen : "", extra : 0, rerolls : 0, taken : [], result : r4};
+		this.deal(random);
+		return r4;
+	}
+	,baseCards: function() {
+		if(this.pick.relic) {
+			return 3 + (this.has(utils_Relic.DeepPockets) ? 1 : 0);
+		}
+		return (this.pick.result.cleared ? 3 : 2) + (this.has(utils_Relic.DeepPockets) ? 1 : 0);
+	}
+	,deal: function(random) {
+		var n = this.baseCards() + this.pick.extra;
+		if(this.pick.relic) {
+			var _g = [];
+			var _g1 = 0;
+			var _g2 = this.pick.offers;
+			while(_g1 < _g2.length) {
+				var o = _g2[_g1];
+				++_g1;
+				_g.push(Type.createEnum(utils_Relic,o));
+			}
+			var have = _g;
+			var _g = 0;
+			var _g1 = utils_Relics.offers(this.relics,n - this.pick.offers.length,have,random);
+			while(_g < _g1.length) {
+				var r = _g1[_g];
+				++_g;
+				this.pick.offers.push($hxEnums[r.__enum__].__constructs__[r._hx_index]._hx_name);
+			}
+			return;
+		}
+		if(this.frozen != "" && this.pick.offers.length == 0 && this.level(this.frozen) < utils_Cards.maxLevel(this.frozen)) {
+			this.pick.offers.push(this.frozen);
+		}
+		this.frozen = "";
+		var _g = 0;
+		var _g1 = utils_Cards.offers(this.levels,n - this.pick.offers.length,this.pick.offers,random);
+		while(_g < _g1.length) {
+			var id = _g1[_g];
+			++_g;
+			this.pick.offers.push(id);
+		}
+	}
+	,lifePrice: function() {
+		return 20 + 15 * this.livesBought;
+	}
+	,canBuyLife: function() {
+		if(this.lives < this.get_maxLives()) {
+			return this.coins >= this.lifePrice();
+		} else {
 			return false;
 		}
-		this.coins -= r.price;
-		this.relics.push(r.kind);
-		switch(r.kind._hx_index) {
-		case 4:
-			this.slots++;
-			break;
-		case 7:
-			this.buyLetters({ letters : "aeiou", price : 0});
-			break;
-		default:
-		}
-		return true;
 	}
-	,buyConsumable: function(c) {
-		if(this.coins < c.price || this.consumables.length >= this.slots) {
+	,buyLife: function() {
+		if(!this.canBuyLife()) {
 			return false;
 		}
-		this.coins -= c.price;
-		this.consumables.push(c.kind);
+		this.coins -= this.lifePrice();
+		this.livesBought++;
+		this.lives++;
 		return true;
 	}
-	,buy: function(u) {
-		var p = this.price(u);
+	,extraPrice: function() {
+		if(this.pick == null || this.pick.extra >= 2 || this.takenCount() > 0) {
+			return -1;
+		} else {
+			return (this.pick.extra == 0 ? 8 : 12) + this.tax();
+		}
+	}
+	,buyExtra: function(random) {
+		var p = this.extraPrice();
+		if(p < 0 || this.coins < p) {
+			return false;
+		}
+		var before = this.pick.offers.length;
+		this.pick.extra++;
+		this.deal(random == null ? Math.random : random);
+		if(this.pick.offers.length == before) {
+			this.pick.extra--;
+			return false;
+		}
+		this.coins -= p;
+		this.purchases++;
+		return true;
+	}
+	,rerollPrice: function() {
+		if(this.pick == null || this.takenCount() > 0) {
+			return -1;
+		} else {
+			return 5 + 2 * this.pick.rerolls + this.tax();
+		}
+	}
+	,tax: function() {
+		return 3 * this.purchases;
+	}
+	,takenCount: function() {
+		if(this.pick == null || this.pick.taken == null) {
+			return 0;
+		} else {
+			return this.pick.taken.length;
+		}
+	}
+	,levelPrice: function(id) {
+		var l = this.level(id);
+		if(l <= 0 || l >= utils_Cards.maxLevel(id)) {
+			return -1;
+		}
+		return utils_Cards.basePrice(id) * (l + 1) + this.tax();
+	}
+	,buyLevel: function(id) {
+		var p = this.levelPrice(id);
 		if(p < 0 || this.coins < p) {
 			return false;
 		}
 		this.coins -= p;
-		this.bought.set(u,this.bought.get(u) + 1);
-		switch(u._hx_index) {
-		case 0:
-			this.pegs += 4;
-			break;
-		case 1:
-			this.shots++;
-			break;
-		case 2:
-			this.rounds++;
-			break;
+		this.purchases++;
+		var this1 = this.levels;
+		var value = this.level(id) + 1;
+		this1.h[id] = value;
+		this.rebuild();
+		return true;
+	}
+	,owned: function() {
+		var _g = [];
+		var h = this.levels.h;
+		var id_h = h;
+		var id_keys = Object.keys(h);
+		var id_length = id_keys.length;
+		var id_current = 0;
+		while(id_current < id_length) {
+			var id = id_keys[id_current++];
+			if(this.level(id) > 0) {
+				_g.push(id);
+			}
+		}
+		var ids = _g;
+		ids.sort(function(a,b) {
+			if(utils_Cards.$name(a) < utils_Cards.$name(b)) {
+				return -1;
+			} else {
+				return 1;
+			}
+		});
+		return ids;
+	}
+	,extraPickPrice: function() {
+		var n = this.takenCount();
+		if(this.pick == null || this.pick.relic || n == 0 || n > utils_Run.EXTRA_PICK_PRICES.length) {
+			return -1;
+		}
+		return utils_Run.EXTRA_PICK_PRICES[n - 1] + this.tax();
+	}
+	,pickTaken: function(id) {
+		if(this.pick != null && this.pick.taken != null) {
+			return this.pick.taken.indexOf(id) >= 0;
+		} else {
+			return false;
+		}
+	}
+	,reroll: function(random) {
+		var p = this.rerollPrice();
+		if(p < 0 || this.coins < p) {
+			return false;
+		}
+		this.coins -= p;
+		this.pick.rerolls++;
+		this.purchases++;
+		var keep = this.pick.frozen;
+		if(this.pick.relic) {
+			var old = this.pick.offers;
+			this.pick.offers = [];
+			var n = this.baseCards() + this.pick.extra;
+			var fresh = this.relics;
+			var _g = [];
+			var _g1 = 0;
+			while(_g1 < old.length) {
+				var o = old[_g1];
+				++_g1;
+				_g.push(Type.createEnum(utils_Relic,o));
+			}
+			var fresh1 = utils_Relics.offers(fresh,n,_g,random == null ? Math.random : random);
+			var _g = 0;
+			while(_g < old.length) {
+				var o = old[_g];
+				++_g;
+				if(fresh1.length < n) {
+					fresh1.push(Type.createEnum(utils_Relic,o));
+				}
+			}
+			var _g = [];
+			var _g1 = 0;
+			while(_g1 < fresh1.length) {
+				var r = fresh1[_g1];
+				++_g1;
+				_g.push($hxEnums[r.__enum__].__constructs__[r._hx_index]._hx_name);
+			}
+			this.pick.offers = _g;
+			return true;
+		}
+		var old = this.pick.offers.slice();
+		this.pick.offers = keep == "" ? [] : [keep];
+		var n = this.baseCards() + this.pick.extra;
+		var _g = 0;
+		var _g1 = utils_Cards.offers(this.levels,n - this.pick.offers.length,this.pick.offers.concat(old),random == null ? Math.random : random);
+		while(_g < _g1.length) {
+			var id = _g1[_g];
+			++_g;
+			this.pick.offers.push(id);
+		}
+		if(this.pick.offers.length < n) {
+			var _g = 0;
+			var _g1 = utils_Cards.offers(this.levels,n - this.pick.offers.length,this.pick.offers,random == null ? Math.random : random);
+			while(_g < _g1.length) {
+				var id = _g1[_g];
+				++_g;
+				this.pick.offers.push(id);
+			}
 		}
 		return true;
 	}
+	,toggleFreeze: function(id) {
+		if(this.pick == null || this.pick.relic || this.pick.offers.indexOf(id) < 0) {
+			return;
+		}
+		this.pick.frozen = this.pick.frozen == id ? "" : id;
+	}
+	,take: function(id) {
+		if(this.pick == null || this.pick.offers.indexOf(id) < 0 || this.pickTaken(id)) {
+			return false;
+		}
+		if(this.pick.relic) {
+			this.addRelic(Type.createEnum(utils_Relic,id));
+			this.pick = null;
+			return true;
+		}
+		if(this.pick.taken == null) {
+			this.pick.taken = [];
+		}
+		if(this.pick.taken.length > 0) {
+			var p = this.extraPickPrice();
+			if(p < 0 || this.coins < p) {
+				return false;
+			}
+			this.coins -= p;
+			this.purchases++;
+		}
+		this.pick.taken.push(id);
+		if(this.pick.frozen == id) {
+			this.pick.frozen = "";
+		}
+		var this1 = this.levels;
+		var value = this.level(id) + 1;
+		this1.h[id] = value;
+		this.rebuild();
+		return true;
+	}
+	,finishPick: function() {
+		if(this.pick == null || this.pick.relic || this.takenCount() == 0) {
+			return false;
+		}
+		if(this.pick.frozen != "") {
+			this.frozen = this.pick.frozen;
+		}
+		this.pick = null;
+		return true;
+	}
+	,skipPick: function() {
+		if(this.pick != null && !this.pick.relic && this.pick.frozen != "") {
+			this.frozen = this.pick.frozen;
+		}
+		this.pick = null;
+	}
+	,addRelic: function(r) {
+		if(this.has(r)) {
+			return;
+		}
+		this.relics.push(r);
+		this.rebuild();
+	}
+	,save: function() {
+		var tmp = this.act;
+		var tmp1 = this.board;
+		var tmp2 = this.lives;
+		var tmp3 = this.coins;
+		var tmp4 = this.total;
+		var _g = [];
+		var h = this.levels.h;
+		var id_h = h;
+		var id_keys = Object.keys(h);
+		var id_length = id_keys.length;
+		var id_current = 0;
+		while(id_current < id_length) {
+			var id = id_keys[id_current++];
+			_g.push({ id : id, l : this.levels.h[id]});
+		}
+		var tmp5 = _g;
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.relics;
+		while(_g1 < _g2.length) {
+			var r = _g2[_g1];
+			++_g1;
+			_g.push($hxEnums[r.__enum__].__constructs__[r._hx_index]._hx_name);
+		}
+		var tmp6 = _g;
+		var e = this.boss;
+		var tmp7 = $hxEnums[e.__enum__].__constructs__[e._hx_index]._hx_name;
+		var tmp8 = this.bossLetter;
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.usedBosses;
+		while(_g1 < _g2.length) {
+			var b = _g2[_g1];
+			++_g1;
+			_g.push($hxEnums[b.__enum__].__constructs__[b._hx_index]._hx_name);
+		}
+		return JSON.stringify({ v : 1, act : tmp, board : tmp1, lives : tmp2, coins : tmp3, total : tmp4, levels : tmp5, relics : tmp6, boss : tmp7, bossLetter : tmp8, usedBosses : _g, livesBought : this.livesBought, purchases : this.purchases, frozen : this.frozen, pick : this.pick, won : this.won});
+	}
 	,__class__: utils_Run
-	,__properties__: {get_endless:"get_endless"}
+	,__properties__: {get_rounds:"get_rounds",get_shots:"get_shots",get_maxLives:"get_maxLives",get_boardNumber:"get_boardNumber",get_isBoss:"get_isBoss",get_endless:"get_endless"}
 };
 var utils_Sfx = function() { };
 $hxClasses["utils.Sfx"] = utils_Sfx;
@@ -181053,34 +182212,6 @@ utils_Specials.goldCoins = function(goldTiles,score) {
 	}
 	var each = Math.round(score / 5);
 	return goldTiles * (each < 1 ? 1 : each);
-};
-utils_Specials.offers = function(n,random) {
-	var left = utils_Specials.ALL.slice();
-	var out = [];
-	while(out.length < n && left.length > 0) {
-		var total = 0.0;
-		var _g = 0;
-		while(_g < left.length) {
-			var s = left[_g];
-			++_g;
-			total += s.weight;
-		}
-		var r = random() * total;
-		var pick = left[left.length - 1];
-		var _g1 = 0;
-		while(_g1 < left.length) {
-			var s1 = left[_g1];
-			++_g1;
-			r -= s1.weight;
-			if(r < 0) {
-				pick = s1;
-				break;
-			}
-		}
-		HxOverrides.remove(left,pick);
-		out.push(pick);
-	}
-	return out;
 };
 var words_WordList = function(words) {
 	this.words = words;
@@ -268308,6 +269439,18 @@ sfxr_SfxBank.VARIANTS = 6;
 sfxr_SfxBank.NAMES = ["button","tap","untap","word","invalid","shuffle","fire","round"];
 sfxr_Configure.MAX_INT = 2147483647;
 sfxr_SynthSound.SAMPLE_RATE = 44100;
+states_PickState.MARGIN = 24.0;
+states_PickState.CARD_H = 84.0;
+states_PickState.CARD_GAP = 10.0;
+states_PickState.FREEZE_W = 100.0;
+states_PickState.GAP = 10.0;
+states_PickState.LEVEL_UP_COLOR = -6303544;
+states_PickState.NEW_COLOR = -2564632;
+states_PickState.RELIC_COLOR = -2052000;
+states_PickState.FROZEN_COLOR = -8734465;
+states_PickState.ROW_H = 52.0;
+states_PickState.ROWS = 8;
+states_PickState.TAB_COLOR = -10853256;
 states_PlayState.BOARD_X = 18.0;
 states_PlayState.BOARD_Y = 72.0;
 states_PlayState.BOARD_W = 504.0;
@@ -268315,16 +269458,36 @@ states_PlayState.BOARD_H = 594.0;
 states_PlayState.BUTTONS_Y = 832.0;
 states_PlayState.CANNON_X = 270.;
 states_PlayState.CANNON_Y = 95.;
-states_PlayState.ITEM_STEP = 52.0;
-states_ShopState.MARGIN = 30.0;
-states_ShopState.CARD_H = 60.0;
-states_ShopState.SHELF = 120.0;
-states_ShopState.LEVEL_COLOR = -6303544;
-states_ShopState.ITEM_COLOR = -4678432;
-states_ShopState.RELIC_COLOR = -2052000;
-states_ShopState.GAP = 12.0;
 states_subStates_HowToPlaySubState.MARGIN = 30.0;
 states_subStates_WordSubState.LIST_MAX = 7;
+utils_Bosses.BUMP = 1.5;
+utils_Bosses.LOW_BUMP = 1.2;
+utils_Bosses.TALL_ORDER_MULT = 2.25;
+utils_Bosses.LONG_FROM = 5;
+utils_Bosses.TAX = 0.5;
+utils_Bosses.THEME_PEGS = 3;
+utils_Bosses.MAX_WORDS = 2;
+utils_Bosses.DROUGHT_VOWELS = 0.5;
+utils_Bosses.HEAVY_WEIGHT = 6.0;
+utils_Bosses.HEAVY = "zxj";
+utils_Bosses.WONKY_GUIDE_BOUNCES = 0;
+utils_Bosses.WONKY_WOBBLE = 2.0;
+utils_Bosses.SPLIT_GAP = 80.0;
+utils_Bosses.ALL = [{ rule : utils_BossRule.SplitBoard, name : "SPLIT BOARD", about : "The middle of the board is empty. The pegs are squished to the sides.", targetMult : 1.5},{ rule : utils_BossRule.ShortHanded, name : "SHORT HANDED", about : "One less shot each round.", targetMult : 1.2},{ rule : utils_BossRule.WonkyPegs, name : "WONKY PEGS", about : "The aim guide stops at the first peg, and every bounce comes off a little crooked.", targetMult : 1.5},{ rule : utils_BossRule.TallOrder, name : "TALL ORDER", about : "No tricks. Just a much higher target.", targetMult : 2.25},{ rule : utils_BossRule.LongWords, name : "LONG WORDS", about : "Words under " + 5 + " letters score half.", targetMult : 1.2},{ rule : utils_BossRule.ThemeLetter, name : "THEME LETTER", about : "Words without a % score half. There are always a few % pegs.", targetMult : 1.2},{ rule : utils_BossRule.NoRepeats, name : "NO REPEATS", about : "A word scores once per board. Playing it again scores 0.", targetMult : 1.5},{ rule : utils_BossRule.TwoWords, name : "TWO WORDS", about : "At most " + 2 + " words a round.", targetMult : 1.2},{ rule : utils_BossRule.DeadLetter, name : "DEAD LETTER", about : "% is stone: you can still use it, but it's worth 0 points.", targetMult : 1.2},{ rule : utils_BossRule.VowelDrought, name : "VOWEL DROUGHT", about : "Half as many vowels on the board.", targetMult : 1.2},{ rule : utils_BossRule.HeavyLetters, name : "HEAVY LETTERS", about : "Z, X and J turn up far more often.", targetMult : 1.2}];
+utils_Bosses.THEME_LETTERS = "rstlnd";
+utils_Bosses.DEAD_LETTERS = "rstlndea";
+utils_Cards.LETTER_POINTS = [3,5,5];
+utils_Cards.WORD_MULTS = [1.5,1.75,2.0];
+utils_Cards.PEGS_PER_LEVEL = 4;
+utils_Cards.PRICE_CHEAP = 6;
+utils_Cards.PRICE_MID = 10;
+utils_Cards.PRICE_STRONG = 15;
+utils_Cards.PEG_CARDS = [{ id : "peg-word", max : 3, weight : 6},{ id : "peg-letter", max : 3, weight : 6},{ id : "peg-gold", max : 3, weight : 5},{ id : "peg-bomb", max : 3, weight : 4},{ id : "peg-bumper", max : 3, weight : 3},{ id : "peg-split", max : 2, weight : 3},{ id : "peg-extra", max : 1, weight : 1.5}];
+utils_Cards.LETTER_WEIGHT = 8.0;
+utils_Cards.LENGTH_WEIGHT = 7.0;
+utils_Cards.VOWELS_WEIGHT = 4.0;
+utils_Cards.PEGS_WEIGHT = 5.0;
+utils_Cards.LEVEL_UP_FROM = 2;
 utils_Colors.BG = -15460836;
 utils_Colors.BUTTON = -12959150;
 utils_Colors.DIM = -4669232;
@@ -268339,11 +269502,6 @@ utils_Fonts.LETTER_SIZE = 16;
 utils_Fonts.BADGE = "assets/fonts/PixelType-HearthBold-Custom.ttf";
 utils_Fonts.BADGE_SIZE = 8;
 utils_Fonts.NATIVE = 16;
-utils_Items.CONSUMABLE_SLOTS = 2;
-utils_Items.CONSUMABLES = [{ kind : utils_Consumable.Charm, name : "CHARM", tag : "2L", about : "3 random pegs turn double letter.", price : 5},{ kind : utils_Consumable.Midas, name : "MIDAS", tag : "$", about : "3 random pegs turn gold.", price : 5},{ kind : utils_Consumable.Spare, name : "SPARE BALL", tag : "+1", about : "One more shot this round.", price : 6},{ kind : utils_Consumable.Reroll, name : "REROLL", tag : "RR", about : "New letters for every peg left.", price : 3},{ kind : utils_Consumable.Echo, name : "ECHO", tag : "x2", about : "Your next word this round scores x2.", price : 6}];
-utils_Items.SINGLE_LETTER_PRICE = 4;
-utils_Items.GROUP_PRICE = 10;
-utils_Items.VOWELS_PRICE = 12;
 utils_Letters.LEVEL_BASE = 5;
 utils_Letters.LEVEL_MULT = 0.2;
 utils_Relics.LONG_HAUL_FROM = 7;
@@ -268356,7 +269514,8 @@ utils_Relics.INTEREST_MAX = 5;
 utils_Relics.LAST_WORD_MULT = 2.0;
 utils_Relics.HEAVY_RADIUS = 10.0;
 utils_Relics.HEAVY_GRAVITY = 1.3;
-utils_Relics.ALL = [{ kind : utils_Relic.LongHaul, name : "LONG HAUL", about : "" + 7 + "+ letter words get +1 length mult.", price : 30},{ kind : utils_Relic.ChainReaction, name : "CHAIN REACTION", about : "Every " + 5 + "th peg hit in one shot becomes a double letter.", price : 30},{ kind : utils_Relic.Opener, name : "OPENER", about : "Your first word each round scores x1.5.", price : 25},{ kind : utils_Relic.Combo, name : "COMBO", about : "Words score +0.1 mult for each peg hit in the shot their letters came from.", price : 40},{ kind : utils_Relic.DeepPockets, name : "DEEP POCKETS", about : "Hold one more item.", price : 20},{ kind : utils_Relic.Interest, name : "INTEREST", about : "At the end of each stage, 1 coin per " + 10 + " you hold (up to " + 5 + ").", price : 25},{ kind : utils_Relic.SteadyHand, name : "STEADY HAND", about : "The aim guide shows one more bounce.", price : 25},{ kind : utils_Relic.VowelMovement, name : "VOWEL MOVEMENT", about : "Vowels are worth 1 more point.", price : 30},{ kind : utils_Relic.LastWord, name : "LAST WORD", about : "A word that empties your rack scores x2.", price : 30},{ kind : utils_Relic.HeavyBall, name : "HEAVY BALL", about : "A bigger ball that hits more pegs, but falls faster.", price : 25}];
+utils_Relics.EXTRA_HEART_LIVES = 4;
+utils_Relics.ALL = [{ kind : utils_Relic.LongHaul, name : "LONG HAUL", about : "" + 7 + "+ letter words get +1 length mult."},{ kind : utils_Relic.ChainReaction, name : "CHAIN REACTION", about : "Every " + 5 + "th peg hit in one shot becomes a double letter."},{ kind : utils_Relic.Opener, name : "OPENER", about : "Your first word each round scores x1.5."},{ kind : utils_Relic.Combo, name : "COMBO", about : "Words score +0.1 mult for each peg hit in the shot their letters came from."},{ kind : utils_Relic.DeepPockets, name : "DEEP POCKETS", about : "Every pick offers one more card."},{ kind : utils_Relic.Interest, name : "INTEREST", about : "At the end of each board, 1 coin per " + 10 + " you hold (up to " + 5 + ")."},{ kind : utils_Relic.SteadyHand, name : "STEADY HAND", about : "The aim guide shows one more bounce."},{ kind : utils_Relic.VowelMovement, name : "VOWEL MOVEMENT", about : "Vowels are worth 1 more point."},{ kind : utils_Relic.LastWord, name : "LAST WORD", about : "A word that empties your rack scores x2."},{ kind : utils_Relic.HeavyBall, name : "HEAVY BALL", about : "A bigger ball that hits more pegs, but falls faster."},{ kind : utils_Relic.SpareBall, name : "SPARE BALL", about : "One more shot every round."},{ kind : utils_Relic.ExtraHeart, name : "EXTRA HEART", about : "You can hold " + 4 + " lives instead of " + 3 + ". Buy the extra one at a pick."}];
 utils_Rules.ROUNDS = 3;
 utils_Rules.SHOTS_PER_ROUND = 3;
 utils_Rules.MIN_WORD_LENGTH = 3;
@@ -268379,16 +269538,30 @@ utils_Rules.NUDGE = 0.0002;
 utils_Rules.NUDGE_DELAY = 0.35;
 utils_Rules.NUDGE_REPEAT = 0.05;
 utils_Rules.MAX_AIM = 1.4;
-utils_Run.TARGETS = [50,80,125,200,300];
-utils_Run.ENDLESS_MULT = 2.0;
-utils_Run.ENDLESS_STEP = 0.2;
+utils_Run.ACTS = 5;
+utils_Run.BOARDS = 4;
+utils_Run.BASE_TARGET = 80;
+utils_Run.BOARD_RAMP = 1.5;
+utils_Run.ACT_RAMP = 2.5;
 utils_Run.START_PEGS = 24;
 utils_Run.MAX_PEGS = 48;
-utils_Run.PEGS_PER_UPGRADE = 4;
-utils_Run.COINS_STAGE = 8;
-utils_Run.COINS_CLEAN_RACK = 20;
+utils_Run.START_LIVES = 3;
+utils_Run.PICK_CARDS = 3;
+utils_Run.PICK_CARDS_LOST = 2;
+utils_Run.RELIC_CARDS = 3;
+utils_Run.COINS_BOARD = 10;
+utils_Run.COINS_CLEAN_RACK = 5;
 utils_Run.LONG_WORD_FROM = 5;
-utils_Run.COINS_OVER_MAX = 10;
+utils_Run.COINS_OVER_MAX = 20;
+utils_Run.LIFE_PRICE = 20;
+utils_Run.LIFE_STEP = 15;
+utils_Run.MAX_EXTRA = 2;
+utils_Run.EXTRA_PRICE = 8;
+utils_Run.EXTRA_PRICE_2 = 12;
+utils_Run.REROLL_PRICE = 5;
+utils_Run.REROLL_STEP = 2;
+utils_Run.EXTRA_PICK_PRICES = [12,24];
+utils_Run.PURCHASE_TAX = 3;
 utils_Sfx.MAKE_PER_FRAME = 2;
 utils_Sfx.takes = new haxe_ds_StringMap();
 utils_Sfx.queue = [];
@@ -268396,7 +269569,7 @@ utils_Specials.GOLD_DIVISOR = 5;
 utils_Specials.BOMB_RADIUS = 80.0;
 utils_Specials.BUMPER_RADIUS = 16.0;
 utils_Specials.BUMPER_BOUNCE = 1.15;
-utils_Specials.ALL = [{ kind : utils_PegKind.LetterMult(2), name : "DOUBLE LETTER", about : "Its letter's points count x2.", price : 6, weight : 10},{ kind : utils_PegKind.LetterMult(3), name : "TRIPLE LETTER", about : "Its letter's points count x3.", price : 10, weight : 6},{ kind : utils_PegKind.LetterMult(4), name : "QUAD LETTER", about : "Its letter's points count x4.", price : 15, weight : 3},{ kind : utils_PegKind.WordMult(1.5), name : "WORD x1.5", about : "A word using its letter scores x1.5.", price : 8, weight : 8},{ kind : utils_PegKind.WordMult(2), name : "DOUBLE WORD", about : "A word using its letter scores x2.", price : 12, weight : 5},{ kind : utils_PegKind.WordMult(2.5), name : "WORD x2.5", about : "A word using its letter scores x2.5.", price : 16, weight : 3},{ kind : utils_PegKind.WordMult(3), name : "TRIPLE WORD", about : "A word using its letter scores x3.", price : 22, weight : 2},{ kind : utils_PegKind.Gold, name : "GOLD", about : "Use its letter in a word to earn coins (word score / " + 5 + ").", price : 8, weight : 7},{ kind : utils_PegKind.ExtraBall, name : "EXTRA BALL", about : "Hit it for one more shot this round.", price : 20, weight : 1.5},{ kind : utils_PegKind.Bomb, name : "BOMB", about : "Also collects the pegs around it.", price : 12, weight : 5},{ kind : utils_PegKind.Bumper, name : "BUMPER", about : "No letter. A big, extra-bouncy peg to steer with.", price : 5, weight : 5},{ kind : utils_PegKind.Split, name : "MULTIBALL", about : "Hit it to split off a second ball.", price : 14, weight : 4}];
+utils_Specials.ALL = [{ kind : utils_PegKind.LetterMult(2), name : "DOUBLE LETTER", about : "Its letter's points count x2."},{ kind : utils_PegKind.LetterMult(3), name : "TRIPLE LETTER", about : "Its letter's points count x3."},{ kind : utils_PegKind.LetterMult(4), name : "QUAD LETTER", about : "Its letter's points count x4."},{ kind : utils_PegKind.WordMult(1.5), name : "WORD x1.5", about : "A word using its letter scores x1.5."},{ kind : utils_PegKind.WordMult(1.75), name : "WORD x1.75", about : "A word using its letter scores x1.75."},{ kind : utils_PegKind.WordMult(2), name : "DOUBLE WORD", about : "A word using its letter scores x2."},{ kind : utils_PegKind.WordMult(2.5), name : "WORD x2.5", about : "A word using its letter scores x2.5."},{ kind : utils_PegKind.WordMult(3), name : "TRIPLE WORD", about : "A word using its letter scores x3."},{ kind : utils_PegKind.Gold, name : "GOLD", about : "Use its letter in a word to earn coins (word score / " + 5 + ")."},{ kind : utils_PegKind.ExtraBall, name : "EXTRA BALL", about : "Hit it for one more shot this round."},{ kind : utils_PegKind.Bomb, name : "BOMB", about : "Also collects the pegs around it."},{ kind : utils_PegKind.Bumper, name : "BUMPER", about : "No letter. A big, extra-bouncy peg to steer with."},{ kind : utils_PegKind.Split, name : "MULTIBALL", about : "Hit it to split off a second ball."}];
 words_WordList.ASSET_PATH = "assets/data/words.txt";
 words_WordList.HEADER = "#letter-plinko-words 1 ";
 zpp_$nape_ZPP_$Const.FMAX = 1e100;
