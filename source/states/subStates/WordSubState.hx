@@ -13,6 +13,7 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import states.PlayState;
 import utils.Bests;
+import utils.Bosses;
 import utils.Colors;
 import utils.GlobalState;
 import utils.Letters;
@@ -141,6 +142,10 @@ class WordSubState extends FlxSubState
 		openSubState(new PauseState(globalState.controllerId));
 	}
 
+	/** True if the Two Words boss has used up this round's words. */
+	function wordsFull():Bool
+		return play.bossRule == TwoWords && roundWords.length >= Bosses.MAX_WORDS;
+
 	/** True if `word` can be played. */
 	function valid(word:String):Bool
 		return word.length >= Rules.MIN_WORD_LENGTH && globalState.words.has(word);
@@ -154,9 +159,15 @@ class WordSubState extends FlxSubState
 			setStatus(word.length == 0 ? "Tap letters below to spell a word." : '${word.toUpperCase()} is not a word.');
 			return;
 		}
+		if (wordsFull())
+		{
+			Sfx.play("invalid", 0.5);
+			setStatus('Boss rule: only ${Bosses.MAX_WORDS} words a round. Tap FINISH.');
+			return;
+		}
 		var mods = rack.selectedMods();
 		var score = scoreSelected(word).score;
-		play.echo = false;
+		play.boardWords.push(word);
 		var gold = Specials.goldCoins([for (m in mods) if (m.gold) m].length, score);
 		goldCoins += gold;
 		roundWords.push({word: word, score: score});
@@ -243,7 +254,7 @@ class WordSubState extends FlxSubState
 	{
 		var word = rack.selectedWord();
 		showBreakdown(word);
-		submitButton.enabled = valid(word);
+		submitButton.enabled = valid(word) && !wordsFull();
 		shuffleButton.enabled = rack.tiles.length > 1;
 		clearButton.enabled = word.length > 0;
 
@@ -309,13 +320,17 @@ class WordSubState extends FlxSubState
 		}
 	}
 
-	/** Scores the selected tiles as `word`, with echo and this run's relics. */
+	/** Scores the selected tiles as `word`, with this run's relics and the boss rule. */
 	function scoreSelected(word:String):WordScore
 	{
 		var run = globalState.run;
 		var extras:Array<ScorePart> = [];
-		if (play.echo)
-			extras.push({name: "echo", mult: 2.0});
+		if (play.bossRule != null)
+		{
+			var b = Bosses.wordMult(play.bossRule, run.bossLetter, word, play.boardWords);
+			if (b != 1)
+				extras.push({name: "boss", mult: b});
+		}
 		if (run.has(Opener) && roundWords.length == 0)
 			extras.push({name: "opener", mult: Relics.OPENER_MULT});
 		if (run.has(LastWord) && rack.selected.length == rack.tiles.length)

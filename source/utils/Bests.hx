@@ -17,11 +17,6 @@ class Bests
 		return save.data;
 	}
 
-	public static var bestScore(get, never):Int;
-
-	static function get_bestScore():Int
-		return data().bestScore ?? 0;
-
 	public static var bestWord(get, never):Null<String>;
 
 	static function get_bestWord():Null<String>
@@ -37,22 +32,28 @@ class Bests
 	static function get_seenHowToPlay():Bool
 		return data().seenHowToPlay == true;
 
-	/** Furthest stage reached in a run. */
-	public static var bestStage(get, never):Int;
+	/** Furthest board reached in a run, counting from 1 across acts (see `Run.boardNumber`). */
+	public static var bestBoard(get, never):Int;
 
-	static function get_bestStage():Int
-		return data().bestStage ?? 0;
+	static function get_bestBoard():Int
+		return data().bestBoard ?? 0;
+
+	/** Best total score of a run that got to `bestBoard`. */
+	public static var bestRunScore(get, never):Int;
+
+	static function get_bestRunScore():Int
+		return data().bestRunScore ?? 0;
 
 	/**
-	 * Records a finished run: the stage it ended on and its total score. True if it is a new
-	 * best (further, or as far with a higher score).
+	 * Records a run that has ended or been won: the board it got to and its total score. True if
+	 * it is a new best (further, or as far with a higher score).
 	 */
-	public static function recordRun(stage:Int, score:Int):Bool
+	public static function recordRun(board:Int, score:Int):Bool
 	{
-		if (stage < bestStage || (stage == bestStage && score <= bestScore))
+		if (board < bestBoard || (board == bestBoard && score <= bestRunScore))
 			return false;
-		data().bestStage = stage;
-		data().bestScore = score;
+		data().bestBoard = board;
+		data().bestRunScore = score;
 		save.flush();
 		return true;
 	}
@@ -78,8 +79,12 @@ class Bests
 	public static function summary():String
 	{
 		var parts = [];
-		if (bestStage > 0)
-			parts.push('Best run: stage $bestStage ($bestScore)');
+		if (bestBoard > 0)
+		{
+			var act = Std.int((bestBoard - 1) / Run.BOARDS) + 1;
+			var board = (bestBoard - 1) % Run.BOARDS + 1;
+			parts.push('Best run: act $act board $board ($bestRunScore)');
+		}
 		if (bestWord != null)
 			parts.push('Best word ${bestWord.toUpperCase()} ($bestWordScore)');
 		return parts.join("   ");

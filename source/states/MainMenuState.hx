@@ -37,14 +37,19 @@ class MainMenuState extends FlxState
 			gamepadId: 0
 		});
 		var mainPage = menu.createPage("Main");
-		mainPage.addItem("Start Game", () ->
+		if (globalState.hasSave())
+			mainPage.addItem("Continue Run", () ->
+			{
+				goFullscreen();
+				if (!globalState.loadRun())
+					return;
+				var picking = globalState.run.pick != null;
+				FlxG.switchState(() -> picking ? new PickState() : new PlayState());
+			});
+		mainPage.addItem(globalState.hasSave() ? "New Run" : "Start Game", () ->
 		{
-			// phones are always fullscreen: native builds by Project.xml, browsers from this tap
-			// (browsers only allow it from a user gesture; iPhone Safari ignores it)
-			#if html5
-			if (FlxG.onMobile)
-				FlxG.fullscreen = true;
-			#end
+			goFullscreen();
+			globalState.deleteSave();
 			globalState.startRun();
 			FlxG.switchState(() -> new PlayState());
 		});
@@ -62,6 +67,15 @@ class MainMenuState extends FlxState
 
 		globalState.createEmitter();
 		add(globalState.emitter.activeMembers);
+	}
+
+	/** Phones are always fullscreen: native builds by Project.xml, browsers from this tap (browsers only allow it from a user gesture; iPhone Safari ignores it). */
+	function goFullscreen()
+	{
+		#if html5
+		if (FlxG.onMobile)
+			FlxG.fullscreen = true;
+		#end
 	}
 
 	function generateTitle()
