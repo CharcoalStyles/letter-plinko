@@ -24,11 +24,19 @@ class RunTest
 		};
 
 		// targets
-		var act1 = [for (b in 1...5) Run.targetFor(1, b, LongWords)];
-		check(act1.join(",") == "50,75,115,115", "act 1 targets with a no-bump boss: " + act1);
-		check(Run.targetFor(1, 4, SplitBoard) == 145, "boss bump x1.3: " + Run.targetFor(1, 4, SplitBoard));
-		check(Run.targetFor(1, 4, TallOrder) == 180, "tall order x1.6: " + Run.targetFor(1, 4, TallOrder));
-		check(Run.targetFor(2, 1) == 110 && Run.targetFor(5, 1) == 1170, "each act x2.2: " + Run.targetFor(2, 1) + " " + Run.targetFor(5, 1));
+		// targets follow the formula, rounded to 5, whatever the tuning numbers are
+		function expect(act:Int, board:Int, mult:Float):Int
+		{
+			var b = board < Run.BOARDS ? board : Run.BOARDS - 1;
+			return Math.round(Run.BASE_TARGET * Math.pow(Run.ACT_RAMP, act - 1) * Math.pow(Run.BOARD_RAMP, b - 1) * mult / 5) * 5;
+		}
+		for (a in 1...6)
+			for (b in 1...4)
+				check(Run.targetFor(a, b) == expect(a, b, 1), 'target act $a board $b: ${Run.targetFor(a, b)}');
+		for (info in Bosses.ALL)
+			check(Run.targetFor(2, 4, info.rule) == expect(2, 4, info.targetMult), 'boss target ${info.name}: ${Run.targetFor(2, 4, info.rule)}');
+		check(Run.targetFor(1, 2) > Run.targetFor(1, 1) && Run.targetFor(2, 1) > Run.targetFor(1, 1), "targets rise by board and act");
+		check(Run.targetFor(1, 4, TallOrder) > Run.targetFor(1, 4, SplitBoard), "tall order is the biggest boss target");
 		for (a in 1...7)
 			Sys.println('  act $a: ' + [for (b in 1...4) Run.targetFor(a, b)].join(", ") + ', boss ' + Run.targetFor(a, 4, SplitBoard));
 
@@ -43,7 +51,7 @@ class RunTest
 
 		// clearing a board: coins, next board, a pick of 3
 		var res = r.finishBoard(100, random);
-		check(res.cleared && !res.ended && r.board == 2 && r.coins == Run.COINS_BOARD + 10, "clearing board 1 at 100/50: " + r.coins);
+		check(res.cleared && !res.ended && r.board == 2 && r.coins == Run.COINS_BOARD + Run.overCoins(100, res.target), "clearing board 1 at 100: " + r.coins);
 		check(r.pick != null && !r.pick.relic && r.pick.offers.length == 3, "a pick of 3 cards");
 		var o = r.pick.offers;
 		check(o[0] != o[1] && o[1] != o[2] && o[0] != o[2], "three different cards");
@@ -190,8 +198,8 @@ class RunTest
 		check(Bosses.wordMult(ThemeLetter, "r", "cat", []) == Bosses.TAX && Bosses.wordMult(ThemeLetter, "r", "rat", []) == 1, "theme letter");
 		check(Bosses.wordMult(NoRepeats, "", "cat", ["cat"]) == 0, "no repeats");
 		var used = [for (b in Bosses.ALL) b.rule];
-		used.remove(Boulders);
-		check(Bosses.pick(used, random) == Boulders, "bosses don't repeat");
+		used.remove(WonkyPegs);
+		check(Bosses.pick(used, random) == WonkyPegs, "bosses don't repeat");
 		check(Relics.interest(37) == 3 && Relics.interest(500) == Relics.INTEREST_MAX, "interest");
 		check(Math.abs(Relics.comboMult([3, 12, 5]) - 2.2) < 1e-9, "combo uses the best shot");
 

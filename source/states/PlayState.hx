@@ -181,6 +181,9 @@ class PlayState extends FlxState
 		FlxNapeSpace.space.gravity.setxy(0, Rules.gravity() * (run.has(HeavyBall) ? Relics.HEAVY_GRAVITY : 1));
 		Ball.radius = run.has(HeavyBall) ? Relics.HEAVY_RADIUS : Rules.BALL_RADIUS;
 		FlxNapeSpace.space.listeners.add(new InteractionListener(CbEvent.BEGIN, InteractionType.COLLISION, Ball.CB_TYPE, Peg.CB_TYPE, onPegHit));
+		// Wonky Pegs: each bounce off a peg comes out a little off where it should
+		if (bossRule == WonkyPegs)
+			FlxNapeSpace.space.listeners.add(new InteractionListener(CbEvent.END, InteractionType.COLLISION, Ball.CB_TYPE, Peg.CB_TYPE, wobble));
 		createWalls();
 
 		var board = new FlxSprite(BOARD_X, BOARD_Y);
@@ -192,6 +195,8 @@ class PlayState extends FlxState
 		add(aimGuide = new AimGuide(BOARD_Y + BOARD_H));
 		if (run.has(SteadyHand))
 			aimGuide.bounces++;
+		if (bossRule == WonkyPegs)
+			aimGuide.bounces = Bosses.WONKY_GUIDE_BOUNCES;
 
 		cannon = new FlxSprite();
 		cannon.makeGraphic(34, 34, FlxColor.TRANSPARENT, true);
@@ -266,8 +271,8 @@ class PlayState extends FlxState
 		// the special pegs from cards come first, so they always make it on
 		var kinds = run.pool.copy();
 		FlxG.random.shuffle(kinds);
-		var radius = bossRule == Boulders ? Bosses.BOULDER_RADIUS : Rules.PEG_RADIUS;
-		var spacing = bossRule == Boulders ? Bosses.BOULDER_SPACING : bossRule == SplitBoard ? Rules.PEG_SPACING * 0.8 : Rules.PEG_SPACING;
+		var radius = Rules.PEG_RADIUS;
+		var spacing = bossRule == SplitBoard ? Rules.PEG_SPACING * 0.8 : Rules.PEG_SPACING;
 		// Theme Letter: the first few plain pegs carry the boss letter
 		var themed = 0;
 		var tries = 0;
@@ -555,6 +560,15 @@ class PlayState extends FlxState
 		}
 		if (!peg.spent)
 			collect(peg);
+	}
+
+	/** Turns a ball leaving a peg by a random angle of up to `Bosses.WONKY_WOBBLE` degrees either way. */
+	function wobble(cb:InteractionCallback)
+	{
+		var v = cb.int1.castBody.velocity;
+		var a = FlxG.random.float(-Bosses.WONKY_WOBBLE, Bosses.WONKY_WOBBLE) * Math.PI / 180;
+		var c = Math.cos(a), sn = Math.sin(a);
+		v.setxy(v.x * c - v.y * sn, v.x * sn + v.y * c);
 	}
 
 	/** Mark a peg as hit, put its letter on the rack, and do what its kind does. */

@@ -5,7 +5,7 @@ enum BossRule
 {
 	SplitBoard;
 	ShortHanded;
-	Boulders;
+	WonkyPegs;
 	TallOrder;
 	LongWords;
 	ThemeLetter;
@@ -56,15 +56,15 @@ class Bosses
 	/** Vowel Drought: vowel boost on the board (normally `Rules.VOWEL_BOOST`). */
 	public static inline var DROUGHT_VOWELS = 0.5;
 
-	/** Heavy Letters: Q, Z, X and J weigh this many times more. */
+	/** Heavy Letters: the letters in `HEAVY` weigh this many times more. */
 	public static inline var HEAVY_WEIGHT = 6.0;
 
 	public static inline var HEAVY = "zxj";
 
-	/** Boulders: lettered peg radius and spacing. */
-	public static inline var BOULDER_RADIUS = 16.0;
+	/** Wonky Pegs: the aim guide stops after this many peg hits, and each bounce turns up to this many degrees at random. */
+	public static inline var WONKY_GUIDE_BOUNCES = 0;
 
-	public static inline var BOULDER_SPACING = 58.0;
+	public static inline var WONKY_WOBBLE = 2.0;
 
 	/** Split Board: no peg centre within this of the middle of the board. */
 	public static inline var SPLIT_GAP = 80.0;
@@ -83,9 +83,9 @@ class Bosses
 			targetMult: LOW_BUMP
 		},
 		{
-			rule: Boulders,
-			name: "BOULDERS",
-			about: "Big pegs: fewer gaps, wilder bounces.",
+			rule: WonkyPegs,
+			name: "WONKY PEGS",
+			about: "The aim guide stops at the first peg, and every bounce comes off a little crooked.",
 			targetMult: BUMP
 		},
 		{
@@ -93,12 +93,6 @@ class Bosses
 			name: "TALL ORDER",
 			about: "No tricks. Just a much higher target.",
 			targetMult: TALL_ORDER_MULT
-		},
-		{
-			rule: ShortHanded,
-			name: "SHORT HANDED",
-			about: "One less shot each round.",
-			targetMult: LOW_BUMP
 		},
 		{
 			rule: LongWords,
@@ -139,7 +133,7 @@ class Bosses
 		{
 			rule: HeavyLetters,
 			name: "HEAVY LETTERS",
-			about: "Q, Z, X and J turn up far more often.",
+			about: "Z, X and J turn up far more often.",
 			targetMult: LOW_BUMP
 		},
 	];
