@@ -18,6 +18,21 @@ class Cards
 
 	public static inline var PEGS_PER_LEVEL = 4;
 
+	/** Coin prices of a level-up: the base by power tier, times the level it goes to (see `Run.levelPrice`). */
+	public static inline var PRICE_CHEAP = 6;
+
+	public static inline var PRICE_MID = 10;
+	public static inline var PRICE_STRONG = 15;
+
+	public static function basePrice(id:String):Int
+	{
+		if (id == "vowels" || id == "peg-bumper" || id.indexOf("letter-") == 0)
+			return PRICE_CHEAP;
+		if (id == "peg-word" || id == "peg-letter" || id == "peg-extra")
+			return PRICE_STRONG;
+		return PRICE_MID;
+	}
+
 	/** Peg cards: id, the peg it adds, top level, offer weight. */
 	static var PEG_CARDS:Array<{id:String, max:Int, weight:Float}> = [
 		{id: "peg-word", max: 3, weight: 6},

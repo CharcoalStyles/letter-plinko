@@ -18,9 +18,11 @@ import utils.Specials;
 
 /**
  * After a board: how it went and what it paid, then a pick of upgrade cards (or relics after a
- * boss). Tap a card to take it and go on to the next board. FREEZE keeps a card for the next
- * pick. Coins buy more cards, a reroll, or a lost life back. The pick is part of the saved run,
- * so it looks the same after the game is reopened.
+ * boss). The first card is free; coins buy a 2nd and 3rd, then NEXT BOARD goes on. A relic
+ * pick goes on as soon as a relic is taken. FREEZE keeps a card for the next pick. Coins also
+ * buy more cards, a reroll or a lost life back, and on the YOUR UPGRADES tab, level-ups of the
+ * upgrades you own. The pick is part of the saved run, so it looks the same after the game is
+ * reopened.
  */
 class PickState extends FlxState
 {
@@ -41,6 +43,19 @@ class PickState extends FlxState
 	var statusText:FlxText;
 	var cardsTop:Float;
 	var cardParts:Array<flixel.FlxBasic> = [];
+	var pickTab:BigButton;
+	var upgradesTab:BigButton;
+	var nextButton:BigButton;
+
+	/** Showing the YOUR UPGRADES tab, and which page of it. */
+	var showUpgrades = false;
+
+	var page = 0;
+
+	static inline var ROW_H = 52.0;
+	static inline var ROWS = 8;
+	static inline var TAB_COLOR:FlxColor = 0xff5a6478;
+
 	var extraButton:BigButton;
 	var rerollButton:BigButton;
 	var lifeButton:BigButton;
@@ -85,7 +100,10 @@ class PickState extends FlxState
 		var b = Bosses.info(run.boss);
 		y = bottom(text(y, 'This act\'s boss: ${b.name}. ${Bosses.about(run.boss, run.bossLetter)}', 16, Colors.DIM)) + 14;
 
-		y = bottom(text(y, pick.relic ? "PICK A RELIC" : "PICK AN UPGRADE", 22)) + 8;
+		var tw = (FlxG.width - MARGIN * 2 - GAP) / 2;
+		add(pickTab = new BigButton(MARGIN, y, tw, 44, pick.relic ? "PICK A RELIC" : "PICK", () -> setTab(false), 18));
+		add(upgradesTab = new BigButton(MARGIN + tw + GAP, y, tw, 44, "", () -> setTab(true), 18));
+		y += 44 + 12;
 		cardsTop = y;
 
 		// coins: more cards, reroll, a life back
@@ -104,6 +122,8 @@ class PickState extends FlxState
 			add(new BigButton(MARGIN, FlxG.height - 88, FlxG.width - MARGIN * 2, 64, "END RUN", endRun, 24));
 		else if (pick.offers.length == 0)
 			add(new BigButton(MARGIN, FlxG.height - 88, FlxG.width - MARGIN * 2, 64, "NOTHING LEFT: CONTINUE", skip, 22));
+		else if (!pick.relic)
+			add(nextButton = new BigButton(MARGIN, FlxG.height - 88, FlxG.width - MARGIN * 2, 64, "NEXT BOARD", nextBoard, 24));
 
 		refresh();
 	}
@@ -117,8 +137,21 @@ class PickState extends FlxState
 			p.destroy();
 		}
 		cardParts = [];
+		pickTab.makeGraphic(Std.int(pickTab.width), 44, showUpgrades ? Colors.BUTTON : TAB_COLOR);
+		upgradesTab.makeGraphic(Std.int(upgradesTab.width), 44, showUpgrades ? TAB_COLOR : Colors.BUTTON);
+		upgradesTab.text = 'YOUR UPGRADES (${run.owned().length})';
+		if (showUpgrades)
+			drawUpgrades();
+		else
+			drawPick();
+		refreshButtons();
+	}
+
+	function drawPick()
+	{
 		var pick = run.pick;
 		var y = cardsTop;
+		var extra = run.extraPickPrice();
 		var w = FlxG.width - MARGIN * 2 - (pick.relic ? 0 : FREEZE_W + GAP);
 		for (id in pick.offers)
 		{
@@ -132,9 +165,14 @@ class PickState extends FlxState
 			}
 			else
 			{
-				var lv = run.level(id) + 1;
+				var taken = run.pickTaken(id);
+				var lv = run.level(id) + (taken ? 0 : 1);
 				var max = Cards.maxLevel(id);
 				name = Cards.name(id) + (lv > 1 ? '   LEVEL $lv/$max' : (max > 1 ? '   NEW (max $max)' : "   NEW"));
+				if (taken)
+					name = 'TAKEN: ${Cards.name(id)}   LEVEL $lv/$max';
+				else if (extra >= 0)
+					name += '   $extra coins';
 				about = Cards.about(id, lv);
 				var kind = Cards.pegKind(id, lv);
 				color = lv > 1 ? LEVEL_UP_COLOR : kind != null ? Specials.color(kind) : NEW_COLOR;
@@ -142,9 +180,11 @@ class PickState extends FlxState
 			var card = new BigButton(MARGIN, y, w, CARD_H, "", () -> take(id), 16);
 			card.makeGraphic(Std.int(w), Std.int(CARD_H), color);
 			part(card);
+			if (!pick.relic && (run.pickTaken(id) || (extra < 0 && run.pick.taken.length > 0) || (extra >= 0 && run.coins < extra)))
+				card.enabled = false;
 			part(new Label(MARGIN + 12, y + 10, w - 24, name, 18, Colors.INK));
 			part(new Label(MARGIN + 12, y + 38, w - 24, about, 15, Colors.INK));
-			if (!pick.relic)
+			if (!pick.relic && !run.pickTaken(id))
 			{
 				var frozen = pick.frozen == id;
 				var f = new BigButton(MARGIN + w + GAP, y, FREEZE_W, CARD_H, frozen ? "FROZEN" : "FREEZE", () -> freeze(id), 16);
@@ -158,20 +198,92 @@ class PickState extends FlxState
 			y += CARD_H + CARD_GAP;
 		}
 		if (!pick.relic)
-			part(new Label(MARGIN, y, FlxG.width - MARGIN * 2, "A frozen card comes back in your next pick.", 14, Colors.DIM, CENTER));
+		{
+			var hint = pick.taken.length == 0 ? "Tap a card to take it. A frozen card comes back in your next pick." : extra >= 0 ? 'Take another for $extra coins, or NEXT BOARD.' : "That's the most from one pick. NEXT BOARD when you're ready.";
+			part(new Label(MARGIN, y, FlxG.width - MARGIN * 2, hint, 14, Colors.DIM, CENTER));
+		}
+	}
 
+	/** The YOUR UPGRADES tab: every upgrade owned with its level, and coins to level it up; then the relics. */
+	function drawUpgrades()
+	{
+		var ids = run.owned();
+		var pages = Std.int(Math.max(1, Math.ceil(ids.length / ROWS)));
+		if (page >= pages)
+			page = pages - 1;
+		var y = cardsTop;
+		var bw = 130.0;
+		var w = FlxG.width - MARGIN * 2;
+		if (ids.length == 0)
+		{
+			part(new Label(MARGIN, y + 10, w, "No upgrades yet. Take some from the pick, then level them up here with coins.", 16, Colors.DIM, CENTER));
+			y += 60;
+		}
+		for (id in ids.slice(page * ROWS, page * ROWS + ROWS))
+		{
+			var lv = run.level(id);
+			var max = Cards.maxLevel(id);
+			var kind = Cards.pegKind(id, lv);
+			var bg = new flixel.FlxSprite(MARGIN, y).makeGraphic(Std.int(w - bw - GAP), Std.int(ROW_H), kind != null ? Specials.color(kind) : NEW_COLOR);
+			part(bg);
+			part(new Label(MARGIN + 10, y + 5, w - bw - GAP - 20, '${Cards.name(id)}   LEVEL $lv/$max', 16, Colors.INK));
+			var nextAbout = lv < max ? 'Next: ' + Cards.about(id, lv + 1) : Cards.about(id, lv);
+			part(new Label(MARGIN + 10, y + 27, w - bw - GAP - 20, nextAbout, 13, Colors.INK));
+			var p = run.levelPrice(id);
+			var b = new BigButton(MARGIN + w - bw, y, bw, ROW_H, p < 0 ? "MAX" : '+1 LEVEL\n$p coins', () -> levelUp(id), 15);
+			b.enabled = p >= 0 && run.coins >= p;
+			part(b);
+			y += ROW_H + 6;
+		}
+		if (pages > 1)
+		{
+			var pw = 110.0;
+			var prev = new BigButton(MARGIN, y + 2, pw, 40, "< PREV", () -> turn(-1), 16);
+			prev.enabled = page > 0;
+			part(prev);
+			var nextP = new BigButton(MARGIN + w - pw, y + 2, pw, 40, "NEXT >", () -> turn(1), 16);
+			nextP.enabled = page < pages - 1;
+			part(nextP);
+			part(new Label(MARGIN + pw, y + 12, w - pw * 2, 'Page ${page + 1}/$pages', 15, Colors.DIM, CENTER));
+			y += 48;
+		}
+		var relics = [for (r in run.relics) Relics.info(r).name];
+		part(new Label(MARGIN, y + 4, w, relics.length == 0 ? "Relics: none yet (beat a boss for one)." : 'Relics: ${relics.join(", ")}', 14, Colors.DIM, CENTER));
+	}
+
+	function refreshButtons()
+	{
+		var pick = run.pick;
 		statusText.text = 'Coins ${run.coins}   Lives ${run.lives}/${run.maxLives}';
 		var ep = run.extraPrice();
-		extraButton.text = ep < 0 ? "+1 CARD\nmax" : '+1 CARD\n$ep coins';
+		extraButton.text = ep < 0 ? "+1 CARD\n-" : '+1 CARD\n$ep coins';
 		extraButton.enabled = ep >= 0 && run.coins >= ep;
 		var rp = run.rerollPrice();
-		rerollButton.text = 'REROLL\n$rp coins';
-		rerollButton.enabled = run.coins >= rp && pick.offers.length > 0;
+		rerollButton.text = rp < 0 ? "REROLL\n-" : 'REROLL\n$rp coins';
+		rerollButton.enabled = rp >= 0 && run.coins >= rp && pick.offers.length > 0;
 		lifeButton.text = run.lives >= run.maxLives ? "+1 LIFE\nfull" : '+1 LIFE\n${run.lifePrice()} coins';
 		lifeButton.enabled = run.canBuyLife();
-		for (bt in [extraButton, rerollButton, lifeButton])
+		for (bt in [extraButton, rerollButton, lifeButton, upgradesTab, pickTab])
 			bt.centerLabel();
+		if (nextButton != null)
+			nextButton.enabled = pick.taken.length > 0;
 	}
+
+	function setTab(upgrades:Bool)
+	{
+		showUpgrades = upgrades;
+		refresh();
+	}
+
+	function turn(dir:Int)
+	{
+		page += dir;
+		refresh();
+	}
+
+	function levelUp(id:String)
+		if (!done)
+			spent(run.buyLevel(id));
 
 	function part(b:flixel.FlxBasic)
 	{
@@ -181,10 +293,31 @@ class PickState extends FlxState
 
 	function take(id:String)
 	{
-		if (done || !run.take(id))
+		if (done)
+			return;
+		var relic = run.pick.relic;
+		if (!run.take(id))
+		{
+			Sfx.play("invalid", 0.5);
+			return;
+		}
+		Sfx.play("word", 0.7);
+		globalState.saveRun();
+		if (relic)
+		{
+			done = true;
+			FlxG.switchState(() -> new PlayState());
+		}
+		else
+			refresh();
+	}
+
+	/** NEXT BOARD: closes the pick once a card is taken. */
+	function nextBoard()
+	{
+		if (done || !run.finishPick())
 			return;
 		done = true;
-		Sfx.play("word", 0.7);
 		globalState.saveRun();
 		FlxG.switchState(() -> new PlayState());
 	}

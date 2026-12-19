@@ -50,12 +50,20 @@ class RunTest
 
 		// taking a card levels it
 		var id = o[0];
-		check(r.take(id) && r.level(id) == 1 && r.pick == null, "taking a card");
+		check(r.take(id) && r.level(id) == 1 && r.pick != null, "taking a card");
+		// a 2nd card costs coins (12, no tax yet), a 3rd more, no 4th
+		r.coins = 100;
+		check(r.extraPickPrice() == 12 && r.take(o[1]) && r.coins == 88 && r.purchases == 1, "buying a 2nd card");
+		check(r.extraPickPrice() == 24 + Run.PURCHASE_TAX && r.take(o[2]) && r.coins == 88 - 27, "buying a 3rd card, taxed");
+		check(r.extraPickPrice() == -1 && !r.take(o[0]), "no 4th card, no taking twice");
+		check(r.finishPick() && r.pick == null, "finishing the pick");
+		r.coins = 11;
 
 		// losing a normal board costs a life and gives 2 cards
 		res = r.finishBoard(0, random);
 		check(res.lostLife && !res.ended && r.lives == 2 && r.board == 3 && r.pick.offers.length == 2, "losing board 2");
 		r.take(r.pick.offers[0]);
+		r.finishPick();
 
 		// buying a life back
 		r.coins = 100;
@@ -71,6 +79,7 @@ class RunTest
 		var f = r.pick.offers[1];
 		r.toggleFreeze(f);
 		r.take(r.pick.offers[0]);
+		r.finishPick();
 		r.coins = 100;
 		var before = r.coins;
 		res = r.finishBoard(100000, random);
@@ -84,12 +93,14 @@ class RunTest
 
 		// extra cards and rerolls
 		r.coins = 100;
-		check(r.buyExtra(random) && r.pick.offers.length == 4 && r.coins == 100 - Run.EXTRA_PRICE, "a 4th card");
+		var ep = r.extraPrice();
+		check(ep == Run.EXTRA_PRICE + r.tax() && r.buyExtra(random) && r.pick.offers.length == 4 && r.coins == 100 - ep, "a 4th card");
 		check(r.buyExtra(random) && r.pick.offers.length == 5, "a 5th card");
 		check(!r.buyExtra(random), "no 6th card");
 		var c = r.coins;
-		check(r.reroll(random) && r.pick.offers.length == 5 && r.pick.offers[0] == f && r.coins == c - Run.REROLL_PRICE, "reroll keeps the frozen card");
-		check(r.rerollPrice() == Run.REROLL_PRICE + Run.REROLL_STEP, "rerolls get dearer");
+		var rp = r.rerollPrice();
+		check(r.reroll(random) && r.pick.offers.length == 5 && r.pick.offers[0] == f && r.coins == c - rp, "reroll keeps the frozen card");
+		check(r.rerollPrice() == rp + Run.REROLL_STEP + Run.PURCHASE_TAX, "rerolls get dearer");
 
 		// save and load
 		var s = r.save();
@@ -104,6 +115,7 @@ class RunTest
 		{
 			r3.finishBoard(10000, random);
 			r3.take(r3.pick.offers[0]);
+			r3.finishPick();
 		}
 		check(r3.isBoss && r3.finishBoard(0, random).ended, "losing the boss ends the run");
 
@@ -111,8 +123,10 @@ class RunTest
 		var r4 = new Run(random);
 		r4.finishBoard(0, random);
 		r4.take(r4.pick.offers[0]);
+		r4.finishPick();
 		r4.finishBoard(0, random);
 		r4.take(r4.pick.offers[0]);
+		r4.finishPick();
 		check(r4.lives == 1 && r4.finishBoard(0, random).ended, "losing the last life ends the run");
 
 		// a whole run: beating the act 5 boss wins, then endless
@@ -123,12 +137,25 @@ class RunTest
 			var res6 = r6.finishBoard(1000000, random);
 			won = res6.won;
 			if (r6.pick.offers.length > 0)
+			{
 				r6.take(r6.pick.offers[0]);
+				r6.finishPick();
+			}
 			else
 				r6.skipPick();
 		}
 		check(won && r6.won && r6.endless && r6.act == Run.ACTS + 1 && r6.board == 1, "winning the run goes on to endless");
 		check(r6.relics.length == Run.ACTS, "a relic per boss");
+
+		// levelling up with coins
+		var r7 = new Run(random);
+		r7.levels.set("peg-word", 1);
+		r7.levels.set("letter-q", 3);
+		r7.coins = 100;
+		check(r7.levelPrice("peg-word") == Cards.PRICE_STRONG * 2, "level-up price: strong x level 2");
+		check(r7.buyLevel("peg-word") && r7.level("peg-word") == 2 && r7.coins == 70, "buying a level-up");
+		check(r7.levelPrice("peg-word") == Cards.PRICE_STRONG * 3 + Run.PURCHASE_TAX, "the next is taxed");
+		check(r7.levelPrice("letter-q") == -1 && r7.levelPrice("vowels") == -1, "maxed or not owned can't level");
 
 		// card levels feed the run
 		var r5 = new Run(random);

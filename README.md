@@ -4,7 +4,7 @@ Drop lettered tiles through a peg board, then spell words from where they land.
 
 ## Features
 
-- Roguelite runs: 5 acts of 4 boards. Reach each board's target in 3 rounds, then pick 1 of 3 upgrade cards. Miss a target and you lose a life (3 to start). Board 4 of each act is a boss with a rule change: beat it for a relic, lose and the run ends. After act 5 you can carry on into endless. Coins buy a lost life back, more cards in a pick, or a reroll. The run saves after every board.
+- Roguelite runs: 5 acts of 4 boards. Reach each board's target in 3 rounds, then pick 1 of 3 upgrade cards. Miss a target and you lose a life (3 to start). Board 4 of each act is a boss with a rule change: beat it for a relic, lose and the run ends. After act 5 you can carry on into endless. Coins buy a 2nd or 3rd card from a pick, level-ups of upgrades you own, a lost life back, more cards in a pick, or a reroll. Each upgrade has its own price by power, and every coin purchase adds 3 to the next. The run saves after every board.
 - Peggle-style shots through lettered pegs, with a dotted ghost path that shows exactly where the next 2 bounces go. Its dots start flowing along the path a quarter second after you stop aiming.
 - Spell words from the letters you hit, in any order. Several words a round; shuffle as often as you like.
 - The word you're building shows its score worked out live: letter points added up, times the length bonus.
@@ -20,7 +20,7 @@ A normal HaxeFlixel project: states, substates and entities, with Nape (through 
 
 - `source/states/PlayState.hx`: the game. A round starts in the collect phase: swipe left and right on the board to turn the cannon (relative, so lift and swipe again to go further), fine-tune with the < > buttons, press FIRE. Tapping a peg opens `PegInfo`, a box with its letter, points and what it does. The first touch of each peg adds its letter to the rack; touched pegs fade out and are destroyed after the shot. After the last shot (or DONE) it opens the word phase.
 - `source/states/subStates/WordSubState.hx`: the word phase, over the locked board. Tap letters in any order (the word is in tap order), SUBMIT, SHUFFLE, FINISH. Shows the score breakdown and the length bonus ladder.
-- `source/states/PickState.hx`: after a board. Shows how it went and the coins it paid, then the pick: upgrade cards (FREEZE keeps one for the next pick) or relics after a boss, with coin buttons for +1 card, reroll and +1 life.
+- `source/states/PickState.hx`: after a board. Shows how it went and the coins it paid, then two tabs. PICK: upgrade cards (the first is free, a 2nd and 3rd cost coins, FREEZE keeps one for the next pick) or relics after a boss, with coin buttons for +1 card, reroll and +1 life. YOUR UPGRADES: every upgrade owned, with coins to level it up.
 - `source/states/subStates/RoundSummarySubState.hx`: the round's words and score.
 - `source/states/subStates/HowToPlaySubState.hx`: rules and scoring, shown on the first game and from the menus.
 - `source/entities/`: `Peg` and `Ball` (`FlxNapeSprite`s), `AimGuide` (the ghost path), `PegInfo` (the tapped peg's info box), `Rack` (the collected letters, a `FlxTypedGroup` of `LetterTile`s), `LengthLadder` (the length bonus table) and `BigButton` (a finger-sized `FlxButton`).

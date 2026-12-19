@@ -42,6 +42,10 @@ typedef Pick =
 	var extra:Int;
 
 	var rerolls:Int;
+
+	/** Cards taken so far (the first is free, more cost coins). Upgrade picks only. */
+	var taken:Array<String>;
+
 	var result:BoardResult;
 }
 
@@ -103,6 +107,15 @@ class Run
 
 	public static inline var REROLL_STEP = 2;
 
+	/** A 2nd and 3rd card from the same pick. */
+	public static var EXTRA_PICK_PRICES = [12, 24];
+
+	/**
+	 * Added to every coin purchase (level-ups, extra picks, extra cards, rerolls) for each one
+	 * made before it this run. Buying a life doesn't count and isn't taxed.
+	 */
+	public static inline var PURCHASE_TAX = 3;
+
 	/** 1-based. */
 	public var act(default, null) = 1;
 
@@ -128,6 +141,9 @@ class Run
 	var usedBosses:Array<BossRule> = [];
 
 	var livesBought = 0;
+
+	/** Coin purchases so far this run, for `PURCHASE_TAX`. */
+	public var purchases(default, null) = 0;
 
 	/** A card frozen at the last pick, offered again at the next. */
 	var frozen = "";
@@ -343,6 +359,7 @@ class Run
 			frozen: "",
 			extra: 0,
 			rerolls: 0,
+			taken: [],
 			result: r
 		};
 		deal(random);
@@ -393,7 +410,7 @@ class Run
 
 	/** Price of one more card in this pick, or -1 if no more can be bought. */
 	public function extraPrice():Int
-		return pick == null || pick.extra >= MAX_EXTRA ? -1 : pick.extra == 0 ? EXTRA_PRICE : EXTRA_PRICE_2;
+		return pick == null || pick.extra >= MAX_EXTRA || takenCount() > 0 ? -1 : (pick.extra == 0 ? EXTRA_PRICE : EXTRA_PRICE_2) + tax();
 
 	public function buyExtra(?random:Void->Float):Bool
 	{
@@ -410,11 +427,61 @@ class Run
 			return false;
 		}
 		coins -= p;
+		purchases++;
 		return true;
 	}
 
 	public function rerollPrice():Int
-		return pick == null ? -1 : REROLL_PRICE + REROLL_STEP * pick.rerolls;
+		return pick == null || takenCount() > 0 ? -1 : REROLL_PRICE + REROLL_STEP * pick.rerolls + tax();
+
+	/** What `PURCHASE_TAX` adds to the next coin purchase. */
+	public function tax():Int
+		return PURCHASE_TAX * purchases;
+
+	function takenCount():Int
+		return pick == null || pick.taken == null ? 0 : pick.taken.length;
+
+	/** Price of levelling up an owned upgrade with coins, or -1 if it can't be (not owned, or maxed). */
+	public function levelPrice(id:String):Int
+	{
+		var l = level(id);
+		if (l <= 0 || l >= Cards.maxLevel(id))
+			return -1;
+		return Cards.basePrice(id) * (l + 1) + tax();
+	}
+
+	public function buyLevel(id:String):Bool
+	{
+		var p = levelPrice(id);
+		if (p < 0 || coins < p)
+			return false;
+		coins -= p;
+		purchases++;
+		levels.set(id, level(id) + 1);
+		rebuild();
+		return true;
+	}
+
+	/** Upgrades owned, sorted by name. */
+	public function owned():Array<String>
+	{
+		var ids = [for (id in levels.keys()) if (level(id) > 0) id];
+		ids.sort((a, b) -> Cards.name(a) < Cards.name(b) ? -1 : 1);
+		return ids;
+	}
+
+	/** Price of taking another card from this pick, -1 if none can be (nothing taken yet, or the most already). */
+	public function extraPickPrice():Int
+	{
+		var n = takenCount();
+		if (pick == null || pick.relic || n == 0 || n > EXTRA_PICK_PRICES.length)
+			return -1;
+		return EXTRA_PICK_PRICES[n - 1] + tax();
+	}
+
+	/** True once the pick's free card has been taken (an upgrade pick then waits for `finishPick`). */
+	public function pickTaken(id:String):Bool
+		return pick != null && pick.taken != null && pick.taken.indexOf(id) >= 0;
 
 	/** New cards for the pick, keeping the frozen one. */
 	public function reroll(?random:Void->Float):Bool
@@ -424,6 +491,7 @@ class Run
 			return false;
 		coins -= p;
 		pick.rerolls++;
+		purchases++;
 		var keep = pick.frozen;
 		if (pick.relic)
 		{
@@ -458,21 +526,47 @@ class Run
 		pick.frozen = pick.frozen == id ? "" : id;
 	}
 
-	/** Takes card or relic `id` from the pick. False if it isn't on offer. */
+	/**
+	 * Takes card or relic `id` from the pick: the first is free, more cards cost `extraPickPrice`.
+	 * A relic ends the pick; an upgrade pick stays open for more until `finishPick`. False if it
+	 * can't be taken.
+	 */
 	public function take(id:String):Bool
 	{
-		if (pick == null || pick.offers.indexOf(id) < 0)
+		if (pick == null || pick.offers.indexOf(id) < 0 || pickTaken(id))
 			return false;
 		if (pick.relic)
-			addRelic(Type.createEnum(Relic, id));
-		else
 		{
-			levels.set(id, level(id) + 1);
-			if (pick.frozen != "" && pick.frozen != id)
-				frozen = pick.frozen;
+			addRelic(Type.createEnum(Relic, id));
+			pick = null;
+			return true;
 		}
-		pick = null;
+		if (pick.taken == null)
+			pick.taken = [];
+		if (pick.taken.length > 0)
+		{
+			var p = extraPickPrice();
+			if (p < 0 || coins < p)
+				return false;
+			coins -= p;
+			purchases++;
+		}
+		pick.taken.push(id);
+		if (pick.frozen == id)
+			pick.frozen = "";
+		levels.set(id, level(id) + 1);
 		rebuild();
+		return true;
+	}
+
+	/** Closes an upgrade pick once at least one card is taken; a frozen card waits for the next pick. */
+	public function finishPick():Bool
+	{
+		if (pick == null || pick.relic || takenCount() == 0)
+			return false;
+		if (pick.frozen != "")
+			frozen = pick.frozen;
+		pick = null;
 		return true;
 	}
 
@@ -508,6 +602,7 @@ class Run
 			bossLetter: bossLetter,
 			usedBosses: [for (b in usedBosses) Type.enumConstructor(b)],
 			livesBought: livesBought,
+			purchases: purchases,
 			frozen: frozen,
 			pick: pick,
 			won: won
@@ -538,8 +633,11 @@ class Run
 			var ub:Array<String> = d.usedBosses;
 			r.usedBosses = [for (n in ub) Type.createEnum(BossRule, n)];
 			r.livesBought = d.livesBought;
+			r.purchases = d.purchases ?? 0;
 			r.frozen = d.frozen;
 			r.pick = d.pick;
+			if (r.pick != null && r.pick.taken == null)
+				r.pick.taken = [];
 			r.won = d.won == true;
 			r.rebuild();
 			return r;
