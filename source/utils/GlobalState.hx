@@ -19,6 +19,9 @@ class GlobalState extends FlxBasic
 	/** The run being played, or null between runs. */
 	public var run:Run;
 
+	/** What has happened in this run, for exporting playtest data. Null between runs. */
+	public var log:RunLog;
+
 	public function new()
 	{
 		super();
@@ -33,6 +36,7 @@ class GlobalState extends FlxBasic
 	public function startRun()
 	{
 		useRun(new Run(() -> FlxG.random.float()));
+		log = new RunLog(platform());
 		saveRun();
 	}
 
@@ -48,6 +52,7 @@ class GlobalState extends FlxBasic
 	public function endRun()
 	{
 		run = null;
+		log = null;
 		letters.bonus = [];
 		letters.lengthLevels = [];
 		letters.dead = "";
@@ -69,7 +74,48 @@ class GlobalState extends FlxBasic
 		if (run == null)
 			return;
 		runSave().data.run = run.save();
+		if (log != null)
+			save.data.log = log.save();
 		save.flush();
+	}
+
+	/** The run's log, started fresh if there isn't one. */
+	public function runLog():RunLog
+	{
+		if (log == null)
+			log = new RunLog(platform());
+		return log;
+	}
+
+	/** Saves the run log alone (after a round), so a board quit part-way through stays in it. */
+	public function saveLog()
+	{
+		if (log == null)
+			return;
+		runSave().data.log = log.save();
+		save.flush();
+	}
+
+	/** The log of the last run that ended, or null. */
+	public function lastLog():Null<RunLog>
+	{
+		var s:String = runSave().data.lastLog;
+		return s == null ? null : RunLog.load(s);
+	}
+
+	static function platform():String
+	{
+		#if html5
+		return FlxG.onMobile ? "html5-mobile" : "html5";
+		#elseif android
+		return "android";
+		#elseif ios
+		return "ios";
+		#elseif desktop
+		return "desktop";
+		#else
+		return "other";
+		#end
 	}
 
 	/** True if there is a saved run to continue. */
@@ -87,13 +133,24 @@ class GlobalState extends FlxBasic
 			return false;
 		}
 		useRun(r);
+		var ls:String = save.data.log;
+		log = ls == null ? null : RunLog.load(ls);
+		if (log == null)
+			log = new RunLog(platform());
+		log.resume();
 		return true;
 	}
 
-	/** Deletes the saved run (when a run ends). */
+	/** Deletes the saved run (when a run ends). Its log is kept as the last run's. */
 	public function deleteSave()
 	{
-		runSave().data.run = null;
+		var s = runSave();
+		if (log != null)
+			s.data.lastLog = log.save();
+		else if (s.data.log != null)
+			s.data.lastLog = s.data.log;
+		s.data.log = null;
+		s.data.run = null;
 		save.flush();
 	}
 

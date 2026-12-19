@@ -7,9 +7,11 @@ import flixel.FlxG;
 import flixel.FlxState;
 import flixel.text.FlxText;
 import states.subStates.HowToPlaySubState;
+import states.subStates.RunLogSubState;
 import utils.Bests;
 import utils.Colors;
 import utils.GlobalState;
+import utils.Version;
 
 class MainMenuState extends FlxState
 {
@@ -30,7 +32,7 @@ class MainMenuState extends FlxState
 		text.x = (FlxG.width - text.width) / 2;
 		text.y = 96;
 
-		var menu = new CsMenu(FlxG.width / 2, FlxG.height / 2, FlxTextAlign.CENTER, {
+		var menu = new CsMenu(FlxG.width / 2, FlxG.height * 0.44, FlxTextAlign.CENTER, {
 			keyboard: true,
 			mouse: true,
 			gamepad: true,
@@ -54,6 +56,9 @@ class MainMenuState extends FlxState
 			FlxG.switchState(() -> new PlayState());
 		});
 		mainPage.addItem("How to Play", () -> openSubState(new HowToPlaySubState()));
+		var last = globalState.lastLog();
+		if (last != null)
+			mainPage.addItem("Last Run Log", () -> openSubState(new RunLogSubState(last, "LAST RUN LOG")));
 		if (!FlxG.onMobile)
 			mainPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
 		#if desktop
@@ -64,6 +69,7 @@ class MainMenuState extends FlxState
 		add(menu);
 
 		add(new Label(0, FlxG.height - 120, FlxG.width, Bests.summary(), 18, Colors.DIM, CENTER));
+		add(new Label(0, FlxG.height - 28, FlxG.width - 8, 'v${Version.label()}', 12, Colors.DIM, RIGHT));
 
 		globalState.createEmitter();
 		add(globalState.emitter.activeMembers);

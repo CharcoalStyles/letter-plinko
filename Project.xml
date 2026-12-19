@@ -4,7 +4,7 @@
 
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="Letter Plinko" file="letter-plinko" main="Main" version="0.0.1" company="CharcoalStyles" package="com.charcoalstyles.letterplinko" />
+	<app title="Letter Plinko" file="letter-plinko" main="Main" version="0.3.0" company="CharcoalStyles" package="com.charcoalstyles.letterplinko" />
 
 	<!--The flixel preloader is not accurate in Chrome. You can use it regularly if you embed the swf into a html file
 		or you can set the actual size of your file manually at "FlxPreloaderBase-onUpdate-bytesTotal"-->

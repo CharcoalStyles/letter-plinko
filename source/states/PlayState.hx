@@ -43,6 +43,7 @@ import utils.Letters;
 import utils.Relics;
 import utils.Rules;
 import utils.Run;
+import utils.RunLog;
 import utils.Sfx;
 import utils.Specials;
 
@@ -82,6 +83,9 @@ class PlayState extends FlxState
 	var globalState:GlobalState;
 	var letters:Letters;
 	var run:Run;
+
+	/** The run's record, for exporting playtest data. */
+	public var log(default, null):RunLog;
 
 	var currentState:Play_State;
 
@@ -171,6 +175,9 @@ class PlayState extends FlxState
 		if (globalState.run == null)
 			globalState.startRun();
 		run = globalState.run;
+		log = globalState.runLog();
+		log.startBoard(run);
+		globalState.saveLog();
 		bossRule = run.isBoss ? run.boss : null;
 		letters.dead = bossRule == DeadLetter ? run.bossLetter : "";
 
@@ -305,6 +312,7 @@ class PlayState extends FlxState
 
 		shotsLeft = run.shots;
 		shotHits = [];
+		log.startRound(round, [for (p in pegs) RunLog.tile(p.letter, p.kind)]);
 		dealPegs();
 	}
 
@@ -386,12 +394,14 @@ class PlayState extends FlxState
 		// debug builds: T tops the board score up to the target, C adds 50 coins (for testing picks)
 		if (FlxG.keys.justPressed.T)
 		{
+			log.cheat("T");
 			score = Std.int(Math.max(score, run.target()));
 			updateHud();
 		}
 		// R gives every relic (Heavy Ball, Steady Hand and Spare Ball take effect next board)
 		if (FlxG.keys.justPressed.R)
 		{
+			log.cheat("R");
 			for (r in Relics.ALL)
 				run.addRelic(r.kind);
 			updateHud();
@@ -399,6 +409,7 @@ class PlayState extends FlxState
 		// P puts one of every special peg in the pool and re-deals the board
 		if (FlxG.keys.justPressed.P && currentState == Aim)
 		{
+			log.cheat("P");
 			for (sp in Specials.ALL)
 				run.pool.push(sp.kind);
 			startRound();
@@ -406,12 +417,14 @@ class PlayState extends FlxState
 		// B jumps to this act's boss with the next boss rule
 		if (FlxG.keys.justPressed.B && currentState == Aim)
 		{
+			log.cheat("B");
 			run.debugNextBoss();
 			FlxG.switchState(() -> new PlayState());
 			return;
 		}
 		if (FlxG.keys.justPressed.C)
 		{
+			log.cheat("C");
 			run.coins += 50;
 			updateHud();
 		}
@@ -538,6 +551,7 @@ class PlayState extends FlxState
 		pegInfo.close();
 		removeSpentPegs(true);
 		ball.fire(CANNON_X, CANNON_Y, aim);
+		log.startShot(aim);
 		trail.resetTrail();
 		trail.visible = true;
 		shotHits.push(0);
@@ -555,6 +569,7 @@ class PlayState extends FlxState
 		if (peg.kind == Bumper)
 		{
 			Sfx.play("tap", 0.5);
+			log.bump();
 			popPeg(peg);
 			return;
 		}
@@ -583,6 +598,7 @@ class PlayState extends FlxState
 		if (run.has(ChainReaction) && kind == Normal && hits % Relics.CHAIN_EVERY == 0)
 			kind = LetterMult(2);
 		rack.push(peg.letter, kind, shot);
+		log.hit(peg.letter, kind);
 		Sfx.peg(hits - 1);
 		FlxG.camera.shake(0.002 + hits * 0.001, 0.05);
 		popPeg(peg);
@@ -699,6 +715,7 @@ class PlayState extends FlxState
 		trail.visible = false;
 		removeSpentPegs(false);
 		shotsLeft--;
+		globalState.saveLog();
 		if (shotsLeft > 0)
 			setState(Aim);
 		else
@@ -739,11 +756,13 @@ class PlayState extends FlxState
 		openSubState(words);
 	}
 
-	/** Adds a finished round's total and coins. Returns the line the round summary shows. */
-	public function scoreRound(total:Int, coins:Int):String
+	/** Adds a finished round's total and coins, and logs the round. Returns the line the round summary shows. */
+	public function scoreRound(total:Int, coins:Int, leftover:String, leftoverBonus:Int):String
 	{
 		score += total;
 		run.coins += coins;
+		log.endRound(leftover, leftoverBonus, total, coins, score);
+		globalState.saveLog();
 		updateHud();
 		if (round < run.rounds)
 			return 'Score $score/${run.target()}. Tap to start round ${round + 1}.';
@@ -766,6 +785,7 @@ class PlayState extends FlxState
 		{
 			letters.dead = "";
 			var result = run.finishBoard(score, () -> FlxG.random.float());
+			log.endBoard(result, run);
 			if (result.ended)
 			{
 				globalState.deleteSave();

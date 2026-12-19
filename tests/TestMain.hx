@@ -3,7 +3,7 @@ class TestMain
 {
 	static function main()
 	{
-		var fails = WordListTest.run() + LettersTest.run() + RunTest.run() + SpecialsTest.run() + PegToneTest.run() + SfxBankTest.run();
+		var fails = WordListTest.run() + LettersTest.run() + RunTest.run() + SpecialsTest.run() + PegToneTest.run() + SfxBankTest.run() + RunLogTest.run();
 		Sys.exit(fails == 0 ? 0 : 1);
 	}
 }
