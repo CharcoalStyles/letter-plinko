@@ -19,6 +19,7 @@ import utils.GlobalState;
 import utils.Letters;
 import utils.Rules;
 import utils.Run;
+import utils.RunLog;
 import utils.Relics;
 import utils.Specials;
 import utils.Sfx;
@@ -166,11 +167,13 @@ class WordSubState extends FlxSubState
 			return;
 		}
 		var mods = rack.selectedMods();
-		var score = scoreSelected(word).score;
+		var scored = scoreSelected(word);
+		var score = scored.score;
 		play.boardWords.push(word);
 		var gold = Specials.goldCoins([for (m in mods) if (m.gold) m].length, score);
 		goldCoins += gold;
 		roundWords.push({word: word, score: score});
+		play.log.word(word, [for (t in rack.selected) RunLog.tag(t.kind)], letters.pointsWith(word, mods), scored, gold);
 		roundTotal += score;
 		Sfx.play("word", 0.7);
 		popScore(score);
@@ -213,7 +216,7 @@ class WordSubState extends FlxSubState
 			coins += Run.COINS_CLEAN_RACK;
 			extras.push('Every letter used!   +${Run.COINS_CLEAN_RACK} coins');
 		}
-		var summary = new RoundSummarySubState(round, roundWords, extras, total, play.scoreRound(total, coins));
+		var summary = new RoundSummarySubState(round, roundWords, extras, total, play.scoreRound(total, coins, rack.text(), leftover));
 		summary.closeCallback = () ->
 		{
 			finished = true;

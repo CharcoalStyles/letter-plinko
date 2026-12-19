@@ -282,8 +282,21 @@ class PickState extends FlxState
 	}
 
 	function levelUp(id:String)
-		if (!done)
-			spent(run.buyLevel(id));
+	{
+		if (done)
+			return;
+		var price = run.levelPrice(id);
+		var ok = run.buyLevel(id);
+		if (ok)
+			log("levelUp", id, price);
+		spent(ok);
+	}
+
+	/** Records a pick screen action in the run log. */
+	function log(action:String, ?id:String, ?cost:Int, offersChanged = false)
+	{
+		globalState.runLog().pickAction(action, run.coins, id, cost, offersChanged && run.pick != null ? run.pick.offers : null);
+	}
 
 	function part(b:flixel.FlxBasic)
 	{
@@ -296,11 +309,13 @@ class PickState extends FlxState
 		if (done)
 			return;
 		var relic = run.pick.relic;
+		var cost = relic || run.pick.taken.length == 0 ? 0 : run.extraPickPrice();
 		if (!run.take(id))
 		{
 			Sfx.play("invalid", 0.5);
 			return;
 		}
+		log("take", id, cost);
 		Sfx.play("word", 0.7);
 		globalState.saveRun();
 		if (relic)
@@ -317,6 +332,7 @@ class PickState extends FlxState
 	{
 		if (done || !run.finishPick())
 			return;
+		log("next");
 		done = true;
 		globalState.saveRun();
 		FlxG.switchState(() -> new PlayState());
@@ -328,6 +344,7 @@ class PickState extends FlxState
 			return;
 		done = true;
 		run.skipPick();
+		log("skip");
 		globalState.saveRun();
 		FlxG.switchState(() -> new PlayState());
 	}
@@ -337,6 +354,7 @@ class PickState extends FlxState
 		if (done)
 			return;
 		run.toggleFreeze(id);
+		log(run.pick.frozen == id ? "freeze" : "unfreeze", id);
 		globalState.saveRun();
 		refresh();
 	}
@@ -354,22 +372,45 @@ class PickState extends FlxState
 	}
 
 	function buyExtra()
-		if (!done)
-			spent(run.buyExtra(() -> FlxG.random.float()));
+	{
+		if (done)
+			return;
+		var price = run.extraPrice();
+		var ok = run.buyExtra(() -> FlxG.random.float());
+		if (ok)
+			log("extraCard", null, price, true);
+		spent(ok);
+	}
 
 	function reroll()
-		if (!done)
-			spent(run.reroll(() -> FlxG.random.float()));
+	{
+		if (done)
+			return;
+		var price = run.rerollPrice();
+		var ok = run.reroll(() -> FlxG.random.float());
+		if (ok)
+			log("reroll", null, price, true);
+		spent(ok);
+	}
 
 	function buyLife()
-		if (!done)
-			spent(run.buyLife());
+	{
+		if (done)
+			return;
+		var price = run.lifePrice();
+		var ok = run.buyLife();
+		if (ok)
+			log("buyLife", null, price);
+		spent(ok);
+	}
 
 	function endRun()
 	{
 		if (done)
 			return;
 		done = true;
+		log("endRun");
+		globalState.runLog().endRun("won");
 		globalState.deleteSave();
 		globalState.endRun();
 		FlxG.switchState(() -> new MainMenuState());

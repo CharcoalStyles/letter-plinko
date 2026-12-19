@@ -4,6 +4,7 @@ import csHxUtils.entities.CsMenu;
 import flixel.FlxG;
 import flixel.FlxSubState;
 import flixel.text.FlxText;
+import utils.GlobalState;
 
 class PauseState extends FlxSubState
 {
@@ -30,10 +31,12 @@ class PauseState extends FlxSubState
 		mainPage.addLabel(" ");
 		mainPage.addItem("Resume", close);
 		mainPage.addItem("How to Play", () -> openSubState(new HowToPlaySubState()));
+		mainPage.addItem("Export Run Log", () -> openSubState(new RunLogSubState(FlxG.plugins.get(GlobalState).log)));
 		if (!FlxG.onMobile)
 			mainPage.addItem("Toggle Fullscreen", () -> FlxG.fullscreen = !FlxG.fullscreen);
 		mainPage.addItem("Quit", () ->
 		{
+			FlxG.plugins.get(GlobalState).saveLog();
 			FlxG.switchState(() -> new MainMenuState());
 		});
 
