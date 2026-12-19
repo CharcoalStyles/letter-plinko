@@ -35,9 +35,11 @@ typedef BossInfo =
 class Bosses
 {
 	/** The usual boss target bump over board 3. Rules that already make scoring harder use 1. */
-	public static inline var BUMP = 1.3;
+	public static inline var BUMP = 1.5;
 
-	public static inline var TALL_ORDER_MULT = 1.6;
+	public static inline var LOW_BUMP = 1.2;
+
+	public static inline var TALL_ORDER_MULT = 2.25;
 
 	/** Long Words: words shorter than this score half. */
 	public static inline var LONG_FROM = 5;
@@ -57,7 +59,7 @@ class Bosses
 	/** Heavy Letters: Q, Z, X and J weigh this many times more. */
 	public static inline var HEAVY_WEIGHT = 6.0;
 
-	public static inline var HEAVY = "qzxj";
+	public static inline var HEAVY = "zxj";
 
 	/** Boulders: lettered peg radius and spacing. */
 	public static inline var BOULDER_RADIUS = 16.0;
@@ -68,24 +70,85 @@ class Bosses
 	public static inline var SPLIT_GAP = 80.0;
 
 	public static var ALL:Array<BossInfo> = [
-		{rule: SplitBoard, name: "SPLIT BOARD", about: "The middle of the board is empty. The pegs are squished to the sides.", targetMult: BUMP},
-		{rule: ShortHanded, name: "SHORT HANDED", about: "One less shot each round.", targetMult: 1},
-		{rule: Boulders, name: "BOULDERS", about: "Big pegs: fewer gaps, wilder bounces.", targetMult: BUMP},
-		{rule: TallOrder, name: "TALL ORDER", about: "No tricks. Just a much higher target.", targetMult: TALL_ORDER_MULT},
-		{rule: LongWords, name: "LONG WORDS", about: 'Words under $LONG_FROM letters score half.', targetMult: 1},
-		{rule: ThemeLetter, name: "THEME LETTER", about: "Words without a % score half. There are always a few % pegs.", targetMult: 1},
-		{rule: NoRepeats, name: "NO REPEATS", about: "A word scores once per board. Playing it again scores 0.", targetMult: BUMP},
-		{rule: TwoWords, name: "TWO WORDS", about: 'At most $MAX_WORDS words a round.', targetMult: 1},
-		{rule: DeadLetter, name: "DEAD LETTER", about: "% is stone: you can still use it, but it's worth 0 points.", targetMult: 1},
-		{rule: VowelDrought, name: "VOWEL DROUGHT", about: "Half as many vowels on the board.", targetMult: 1},
-		{rule: HeavyLetters, name: "HEAVY LETTERS", about: "Q, Z, X and J turn up far more often.", targetMult: 1},
+		{
+			rule: SplitBoard,
+			name: "SPLIT BOARD",
+			about: "The middle of the board is empty. The pegs are squished to the sides.",
+			targetMult: BUMP
+		},
+		{
+			rule: ShortHanded,
+			name: "SHORT HANDED",
+			about: "One less shot each round.",
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: Boulders,
+			name: "BOULDERS",
+			about: "Big pegs: fewer gaps, wilder bounces.",
+			targetMult: BUMP
+		},
+		{
+			rule: TallOrder,
+			name: "TALL ORDER",
+			about: "No tricks. Just a much higher target.",
+			targetMult: TALL_ORDER_MULT
+		},
+		{
+			rule: ShortHanded,
+			name: "SHORT HANDED",
+			about: "One less shot each round.",
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: LongWords,
+			name: "LONG WORDS",
+			about: 'Words under $LONG_FROM letters score half.',
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: ThemeLetter,
+			name: "THEME LETTER",
+			about: "Words without a % score half. There are always a few % pegs.",
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: NoRepeats,
+			name: "NO REPEATS",
+			about: "A word scores once per board. Playing it again scores 0.",
+			targetMult: BUMP
+		},
+		{
+			rule: TwoWords,
+			name: "TWO WORDS",
+			about: 'At most $MAX_WORDS words a round.',
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: DeadLetter,
+			name: "DEAD LETTER",
+			about: "% is stone: you can still use it, but it's worth 0 points.",
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: VowelDrought,
+			name: "VOWEL DROUGHT",
+			about: "Half as many vowels on the board.",
+			targetMult: LOW_BUMP
+		},
+		{
+			rule: HeavyLetters,
+			name: "HEAVY LETTERS",
+			about: "Q, Z, X and J turn up far more often.",
+			targetMult: LOW_BUMP
+		},
 	];
 
 	/** Letters Theme Letter picks from. */
 	public static inline var THEME_LETTERS = "rstlnd";
 
 	/** Letters Dead Letter picks from. */
-	public static inline var DEAD_LETTERS = "esa";
+	public static inline var DEAD_LETTERS = "rstlndea";
 
 	public static function info(rule:BossRule):BossInfo
 	{

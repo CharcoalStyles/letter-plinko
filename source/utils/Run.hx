@@ -61,10 +61,10 @@ class Run
 	public static inline var BOARDS = 4;
 
 	/** Board 1 of act 1. Each board is `BOARD_RAMP` times the last; each act starts `ACT_RAMP` times the one before. */
-	public static inline var BASE_TARGET = 50;
+	public static inline var BASE_TARGET = 80;
 
 	public static inline var BOARD_RAMP = 1.5;
-	public static inline var ACT_RAMP = 2.2;
+	public static inline var ACT_RAMP = 2.5;
 
 	public static inline var START_PEGS = 24;
 	public static inline var MAX_PEGS = 48;
@@ -80,7 +80,7 @@ class Run
 	// Coins. First-pass numbers, to be tuned.
 
 	/** For clearing a board. */
-	public static inline var COINS_BOARD = 8;
+	public static inline var COINS_BOARD = 10;
 
 	/** For a round that ends with every collected letter used in words. */
 	public static inline var COINS_CLEAN_RACK = 5;
