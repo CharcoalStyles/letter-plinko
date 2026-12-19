@@ -158,23 +158,22 @@ class RunTest
 		// levelling up with coins
 		var r7 = new Run(random);
 		r7.levels.set("peg-word", 1);
-		r7.levels.set("letter-q", 3);
+		r7.levels.set("peg-extra", 1);
 		r7.coins = 100;
 		check(r7.levelPrice("peg-word") == Cards.PRICE_STRONG * 2, "level-up price: strong x level 2");
 		check(r7.buyLevel("peg-word") && r7.level("peg-word") == 2 && r7.coins == 70, "buying a level-up");
 		check(r7.levelPrice("peg-word") == Cards.PRICE_STRONG * 3 + Run.PURCHASE_TAX, "the next is taxed");
-		check(r7.levelPrice("letter-q") == -1 && r7.levelPrice("vowels") == -1, "maxed or not owned can't level");
+		check(r7.levelPrice("peg-extra") == -1 && r7.levelPrice("vowels") == -1, "maxed or not owned can't level");
 
 		// card levels feed the run
 		var r5 = new Run(random);
-		r5.levels.set("letter-e", 3);
 		r5.levels.set("vowels", 1);
 		r5.levels.set("length-5", 2);
 		r5.levels.set("peg-word", 2);
 		r5.levels.set("peg-gold", 2);
 		r5.levels.set("pegs", 2);
 		r5.addRelic(VowelMovement);
-		check(r5.letterBonus.get("e") == 5 + 1 + 1 && r5.letterBonus.get("f") == 5 && r5.letterBonus.get("a") == 2, "letter bonuses");
+		check(r5.letterBonus.get("e") == 2 && r5.letterBonus.get("a") == 2 && !r5.letterBonus.exists("f"), "letter bonuses");
 		check(r5.lengthLevels.get(5) == 2 && r5.pegs == Run.START_PEGS + 8, "length levels and pegs");
 		check(r5.pool.length == 3, "peg pool: " + r5.pool);
 		r5.addRelic(ExtraHeart);
@@ -192,6 +191,71 @@ class RunTest
 			var offs = Cards.offers(lv2, 3, [], random);
 			check(offs.indexOf("peg-gold") >= 0 || offs.indexOf("vowels") >= 0, "a level-up is offered: " + offs);
 		}
+
+		// no letter cards any more
+		for (i in 0...50)
+			for (id in Cards.offers([], 5, [], random))
+				check(id.indexOf("letter-") != 0, "letter card offered: " + id);
+
+		// the letter shop
+		var r8 = new Run(random);
+		r8.finishBoard(1000000, random);
+		var shop = r8.pick.shop;
+		check(shop.length == Run.SHOP_LETTERS, "shop size: " + shop);
+		for (ch in shop)
+			check(shop.indexOf(ch) == shop.lastIndexOf(ch), "shop repeats a letter: " + shop);
+		for (i in 0...50)
+			for (c in r8.shopLetters(random))
+				check("aeiou".indexOf(c) < 0, "the shop sells a vowel: " + c);
+		var ch = shop[0];
+		var notOnOffer = [for (i in 0...26) String.fromCharCode(97 + i)].filter(c -> shop.indexOf(c) < 0)[0];
+		r8.coins = 100;
+		check(r8.letterPrice(ch) == Run.LETTER_PRICE && r8.letterPrice(notOnOffer) == -1, "letter prices");
+		check(r8.buyLetter(ch) && r8.coins == 100 - Run.LETTER_PRICE && r8.letterUp(ch) == 1, "buying a letter");
+		check(r8.letterBonus.get(ch) == 1, "a bought letter scores +1");
+		check(r8.purchases == 0 && r8.tax() == 0, "letters aren't taxed and don't add tax");
+		check(!r8.buyLetter(ch) && r8.letterPrice(ch) == -1, "a letter once per shop");
+		check(!r8.buyLetter(notOnOffer), "can't buy a letter that isn't on offer");
+		r8.coins = Run.LETTER_PRICE - 1;
+		check(!r8.buyLetter(shop[1]) && r8.letterUp(shop[1]) == 0, "can't buy without the coins");
+		r8.take(r8.pick.offers[0]);
+		r8.finishPick();
+		for (i in 0...30)
+		{
+			r8.finishBoard(1000000, random);
+			check(r8.pick.shop.indexOf(ch) >= 0, "an owned letter is always in the shop: " + r8.pick.shop);
+			if (r8.pick.relic)
+				r8.skipPick();
+			else
+			{
+				r8.take(r8.pick.offers[0]);
+				r8.finishPick();
+			}
+		}
+		r8.finishBoard(1000000, random);
+		r8.coins = 100;
+		check(r8.letterPrice(ch) == Run.LETTER_PRICE + Run.LETTER_STEP, "the price ramps per letter");
+		r8.buyLetter(ch);
+		var r8b = Run.load(r8.save());
+		check(r8b != null && r8b.letterUp(ch) == 2 && r8b.letterBonus.get(ch) == r8.letterBonus.get(ch), "letter +1s are saved");
+		check(r8b.pick.shop.join("") == r8.pick.shop.join("") && r8b.letterPrice(ch) == -1, "the shop is saved");
+
+		// old saves: letter cards become shop +1s, and leave the pick
+		var r9 = new Run(random);
+		r9.finishBoard(1000000, random);
+		r9.levels.set("letter-e", 3);
+		r9.levels.set("letter-q", 1);
+		r9.pick.offers[0] = "letter-z";
+		r9.toggleFreeze("letter-z");
+		var oldSave:Dynamic = haxe.Json.parse(r9.save());
+		Reflect.deleteField(oldSave.pick, "shop");
+		Reflect.deleteField(oldSave.pick, "shopBought");
+		Reflect.deleteField(oldSave, "letterUps");
+		var r9b = Run.load(haxe.Json.stringify(oldSave));
+		check(r9b != null && r9b.letterUp("e") == 5 && r9b.letterUp("f") == 5 && r9b.letterUp("q") == 3, "old letter cards become +1s");
+		check(r9b.letterBonus.get("e") == 5 && r9b.level("letter-e") == 0, "old letter cards are gone");
+		check(r9b.pick.offers.indexOf("letter-z") < 0 && r9b.pick.frozen == "", "old letter cards leave the pick");
+		check(r9b.pick.shop.length == Run.SHOP_LETTERS, "an old save gets a shop");
 
 		// bosses
 		check(Bosses.wordMult(LongWords, "", "cat", []) == Bosses.TAX && Bosses.wordMult(LongWords, "", "cater", []) == 1, "long words");

@@ -21,8 +21,8 @@ import utils.Specials;
  * boss). The first card is free; coins buy a 2nd and 3rd, then NEXT BOARD goes on. A relic
  * pick goes on as soon as a relic is taken. FREEZE keeps a card for the next pick. Coins also
  * buy more cards, a reroll or a lost life back, and on the YOUR UPGRADES tab, level-ups of the
- * upgrades you own. The pick is part of the saved run, so it looks the same after the game is
- * reopened.
+ * upgrades you own. Under the cards, the letter shop sells +1 point for a few letters. The pick
+ * is part of the saved run, so it looks the same after the game is reopened.
  */
 class PickState extends FlxState
 {
@@ -55,6 +55,15 @@ class PickState extends FlxState
 	static inline var ROW_H = 52.0;
 	static inline var ROWS = 8;
 	static inline var TAB_COLOR:FlxColor = 0xff5a6478;
+
+	/** The letter shop row, just above the coin buttons. */
+	static inline var SHOP_H = 60.0;
+
+	static inline var SHOP_GAP = 8.0;
+	static inline var SHOP_LABEL_H = 22.0;
+
+	var shopTop:Float;
+	var shopParts:Array<flixel.FlxBasic> = [];
 
 	var extraButton:BigButton;
 	var rerollButton:BigButton;
@@ -106,6 +115,10 @@ class PickState extends FlxState
 		y += 44 + 12;
 		cardsTop = y;
 
+		// the letter shop sits just above the coin buttons
+		shopTop = FlxG.height - 168 - 12 - SHOP_H - SHOP_LABEL_H;
+		add(new Label(MARGIN, shopTop, FlxG.width - MARGIN * 2, "LETTER SHOP: +1 POINT FOR THIS RUN", 14, Colors.DIM, CENTER));
+
 		// coins: more cards, reroll, a life back
 		var row = BigButton.row(MARGIN, FlxG.height - 168, FlxG.width - MARGIN * 2, [
 			{text: "", onClick: buyExtra, size: 16},
@@ -153,6 +166,10 @@ class PickState extends FlxState
 		var y = cardsTop;
 		var extra = run.extraPickPrice();
 		var w = FlxG.width - MARGIN * 2 - (pick.relic ? 0 : FREEZE_W + GAP);
+		// shrink the cards when there are many, so they stay above the letter shop
+		var room = shopTop - 8 - cardsTop - (pick.relic ? 0 : 20);
+		var cardH = pick.offers.length == 0 ? CARD_H : Math.min(CARD_H, Math.floor(room / pick.offers.length - CARD_GAP));
+		var aboutY = cardH >= CARD_H ? 38 : cardH - 24;
 		for (id in pick.offers)
 		{
 			var name:String, about:String, color:FlxColor;
@@ -177,25 +194,25 @@ class PickState extends FlxState
 				var kind = Cards.pegKind(id, lv);
 				color = lv > 1 ? LEVEL_UP_COLOR : kind != null ? Specials.color(kind) : NEW_COLOR;
 			}
-			var card = new BigButton(MARGIN, y, w, CARD_H, "", () -> take(id), 16);
-			card.makeGraphic(Std.int(w), Std.int(CARD_H), color);
+			var card = new BigButton(MARGIN, y, w, cardH, "", () -> take(id), 16);
+			card.makeGraphic(Std.int(w), Std.int(cardH), color);
 			part(card);
 			if (!pick.relic && (run.pickTaken(id) || (extra < 0 && run.pick.taken.length > 0) || (extra >= 0 && run.coins < extra)))
 				card.enabled = false;
-			part(new Label(MARGIN + 12, y + 10, w - 24, name, 18, Colors.INK));
-			part(new Label(MARGIN + 12, y + 38, w - 24, about, 15, Colors.INK));
+			part(new Label(MARGIN + 12, y + (cardH >= CARD_H ? 10 : 5), w - 24, name, 18, Colors.INK));
+			part(new Label(MARGIN + 12, y + aboutY, w - 24, about, 15, Colors.INK));
 			if (!pick.relic && !run.pickTaken(id))
 			{
 				var frozen = pick.frozen == id;
-				var f = new BigButton(MARGIN + w + GAP, y, FREEZE_W, CARD_H, frozen ? "FROZEN" : "FREEZE", () -> freeze(id), 16);
+				var f = new BigButton(MARGIN + w + GAP, y, FREEZE_W, cardH, frozen ? "FROZEN" : "FREEZE", () -> freeze(id), 16);
 				if (frozen)
 				{
-					f.makeGraphic(Std.int(FREEZE_W), Std.int(CARD_H), FROZEN_COLOR);
+					f.makeGraphic(Std.int(FREEZE_W), Std.int(cardH), FROZEN_COLOR);
 					f.label.color = Colors.INK;
 				}
 				part(f);
 			}
-			y += CARD_H + CARD_GAP;
+			y += cardH + CARD_GAP;
 		}
 		if (!pick.relic)
 		{
@@ -247,6 +264,13 @@ class PickState extends FlxState
 			part(new Label(MARGIN + pw, y + 12, w - pw * 2, 'Page ${page + 1}/$pages', 15, Colors.DIM, CENTER));
 			y += 48;
 		}
+		var ups = [for (ch in run.letterUps.keys()) ch];
+		ups.sort((a, b) -> a < b ? -1 : 1);
+		if (ups.length > 0)
+		{
+			part(new Label(MARGIN, y + 4, w, 'Letters: ' + [for (ch in ups) '${ch.toUpperCase()} +${run.letterUp(ch)}'].join(", "), 14, Colors.DIM, CENTER));
+			y += 24;
+		}
 		var relics = [for (r in run.relics) Relics.info(r).name];
 		part(new Label(MARGIN, y + 4, w, relics.length == 0 ? "Relics: none yet (beat a boss for one)." : 'Relics: ${relics.join(", ")}', 14, Colors.DIM, CENTER));
 	}
@@ -267,7 +291,56 @@ class PickState extends FlxState
 			bt.centerLabel();
 		if (nextButton != null)
 			nextButton.enabled = pick.taken.length > 0;
+		drawShop();
 	}
+
+	/** The letter shop: a tile per letter on offer, showing its points now and its +1 price. */
+	function drawShop()
+	{
+		for (p in shopParts)
+		{
+			remove(p, true);
+			p.destroy();
+		}
+		shopParts = [];
+		var shop = run.pick.shop;
+		if (shop == null || shop.length == 0)
+			return;
+		var y = shopTop + SHOP_LABEL_H;
+		var tw = (FlxG.width - MARGIN * 2 - SHOP_GAP * (shop.length - 1)) / shop.length;
+		for (i in 0...shop.length)
+		{
+			var ch = shop[i];
+			var bought = run.pick.shopBought.indexOf(ch) >= 0;
+			var p = run.letterPrice(ch);
+			var pts = globalState.letters.points(ch);
+			var x = MARGIN + i * (tw + SHOP_GAP);
+			if (bought)
+			{
+				// a plain tile, not a button, so it stays easy to read
+				var bg = new flixel.FlxSprite(x, y).makeGraphic(Std.int(tw), Std.int(SHOP_H), Colors.GOOD);
+				var l = new Label(x, y, tw, '${ch.toUpperCase()}  $pts\nBOUGHT', 14, Colors.INK, CENTER);
+				l.y = y + (SHOP_H - l.height) / 2;
+				for (b in ([bg, l] : Array<flixel.FlxBasic>))
+				{
+					add(b);
+					shopParts.push(b);
+				}
+				continue;
+			}
+			var t = new BigButton(x, y, tw, SHOP_H, '${ch.toUpperCase()}  $pts\n+1: $p coins', () -> buyLetter(ch), 14);
+			t.makeGraphic(Std.int(tw), Std.int(SHOP_H), Colors.TILE);
+			t.label.color = Colors.INK;
+			t.centerLabel();
+			t.enabled = p >= 0 && run.coins >= p;
+			add(t);
+			shopParts.push(t);
+		}
+	}
+
+	function buyLetter(ch:String)
+		if (!done)
+			spent(run.buyLetter(ch));
 
 	function setTab(upgrades:Bool)
 	{

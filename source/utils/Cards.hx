@@ -3,16 +3,14 @@ package utils;
 import utils.Specials;
 
 /**
- * Upgrade cards for the pick after each board. A card is a string id ("letter-e", "length-5",
+ * Upgrade cards for the pick after each board. A card is a string id ("length-5", "vowels",
  * "peg-gold", "pegs"...) and the run keeps the level each one is at. Taking a card you own
  * raises it a level; a card at its top level is no longer offered. What the levels add up to
- * is worked out by `Run.rebuild`. Plain Haxe, so the tests can use it without Flixel.
+ * is worked out by `Run.rebuild`. Single letters aren't cards: they're bought +1 at a time in
+ * the letter shop (see `Run.buyLetter`). Plain Haxe, so the tests can use it without Flixel.
  */
 class Cards
 {
-	/** Letter card: points added at levels 1, 2 and 3 (level 3 also gives the next letter that many). */
-	public static var LETTER_POINTS = [3, 5, 5];
-
 	/** Word mult peg card: the multiplier at each level. */
 	public static var WORD_MULTS = [1.5, 1.75, 2.0];
 
@@ -26,7 +24,7 @@ class Cards
 
 	public static function basePrice(id:String):Int
 	{
-		if (id == "vowels" || id == "peg-bumper" || id.indexOf("letter-") == 0)
+		if (id == "vowels" || id == "peg-bumper")
 			return PRICE_CHEAP;
 		if (id == "peg-word" || id == "peg-letter" || id == "peg-extra")
 			return PRICE_STRONG;
@@ -44,9 +42,7 @@ class Cards
 		{id: "peg-extra", max: 1, weight: 1.5},
 	];
 
-	/** Offer weight of a new letter card, and of a new length card (each stands for all of its kind). */
-	static inline var LETTER_WEIGHT = 8.0;
-
+	/** Offer weight of a new length card (it stands for all of its kind). */
 	static inline var LENGTH_WEIGHT = 7.0;
 	static inline var VOWELS_WEIGHT = 4.0;
 	static inline var PEGS_WEIGHT = 5.0;
@@ -70,8 +66,6 @@ class Cards
 			return PEGS_WEIGHT;
 		if (id == "vowels")
 			return VOWELS_WEIGHT;
-		if (id.indexOf("letter-") == 0)
-			return LETTER_WEIGHT;
 		if (id.indexOf("length-") == 0)
 			return LENGTH_WEIGHT;
 		for (p in PEG_CARDS)
@@ -80,13 +74,9 @@ class Cards
 		return 1;
 	}
 
-	/** The letter or length in "letter-e" or "length-5". */
+	/** The length in "length-5". */
 	static function arg(id:String):String
 		return id.substr(id.indexOf("-") + 1);
-
-	/** The letter after `ch`, wrapping z to a. */
-	public static function nextLetter(ch:String):String
-		return String.fromCharCode((ch.charCodeAt(0) - 97 + 1) % 26 + 97);
 
 	/** The peg kind a peg card adds at `level`, or null if `id` isn't a peg card. */
 	public static function pegKind(id:String, level:Int):Null<PegKind>
@@ -114,8 +104,6 @@ class Cards
 			return "MORE PEGS";
 		if (id == "vowels")
 			return "VOWELS";
-		if (id.indexOf("letter-") == 0)
-			return 'LETTER ${arg(id).toUpperCase()}';
 		if (id.indexOf("length-") == 0)
 		{
 			var n = Std.parseInt(arg(id));
@@ -142,12 +130,6 @@ class Cards
 			return '${Run.START_PEGS + PEGS_PER_LEVEL * level} pegs on the board (from ${Run.START_PEGS + PEGS_PER_LEVEL * (level - 1)}).';
 		if (id == "vowels")
 			return 'Vowels are worth $level more ${level == 1 ? "point" : "points"}.';
-		if (id.indexOf("letter-") == 0)
-		{
-			var ch = arg(id).toUpperCase();
-			var p = LETTER_POINTS[level - 1];
-			return level >= 3 ? '$ch and ${nextLetter(arg(id)).toUpperCase()} are worth $p more points.' : '$ch is worth $p more points.';
-		}
 		if (id.indexOf("length-") == 0)
 			return '+${Letters.LEVEL_BASE * level} points and +${Math.round(Letters.LEVEL_MULT * level * 10) / 10} length mult.';
 		return switch (pegKind(id, level))
@@ -166,7 +148,7 @@ class Cards
 	/**
 	 * `n` cards to offer, no repeats and none in `exclude`. `levels` is what the run owns. Each
 	 * card owned and not maxed can come up as a level-up; new cards come up by weight (one new
-	 * letter and one new length card stand for all of their kind). Once `LEVEL_UP_FROM` owned
+	 * length card stands for all of its kind). Once `LEVEL_UP_FROM` owned
 	 * cards can level up, at least one card is a level-up.
 	 */
 	public static function offers(levels:Map<String, Int>, n:Int, exclude:Array<String>, random:Void->Float):Array<String>
@@ -180,11 +162,6 @@ class Cards
 		ups.sort((a, b) -> a < b ? -1 : 1); // map order isn't fixed; sort so a seeded random repeats
 
 		// pools of new cards; a family entry draws one of its members
-		function newLetter():Null<String>
-		{
-			var left = [for (i in 0...26) 'letter-${String.fromCharCode(97 + i)}'].filter(id -> level(id) == 0 && !taken(id));
-			return left.length == 0 ? null : left[Std.int(random() * left.length)];
-		}
 		function newLength():Null<String>
 		{
 			var left = [for (i in Rules.MIN_WORD_LENGTH...Rules.SCORE_RAMP.length) 'length-$i'].filter(id -> level(id) == 0 && !taken(id));
@@ -202,7 +179,6 @@ class Cards
 			for (id in singles)
 				if (level(id) == 0 && !taken(id))
 					pool.push({w: weight(id), get: () -> id});
-			pool.push({w: LETTER_WEIGHT, get: newLetter});
 			pool.push({w: LENGTH_WEIGHT, get: newLength});
 			var total = 0.0;
 			for (p in pool)
