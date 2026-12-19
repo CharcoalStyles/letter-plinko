@@ -46,6 +46,11 @@ typedef Pick =
 	/** Cards taken so far (the first is free, more cost coins). Upgrade picks only. */
 	var taken:Array<String>;
 
+	/** The letter shop: letters on offer (`SHOP_LETTERS` of them), and the ones bought from it. */
+	var shop:Array<String>;
+
+	var shopBought:Array<String>;
+
 	var result:BoardResult;
 }
 
@@ -116,6 +121,18 @@ class Run
 	 */
 	public static inline var PURCHASE_TAX = 3;
 
+	/**
+	 * Letter shop: a +1 for a letter costs `LETTER_PRICE`, then `LETTER_STEP` more for each +1 that
+	 * letter already has. Letter buys aren't taxed and don't add to `PURCHASE_TAX`.
+	 */
+	public static inline var SHOP_LETTERS = 5;
+
+	public static inline var LETTER_PRICE = 3;
+	public static inline var LETTER_STEP = 2;
+
+	/** Letters the shop never sells. */
+	static inline var VOWELS = "aeiou";
+
 	/** 1-based. */
 	public var act(default, null) = 1;
 
@@ -132,6 +149,9 @@ class Run
 	public var levels(default, null):Map<String, Int> = [];
 
 	public var relics(default, null):Array<Relic> = [];
+
+	/** +1s bought for each letter in the letter shop this run. */
+	public var letterUps(default, null):Map<String, Int> = [];
 
 	/** This act's boss rule, and its letter for the rules that have one. */
 	public var boss(default, null):BossRule;
@@ -240,6 +260,10 @@ class Run
 	public function level(id:String):Int
 		return levels.exists(id) ? levels.get(id) : 0;
 
+	/** +1s bought for letter `ch` this run. */
+	public function letterUp(ch:String):Int
+		return letterUps.exists(ch) ? letterUps.get(ch) : 0;
+
 	function newBoss(random:Void->Float)
 	{
 		boss = Bosses.pick(usedBosses, random);
@@ -269,14 +293,6 @@ class Run
 			else if (id == "vowels")
 				for (ch in "aeiou".split(""))
 					addPoints(ch, l);
-			else if (id.indexOf("letter-") == 0)
-			{
-				var ch = id.substr(7);
-				var p = Cards.LETTER_POINTS[l - 1];
-				addPoints(ch, p);
-				if (l >= 3)
-					addPoints(Cards.nextLetter(ch), p);
-			}
 			else if (id.indexOf("length-") == 0)
 				lengthLevels.set(Std.parseInt(id.substr(7)), l);
 			else if (Cards.stacks(id))
@@ -285,6 +301,8 @@ class Run
 			else if (Cards.pegKind(id, l) != null)
 				pool.push(Cards.pegKind(id, l));
 		}
+		for (ch in letterUps.keys())
+			addPoints(ch, letterUps.get(ch));
 		if (has(VowelMovement))
 			for (ch in "aeiou".split(""))
 				addPoints(ch, 1);
@@ -360,9 +378,12 @@ class Run
 			extra: 0,
 			rerolls: 0,
 			taken: [],
+			shop: [],
+			shopBought: [],
 			result: r
 		};
 		deal(random);
+		pick.shop = shopLetters(random);
 		return r;
 	}
 
@@ -390,6 +411,51 @@ class Run
 		frozen = "";
 		for (id in Cards.offers(levels, n - pick.offers.length, pick.offers, random))
 			pick.offers.push(id);
+	}
+
+	/**
+	 * `SHOP_LETTERS` different letters for the letter shop, in a..z order. If any letters have been
+	 * bought this run, one of them is always on offer, so a few letters can be built up. Vowels
+	 * aren't sold: they go up with the VOWELS card.
+	 */
+	public function shopLetters(random:Void->Float):Array<String>
+	{
+		var left = [for (i in 0...26) String.fromCharCode(97 + i)].filter(ch -> VOWELS.indexOf(ch) < 0);
+		var out = [];
+		function draw(from:Array<String>)
+		{
+			var ch = from[Std.int(random() * from.length)];
+			out.push(ch);
+			left.remove(ch);
+		}
+		var owned = [for (ch in left) if (letterUp(ch) > 0) ch];
+		if (owned.length > 0)
+			draw(owned);
+		while (out.length < SHOP_LETTERS && left.length > 0)
+			draw(left);
+		out.sort((a, b) -> a < b ? -1 : 1);
+		return out;
+	}
+
+	/** Price of a +1 for `ch` from the shop, or -1 if it isn't on offer or was already bought from it. */
+	public function letterPrice(ch:String):Int
+	{
+		if (pick == null || pick.shop == null || pick.shop.indexOf(ch) < 0 || pick.shopBought.indexOf(ch) >= 0)
+			return -1;
+		return LETTER_PRICE + LETTER_STEP * letterUp(ch);
+	}
+
+	/** Buys a +1 for `ch` from the letter shop. Not taxed, and doesn't count toward the tax. */
+	public function buyLetter(ch:String):Bool
+	{
+		var p = letterPrice(ch);
+		if (p < 0 || coins < p)
+			return false;
+		coins -= p;
+		pick.shopBought.push(ch);
+		letterUps.set(ch, letterUp(ch) + 1);
+		rebuild();
+		return true;
 	}
 
 	public function lifePrice():Int
@@ -586,6 +652,41 @@ class Run
 		rebuild();
 	}
 
+	/** Letter card points at levels 1 to 3, from before the letter shop (level 3 gave the next letter the same). */
+	static var OLD_LETTER_POINTS = [3, 5, 5];
+
+	/**
+	 * Saves from before the letter shop can hold LETTER X cards. Turns their points into letter
+	 * shop +1s and takes them out of the pick, so a run in progress keeps its points.
+	 */
+	function retireLetterCards()
+	{
+		inline function isLetter(id:String)
+			return id.indexOf("letter-") == 0;
+		function add(ch:String, n:Int)
+			letterUps.set(ch, letterUp(ch) + n);
+		for (id in [for (id in levels.keys()) if (isLetter(id)) id])
+		{
+			var l = level(id);
+			levels.remove(id);
+			if (l <= 0)
+				continue;
+			var ch = id.substr(7);
+			var p = OLD_LETTER_POINTS[(l > 3 ? 3 : l) - 1];
+			add(ch, p);
+			if (l >= 3)
+				add(String.fromCharCode((ch.charCodeAt(0) - 97 + 1) % 26 + 97), p);
+		}
+		if (isLetter(frozen))
+			frozen = "";
+		if (pick != null && !pick.relic)
+		{
+			pick.offers = pick.offers.filter(id -> !isLetter(id));
+			if (isLetter(pick.frozen))
+				pick.frozen = "";
+		}
+	}
+
 	/** The run as plain data, for saving. */
 	public function save():String
 	{
@@ -598,6 +699,7 @@ class Run
 			total: total,
 			levels: [for (id in levels.keys()) {id: id, l: levels.get(id)}],
 			relics: [for (r in relics) Type.enumConstructor(r)],
+			letterUps: [for (ch in letterUps.keys()) {ch: ch, n: letterUps.get(ch)}],
 			boss: Type.enumConstructor(boss),
 			bossLetter: bossLetter,
 			usedBosses: [for (b in usedBosses) Type.enumConstructor(b)],
@@ -626,6 +728,9 @@ class Run
 			var lv:Array<Dynamic> = d.levels;
 			for (e in lv)
 				r.levels.set(e.id, e.l);
+			var lu:Array<Dynamic> = d.letterUps ?? [];
+			for (e in lu)
+				r.letterUps.set(e.ch, e.n);
 			var rs:Array<String> = d.relics;
 			r.relics = [for (n in rs) Type.createEnum(Relic, n)];
 			r.boss = Type.createEnum(BossRule, d.boss);
@@ -638,6 +743,12 @@ class Run
 			r.pick = d.pick;
 			if (r.pick != null && r.pick.taken == null)
 				r.pick.taken = [];
+			r.retireLetterCards();
+			if (r.pick != null && r.pick.shop == null)
+			{
+				r.pick.shop = r.shopLetters(Math.random);
+				r.pick.shopBought = [];
+			}
 			r.won = d.won == true;
 			r.rebuild();
 			return r;
